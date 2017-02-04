@@ -1,0 +1,140 @@
+= Java command line parser feature comparison
+:icons: font
+
+[cols="1,1,2", options="header"] 
+.http://jewelcli.lexicalscope.com/related.html[list of java CLI parsers]
+|===
+|Name
+|No extra +
+dependency
+|Model
+
+|https://github.com/airlift/airline[**Airline**]
+|
+|
+
+|https://github.com/rvesse/airline[Active Airline fork]
+|
+|
+
+| https://github.com/tatsuhiro-t/argparse4j[**argparse4j**]
+| 
+|
+
+| http://www.cs.ubc.ca/spider/lloyd/java/argparser.html[**argparser**]
+|
+|
+
+| http://args4j.kohsuke.org/[**args4j**]
+|
+|annotations
+
+| http://clajr.sourceforge.net/[**clajr**]
+|
+|
+
+| http://code.google.com/p/cli-parser/[**cli-parser**]
+|
+|
+
+| http://ostermiller.org/utils/CmdLn.html[**CmdLn**]
+|
+|
+
+| https://github.com/jankroken/commandline[**Commandline**]
+|
+|
+
+| https://github.com/docopt/docopt.java[**DocOpt.java**]
+|icon:check
+|
+
+|http://dolphin.sourceforge.net/getopt/[**dolphin getopt**]
+|
+|
+
+| http://www.dpml.net/util/cli/index.html[**DPML CLI +
+(Jakarta Commons CLI2 fork)**]
+|
+|
+
+| http://www.javaworld.com/javaworld/jw-08-2004/jw-0816-command.html[**Dr. Matthias Laux**]
+|
+|
+
+| http://jakarta.apache.org/commons/cli/[**Jakarta Commons CLI**]
+|
+|
+
+|https://github.com/Softhouse/jargo[**jargo**]
+|
+|
+
+| http://jargp.sourceforge.net/[**jargp**]
+|
+|
+
+| http://jargs.sourceforge.net/[**jargs**]
+|
+|
+
+| http://www.urbanophile.com/arenn/hacking/download.html[**java-getopt**]
+|
+|
+
+| http://www.snaq.net/java/JCLAP/[**JCLAP**]
+|
+|
+
+| http://jcmdline.sourceforge.net/[**jcmdline**]
+|
+|
+
+| http://jcommander.org/[**jcommander**]
+|
+|annotations
+
+| http://jcommando.sourceforge.net/[**jcommando**]
+|
+|
+
+| http://jewelcli.lexicalscope.com/[**jewelcli**]
+|
+|
+
+| http://jopt-simple.sourceforge.net[**JOpt simple**]
+|
+|
+
+| http://www.martiansoftware.com/jsap/[**jsap**]
+|
+|
+
+| http://naturalcli.sourceforge.net/[**naturalcli**]
+|
+|
+
+| http://code.google.com/p/parse-cmd/[**parse-cmd**]
+|
+|
+
+| http://remkop.github.io/picocli[**picoCLI**]
+|icon:check
+|annotations
+
+| http://ritopt.sourceforge.net/[**ritopt**]
+|
+|
+
+| http://ryenus.github.io/rop/[**Rop**]
+|
+|
+
+| http://te-code.sourceforge.net/[**TE-Code Command**]
+|
+|
+
+|===
+
+
+ - http://www.objectmentor.com/resources/articles/Clean_Code_Args.pdf[**Object Mentor CLI article (more about refactoring and TDD)**]
