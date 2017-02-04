@@ -13,7 +13,7 @@ Imagine you want to use some command line utility written in Java. It turns out 
 java -cp utilities.jar:commandlineparser.jar utility.Main -v --option=value arg1 arg2 arg3
 ----
 
-...and you think _"did they really have to drag in an external dependency for that?"_
+...and as a user you think _"did the developers really have to drag in an external dependency for that?"_
 
 Yes, the reality is that command line parsing can get finicky and repetitive. As a developer, you _do_ want a library to take care of the details. Some validation, a nice "usage" online help message, these are good things to have. As the JCommander author Cedric Beust puts it: "life is too short to parse command line parameters". Using a command line parsing library saves the utility developer time and effort. On the other hand, from the user's point of view, the trade-off may not seem like such a good one. It made life easier for the developer but harder for the user...
 
