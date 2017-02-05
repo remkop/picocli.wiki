@@ -40,7 +40,7 @@
 | | | | | |
 
 | http://args4j.kohsuke.org/[**args4j**]
-| | | | | |
+|Kohsuke Kawaguchi |2005-05-10 |2.32|2015-06-02|５ |http://www.opensource.org/licenses/mit-license.php[MIT]
 
 | http://clajr.sourceforge.net/[**clajr**]
 | | | | | |
@@ -154,7 +154,7 @@ Inclusion
 | | | | |
 
 | http://args4j.kohsuke.org/[**args4j**]
-|annotations & reflection | | | | 
+|annotations & reflection |yes |no |partial|yes 
 
 | http://clajr.sourceforge.net/[**clajr**]
 | | | | |
