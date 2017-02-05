@@ -49,6 +49,11 @@ assert app.inputFile != null;
 == Short options can be grouped
 Single-character options preceded with a '-', like `-v` or `-r`, can be grouped, so `-vxr` is equivalent to `-v -x -r`.
 
+// TODO ambiguous short options: ambiguity with the -f FILE and -fFILE notation.
+// TODO ambiguous options: writing --input ARG (as opposed to --input=ARG) is ambiguous,
+// TODO document that if arity>1 and args="-opt=val1 val2", arity overrules the "=": both values are assigned
+
+
 == Download
 
 NOTE: Here is the source. Copy and paste it into a file called `CommandLine.java`, add it to your project, and enjoy!
