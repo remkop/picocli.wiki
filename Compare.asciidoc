@@ -8,6 +8,17 @@
 |No extra +
 dependency
 |Model
+|Generates +
+Help
+|POSIX +
+Option +
+Groups
+|Configurable +
+Option + 
+Prefix
+|Type +
+Conversation
+|Validation
 
 |https://github.com/airlift/airline[**Airline**]
 |
