@@ -55,7 +55,7 @@
 |Jan Kroken |2014-03-06 |1.7.0 |2014-03-06 |8 |Apache 2.0
 
 | https://github.com/docopt/docopt.java[**DocOpt.java**]
-| | | | | |
+|http://docopt.org[Docopt] |2014-07-21 |0.6.0 |2014-08-16  |6 |Custom
 
 |http://dolphin.sourceforge.net/getopt/[**dolphin getopt**]
 | | | | | |
@@ -170,11 +170,11 @@
 |annotations & reflection |no|readme |no |- |no
 
 | https://github.com/docopt/docopt.java[**DocOpt.java**]
-| | | | | |
-// api|usage|manual|src-incl|dependencies|i18n <---------
+|Generate from help |yes |readme |yes |- |no
 
 |http://dolphin.sourceforge.net/getopt/[**dolphin getopt**]
 | | | | | |
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://www.dpml.net/util/cli/index.html[**DPML CLI +
 (Jakarta Commons CLI2 fork)**]
@@ -295,11 +295,11 @@
 |yes |no |no |no |no |no |no |no
 
 | https://github.com/docopt/docopt.java[**DocOpt.java**]
-| | | | | | | |
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
+|yes |no |no |no |yes |no |yes |no
 
 |http://dolphin.sourceforge.net/getopt/[**dolphin getopt**]
 | | | | | | | |
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://www.dpml.net/util/cli/index.html[**DPML CLI +
 (Jakarta Commons CLI2 fork)**]
