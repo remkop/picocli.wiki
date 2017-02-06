@@ -28,7 +28,7 @@
 |Remko Popma |2017-0?-??|1.0.0|2017-0?-??|5|Apache 2.0
 
 |https://github.com/airlift/airline[**Airline**]
-| | | | | |
+|Airlift|2012-01-15|0.7 |2015-02-03 |8|Apache 2.0
 
 |https://github.com/rvesse/airline[Active Airline fork]
 | | | | | |
@@ -122,121 +122,123 @@
 
 == Basic Features
 
-[cols="6*", options="header"] 
+[cols="7*", options="header"] 
 [caption=]
 .Product Comparison
 |===
 |Name
 |API
 |Generates +
-Help
-|Facilitates +
-Source +
-Inclusion
+ Help
 |User +
  Manual
+|Facilitates +
+ Source +
+ Inclusion
+|Required +
+ dependencies
 |Internationalization
 
 
 | http://remkop.github.io/picocli[**picoCLI**]
-|annotations & reflection|yes|yes|yes|no
+|annotations & reflection|yes|yes|yes|-|no
 
 |https://github.com/airlift/airline[**Airline**]
-| | | | |
+|annotations & reflection|yes|readme|no|Google Guava|no
 
 |https://github.com/rvesse/airline[Active Airline fork]
-| | | | |
+| | | | | |
 
 | https://github.com/tatsuhiro-t/argparse4j[**argparse4j**]
-| | | | |
+| | | | | |
 
 | http://www.cs.ubc.ca/spider/lloyd/java/argparser.html[**argparser**]
-| | | | |
+| | | | | |
 
 | http://args4j.kohsuke.org/[**args4j**]
-|annotations & reflection |yes |no |partial|yes 
+|annotations & reflection |yes |partial |no |- |yes 
 
 | http://clajr.sourceforge.net/[**clajr**]
-| | | | |
+| | | | | |
 
 | http://code.google.com/p/cli-parser/[**cli-parser**]
-| | | | |
+| | | | | |
 
 | http://ostermiller.org/utils/CmdLn.html[**CmdLn**]
-| | | | |
+| | | | | |
 
 | https://github.com/jankroken/commandline[**Commandline**]
-| | | | |
+| | | | | |
 
 | https://github.com/docopt/docopt.java[**DocOpt.java**]
-| | | | |
+| | | | | |
 
 |http://dolphin.sourceforge.net/getopt/[**dolphin getopt**]
-| | | | |
+| | | | | |
 
 | http://www.dpml.net/util/cli/index.html[**DPML CLI +
 (Jakarta Commons CLI2 fork)**]
-| | | | |
+| | | | | |
 
 | http://www.javaworld.com/javaworld/jw-08-2004/jw-0816-command.html[**Dr. Matthias Laux**]
-| | | | |
+| | | | | |
 
 | http://jakarta.apache.org/commons/cli/[**Jakarta Commons CLI**]
-| | | | |
+| | | | | |
 
 |https://github.com/Softhouse/jargo[**jargo**]
-| | | | |
+| | | | | |
 
 | http://jargp.sourceforge.net/[**jargp**]
-| | | | |
+| | | | | |
 
 | http://jargs.sourceforge.net/[**jargs**]
-| | | | |
+| | | | | |
 
 | http://www.urbanophile.com/arenn/hacking/download.html[**java-getopt**]
-| | | | |
+| | | | | |
 
 | http://www.snaq.net/java/JCLAP/[**JCLAP**]
-| | | | |
+| | | | | |
 
 | http://jcmdline.sourceforge.net/[**jcmdline**]
-| | | | |
+| | | | | |
 
 | http://jcommander.org/[**jcommander**]
-|annotations & reflection | | | | 
+|annotations & reflection | | | |  |
 
 | http://jcommando.sourceforge.net/[**jcommando**]
-| | | | |
+| | | | | |
 
 | http://jewelcli.lexicalscope.com/[**jewelcli**]
-| | | | |
+| | | | | |
 
 | http://jopt-simple.sourceforge.net[**JOpt simple**]
-| | | | |
+| | | | | |
 
 | http://www.martiansoftware.com/jsap/[**jsap**]
-| | | | |
+| | | | | |
 
 | http://naturalcli.sourceforge.net/[**naturalcli**]
-| | | | |
+| | | | | |
 
 | http://code.google.com/p/parse-cmd/[**parse-cmd**]
-| | | | |
+| | | | | |
 
 | http://ritopt.sourceforge.net/[**ritopt**]
-| | | | |
+| | | | | |
 
 | http://ryenus.github.io/rop/[**Rop**]
-| | | | |
+| | | | | |
 
 | http://te-code.sourceforge.net/[**TE-Code Command**]
-| | | | |
+| | | | | |
 
 |===
 
 == Parsing Features
 
-[cols="8*", options="header"] 
+[cols="9*", options="header"] 
 [caption=]
 .Parsing Features Comparison
 |===
@@ -255,104 +257,106 @@ Positional +
 Parameters
 |Multi-value
 Options
+|Commands
 |Exclusive
 Options
 |Validation
 
 
 | http://remkop.github.io/picocli[**picoCLI**]
-| | | | | | |
+|yes |yes |yes |TODO |yes |TODO|no |minimal
 
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation
 |https://github.com/airlift/airline[**Airline**]
-| | | | | | |
+|yes |no |yes |yes |yes |yes |no|no
 
 |https://github.com/rvesse/airline[Active Airline fork]
-| | | | | | |
+| | | | | | | |
 
 | https://github.com/tatsuhiro-t/argparse4j[**argparse4j**]
-| | | | | | |
+| | | | | | | |
 
 | http://www.cs.ubc.ca/spider/lloyd/java/argparser.html[**argparser**]
-| | | | | | |
+| | | | | | | |
 
 | http://args4j.kohsuke.org/[**args4j**]
-| | | | | | |
+| | | | | | | |
 
 | http://clajr.sourceforge.net/[**clajr**]
-| | | | | | |
+| | | | | | | |
 
 | http://code.google.com/p/cli-parser/[**cli-parser**]
-| | | | | | |
+| | | | | | | |
 
 | http://ostermiller.org/utils/CmdLn.html[**CmdLn**]
-| | | | | | |
+| | | | | | | |
 
 | https://github.com/jankroken/commandline[**Commandline**]
-| | | | | | |
+| | | | | | | |
 
 | https://github.com/docopt/docopt.java[**DocOpt.java**]
-| | | | | | |
+| | | | | | | |
 
 |http://dolphin.sourceforge.net/getopt/[**dolphin getopt**]
-| | | | | | |
+| | | | | | | |
 
 | http://www.dpml.net/util/cli/index.html[**DPML CLI +
 (Jakarta Commons CLI2 fork)**]
-| | | | | | |
+| | | | | | | |
 
 | http://www.javaworld.com/javaworld/jw-08-2004/jw-0816-command.html[**Dr. Matthias Laux**]
-| | | | | | |
+| | | | | | | |
 
 | http://jakarta.apache.org/commons/cli/[**Jakarta Commons CLI**]
-| | | | | | |
+| | | | | | | |
 
 |https://github.com/Softhouse/jargo[**jargo**]
-| | | | | | |
+| | | | | | | |
 
 | http://jargp.sourceforge.net/[**jargp**]
-| | | | | | |
+| | | | | | | |
 
 | http://jargs.sourceforge.net/[**jargs**]
-| | | | | | |
+| | | | | | | |
 
 | http://www.urbanophile.com/arenn/hacking/download.html[**java-getopt**]
-| | | | | | |
+| | | | | | | |
 
 | http://www.snaq.net/java/JCLAP/[**JCLAP**]
-| | | | | | |
+| | | | | | | |
 
 | http://jcmdline.sourceforge.net/[**jcmdline**]
-| | | | | | |
+| | | | | | | |
 
 | http://jcommander.org/[**jcommander**]
-| | | | | | |
+| | | | | | | |
 
 | http://jcommando.sourceforge.net/[**jcommando**]
-| | | | | | |
+| | | | | | | |
 
 | http://jewelcli.lexicalscope.com/[**jewelcli**]
-| | | | | | |
+| | | | | | | |
 
 | http://jopt-simple.sourceforge.net[**JOpt simple**]
-| | | | | | |
+| | | | | | | |
 
 | http://www.martiansoftware.com/jsap/[**jsap**]
-| | | | | | |
+| | | | | | | |
 
 | http://naturalcli.sourceforge.net/[**naturalcli**]
-| | | | | | |
+| | | | | | | |
 
 | http://code.google.com/p/parse-cmd/[**parse-cmd**]
-| | | | | | |
+| | | | | | | |
 
 | http://ritopt.sourceforge.net/[**ritopt**]
-| | | | | | |
+| | | | | | | |
 
 | http://ryenus.github.io/rop/[**Rop**]
-| | | | | | |
+| | | | | | | |
 
 | http://te-code.sourceforge.net/[**TE-Code Command**]
-| | | | | | |
+| | | | | | | |
 
 |===
 
