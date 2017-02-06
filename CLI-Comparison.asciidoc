@@ -40,7 +40,7 @@
 |John Lloyd |Fall 2004 |1 |Fall 2004 |4 | - 
 
 | http://args4j.kohsuke.org/[**args4j**]
-|Kohsuke Kawaguchi |2005-05-10 |2.32|2015-06-02|5 |http://www.opensource.org/licenses/mit-license.php[MIT]
+|Kohsuke Kawaguchi |2005-05-10 |2.32|2015-06-02|6 |http://www.opensource.org/licenses/mit-license.php[MIT]
 
 | http://clajr.sourceforge.net/[**clajr**]
 | | | | | |
@@ -160,6 +160,7 @@
 
 | http://clajr.sourceforge.net/[**clajr**]
 | | | | | |
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://code.google.com/p/cli-parser/[**cli-parser**]
 | | | | | |
@@ -277,13 +278,13 @@ Options
 
 | http://www.cs.ubc.ca/spider/lloyd/java/argparser.html[**argparser**]
 |no |yes |yes |yes |yes |no |no |no
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://args4j.kohsuke.org/[**args4j**]
-| | | | | | | |
+|no |no |yes |no |yes |yes|yes |no
 
 | http://clajr.sourceforge.net/[**clajr**]
 | | | | | | | |
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://code.google.com/p/cli-parser/[**cli-parser**]
 | | | | | | | |
