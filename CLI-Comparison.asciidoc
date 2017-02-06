@@ -266,12 +266,12 @@ Options
 | http://remkop.github.io/picocli[**picoCLI**]
 |yes |yes |yes |TODO |yes |TODO|no |minimal
 
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation
 |https://github.com/airlift/airline[**Airline**]
 |yes |no |yes |yes |yes |yes |no|no
 
-|https://github.com/rvesse/airline[Active Airline fork]
-| | | | | | | |
+|https://github.com/rvesse/airline[Airline 2]
+|yes |no |yes |no |yes |yes |yes|no
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation
 
 | https://github.com/tatsuhiro-t/argparse4j[**argparse4j**]
 | | | | | | | |
