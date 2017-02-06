@@ -49,7 +49,7 @@
 |Sam Pullara |2011-09-18 |1.1.2 |2014-04-29 |5 |Apache 2.0
 
 | http://ostermiller.org/utils/CmdLn.html[**CmdLn**]
-| | | | | |
+|com.Ostermiller.util |2003-01 |1.08.02 |2010 |5|GPL
 
 | https://github.com/jankroken/commandline[**Commandline**]
 | | | | | |
@@ -164,7 +164,7 @@
 |annotations & reflection |yes |readme |yes |- |no
 
 | http://ostermiller.org/utils/CmdLn.html[**CmdLn**]
-| | | | | |
+|Builder |yes |readme |yes |- |no
 // api|usage|manual|src-incl|dependencies|i18n <---------
 
 | https://github.com/jankroken/commandline[**Commandline**]
@@ -289,12 +289,11 @@
 |no |no |yes |no |no |no |no |no
 
 | http://ostermiller.org/utils/CmdLn.html[**CmdLn**]
-| | | | | | | |
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
-
+|no |no |no |no |no |no |no |yes
 
 | https://github.com/jankroken/commandline[**Commandline**]
 | | | | | | | |
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | https://github.com/docopt/docopt.java[**DocOpt.java**]
 | | | | | | | |
