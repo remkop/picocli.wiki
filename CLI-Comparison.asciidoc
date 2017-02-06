@@ -43,7 +43,7 @@
 |Kohsuke Kawaguchi |2005-05-10 |2.32|2015-06-02|6 |http://www.opensource.org/licenses/mit-license.php[MIT]
 
 | http://clajr.sourceforge.net/[**clajr**]
-| | | | | |
+|Marco Tonti  |2006 |1 |2006 | |
 
 | http://code.google.com/p/cli-parser/[**cli-parser**]
 | | | | | |
@@ -156,10 +156,9 @@
 
 | http://args4j.kohsuke.org/[**args4j**]
 |annotations & reflection |yes |partial |no |- |yes 
-// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://clajr.sourceforge.net/[**clajr**]
-| | | | | |
+|reflection |yes |readme |? |? |?
 // api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://code.google.com/p/cli-parser/[**cli-parser**]
@@ -245,23 +244,24 @@
 |===
 |Name
 |POSIX +
-Short Option +
-Groups
+ Short Option +
+ Groups
 |Configurable +
-Option + 
-Prefix
+ Option + 
+ Prefix
 |Strongly Typed +
-Option +
-Parameters
+ Option +
+ Parameters
 |Strongly Typed +
-Positional +
-Parameters
+ Positional +
+ Parameters
 |Multi-value
-Options
+ Options
 |Commands
-|Exclusive
-Options
-|Validation
+|Exclusive +
+ Options
+|Configurable +
+ Validation
 
 
 | http://remkop.github.io/picocli[**picoCLI**]
@@ -283,11 +283,11 @@ Options
 |no |no |yes |no |yes |yes|yes |no
 
 | http://clajr.sourceforge.net/[**clajr**]
-| | | | | | | |
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
+|no |no |yes |no |yes |no |no |no
 
 | http://code.google.com/p/cli-parser/[**cli-parser**]
 | | | | | | | |
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://ostermiller.org/utils/CmdLn.html[**CmdLn**]
 | | | | | | | |
