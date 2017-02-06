@@ -30,11 +30,11 @@
 |https://github.com/airlift/airline[**Airline**]
 |Airlift|2012-01-15|0.7 |2015-02-03 |8|Apache 2.0
 
-|https://github.com/rvesse/airline[Airline 2]
+|https://github.com/rvesse/airline[**Airline 2**]
 |Rob Vesse |2015-06-22 |2.2.0 |2016-09-20 |7 |Apache 2.0
 
 | https://github.com/tatsuhiro-t/argparse4j[**argparse4j**]
-| | | | | |
+|Tatsuhiro Tsujikawa |2011-11-30 |0.7.0 |2015-12-28 |8 |MIT
 
 | http://www.cs.ubc.ca/spider/lloyd/java/argparser.html[**argparser**]
 | | | | | |
@@ -139,7 +139,6 @@
  dependencies
 |Internationalization
 
-
 | http://remkop.github.io/picocli[**picoCLI**]
 |annotations & reflection|yes|yes|yes|-|no
 
@@ -150,10 +149,11 @@
 |annotations & reflection|yes|yes|no|Javax Inject, Apache Commons Collections 4|no
 
 | https://github.com/tatsuhiro-t/argparse4j[**argparse4j**]
-| | | | | |
+|Builder |yes |yes |no |- |layout is locale-aware
 
 | http://www.cs.ubc.ca/spider/lloyd/java/argparser.html[**argparser**]
 | | | | | |
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://args4j.kohsuke.org/[**args4j**]
 |annotations & reflection |yes |partial |no |- |yes 
@@ -271,13 +271,13 @@ Options
 
 |https://github.com/rvesse/airline[Airline 2]
 |yes |no |yes |no |yes |yes |yes|no
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation
 
 | https://github.com/tatsuhiro-t/argparse4j[**argparse4j**]
-| | | | | | | |
+|yes|yes |yes |no |yes |yes |yes |no
 
 | http://www.cs.ubc.ca/spider/lloyd/java/argparser.html[**argparser**]
 | | | | | | | |
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://args4j.kohsuke.org/[**args4j**]
 | | | | | | | |
