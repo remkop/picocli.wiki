@@ -30,8 +30,8 @@
 |https://github.com/airlift/airline[**Airline**]
 |Airlift|2012-01-15|0.7 |2015-02-03 |8|Apache 2.0
 
-|https://github.com/rvesse/airline[Active Airline fork]
-| | | | | |
+|https://github.com/rvesse/airline[Airline 2]
+|Rob Vesse |2015-06-22 |2.2.0 |2016-09-20 |7 |Apache 2.0
 
 | https://github.com/tatsuhiro-t/argparse4j[**argparse4j**]
 | | | | | |
@@ -147,7 +147,7 @@
 |annotations & reflection|yes|readme|no|Google Guava|no
 
 |https://github.com/rvesse/airline[Active Airline fork]
-| | | | | |
+|annotations & reflection|yes|yes|no|Javax Inject, Apache Commons Collections 4|no
 
 | https://github.com/tatsuhiro-t/argparse4j[**argparse4j**]
 | | | | | |
