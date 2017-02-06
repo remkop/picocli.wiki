@@ -52,7 +52,7 @@
 |com.Ostermiller.util |2003-01 |1.08.02 |2010 |5|GPL
 
 | https://github.com/jankroken/commandline[**Commandline**]
-| | | | | |
+|Jan Kroken |2014-03-06 |1.7.0 |2014-03-06 |8 |Apache 2.0
 
 | https://github.com/docopt/docopt.java[**DocOpt.java**]
 | | | | | |
@@ -165,13 +165,13 @@
 
 | http://ostermiller.org/utils/CmdLn.html[**CmdLn**]
 |Builder |yes |readme |yes |- |no
-// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | https://github.com/jankroken/commandline[**Commandline**]
-| | | | | |
+|annotations & reflection |no|readme |no |- |no
 
 | https://github.com/docopt/docopt.java[**DocOpt.java**]
 | | | | | |
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 |http://dolphin.sourceforge.net/getopt/[**dolphin getopt**]
 | | | | | |
@@ -292,11 +292,11 @@
 |no |no |no |no |no |no |no |yes
 
 | https://github.com/jankroken/commandline[**Commandline**]
-| | | | | | | |
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
+|yes |no |no |no |no |no |no |no
 
 | https://github.com/docopt/docopt.java[**DocOpt.java**]
 | | | | | | | |
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 |http://dolphin.sourceforge.net/getopt/[**dolphin getopt**]
 | | | | | | | |
