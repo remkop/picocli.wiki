@@ -43,10 +43,10 @@
 |Kohsuke Kawaguchi |2005-05-10 |2.32|2015-06-02|6 |http://www.opensource.org/licenses/mit-license.php[MIT]
 
 | http://clajr.sourceforge.net/[**clajr**]
-|Marco Tonti  |2006 |1 |2006 | |
+|Marco Tonti  |2006 |1 |2006 |? |?
 
 | http://code.google.com/p/cli-parser/[**cli-parser**]
-| | | | | |
+|Sam Pullara |2011-09-18 |1.1.2 |2014-04-29 |5 |Apache 2.0
 
 | http://ostermiller.org/utils/CmdLn.html[**CmdLn**]
 | | | | | |
@@ -158,14 +158,14 @@
 |annotations & reflection |yes |partial |no |- |yes 
 
 | http://clajr.sourceforge.net/[**clajr**]
-|reflection |yes |readme |? |? |?
-// api|usage|manual|src-incl|dependencies|i18n <---------
+|method name reflection |yes |readme |? |? |?
 
 | http://code.google.com/p/cli-parser/[**cli-parser**]
-| | | | | |
+|annotations & reflection |yes |readme |yes |- |no
 
 | http://ostermiller.org/utils/CmdLn.html[**CmdLn**]
 | | | | | |
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | https://github.com/jankroken/commandline[**Commandline**]
 | | | | | |
@@ -286,11 +286,12 @@
 |no |no |yes |no |yes |no |no |no
 
 | http://code.google.com/p/cli-parser/[**cli-parser**]
-| | | | | | | |
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
+|no |no |yes |no |no |no |no |no
 
 | http://ostermiller.org/utils/CmdLn.html[**CmdLn**]
 | | | | | | | |
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
+
 
 | https://github.com/jankroken/commandline[**Commandline**]
 | | | | | | | |
