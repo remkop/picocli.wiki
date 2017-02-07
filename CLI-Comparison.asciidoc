@@ -65,7 +65,7 @@
 |The Digital Product Meta Library |2006-12-01 |2.1.1 |2008-08-22|6 |Apache 2.0
 
 | http://www.javaworld.com/javaworld/jw-08-2004/jw-0816-command.html[**Dr. Matthias Laux**]
-| | | | | |
+|Matthias Laux |2004-08 |1.0 |2004-08 |5 |-
 
 | http://jakarta.apache.org/commons/cli/[**Jakarta Commons CLI**]
 | | | | | |
@@ -182,7 +182,7 @@
 |Builder |yes |yes |no |? |no
 
 | http://www.javaworld.com/javaworld/jw-08-2004/jw-0816-command.html[**Dr. Matthias Laux**]
-| | | | | |
+|Builder |no |yes |yes |no |no
 // api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://jakarta.apache.org/commons/cli/[**Jakarta Commons CLI**]
@@ -307,11 +307,11 @@
 |yes |no |no |no |yes |yes |no |yes
 
 | http://www.javaworld.com/javaworld/jw-08-2004/jw-0816-command.html[**Dr. Matthias Laux**]
-| | | | | | | |
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
+|no |no |no |no |yes |no |no |no
 
 | http://jakarta.apache.org/commons/cli/[**Jakarta Commons CLI**]
 | | | | | | | |
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 |https://github.com/Softhouse/jargo[**jargo**]
 | | | | | | | |
