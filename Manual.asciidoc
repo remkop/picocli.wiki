@@ -53,6 +53,18 @@ Single-character options preceded with a '-', like `-v` or `-r`, can be grouped,
 // TODO ambiguous options: writing --input ARG (as opposed to --input=ARG) is ambiguous,
 // TODO document that if arity>1 and args="-opt=val1 val2", arity overrules the "=": both values are assigned
 
+== Ambiguity
+[source,java]
+----
+class TextOption {
+    @CommandLine.Option(names = "-t") int[] number;
+    @CommandLine.Option(names = "-f") File file;
+}
+TextOption opt = CommandLine.parse(new TextOption(), "-t", "123", "-f", "path/to/file");
+----
+Above example with throw a `ParameterException: Could not convert '-f' to int[] for option '-t' parameter[1]`. PicoCLI finds that the number field is an array, and since no `arity` is specified, it assumes you want to assign all arguments that follow the `-f` option to this field.
+
+TODO: How can users work around this? Do they need to rely on their users specifying -f last? Can we use varargs? What if varargs=false is also specified?
 
 == Download
 
