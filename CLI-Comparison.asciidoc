@@ -71,7 +71,7 @@
 |Apache Commons |2002-11-06 |1.3.1 |2015-06-17 |5 |Apache 2.0
 
 |https://github.com/Softhouse/jargo[**jargo**]
-| | | | | |
+|http://www.softhouse.se[Softhouse] |2013-03-18 |0.1.1 |2013-08-22 |6 |Apache 2.0
 
 | http://jargp.sourceforge.net/[**jargp**]
 | | | | | |
@@ -188,11 +188,11 @@
 |Builder |yes |yes |yes |- |no
 
 |https://github.com/Softhouse/jargo[**jargo**]
-| | | | | |
-// api|usage|manual|src-incl|dependencies|i18n <---------
+|Builder |yes |readme & javadoc |no |Google Guava |no
 
 | http://jargp.sourceforge.net/[**jargp**]
 | | | | | |
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://jargs.sourceforge.net/[**jargs**]
 | | | | | |
@@ -311,10 +311,10 @@
 
 | http://jakarta.apache.org/commons/cli/[**Jakarta Commons CLI**]
 |yes |no |no |no |yes |no |no |no
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 |https://github.com/Softhouse/jargo[**jargo**]
-| | | | | | | |
+|no |yes |yes |yes |yes |yes |no |no
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://jargp.sourceforge.net/[**jargp**]
 | | | | | | | |
