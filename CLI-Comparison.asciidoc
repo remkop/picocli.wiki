@@ -71,10 +71,10 @@
 |http://www.softhouse.se[Softhouse] |2013-03-18 |0.1.1 |2013-08-22 |6 |Apache 2.0
 
 | http://jargp.sourceforge.net/[**jargp**]
-|http://www.sosnoski.com[Dennis M. Sosnoski] |2003 |1.0 |2003 |4 |BSD
+|http://www.sosnoski.com[Dennis M. Sosnoski] |2003 |1.0 |2013-02-27 |4 |BSD
 
 | http://jargs.sourceforge.net/[**jargs**]
-|Steve Purcell & Ewan Mellor|2001 |? |2012 |5 |BSD
+|Steve Purcell & Ewan Mellor|2001 |1.0 |2013-04-17|5 |BSD
 
 | http://www.urbanophile.com/arenn/hacking/download.html[**java-getopt**]
 |Aaron M. Renn |1998 |1.0.14 |2012-02-08 |4 |LGPL 2
@@ -89,7 +89,7 @@
 |Cédric Beust |2010-10-12 |1.58 |2016-09-30 |8 |Apache 2.0
 
 | http://jcommando.sourceforge.net/[**jcommando**]
-| | | | | |
+|Brett Wooldridge |2005-06-22 |1.2 |2011-08-19 |? |zlib/libpng (binary distribution)
 
 | http://jewelcli.lexicalscope.com/[**jewelcli**]
 | | | | | |
@@ -185,7 +185,7 @@
 |Builder |yes |readme & javadoc |no |Google Guava |no
 
 | http://jargp.sourceforge.net/[**jargp**]
-|Descriptor & reflection |no |? |yes |- |no
+|Descriptor & reflection |no |no |yes |- |no
 
 | http://jargs.sourceforge.net/[**jargs**]
 |Builder |no |no |yes |- |no
@@ -201,13 +201,13 @@
 
 | http://jcommander.org/[**jcommander**]
 |annotations & reflection |yes |yes |no |- |yes
-// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://jcommando.sourceforge.net/[**jcommando**]
-| | | | | |
+|Generates code from XML |yes |yes |yes |- |no
 
 | http://jewelcli.lexicalscope.com/[**jewelcli**]
 | | | | | |
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://jopt-simple.sourceforge.net[**JOpt simple**]
 | | | | | |
@@ -323,13 +323,13 @@
 
 | http://jcommander.org/[**jcommander**]
 |no |yes |yes |no |yes |yes |no |yes
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://jcommando.sourceforge.net/[**jcommando**]
-| | | | | | | |
+|no |no |numbers |no |no |no |no |no
 
 | http://jewelcli.lexicalscope.com/[**jewelcli**]
 | | | | | | | |
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://jopt-simple.sourceforge.net[**JOpt simple**]
 | | | | | | | |
