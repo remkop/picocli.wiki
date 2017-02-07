@@ -55,7 +55,7 @@
 |Jan Kroken |2014-03-06 |1.7.0 |2014-03-06 |8 |Apache 2.0
 
 | https://github.com/docopt/docopt.java[**DocOpt.java**]
-|http://docopt.org[Docopt] |2014-07-21 |0.6.0 |2014-08-16  |6 |Custom
+|http://docopt.org[Docopt] |2014-07-21 |0.6.0 |2014-08-16  |6 |BSD
 
 |http://dolphin.sourceforge.net/getopt/[**dolphin getopt**]
 |? |? |? |? |? |?
@@ -74,10 +74,10 @@
 |http://www.softhouse.se[Softhouse] |2013-03-18 |0.1.1 |2013-08-22 |6 |Apache 2.0
 
 | http://jargp.sourceforge.net/[**jargp**]
-|http://www.sosnoski.com[Dennis M. Sosnoski] |2003 |1.0 |2003 |4? |Custom
+|http://www.sosnoski.com[Dennis M. Sosnoski] |2003 |1.0 |2003 |4 |BSD
 
 | http://jargs.sourceforge.net/[**jargs**]
-| | | | | |
+|Steve Purcell & Ewan Mellor|2001 |? |2012 |5 |BSD
 
 | http://www.urbanophile.com/arenn/hacking/download.html[**java-getopt**]
 | | | | | |
@@ -194,7 +194,7 @@
 |Descriptor & reflection |no |? |yes |- |no
 
 | http://jargs.sourceforge.net/[**jargs**]
-| | | | | |
+|Builder |no |no |yes |- |no
 // api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://www.urbanophile.com/arenn/hacking/download.html[**java-getopt**]
@@ -319,7 +319,7 @@
 |no |no |yes |? |yes |no |no |no
 
 | http://jargs.sourceforge.net/[**jargs**]
-| | | | | | | |
+|yes |no |yes |no |no |no |no |no
 //groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://www.urbanophile.com/arenn/hacking/download.html[**java-getopt**]
