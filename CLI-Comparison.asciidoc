@@ -86,7 +86,7 @@
 |Giles Winstanley |2011-07-05|1.4 |2015-10-01 |8 |BSD
 
 | http://jcmdline.sourceforge.net/[**jcmdline**]
-| | | | | |
+|Lynne Lawrence| |2.0.0 |2002-10-29 | |Mozilla Public License 1.1
 
 | http://jcommander.org/[**jcommander**]
 | | | | | |
@@ -203,7 +203,7 @@
 |Builder |yes |readme |yes |- |yes
 
 | http://jcmdline.sourceforge.net/[**jcmdline**]
-| | | | | |
+|Builder |yes |yes |yes |- |yes
 // api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://jcommander.org/[**jcommander**]
@@ -328,7 +328,7 @@
 |yes |no |yes |no |yes |no |no |no
 
 | http://jcmdline.sourceforge.net/[**jcmdline**]
-| | | | | | | |
+|no |no |yes |no |no |no |no |no
 //groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://jcommander.org/[**jcommander**]
