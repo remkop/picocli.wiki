@@ -57,9 +57,6 @@
 | https://github.com/docopt/docopt.java[**DocOpt.java**]
 |http://docopt.org[Docopt] |2014-07-21 |0.6.0 |2014-08-16  |6 |BSD
 
-|http://dolphin.sourceforge.net/getopt/[**dolphin getopt**]
-|? |? |? |? |? |?
-
 | http://www.dpml.net/util/cli/index.html[**DPML CLI +
 (Jakarta Commons CLI2 fork)**]
 |The Digital Product Meta Library |2006-12-01 |2.1.1 |2008-08-22|6 |Apache 2.0
@@ -173,9 +170,6 @@
 
 | https://github.com/docopt/docopt.java[**DocOpt.java**]
 |Generate from help |yes |readme |yes |- |no
-
-|http://dolphin.sourceforge.net/getopt/[**dolphin getopt**]
-|? |? |? |? |? |?
 
 | http://www.dpml.net/util/cli/index.html[**DPML CLI +
 (Jakarta Commons CLI2 fork)**]
@@ -298,9 +292,6 @@
 
 | https://github.com/docopt/docopt.java[**DocOpt.java**]
 |yes |no |no |no |yes |no |yes |no
-
-|http://dolphin.sourceforge.net/getopt/[**dolphin getopt**]
-|? |? |? |? |? |? |? |?
 
 | http://www.dpml.net/util/cli/index.html[**DPML CLI +
 (Jakarta Commons CLI2 fork)**]
