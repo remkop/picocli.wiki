@@ -86,10 +86,10 @@
 |Giles Winstanley |2011-07-05|1.4 |2015-10-01 |8 |BSD
 
 | http://jcmdline.sourceforge.net/[**jcmdline**]
-|Lynne Lawrence| |2.0.0 |2002-10-29 | |Mozilla Public License 1.1
+|Lynne Lawrence|2002-10-29  |2.0.0 |2002-10-29 |4 |Mozilla Public License 1.1
 
 | http://jcommander.org/[**jcommander**]
-| | | | | |
+|Cédric Beust |2010-10-12 |1.58 |2016-09-30 |8 |Apache 2.0
 
 | http://jcommando.sourceforge.net/[**jcommando**]
 | | | | | |
@@ -204,10 +204,10 @@
 
 | http://jcmdline.sourceforge.net/[**jcmdline**]
 |Builder |yes |yes |yes |- |yes
-// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://jcommander.org/[**jcommander**]
-|annotations & reflection | | | |  |
+|annotations & reflection |yes |yes |no |- |yes
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://jcommando.sourceforge.net/[**jcommando**]
 | | | | | |
@@ -329,10 +329,10 @@
 
 | http://jcmdline.sourceforge.net/[**jcmdline**]
 |no |no |yes |no |no |no |no |no
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://jcommander.org/[**jcommander**]
-| | | | | | | |
+|no |yes |yes |no |yes |yes |no |yes
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://jcommando.sourceforge.net/[**jcommando**]
 | | | | | | | |
