@@ -83,7 +83,7 @@
 |Aaron M. Renn |1998 |1.0.14 |2012-02-08 |4 |LGPL 2
 
 | http://www.snaq.net/java/JCLAP/[**JCLAP**]
-| | | | | |
+|Giles Winstanley |2011-07-05|1.4 |2015-10-01 |8 |BSD
 
 | http://jcmdline.sourceforge.net/[**jcmdline**]
 | | | | | |
@@ -175,7 +175,7 @@
 |Generate from help |yes |readme |yes |- |no
 
 |http://dolphin.sourceforge.net/getopt/[**dolphin getopt**]
-| | | | | |
+|? |? |? |? |? |?
 
 | http://www.dpml.net/util/cli/index.html[**DPML CLI +
 (Jakarta Commons CLI2 fork)**]
@@ -200,11 +200,11 @@
 |Getopt |no |javadoc |yes |- |yes
 
 | http://www.snaq.net/java/JCLAP/[**JCLAP**]
-| | | | | |
-// api|usage|manual|src-incl|dependencies|i18n <---------
+|Builder |yes |readme |yes |- |yes
 
 | http://jcmdline.sourceforge.net/[**jcmdline**]
 | | | | | |
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://jcommander.org/[**jcommander**]
 |annotations & reflection | | | |  |
@@ -300,7 +300,7 @@
 |yes |no |no |no |yes |no |yes |no
 
 |http://dolphin.sourceforge.net/getopt/[**dolphin getopt**]
-| | | | | | | |
+|? |? |? |? |? |? |? |?
 
 | http://www.dpml.net/util/cli/index.html[**DPML CLI +
 (Jakarta Commons CLI2 fork)**]
@@ -325,11 +325,11 @@
 |yes |no |no |no |no |no |no |no
 
 | http://www.snaq.net/java/JCLAP/[**JCLAP**]
-| | | | | | | |
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
+|yes |no |yes |no |yes |no |no |no
 
 | http://jcmdline.sourceforge.net/[**jcmdline**]
 | | | | | | | |
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://jcommander.org/[**jcommander**]
 | | | | | | | |
