@@ -74,7 +74,7 @@
 |http://www.softhouse.se[Softhouse] |2013-03-18 |0.1.1 |2013-08-22 |6 |Apache 2.0
 
 | http://jargp.sourceforge.net/[**jargp**]
-| | | | | |
+|http://www.sosnoski.com[Dennis M. Sosnoski] |2003 |1.0 |2003 |4? |Custom
 
 | http://jargs.sourceforge.net/[**jargs**]
 | | | | | |
@@ -191,11 +191,11 @@
 |Builder |yes |readme & javadoc |no |Google Guava |no
 
 | http://jargp.sourceforge.net/[**jargp**]
-| | | | | |
-// api|usage|manual|src-incl|dependencies|i18n <---------
+|Descriptor & reflection |no |? |yes |- |no
 
 | http://jargs.sourceforge.net/[**jargs**]
 | | | | | |
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://www.urbanophile.com/arenn/hacking/download.html[**java-getopt**]
 | | | | | |
@@ -314,13 +314,13 @@
 
 |https://github.com/Softhouse/jargo[**jargo**]
 |no |yes |yes |yes |yes |yes |no |no
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://jargp.sourceforge.net/[**jargp**]
-| | | | | | | |
+|no |no |yes |? |yes |no |no |no
 
 | http://jargs.sourceforge.net/[**jargs**]
 | | | | | | | |
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://www.urbanophile.com/arenn/hacking/download.html[**java-getopt**]
 | | | | | | | |
