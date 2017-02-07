@@ -80,7 +80,7 @@
 |Steve Purcell & Ewan Mellor|2001 |? |2012 |5 |BSD
 
 | http://www.urbanophile.com/arenn/hacking/download.html[**java-getopt**]
-| | | | | |
+|Aaron M. Renn |1998 |1.0.14 |2012-02-08 |4 |LGPL 2
 
 | http://www.snaq.net/java/JCLAP/[**JCLAP**]
 | | | | | |
@@ -195,13 +195,13 @@
 
 | http://jargs.sourceforge.net/[**jargs**]
 |Builder |no |no |yes |- |no
-// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://www.urbanophile.com/arenn/hacking/download.html[**java-getopt**]
-| | | | | |
+|Getopt |no |javadoc |yes |- |yes
 
 | http://www.snaq.net/java/JCLAP/[**JCLAP**]
 | | | | | |
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://jcmdline.sourceforge.net/[**jcmdline**]
 | | | | | |
@@ -320,13 +320,13 @@
 
 | http://jargs.sourceforge.net/[**jargs**]
 |yes |no |yes |no |no |no |no |no
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://www.urbanophile.com/arenn/hacking/download.html[**java-getopt**]
-| | | | | | | |
+|yes |no |no |no |no |no |no |no
 
 | http://www.snaq.net/java/JCLAP/[**JCLAP**]
 | | | | | | | |
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://jcmdline.sourceforge.net/[**jcmdline**]
 | | | | | | | |
