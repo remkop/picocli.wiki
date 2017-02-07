@@ -68,7 +68,7 @@
 |Matthias Laux |2004-08 |1.0 |2004-08 |5 |-
 
 | http://jakarta.apache.org/commons/cli/[**Jakarta Commons CLI**]
-| | | | | |
+|Apache Commons |2002-11-06 |1.3.1 |2015-06-17 |5 |Apache 2.0
 
 |https://github.com/Softhouse/jargo[**jargo**]
 | | | | | |
@@ -183,13 +183,13 @@
 
 | http://www.javaworld.com/javaworld/jw-08-2004/jw-0816-command.html[**Dr. Matthias Laux**]
 |Builder |no |yes |yes |no |no
-// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://jakarta.apache.org/commons/cli/[**Jakarta Commons CLI**]
-| | | | | |
+|Builder |yes |yes |yes |- |no
 
 |https://github.com/Softhouse/jargo[**jargo**]
 | | | | | |
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://jargp.sourceforge.net/[**jargp**]
 | | | | | |
@@ -310,7 +310,7 @@
 |no |no |no |no |yes |no |no |no
 
 | http://jakarta.apache.org/commons/cli/[**Jakarta Commons CLI**]
-| | | | | | | |
+|yes |no |no |no |yes |no |no |no
 //groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 |https://github.com/Softhouse/jargo[**jargo**]
