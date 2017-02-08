@@ -95,7 +95,7 @@
 |Tim Wood |2011-10-20 |0.8.9 |2014-02-13 |6 |Apache 2.0
 
 | http://jopt-simple.sourceforge.net[**JOpt simple**]
-| | | | | |
+|Paul Holser |06-Nov-2011? |6.0 |2016-12-06 |8 |MIT
 
 | http://www.martiansoftware.com/jsap/[**jsap**]
 | | | | | |
@@ -209,11 +209,11 @@
 |annotations & reflection |yes |yes |no |optionally Google Guava, Google Guice, LambdaJ, Commons Lang 3 |yes
 
 | http://jopt-simple.sourceforge.net[**JOpt simple**]
-| | | | | |
-// api|usage|manual|src-incl|dependencies|i18n <---------
+|Builder |yes |yes |no |no |no
 
 | http://www.martiansoftware.com/jsap/[**jsap**]
 | | | | | |
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://naturalcli.sourceforge.net/[**naturalcli**]
 | | | | | |
@@ -329,13 +329,13 @@
 
 | http://jewelcli.lexicalscope.com/[**jewelcli**]
 |no |no |yes |yes |yes |no |no |no
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://jopt-simple.sourceforge.net[**JOpt simple**]
-| | | | | | | |
+|yes |no |yes|yes|yes |no |no |no
 
 | http://www.martiansoftware.com/jsap/[**jsap**]
 | | | | | | | |
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://naturalcli.sourceforge.net/[**naturalcli**]
 | | | | | | | |
