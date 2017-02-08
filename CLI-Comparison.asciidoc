@@ -209,7 +209,7 @@
 |annotations & reflection |yes |yes |no |optionally Google Guava, Google Guice, LambdaJ, Commons Lang 3 |yes
 
 | http://jopt-simple.sourceforge.net[**JOpt simple**]
-|Builder |yes |yes |no |no |no
+|Builder |yes |yes |no |-|no
 
 | http://www.martiansoftware.com/jsap/[**jsap**]
 |Builder |yes |yes |? |- |no
