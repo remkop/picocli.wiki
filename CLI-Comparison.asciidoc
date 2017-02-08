@@ -221,7 +221,7 @@
 |Builder|yes |readme |yes |- |no
 
 | http://ritopt.sourceforge.net/[**ritopt**]
-|Builder |yes |yes |? |- |no
+|Builder |yes |yes |yes |- |no
 // api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://ryenus.github.io/rop/[**Rop**]
