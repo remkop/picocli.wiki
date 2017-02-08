@@ -101,7 +101,7 @@
 |Martian Software |2004-02-24|2.1 |2006-08-03 |4 |LGPL
 
 | http://naturalcli.sourceforge.net/[**naturalcli**]
-| | | | | |
+|Ferran Busquets |2007-12-08 |1.2.2 |2008-07-20 |4? |Apache 2.0
 
 | http://code.google.com/p/parse-cmd/[**parse-cmd**]
 | | | | | |
@@ -213,10 +213,10 @@
 
 | http://www.martiansoftware.com/jsap/[**jsap**]
 |Builder |yes |yes |? |- |no
-// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://naturalcli.sourceforge.net/[**naturalcli**]
-| | | | | |
+|Builder  |yes |yes |no |no |no
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://code.google.com/p/parse-cmd/[**parse-cmd**]
 | | | | | |
@@ -337,7 +337,7 @@
 |no |no |yes |no |no |no |no |no
 
 | http://naturalcli.sourceforge.net/[**naturalcli**]
-| | | | | | | |
+|no |yes |yes |no |yes|no |no |no
 //groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://code.google.com/p/parse-cmd/[**parse-cmd**]
