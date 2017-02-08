@@ -92,7 +92,7 @@
 |Brett Wooldridge |2005-06-22 |1.2 |2011-08-19 |? |zlib/libpng (binary distribution)
 
 | http://jewelcli.lexicalscope.com/[**jewelcli**]
-| | | | | |
+|Tim Wood |2011-10-20 |0.8.9 |2014-02-13 |6 |Apache 2.0
 
 | http://jopt-simple.sourceforge.net[**JOpt simple**]
 | | | | | |
@@ -206,11 +206,11 @@
 |Generates code from XML |yes |yes |yes |- |no
 
 | http://jewelcli.lexicalscope.com/[**jewelcli**]
-| | | | | |
-// api|usage|manual|src-incl|dependencies|i18n <---------
+|annotations & reflection |yes |yes |no |optionally Google Guava, Google Guice, LambdaJ, Commons Lang 3 |yes
 
 | http://jopt-simple.sourceforge.net[**JOpt simple**]
 | | | | | |
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://www.martiansoftware.com/jsap/[**jsap**]
 | | | | | |
@@ -328,7 +328,7 @@
 |no |no |numbers |no |no |no |no |no
 
 | http://jewelcli.lexicalscope.com/[**jewelcli**]
-| | | | | | | |
+|no |no |yes |yes |yes |no |no |no
 //groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://jopt-simple.sourceforge.net[**JOpt simple**]
