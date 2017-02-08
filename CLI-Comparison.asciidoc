@@ -212,7 +212,7 @@
 |Builder |yes |yes |no |-|no
 
 | http://www.martiansoftware.com/jsap/[**jsap**]
-|Builder |yes |yes |? |- |no
+|Builder |yes |yes |no |- |no
 
 | http://naturalcli.sourceforge.net/[**naturalcli**]
 |Builder|yes |yes |no |-|no
