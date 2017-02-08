@@ -104,7 +104,7 @@
 |Ferran Busquets |2007-12-08 |1.2.2 |2008-07-20 |4? |Apache 2.0
 
 | http://code.google.com/p/parse-cmd/[**parse-cmd**]
-| | | | | |
+|jf.zarama |2008-08-09|0.0.93 |2011-09-19 |? |Apache 2.0
 
 | http://ritopt.sourceforge.net/[**ritopt**]
 | | | | | |
@@ -215,11 +215,11 @@
 |Builder |yes |yes |? |- |no
 
 | http://naturalcli.sourceforge.net/[**naturalcli**]
-|Builder  |yes |yes |no |no |no
-// api|usage|manual|src-incl|dependencies|i18n <---------
+|Builder|yes |yes |no |-|no
 
 | http://code.google.com/p/parse-cmd/[**parse-cmd**]
-| | | | | |
+|Builder|yes |readme |yes |- |no
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://ritopt.sourceforge.net/[**ritopt**]
 | | | | | |
@@ -338,13 +338,13 @@
 
 | http://naturalcli.sourceforge.net/[**naturalcli**]
 |no |yes |yes |no |yes|no |no |no
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://code.google.com/p/parse-cmd/[**parse-cmd**]
-| | | | | | | |
+|no |yes |no |no |no |no |no |yes
 
 | http://ritopt.sourceforge.net/[**ritopt**]
 | | | | | | | |
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://ryenus.github.io/rop/[**Rop**]
 | | | | | | | |
