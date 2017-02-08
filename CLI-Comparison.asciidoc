@@ -98,7 +98,7 @@
 |Paul Holser |06-Nov-2011? |6.0 |2016-12-06 |8 |MIT
 
 | http://www.martiansoftware.com/jsap/[**jsap**]
-| | | | | |
+|Martian Software |2004-02-24|2.1 |2006-08-03 |4 |LGPL
 
 | http://naturalcli.sourceforge.net/[**naturalcli**]
 | | | | | |
@@ -212,7 +212,7 @@
 |Builder |yes |yes |no |no |no
 
 | http://www.martiansoftware.com/jsap/[**jsap**]
-| | | | | |
+|Builder |yes |yes |? |- |no
 // api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://naturalcli.sourceforge.net/[**naturalcli**]
@@ -334,11 +334,11 @@
 |yes |no |yes|yes|yes |no |no |no
 
 | http://www.martiansoftware.com/jsap/[**jsap**]
-| | | | | | | |
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
+|no |no |yes |no |no |no |no |no
 
 | http://naturalcli.sourceforge.net/[**naturalcli**]
 | | | | | | | |
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://code.google.com/p/parse-cmd/[**parse-cmd**]
 | | | | | | | |
