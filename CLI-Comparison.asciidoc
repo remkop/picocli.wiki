@@ -107,7 +107,7 @@
 |jf.zarama |2008-08-09|0.0.93 |2011-09-19 |? |Apache 2.0
 
 | http://ritopt.sourceforge.net/[**ritopt**]
-| | | | | |
+|Damian Ryan Eads |2001-10-18 |0.2.1 |2001-10-24 |3 |GPL
 
 | http://ryenus.github.io/rop/[**Rop**]
 | | | | | |
@@ -219,10 +219,10 @@
 
 | http://code.google.com/p/parse-cmd/[**parse-cmd**]
 |Builder|yes |readme |yes |- |no
-// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://ritopt.sourceforge.net/[**ritopt**]
-| | | | | |
+|Builder |yes |yes |? |- |no
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://ryenus.github.io/rop/[**Rop**]
 | | | | | |
@@ -343,11 +343,11 @@
 |no |yes |no |no |no |no |no |yes
 
 | http://ritopt.sourceforge.net/[**ritopt**]
-| | | | | | | |
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
+|no |no |yes|no |yes |yes |no |no
 
 | http://ryenus.github.io/rop/[**Rop**]
 | | | | | | | |
+//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://te-code.sourceforge.net/[**TE-Code Command**]
 | | | | | | | |
