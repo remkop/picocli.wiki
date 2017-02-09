@@ -110,7 +110,7 @@
 |Damian Ryan Eads |2001-10-18 |0.2.1 |2001-10-24 |3 |GPL
 
 | http://ryenus.github.io/rop/[**Rop**]
-| | | | | |
+|ryenus |2013-03-23|1.1.1 |2013-09-18 |7 |MIT
 
 | http://te-code.sourceforge.net/[**TE-Code Command**]
 | | | | | |
@@ -222,13 +222,13 @@
 
 | http://ritopt.sourceforge.net/[**ritopt**]
 |Builder |yes |yes |yes |- |no
-// api|usage|manual|src-incl|dependencies|i18n <---------
 
 | http://ryenus.github.io/rop/[**Rop**]
-| | | | | |
+|annotations & reflection  |yes |readme |yes |- |no
 
 | http://te-code.sourceforge.net/[**TE-Code Command**]
 | | | | | |
+// api|usage|manual|src-incl|dependencies|i18n <---------
 
 |===
 
@@ -346,7 +346,7 @@
 |no |no |yes|no |yes |yes |no |no
 
 | http://ryenus.github.io/rop/[**Rop**]
-| | | | | | | |
+|? |no |yes |? | | | |
 //groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://te-code.sourceforge.net/[**TE-Code Command**]
