@@ -113,7 +113,7 @@
 |ryenus |2013-03-23|1.1.1 |2013-09-18 |7 |MIT
 
 | http://te-code.sourceforge.net/[**TE-Code Command**]
-| | | | | |
+|Andrew S. Townley |2003-06-07  |3.0.0-pre3 |2005-02-06 |4 |BSD
 
 |===
 
@@ -227,7 +227,7 @@
 |annotations & reflection  |yes |readme |yes |- |no
 
 | http://te-code.sourceforge.net/[**TE-Code Command**]
-| | | | | |
+|Declarative with callbacks |yes |yes |? |? |yes
 // api|usage|manual|src-incl|dependencies|i18n <---------
 
 |===
@@ -350,7 +350,7 @@
 //groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://te-code.sourceforge.net/[**TE-Code Command**]
-| | | | | | | |
+|yes |no |no |no |yes |no |yes |no
 
 |===
 
