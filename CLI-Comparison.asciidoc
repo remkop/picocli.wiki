@@ -104,7 +104,7 @@
 |Ferran Busquets |2007-12-08 |1.2.2 |2008-07-20 |4? |Apache 2.0
 
 | http://code.google.com/p/parse-cmd/[**parse-cmd**]
-|jf.zarama |2008-08-09|0.0.93 |2011-09-19 |? |Apache 2.0
+|jf.zarama |2008-08-09|0.0.93 |2011-09-19 |4 |Apache 2.0
 
 | http://ritopt.sourceforge.net/[**ritopt**]
 |Damian Ryan Eads |2001-10-18 |0.2.1 |2001-10-24 |3 |GPL
@@ -227,7 +227,7 @@
 |annotations & reflection  |yes |readme |yes |- |no
 
 | http://te-code.sourceforge.net/[**TE-Code Command**]
-|Declarative with callbacks |yes |yes |? |? |yes
+|Declarative with callbacks |yes |yes |no |- |yes
 // api|usage|manual|src-incl|dependencies|i18n <---------
 
 |===
@@ -346,7 +346,7 @@
 |no |no |yes|no |yes |yes |no |no
 
 | http://ryenus.github.io/rop/[**Rop**]
-|? |no |yes |? | | | |
+|? |no |yes |no | | | |
 //groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://te-code.sourceforge.net/[**TE-Code Command**]
