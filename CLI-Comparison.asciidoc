@@ -176,7 +176,7 @@
 |Builder |yes |yes |no |? |no
 
 | http://www.javaworld.com/javaworld/jw-08-2004/jw-0816-command.html[**Dr. Matthias Laux**]
-|Builder |no |yes |yes |no |no
+|Builder |no |yes |yes |-|no
 
 | http://jakarta.apache.org/commons/cli/[**Jakarta Commons CLI**]
 |Builder |yes |yes |yes |- |no
@@ -346,7 +346,7 @@
 |no |no |yes|no |yes |yes |no |no
 
 | http://ryenus.github.io/rop/[**Rop**]
-|? |no |yes |no | | | |
+|no |no |yes |no |no |yes |no |no
 //groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
 
 | http://te-code.sourceforge.net/[**TE-Code Command**]
