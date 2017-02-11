@@ -54,9 +54,12 @@ The program takes one option (`-o`, the output file) and any number of input fil
 
 [source, java]
 ----
+import picocli.CommandLine.*;
+import java.io.File;
+
 @Usage(program = "Compress", header = "takes some input files and compresses them to an output file")
 public class Compress {
-    @Parameters(arity = 1, usage = "the files to compress")
+    @Parameters(arity = 1, usage = "one or more files to compress")
     File[] inputFiles;
 
     @Option(names = {"-o", "--outfile"}, usage = "optional output file name. If omitted directory name is used.")
@@ -79,7 +82,7 @@ public class Compress {
         }
     }
 
-    private void doCompress() { ... }
+    private void doCompress() { ... } // business logic of the application
 }
 ----
 
