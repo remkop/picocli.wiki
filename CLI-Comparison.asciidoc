@@ -169,7 +169,7 @@
 |annotations & reflection |no|readme |no |- |no
 
 | https://github.com/docopt/docopt.java[**DocOpt.java**]
-|Generate from help |yes |readme |yes |- |no
+|Generates code from usage help |yes |readme |yes |- |no
 
 | http://www.dpml.net/util/cli/index.html[**DPML CLI +
 (Jakarta Commons CLI2 fork)**]
