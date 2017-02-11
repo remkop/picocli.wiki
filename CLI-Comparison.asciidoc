@@ -5,7 +5,7 @@
 
 [cols="7*", options="header"] 
 [caption=]
-.http://jewelcli.lexicalscope.com/related.html[list of java CLI parsers]
+.Overview
 |===
 |Name
 |Creator
@@ -117,7 +117,7 @@
 
 |===
 
-== Basic Features
+== Product Comparison
 
 [cols="7*", options="header"] 
 [caption=]
@@ -234,7 +234,7 @@
 
 == Parsing Features
 
-[cols="9*", options="header"] 
+[cols="6*", options="header"] 
 [caption=]
 .Parsing Features Comparison
 |===
@@ -253,6 +253,108 @@
  Parameters
 |Multi-value
  Options
+
+| http://remkop.github.io/picocli[**picoCLI**]
+|yes |yes |yes |TODO |yes 
+
+|https://github.com/airlift/airline[**Airline**]
+|yes |no |yes |yes |yes 
+
+|https://github.com/rvesse/airline[Airline 2]
+|yes |no |yes |no |yes 
+
+| https://github.com/tatsuhiro-t/argparse4j[**argparse4j**]
+|yes|yes |yes |no |yes 
+
+| http://www.cs.ubc.ca/spider/lloyd/java/argparser.html[**argparser**]
+|no |yes |yes |yes |yes 
+
+| http://args4j.kohsuke.org/[**args4j**]
+|no |no |yes |no |yes 
+
+| http://clajr.sourceforge.net/[**clajr**]
+|no |no |yes |no |yes 
+
+| http://code.google.com/p/cli-parser/[**cli-parser**]
+|no |no |yes |no |no 
+
+| http://ostermiller.org/utils/CmdLn.html[**CmdLn**]
+|no |no |no |no |no 
+
+| https://github.com/jankroken/commandline[**Commandline**]
+|yes |no |no |no |no 
+
+| https://github.com/docopt/docopt.java[**DocOpt.java**]
+|yes |no |no |no |yes 
+
+| http://www.dpml.net/util/cli/index.html[**DPML CLI +
+(Jakarta Commons CLI2 fork)**]
+|yes |no |no |no |yes 
+
+| http://www.javaworld.com/javaworld/jw-08-2004/jw-0816-command.html[**Dr. Matthias Laux**]
+|no |no |no |no |yes
+
+| http://jakarta.apache.org/commons/cli/[**Jakarta Commons CLI**]
+|yes |no |no |no |yes
+
+|https://github.com/Softhouse/jargo[**jargo**]
+|no |yes |yes |yes |yes 
+
+| http://jargp.sourceforge.net/[**jargp**]
+|no |no |yes |? |yes 
+
+| http://jargs.sourceforge.net/[**jargs**]
+|yes |no |yes |no |no 
+
+| http://www.urbanophile.com/arenn/hacking/download.html[**java-getopt**]
+|yes |no |no |no |no 
+
+| http://www.snaq.net/java/JCLAP/[**JCLAP**]
+|yes |no |yes |no |yes
+
+| http://jcmdline.sourceforge.net/[**jcmdline**]
+|no |no |yes |no |no 
+
+| http://jcommander.org/[**jcommander**]
+|no |yes |yes |no |yes 
+
+| http://jcommando.sourceforge.net/[**jcommando**]
+|no |no |numbers |no |no 
+
+| http://jewelcli.lexicalscope.com/[**jewelcli**]
+|no |no |yes |yes |yes 
+
+| http://jopt-simple.sourceforge.net[**JOpt simple**]
+|yes |no |yes|yes|yes 
+
+| http://www.martiansoftware.com/jsap/[**jsap**]
+|no |no |yes |no |no
+
+| http://naturalcli.sourceforge.net/[**naturalcli**]
+|no |yes |yes |no |yes
+
+| http://code.google.com/p/parse-cmd/[**parse-cmd**]
+|no |yes |no |no |no 
+
+| http://ritopt.sourceforge.net/[**ritopt**]
+|no |no |yes|no |yes 
+
+| http://ryenus.github.io/rop/[**Rop**]
+|no |no |yes |no |no 
+//groups|any prefix|typed option params|typed args|arity| <------
+
+| http://te-code.sourceforge.net/[**TE-Code Command**]
+|yes |no |no |no |yes 
+
+|===
+
+== Advanced Parsing Features
+
+[cols="4*", options="header"] 
+[caption=]
+.Advanced Parsing Features Comparison
+|===
+|Name
 |Commands
 |Exclusive +
  Options
@@ -261,96 +363,96 @@
 
 
 | http://remkop.github.io/picocli[**picoCLI**]
-|yes |yes |yes |TODO |yes |TODO|no |minimal
+|TODO|no |minimal
 
 |https://github.com/airlift/airline[**Airline**]
-|yes |no |yes |yes |yes |yes |no|no
+|yes |no|no
 
 |https://github.com/rvesse/airline[Airline 2]
-|yes |no |yes |no |yes |yes |yes|no
+|yes |yes|no
 
 | https://github.com/tatsuhiro-t/argparse4j[**argparse4j**]
-|yes|yes |yes |no |yes |yes |yes |no
+|yes |yes |no
 
 | http://www.cs.ubc.ca/spider/lloyd/java/argparser.html[**argparser**]
-|no |yes |yes |yes |yes |no |no |no
+|no |no |no
 
 | http://args4j.kohsuke.org/[**args4j**]
-|no |no |yes |no |yes |yes|yes |no
+|yes|yes |no
 
 | http://clajr.sourceforge.net/[**clajr**]
-|no |no |yes |no |yes |no |no |no
+|no |no |no
 
 | http://code.google.com/p/cli-parser/[**cli-parser**]
-|no |no |yes |no |no |no |no |no
+|no |no |no
 
 | http://ostermiller.org/utils/CmdLn.html[**CmdLn**]
-|no |no |no |no |no |no |no |yes
+|no |no |yes
 
 | https://github.com/jankroken/commandline[**Commandline**]
-|yes |no |no |no |no |no |no |no
+|no |no |no
 
 | https://github.com/docopt/docopt.java[**DocOpt.java**]
-|yes |no |no |no |yes |no |yes |no
+|no |yes |no
 
 | http://www.dpml.net/util/cli/index.html[**DPML CLI +
 (Jakarta Commons CLI2 fork)**]
-|yes |no |no |no |yes |yes |no |yes
+|yes |no |yes
 
 | http://www.javaworld.com/javaworld/jw-08-2004/jw-0816-command.html[**Dr. Matthias Laux**]
-|no |no |no |no |yes |no |no |no
+|no |no |no
 
 | http://jakarta.apache.org/commons/cli/[**Jakarta Commons CLI**]
-|yes |no |no |no |yes |no |no |no
+|no |no |no
 
 |https://github.com/Softhouse/jargo[**jargo**]
-|no |yes |yes |yes |yes |yes |no |no
+|yes |no |no
 
 | http://jargp.sourceforge.net/[**jargp**]
-|no |no |yes |? |yes |no |no |no
+|no |no |no
 
 | http://jargs.sourceforge.net/[**jargs**]
-|yes |no |yes |no |no |no |no |no
+|no |no |no
 
 | http://www.urbanophile.com/arenn/hacking/download.html[**java-getopt**]
-|yes |no |no |no |no |no |no |no
+|no |no |no
 
 | http://www.snaq.net/java/JCLAP/[**JCLAP**]
-|yes |no |yes |no |yes |no |no |no
+|no |no |no
 
 | http://jcmdline.sourceforge.net/[**jcmdline**]
-|no |no |yes |no |no |no |no |no
+|no |no |no
 
 | http://jcommander.org/[**jcommander**]
-|no |yes |yes |no |yes |yes |no |yes
+|yes |no |yes
 
 | http://jcommando.sourceforge.net/[**jcommando**]
-|no |no |numbers |no |no |no |no |no
+|no |no |no
 
 | http://jewelcli.lexicalscope.com/[**jewelcli**]
-|no |no |yes |yes |yes |no |no |no
+|no |no |no
 
 | http://jopt-simple.sourceforge.net[**JOpt simple**]
-|yes |no |yes|yes|yes |no |no |no
+|no |no |no
 
 | http://www.martiansoftware.com/jsap/[**jsap**]
-|no |no |yes |no |no |no |no |no
+|no |no |no
 
 | http://naturalcli.sourceforge.net/[**naturalcli**]
-|no |yes |yes |no |yes|no |no |no
+|no |no |no
 
 | http://code.google.com/p/parse-cmd/[**parse-cmd**]
-|no |yes |no |no |no |no |no |yes
+|no |no |yes
 
 | http://ritopt.sourceforge.net/[**ritopt**]
-|no |no |yes|no |yes |yes |no |no
+|yes |no |no
 
 | http://ryenus.github.io/rop/[**Rop**]
-|no |no |yes |no |no |yes |no |no
-//groups|any prefix|typed option params|typed args|arity|commands|exclusive|validation <------
+|yes |no |no
 
 | http://te-code.sourceforge.net/[**TE-Code Command**]
-|yes |no |no |no |yes |no |yes |no
+|no |yes |no
+//|commands|exclusive|validation <------
 
 |===
 
