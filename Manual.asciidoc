@@ -45,6 +45,11 @@ CommandLine.parse(app, "--in", "path/to/inputFile", "--out", "path/to/outputFile
 assert app.inputFile != null;
 ----
 
+== Options and Parameters 
+Imagine your application takes some input files and compresses them to an output file. 
+----
+<zip-application> -o oupfutFile file1 file2 file3
+----
 
 == Short options can be grouped
 Single-character options preceded with a '-', like `-v` or `-r`, can be grouped, so `-vxr` is equivalent to `-v -x -r`.
