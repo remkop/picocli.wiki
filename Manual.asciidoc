@@ -8,9 +8,9 @@ A CLI framework in a single file, designed to be easy to include in your applica
 allowing you to parse command line arguments without dragging in an external dependency.
 
 How it works: annotate your class and picoCLI initializes it from the command line arguments,
-converting the input to strongly typed data. Any option prefix style works,
-with special support for POSIX-style short groupable options.
-Generates online "usage" help. Can be configured to make option matching case-insensitive,
+converting the input to strongly typed values in the fields of your class. Any option prefix style works,
+with special support for POSIX-style clustered short options.
+Easily customizable online "usage" help. Can be configured to make option matching case-insensitive,
 and supports abbreviated options when unambiguous. Works with Java 5 or higher.
 
 == Example
@@ -21,9 +21,6 @@ import picocli.CommandLine.Option;
 import java.io.File;
 
 public class MyApplication {
-    @Option(names = { "--failfast", "-f" }, description = "Stop on the first failure.")
-    private boolean failFast = true;
-
     @Option(names = { "--in", "-i" }, description = "Specifies the input file.", required = true)
     private File inputFile;
 
@@ -32,6 +29,9 @@ public class MyApplication {
 
     @Option(names = { "--verbose", "-v" }, description = "Be verbose.")
     private boolean verbose = false;
+
+    @Option(names = { "--help", "-h" }, help = true, description = "Displays this help message and quits.")
+    private boolean helpRequested = false;
     ...
 }
 ----
