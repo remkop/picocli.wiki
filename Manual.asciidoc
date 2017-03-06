@@ -19,10 +19,11 @@ and supports abbreviated options when unambiguous. Works with Java 5 or higher.
 [source,java]
 ----
 import picocli.CommandLine.Option;
+import picocli.CommandLine.Parameters;
 import java.io.File;
 
-public class MyApplication {
-    @Arguments(description = "Specifies the input file(s).")
+public class Example {
+    @Parameters(description = "Specifies the input file(s).")
     private File[] inputFiles;
 
     @Option(names = { "--out", "-o" }, description = "Specifies the output file.", required = true)
@@ -41,12 +42,12 @@ Then invoke `CommandLine.parse` with the command line parameters and an object y
 
 [source,java]
 ----
-MyApplication app = new MyApplication();
+Example app = new Example();
 CommandLine.parse(app, "--out", "path/to/outputFile", "inputFile1", "inputFile2");
 assert app.inputFiles != null;
 ----
 
-== Options and Parameters 
+== Named Options and Positional Parameters 
 Imagine an application that takes some input files and compresses them to an output file. 
 ----
 Compress -o outputFile file1 file2 file3
