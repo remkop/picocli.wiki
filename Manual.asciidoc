@@ -104,7 +104,7 @@ CommandLine.parse(new MyProgram(), { "-v", "arg1", "arg2" });
 ----
 
 ==== Explicit Boolean Parameters
-It is possible to explicitly specify "true" or "false" as a parameter for a boolean option by defining an explicit `arity`(#Arity-Minimum-and-Maximum-Number-of-Parameters) attribute. If the option is defined with `arity = "0..1"` (zero to one parameters) or `arity = "1"` (the option _must_ have one parameter). For example:
+It is possible to explicitly specify "true" or "false" as a parameter for a boolean option by defining an explicit <<Arity: Minimum and Maximum Number of Parameters,`arity`>> attribute. If the option is defined with `arity = "0..1"` (zero to one parameters) or `arity = "1"` (the option _must_ have one parameter). For example:
 
 [source, java]
 ----
