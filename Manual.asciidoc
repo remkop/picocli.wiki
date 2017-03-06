@@ -171,6 +171,32 @@ Most of the time options don't need to define their arity explicitly. When the a
 * Single-valued types (primitive fields, Number fields, String, File etc): `"1"`. By default option fields with these types expect a single value.
 * Multi-valued types (arrays or classes extending `Collection`): `"0..*"`. By default option fields with this type have no mandatory parameters but accept any number of parameters.
 
+== Required Options
+Options can be marked `required` to make it mandatory for the user to specify them on the command line. When a required option is not specified, a `MissingParameterException` is thrown from the `parse` method. For example: 
+[source, java]
+----
+class MyProgram {
+    @Parameters(arity = "3", descriptions = "exactly three Files")
+    File[] files;
+
+    @Option(names = "-x", description = "optional switch")
+    boolean x;
+
+    @Option(names = "-y", required = true, description = "mandatory switch")
+    boolean y;
+
+    @Option(names = "-n", required = true, description = "mandatory number")
+    int number;
+}
+----
+The following command line arguments would result in an exception complaining that `y` and `number` are missing:
+----
+CommandLine.parse(new MyProgram(), "-x file1 file2 file3")
+----
+The following command line arguments would be accepted:
+----
+CommandLine.parse(new MyProgram(), "-x -y -n 123 file1 file2 file3")
+----
 
 
 // TODO document that if arity>1 and args="-opt=val1 val2", arity overrules the "=": both values are assigned
