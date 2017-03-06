@@ -50,7 +50,7 @@ Imagine an application that takes some input files and compresses them to an out
 ----
 Compress -o outputFile file1 file2 file3
 ----
-The program takes one option (`-o`, the output file) and any number of input files. One way to accomplish this with picoCLI looks like this:
+The program takes one option (`-o`, the output file) and one or more input files. One way to accomplish this with picoCLI looks like this:
 
 [source, java]
 ----
@@ -102,7 +102,8 @@ The boolean field `verbose` will have value `true` when the program is invoked w
 CommandLine.parse(new MyProgram(), { "-v", "arg1", "arg2" });
 ----
 
-It is possible to explicitly specify "true" or "false" as a parameter for a boolean option by defining an explicit `arity`(#Arity) attribute. If the option is defined with `arity = "0..1"` (zero to one parameters) or `arity = "1"` (the option _must_ have one parameter). For example:
+==== Explicit Boolean Parameters
+It is possible to explicitly specify "true" or "false" as a parameter for a boolean option by defining an explicit `arity`(#Arity-Minimum-and-Maximum-Number-of-Parameters) attribute. If the option is defined with `arity = "0..1"` (zero to one parameters) or `arity = "1"` (the option _must_ have one parameter). For example:
 
 [source, java]
 ----
@@ -142,6 +143,7 @@ class MyProgram {
 ----
 A `MissingParameterException` is thrown when fewer than the miminum number of required parameters is specified as command line arguments. Options with an exact number or an exact range will consume up to the maximum number of parameters. 
 
+==== Auto-detect New Options
 Once the minimum number of parameters is consumed, picoCLI will check for each subsequent command line argument whether it is another parameter, or a new option. For example:
 
 ----
@@ -149,6 +151,7 @@ Once the minimum number of parameters is consumed, picoCLI will check for each s
 ----
 The above command line arguments will be parsed as three parameters for the `-s` option, followed by three parameters for the `-f` option.
 
+==== Ambiguous Input
 Positional parameters do not have an option name, and the below example command line arguments will be parsed as six parameters for the `-s` option, not as three strings and three files:
 ----
 <main> -s A B C file1 file2 file3
