@@ -2,8 +2,8 @@
 Remko Popma <rpopma@apache.org>
 v0.2.0, 2017-02-11
 :toc: left
-:toc-title: Features
 :toclevels: 3
+:toc-title: Features
 
 A CLI framework in a single file, designed to be easy to include in your application _in source form_:
 allowing you to parse command line arguments without dragging in an external dependency.
