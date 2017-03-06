@@ -104,7 +104,7 @@ CommandLine.parse(new MyProgram(), { "-v", "arg1", "arg2" });
 ----
 
 ==== Explicit Boolean Parameters
-It is possible to explicitly specify "true" or "false" as a parameter for a boolean option by defining an explicit <<Arity: Minimum and Maximum Number of Parameters,`arity`>> attribute. If the option is defined with `arity = "0..1"` (zero to one parameters) or `arity = "1"` (the option _must_ have one parameter). For example:
+It is possible to explicitly specify "true" or "false" as a parameter for a boolean option by defining an explicit <<Arity: Minimum and Maximum Number of Parameters,`arity`>> attribute. A boolean option with `arity = "0..1"` accepts zero to one parameters, `arity = "1"` means the option _must_ have one parameter. For example:
 
 [source, java]
 ----
@@ -165,6 +165,8 @@ The argument `--` is interpreted as a delimiter indicating the end of options. A
 ----
 
 == Default Arity: Number of Parameters Depends on Option Type
+Most of the time options don't need to define their arity explicitly. When the arity is not specified, the implicit arity of the option depends on the field's type:
+
 * Boolean fields: `"0"`. By default no parameters are required or expected.
 * Single-valued types (primitive fields, Number fields, String, File etc): `"1"`. By default option fields with these types expect a single value.
 * Multi-valued types (arrays or classes extending `Collection`): `"0..*"`. By default option fields with this type have no mandatory parameters but accept any number of parameters.
@@ -189,18 +191,6 @@ Single-character options preceded with a '-', like `-v` or `-r`, can be grouped,
 // TODO ambiguous short options: ambiguity with the -f FILE and -fFILE notation.
 // TODO ambiguous options: writing --input ARG (as opposed to --input=ARG) is ambiguous,
 
-== Ambiguity
-[source,java]
-----
-class TextOption {
-    @CommandLine.Option(names = "-t") int[] number;
-    @CommandLine.Option(names = "-f") File file;
-}
-TextOption opt = CommandLine.parse(new TextOption(), "-t", "123", "-f", "path/to/file");
-----
-Above example with throw a `ParameterException: Could not convert '-f' to int[] for option '-t' parameter[1]`. PicoCLI finds that the number field is an array, and since no `arity` is specified, it assumes you want to assign all arguments that follow the `-f` option to this field.
-
-TODO: How can users work around this? Do they need to rely on their users specifying -f last? Can we use varargs? What if varargs=false is also specified?
 
 == Download
 
