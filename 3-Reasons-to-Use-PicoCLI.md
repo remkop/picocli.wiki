@@ -1,0 +1,11 @@
+# PicoCLI is designed to be included as source
+
+...because your users want the extra jar just to parse command line options.
+
+# PicoCLI gives you fine-grained control over the usage help message layout
+
+...because the usage help is the face of your command line interface. 
+
+# PicoCLI has a modern feature set while only requiring Java 5
+
+Annotation-based, strongly typed option parameters and positional parameters, customizable type conversion, allows any option prefix, supports multi-value options, POSIX-style clustered short options, git-style commands, case-insensitive option matching and abbreviated options when unambiguous.
