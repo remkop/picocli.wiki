@@ -12,4 +12,4 @@
 
 Annotation-based, strongly typed option parameters and positional parameters, customizable type conversion, allows any option prefix, supports multi-value options, POSIX-style clustered short options, git-style commands, case-insensitive option matching and abbreviated options when unambiguous.
 
-![](https://media.licdn.com/mpr/mpr/AAEAAQAAAAAAAARIAAAAJDRlMzk3Y2Y0LWQ0OTktNDU1Yi05MDk0LTJiYTVhODE0ODZjNA.jpg)
+
