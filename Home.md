@@ -4,7 +4,7 @@
 
 ...because your users don't want the extra jar file just to parse command line options.
 
-### PicoCLI lets you fully control the usage help message layout
+### PicoCLI creates beautiful and easily tailored usage help
 
 ...because the usage help is the face of your command line interface. 
 
