@@ -128,6 +128,9 @@
 |Generates +
  Usage +
  Help
+|Customizable +
+ Usage +
+ Help
 |User +
  Manual
 |Facilitates +
@@ -136,99 +139,98 @@
 |Required +
  depen- +
  dencies
-|i18n
 
 | http://remkop.github.io/picocli[**picoCLI**]
-|annotations & reflection|yes|yes|yes|-|no
+|annotations & reflection|yes|yes|yes|yes|-
 
 |https://github.com/airlift/airline[**Airline**]
-|annotations & reflection|yes|readme|no|Google Guava|no
+|annotations & reflection|yes| |readme|no|Google Guava
 
 |https://github.com/rvesse/airline[Active Airline fork]
-|annotations & reflection|yes|yes|no|Javax Inject, Apache Commons Collections 4|no
+|annotations & reflection|yes| |yes|no|Javax Inject, Apache Commons Collections 4
 
 | https://github.com/tatsuhiro-t/argparse4j[**argparse4j**]
-|Builder |yes |yes |no |- |layout is locale-aware
+|Builder |yes | |yes |no |- 
 
 | http://www.cs.ubc.ca/spider/lloyd/java/argparser.html[**argparser**]
-|Builder |yes |javadoc |yes |- |no
+|Builder |yes | |javadoc |yes |- 
 
 | http://args4j.kohsuke.org/[**args4j**]
-|annotations & reflection |yes |partial |no |- |yes 
+|annotations & reflection |yes | |partial |no |- 
 
 | http://clajr.sourceforge.net/[**clajr**]
-|method name reflection |yes |readme |yes |- |no
+|method name reflection |yes | |readme |yes |- 
 
 | http://code.google.com/p/cli-parser/[**cli-parser**]
-|annotations & reflection |yes |readme |yes |- |no
+|annotations & reflection |yes | |readme |yes |- 
 
 | http://ostermiller.org/utils/CmdLn.html[**CmdLn**]
-|Builder |yes |readme |yes |- |no
+|Builder |yes | |readme |yes |- 
 
 | https://github.com/jankroken/commandline[**Commandline**]
-|annotations & reflection |no|readme |no |- |no
+|annotations & reflection |no |- |readme |no |- 
 
 | https://github.com/docopt/docopt.java[**DocOpt.java**]
-|Generates code from usage help |yes |readme |yes |- |no
+|Generates code from usage help |yes |yes |readme |yes |- 
 
 | http://www.dpml.net/util/cli/index.html[**DPML CLI +
 (Jakarta Commons CLI2 fork)**]
-|Builder |yes |yes |no |? |no
+|Builder |yes |  |yes |no |? 
 
 | http://www.javaworld.com/javaworld/jw-08-2004/jw-0816-command.html[**Dr. Matthias Laux**]
-|Builder |no |yes |yes |-|no
+|Builder |no | - |yes |yes |-
 
 | http://jakarta.apache.org/commons/cli/[**Jakarta Commons CLI**]
-|Builder |yes |yes |yes |- |no
+|Builder |yes | |yes |yes |- 
 
 |https://github.com/Softhouse/jargo[**jargo**]
-|Builder |yes |readme & javadoc |no |Google Guava |no
+|Builder |yes | |readme & javadoc |no |Google Guava 
 
 | http://jargp.sourceforge.net/[**jargp**]
-|Descriptor & reflection |no |no |yes |- |no
+|Descriptor & reflection |no |- |no |yes |- 
 
 | http://jargs.sourceforge.net/[**jargs**]
-|Builder |no |no |yes |- |no
+|Builder |no |- |no |yes |- 
 
 | http://www.urbanophile.com/arenn/hacking/download.html[**java-getopt**]
-|Getopt |no |javadoc |yes |- |yes
+|Getopt |no |- |javadoc |yes |- 
 
 | http://www.snaq.net/java/JCLAP/[**JCLAP**]
-|Builder |yes |readme |yes |- |yes
+|Builder |yes | |readme |yes |- 
 
 | http://jcmdline.sourceforge.net/[**jcmdline**]
-|Builder |yes |yes |yes |- |yes
+|Builder |yes | |yes |yes |- 
 
 | http://jcommander.org/[**jcommander**]
-|annotations & reflection |yes |yes |no |- |yes
+|annotations & reflection |yes |no |yes |no |- 
 
 | http://jcommando.sourceforge.net/[**jcommando**]
-|Generates code from XML |yes |yes |yes |- |no
+|Generates code from XML |yes | |yes |yes |- 
 
 | http://jewelcli.lexicalscope.com/[**jewelcli**]
-|annotations & reflection |yes |yes |no |optionally Google Guava, Google Guice, LambdaJ, Commons Lang 3 |yes
+|annotations & reflection |yes | |yes |no |optionally Google Guava, Google Guice, LambdaJ, Commons Lang 3 
 
 | http://jopt-simple.sourceforge.net[**JOpt simple**]
-|Builder |yes |yes |no |-|no
+|Builder |yes | |yes |no |-
 
 | http://www.martiansoftware.com/jsap/[**jsap**]
-|Builder |yes |yes |no |- |no
+|Builder |yes | |yes |no |- 
 
 | http://naturalcli.sourceforge.net/[**naturalcli**]
-|Builder|yes |yes |no |-|no
+|Builder|yes | |yes |no |-
 
 | http://code.google.com/p/parse-cmd/[**parse-cmd**]
-|Builder|yes |readme |yes |- |no
+|Builder|yes | |readme |yes |- 
 
 | http://ritopt.sourceforge.net/[**ritopt**]
-|Builder |yes |yes |yes |- |no
+|Builder |yes | |yes |yes |- 
 
 | http://ryenus.github.io/rop/[**Rop**]
-|annotations & reflection  |yes |readme |yes |- |no
+|annotations & reflection  |yes | |readme |yes |- 
 
 | http://te-code.sourceforge.net/[**TE-Code Command**]
-|Declarative with callbacks |yes |yes |no |- |yes
-// api|usage|manual|src-incl|dependencies|i18n <---------
+|Declarative with callbacks |yes | |yes |no |- 
+// api|usage|customizable usage|manual|src-incl|dependencies<---------
 
 |===
 
@@ -350,7 +352,7 @@
 
 == Advanced Parsing Features
 
-[cols="4*", options="header"] 
+[cols="5*", options="header"] 
 [caption=]
 .Advanced Parsing Features Comparison
 |===
@@ -360,100 +362,99 @@
  Options
 |Configurable +
  Validation
+|i18n
 
 
 | http://remkop.github.io/picocli[**picoCLI**]
-|TODO|no |minimal
+|TODO|no |minimal|no
 
 |https://github.com/airlift/airline[**Airline**]
-|yes |no|no
+|yes |no|no|no
 
 |https://github.com/rvesse/airline[Airline 2]
-|yes |yes|no
+|yes |yes|no|no
 
 | https://github.com/tatsuhiro-t/argparse4j[**argparse4j**]
-|yes |yes |no
+|yes |yes |no|layout is locale-aware
 
 | http://www.cs.ubc.ca/spider/lloyd/java/argparser.html[**argparser**]
-|no |no |no
+|no |no |no|no
 
 | http://args4j.kohsuke.org/[**args4j**]
-|yes|yes |no
+|yes|yes |no|yes 
 
 | http://clajr.sourceforge.net/[**clajr**]
-|no |no |no
+|no |no |no|no
 
 | http://code.google.com/p/cli-parser/[**cli-parser**]
-|no |no |no
+|no |no |no|no
 
 | http://ostermiller.org/utils/CmdLn.html[**CmdLn**]
-|no |no |yes
+|no |no |yes|no
 
 | https://github.com/jankroken/commandline[**Commandline**]
-|no |no |no
+|no |no |no|no
 
 | https://github.com/docopt/docopt.java[**DocOpt.java**]
-|no |yes |no
+|no |yes |no|no
 
 | http://www.dpml.net/util/cli/index.html[**DPML CLI +
 (Jakarta Commons CLI2 fork)**]
-|yes |no |yes
+|yes |no |yes|no
 
 | http://www.javaworld.com/javaworld/jw-08-2004/jw-0816-command.html[**Dr. Matthias Laux**]
-|no |no |no
+|no |no |no|no
 
 | http://jakarta.apache.org/commons/cli/[**Jakarta Commons CLI**]
-|no |no |no
+|no |no |no|no
 
 |https://github.com/Softhouse/jargo[**jargo**]
-|yes |no |no
+|yes |no |no|no
 
 | http://jargp.sourceforge.net/[**jargp**]
-|no |no |no
+|no |no |no|no
 
 | http://jargs.sourceforge.net/[**jargs**]
-|no |no |no
+|no |no |no|no
 
 | http://www.urbanophile.com/arenn/hacking/download.html[**java-getopt**]
-|no |no |no
+|no |no |no|yes
 
 | http://www.snaq.net/java/JCLAP/[**JCLAP**]
-|no |no |no
+|no |no |no|yes
 
 | http://jcmdline.sourceforge.net/[**jcmdline**]
-|no |no |no
+|no |no |no|yes
 
 | http://jcommander.org/[**jcommander**]
-|yes |no |yes
+|yes |no |yes|yes
 
 | http://jcommando.sourceforge.net/[**jcommando**]
-|no |no |no
+|no |no |no|no
 
 | http://jewelcli.lexicalscope.com/[**jewelcli**]
-|no |no |no
+|no |no |no|yes
 
 | http://jopt-simple.sourceforge.net[**JOpt simple**]
-|no |no |no
+|no |no |no|no
 
 | http://www.martiansoftware.com/jsap/[**jsap**]
-|no |no |no
+|no |no |no|no
 
 | http://naturalcli.sourceforge.net/[**naturalcli**]
-|no |no |no
+|no |no |no|no
 
 | http://code.google.com/p/parse-cmd/[**parse-cmd**]
-|no |no |yes
+|no |no |yes|no
 
 | http://ritopt.sourceforge.net/[**ritopt**]
-|yes |no |no
+|yes |no |no |no
 
 | http://ryenus.github.io/rop/[**Rop**]
-|yes |no |no
+|yes |no |no |no
 
 | http://te-code.sourceforge.net/[**TE-Code Command**]
-|no |yes |no
-//|commands|exclusive|validation <------
+|no |yes |no|yes
+//|commands|exclusive|validation|i18n <------
 
 |===
-
- - http://www.objectmentor.com/resources/articles/Clean_Code_Args.pdf[**Object Mentor CLI article (more about refactoring and TDD)**]
