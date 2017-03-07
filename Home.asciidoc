@@ -1,28 +1,15 @@
-= picoCLI, a command line interpreter in a single source file
+# 3 Reasons to Use PicoCLI
 
-[quote]
-____
-_...to make life easier for both users and developers._
-____
+### PicoCLI is designed to be included as source
 
+...because your users don't want the extra jar file just to parse command line options.
 
-Imagine you want to use some command line utility written in Java. It turns out you need two jar files to run it:
+### PicoCLI lets you fully control the usage help message layout
 
-[source,bash]
-----
-java -cp utilities.jar:commandlineparser.jar util.Main -x -y -z arg1 arg2 arg3
-----
+...because the usage help is the face of your command line interface. 
 
-...and as a user you think _"did the developers really have to drag in an external command line parser library for that?"_ As a user, you now have one extra jar file to download and manage, just to let the utility author save some work.
+### PicoCLI has a modern feature set while only requiring Java 5
 
-Yes, the reality is that command line parsing can get finicky and repetitive. As a developer, you _do_ want a library to take care of the parsing and generating nice "usage" online help messages. As the JCommander author Cedric Beust puts it: "life is too short to parse command line parameters". Using a command line parsing library does save the utility developer time and effort. On the other hand, from the user's point of view, the trade-off seems one-sided: the developer benefits but using the application is now less convenient...
+Annotation-based, strongly typed option parameters and positional parameters, customizable type conversion, allows any option prefix, supports multi-value options, POSIX-style clustered short options, git-style commands, case-insensitive option matching and abbreviated options when unambiguous.
 
-What can be done? One option is use a build tool to combine the utility classes with the command line parser library classes in a single "fat jar". However, you don't always have that option. PicoCLI takes an alternative approach. **Why not simply include the parser source code in your project?** With most command line parser libraries this is not an attractive option: they commonly have tens of classes spread over multiple packages, which discourages you from mixing their source code with your project source.
-
-PicoCLI is a **single source code file, intended to be added to your project in source form** so that you compile it together with your utility, and ship it in the same binary. For users, your utility is now easier to use:
-
-[source,bash]
-----
-java -cp utilities.jar util.Main -x -y -z arg1 arg2 arg3
-----
-
+![](https://media.licdn.com/mpr/mpr/AAEAAQAAAAAAAARIAAAAJDRlMzk3Y2Y0LWQ0OTktNDU1Yi05MDk0LTJiYTVhODE0ODZjNA.jpg)
