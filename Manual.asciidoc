@@ -63,23 +63,27 @@ class PositionalParameters {
     @Parameters(hidden = true) // don't show this parameter in usage help message
     List<String> allParameters;
     
-    @Parameters(index = 0, valueLabel = "<source_host>", description = "Host name or IP address of the data source")
+    @Parameters(index = 0, valueLabel = "<source_host>",
+                description = "Host name or IP address of the data source")
     InetAddress sourceHost;
 
-    @Parameters(index = 1, valueLabel = "<source_port>", description = "Port number of the data source")
+    @Parameters(index = 1, valueLabel = "<source_port>",
+                description = "Port number of the data source")
     int sourcePort;
     
-    @Parameters(index = 2, valueLabel = "<dest_host>", description = "Host name or IP address of the data destination")
+    @Parameters(index = 2, valueLabel = "<dest_host>",
+                description = "Host name or IP address of the data destination")
     InetAddress destinationHost;
 
-    @Parameters(index = 3, valueLabel = "<dest_port>", description = "Port number of the data destination")
+    @Parameters(index = 3, valueLabel = "<dest_port>",
+                description = "Port number of the data destination")
     int destinationPort;
 }
 ----
 
 If all parameters are the same type, you can capture them together in a single array or `Collection` field. 
 
-NOTE: Picocli uses reflection to find out what type of object goes into the array, but with collections, Java type erasure means Picocli cannot discover the generic type of the collection, so you need to explicitly tell it what to convert it to. For example:
+NOTE: With array fields Picocli uses reflection to discover the array element type, but with collections, Java type erasure means Picocli cannot find out the generic type of the collection. Use the `type` attribute to explicitly tell Picocli what type to convert the command line arguments to. For example:
 [source,java]
 ----
 class Convert {
