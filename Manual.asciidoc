@@ -72,16 +72,9 @@ class Tar {
             description = "use archive file or device ARCHIVE")
     File archive;
 
-    @Option(names = { "-v", "--verbose" }, description = "verbosely list files processed")
-    boolean verbose;
-
     @Option(names = { "-h", "-?", "--help" }, help = true,
             description = "give this help list")
     boolean helpRequested;
-
-    @Option(names = { "-V", "--version" }, help = true,
-            description = "print program version")
-    boolean versionRequested;
 
     @Parameters(valueLabel = "FILE", description = "one ore more files to archive")
     File[] files;
@@ -95,14 +88,14 @@ Positional parameters can be captured together as an array or a List, or you can
 [source,java]
 ----
 class PositionalParameters {
-    @Parameters(hidden = true) // don't show this parameter in usage help message
-    List<String> allParameters;
+    @Parameters(hidden = true)  // "hidden": don't show this parameter in usage help message
+    List<String> allParameters; // no "index" attribute: captures _all_ command line arguments
 
-    @Parameters(index = 0, valueLabel = "<host>",
+    @Parameters(index = 0, valueLabel = "<host>", // index=0: the first positional parameter
                 description = "Host name or IP address to connect to")
     InetAddress host;
 
-    @Parameters(index = 1, valueLabel = "<port>",
+    @Parameters(index = 1, valueLabel = "<port>", // index=1: the second positional parameter
                 description = "Port number to connect to")
     int port;
 }
