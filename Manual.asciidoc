@@ -65,10 +65,7 @@ class Tar {
     @Option(names = { "-c", "--create" }, description = "create a new archive")
     boolean create;
 
-    @Option(names = "--delete", description = "delete from the archive")
-    boolean delete;
-
-    @Option(names = { "-x", "--extract", "--get" }, description = "extract files from an archive")
+    @Option(names = "-x", description = "extract files from an archive")
     boolean extract;
 
     @Option(names = { "-f", "--file" }, valueLabel = "ARCHIVE",
@@ -374,6 +371,40 @@ Single-character options preceded with a '-', like `-v` or `-r`, can be grouped,
 // TODO ambiguous short options: ambiguity with the -f FILE and -fFILE notation.
 // TODO ambiguous options: writing --input ARG (as opposed to --input=ARG) is ambiguous,
 
+== Reusing Options and Command Attributes
+Picocli will walk the class hierarchy to check for annotations, so you can declare common @Options and @Command attributes on a superclass and override these fields or attributes on a subclass.
+
+The below example shows how common options like `help` and `version` can be declared as fields in a superclass so they are available in all subclasses. Similarly, annotating the superclass with default `@Command` attributes means subclasses won't need to set these attributes.
+
+[source,java]
+----
+@Command(synopsisHeading      = "%nUsage:%n%n,       descriptionHeading = "%nDescription:%n%n,
+         parameterListHeading = "%nParameters:%n%n", optionListHeading  = "%nOptions:%n%n",
+         commandListHeading   = "%nCommands:%n%n",   showDefaultValues  = false)
+public abstract class AbstractCommand {
+
+    @Option(names = { "-h", "-?", "--help" }, help = true,
+            description = "give this help list")
+    protected boolean helpRequested;
+
+    @Option(names = { "-V", "--version" }, help = true,
+            description = "print program version")
+    protected boolean versionRequested;
+}
+
+@Command(name        = "zip",
+         header      = "Compresses the specified FILE(s).",
+         description = "The default action is to add or replace zipfile entries from list, " +
+                       "which can include the special name - to compress standard input.",
+         footer      = "Copyright (c) 1990-2008 Info-ZIP - Type 'zip "-L"' for software license.")
+public class ZipCommand extends AbstractCommand {
+    @Option(names = { "-o", "--output" }, description = "output file to write to")
+    private File output;
+
+    @Parameter(valueLabel = "FILE", description = "FILEs to compress")
+    private File[] files;
+}
+----
 
 == Download
 
