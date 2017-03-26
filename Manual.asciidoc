@@ -39,7 +39,8 @@ Then invoke `CommandLine.parse` with the command line parameters and an object y
 
 [source,java]
 ----
-Example app = CommandLine.parse(new Example(), "-v", "inputFile1", "inputFile2");
+String[] args = { "-v", "inputFile1", "inputFile2" };
+Example app = CommandLine.parse(new Example(), args);
 assert !app.helpRequested;
 assert  app.verbose;
 assert  app.inputFiles != null && app.inputFiles.length == 2;
@@ -150,7 +151,8 @@ class App {
     boolean verbose;
 }
 
-App app = CommandLine.parse(new App(), "-v");
+String[] args = { "-v" };
+App app = CommandLine.parse(new App(), args);
 assert app.verbose;
 ----
 
@@ -164,9 +166,11 @@ class App {
 }
 
 // Omitting the file results in a ParameterException: Missing required parameter for field 'file'
-CommandLine.parse(new App(), "-f");
+String[] invalidArgs = { "-f" };
+CommandLine.parse(new App(), invalidArgs);
 
-App app = CommandLine.parse(new App(), "-f", "input.txt");
+String[] args = { "-f", "input.txt" };
+App app = CommandLine.parse(new App(), args);
 assert app.file.equals(new File("input.txt"));
 ----
 
@@ -374,11 +378,13 @@ class MyProgram {
 ----
 The following command line arguments would result in an exception complaining that `y` and `number` are missing:
 ----
-CommandLine.parse(new MyProgram(), "-x file1 file2 file3")
+String[] args = { "-x", "file1", "file2", "file3" };
+CommandLine.parse(new MyProgram(), args);
 ----
 The following command line arguments would be accepted:
 ----
-CommandLine.parse(new MyProgram(), "-x -y -n 123 file1 file2 file3")
+String[] args = { "-x", "-y", "-n", "123", "file1", "file2", "file3" };
+CommandLine.parse(new MyProgram(), args);
 ----
 
 
