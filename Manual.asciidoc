@@ -49,7 +49,7 @@ assert  app.inputFiles != null && app.inputFiles.length == 2;
 Options have a name, parameters come after the named options.
 There are no hard and fast rules for when to use options or parameters,
 but a common theme seems to be that options are optional and parameters are used for mandatory values. 
-Picocli lets you make #required_options[options required], so you can go either way. 
+Picocli lets you make #required-options[options required], so you can go either way. 
 
 == Type Conversion
 When command line options and parameters are mapped to the annotated fields,
