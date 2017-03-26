@@ -45,6 +45,9 @@ assert  app.verbose;
 assert  app.inputFiles != null && app.inputFiles.length == 2;
 ----
 
+== Options and Parameters
+Options have a name, parameters come after the named options. 
+
 == Type Conversion
 When command line options and parameters are mapped to the annotated fields,
 the text value is converted to the type of the annotated field.
