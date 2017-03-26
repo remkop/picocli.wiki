@@ -58,7 +58,7 @@ An option can have as many names as you want. Options usually have a prefix to d
 
 
 === Double dash (`--`)
-When one of the command line arguments is two dashes without any characters attached (`--`), picocli interprets all following arguments as parameters, even arguments that match an option name. 
+When one of the command line arguments is two dashes without any characters attached (`--`), picocli interprets all following arguments as positional parameters, even arguments that match an option name. 
 
 [source,java]
 ----
@@ -68,13 +68,13 @@ class DoubleDash {
     @Option(names = { "-v", "--verbose" }) boolean verbose;
 }
 
-DoubleDash app = CommandLine.parse(new DoubleDash(),
-        "-v", "--", "--files", "inputFile1", "inputFile2");
+String[] args = {"-v", "--", "--files", "inputFile1", "inputFile2"};
+DoubleDash doubleDash = CommandLine.parse(new DoubleDash(), args);
 
-assert app.verbose;
-assert app.files == null;
-assert app.params != null && app.params.length == 3;
-assert app.params.equals(Arrays.asList("--files", "inputFile1", "inputFile2"));
+assert doubleDash.verbose;
+assert doubleDash.files == null;
+assert doubleDash.params != null && doubleDash.params.length == 3;
+assert doubleDash.params.equals(Arrays.asList("--files", "inputFile1", "inputFile2"));
 ----
 
 == Type Conversion
