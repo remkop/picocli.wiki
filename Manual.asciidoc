@@ -55,6 +55,40 @@ Picocli lets you make options required (<<Required Options>>), so you can go eit
 An option can have as many names as you want. Options usually have a prefix to distinguish them from parameters. There are many https://en.wikipedia.org/wiki/Command-line_interface#Command-line_option[different option naming styles]. Picocli lets you use any style you want. 
 
 === Parameters
+Positional parameters can be captured together as an array or a List, or you can capture individual parameters in separate fields. The advantage of capturing individual parameters in separate fields is that you can enforce strong typing. For example:
+
+[source,java]
+----
+class PositionalParameters {
+    @Parameters(hidden = true) // don't show this parameter in usage help message
+    List<String> allParameters;
+    
+    @Parameters(index = 0, valueLabel = "<source_host>", description = "Host name or IP address of the data source")
+    InetAddress sourceHost;
+
+    @Parameters(index = 1, valueLabel = "<source_port>", description = "Port number of the data source")
+    int sourcePort;
+    
+    @Parameters(index = 2, valueLabel = "<dest_host>", description = "Host name or IP address of the data destination")
+    InetAddress destinationHost;
+
+    @Parameters(index = 3, valueLabel = "<dest_port>", description = "Port number of the data destination")
+    int destinationPort;
+}
+----
+
+If all parameters are the same type, you can capture them together in a single array or `Collection` field. 
+
+NOTE: Picocli uses reflection to find out what type of object goes into the array, but with collections, Java type erasure means Picocli cannot discover the generic type of the collection, so you need to explicitly tell it what to convert it to. For example:
+[source,java]
+----
+class Convert {
+    @Parameters(type = File.class, valueLabel = "FILES",
+                description = "The files to convert.")
+    List<File> files;
+}
+----
+
 
 
 === Double dash (`--`)
