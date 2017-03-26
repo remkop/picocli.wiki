@@ -49,10 +49,21 @@ assert  app.inputFiles != null && app.inputFiles.length == 2;
 Options have a name, parameters come after the named options.
 There are no hard and fast rules for when to use options or parameters,
 but a common theme seems to be that options are optional and parameters are used for mandatory values. 
-Picocli lets you make options required (<<Required Options>>), so you can go either way. 
+Picocli lets you make options required if you want to, see <<Required Options>>. 
 
 === Options
-An option can have as many names as you want. Options usually have a prefix to distinguish them from parameters. There are many https://en.wikipedia.org/wiki/Command-line_interface#Command-line_option[different option naming styles]. Picocli lets you use any style you want. 
+An option can have as many names as you want. Options usually have a prefix to distinguish them from parameters. There are many https://en.wikipedia.org/wiki/Command-line_interface#Command-line_option[different option naming styles]. Picocli lets you use any style you want.
+
+[source,java]
+----
+class OptionDemo {
+    @Option(names = "-a", description = "Displays all connections and listening ports.")
+    boolean all;
+
+    @Option(names = "-a", description = "Displays all connections and listening ports.")
+    boolean all;
+}
+----
 
 === Parameters
 Positional parameters can be captured together as an array or a List, or you can capture individual parameters in separate fields. The advantage of capturing individual parameters in separate fields is that you can enforce strong typing. For example:
@@ -161,7 +172,7 @@ as octal numbers, and otherwise the number is interpreted as a decimal number.
 ----
 
 
-== Another Example
+== Putting it all Together
 Imagine an application that takes some input files and compresses them to an output file.
 ----
 Compress -o outputFile file1 file2 file3
