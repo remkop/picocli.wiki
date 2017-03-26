@@ -46,7 +46,10 @@ assert  app.inputFiles != null && app.inputFiles.length == 2;
 ----
 
 == Options and Parameters
-Options have a name, parameters come after the named options. 
+Options have a name, parameters come after the named options.
+There are no hard and fast rules for when to use options or parameters,
+but a common theme seems to be that options are optional and parameters are used for mandatory values. 
+Picocli lets you make #required_options[options required], so you can go either way. 
 
 == Type Conversion
 When command line options and parameters are mapped to the annotated fields,
@@ -91,7 +94,9 @@ NOTE: Picocli works with Java 5 and higher, so it does not have default converte
 
 NOTE: Numeric values are interpreted as decimal numbers by default. If you want picocli to be more flexible, you can
 use the https://docs.oracle.com/javase/8/docs/api/java/lang/Integer.html#decode-java.lang.String-[decode] method
-to convert strings to numbers:
+to convert strings to numbers. The `decode` method looks at the prefix to determine the radix, so numbers
+starting with `0x`, `0X` or `#` are interpreted as hexadecimal numbers, numbers starting with `0` are interpreted
+as octal numbers, and otherwise the number is interpreted as a decimal number.
 
 [source,java]
 ----
@@ -100,10 +105,6 @@ to convert strings to numbers:
  commandLine.registerConverter(Integer.class, s -> Integer::decode);
  commandLine.registerConverter(Long.class,    s -> Long::decode);
 ----
-
-The `decode` method looks at the prefix to determine the radix, so numbers
-starting with `0x`, `0X` or `#` are interpreted as hexadecimal numbers, numbers starting with `0` are interpreted
-as octal numbers, and otherwise the number is interpreted as a decimal number.
 
 
 == Another Example
