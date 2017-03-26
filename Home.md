@@ -16,7 +16,7 @@
 * allows any option prefix
 * supports multi-value options
 * POSIX-style clustered short options
-* git-style commands
+* git-style subcommands
 * case-insensitive option matching
 * abbreviated options when unambiguous
 
