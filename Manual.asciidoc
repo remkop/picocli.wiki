@@ -54,11 +54,11 @@ Picocli lets you make options required if you want to, see <<Required Options>>.
 TIP: The https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.html#Command_002dLine-Interfaces[GNU recommendations] for command line interfaces and http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap12.html#tag_12_02[POSIX Utility Guidelines] may be useful.
 
 === Options
-An option can have multiple names. Options usually have a prefix to distinguish them from parameters. There are many different prefixes and different option naming https://en.wikipedia.org/wiki/Command-line_interface#Command-line_option[styles]. Picocli lets you use any style you want.
+An option has one or more names. Options usually have a prefix to distinguish them from parameters. Different operating systems and applications use https://en.wikipedia.org/wiki/Command-line_interface#Command-line_option[different prefixing] styles. Picocli lets you use any style you want.
 
 TIP: You may be interested in this http://catb.org/~esr/writings/taoup/html/ch10s05.html#id2948149[list of common option names]. Following these conventions may make your application more intuitive to use.
 
-The below uses the popular utility `tar` as an example to show how one could use picocli to code options with one or more names, options that take an option parameter, positional parameters, and "help" options.
+The below example shows options with one or more names, options that take an option parameter, and "help" options.
 [source,java]
 ----
 class Tar {
@@ -138,6 +138,39 @@ assert doubleDash.files == null;
 assert doubleDash.params != null && doubleDash.params.length == 3;
 assert doubleDash.params.equals(Arrays.asList("--files", "inputFile1", "inputFile2"));
 ----
+
+=== Option Parameters
+Boolean options, by default, take no parameters on the command line. (See <<Arity>> for how to control this.)
+
+For example:
+[source,java]
+----
+class App {
+    @Option(names = { "-v", "--verbose" }, description = "print details during execution")
+    boolean verbose;
+}
+
+App app = CommandLine.parse(new App(), "-v");
+assert app.verbose;
+----
+
+An `@Option` annotation on any other type of field is an option that _does_ take a parameter:
+For example:
+[source,java]
+----
+class App {
+    @Option(names = { "-f", "--file" }, valueLabel = "FILE", description = "the file to process")
+    File file;
+}
+
+// Omitting the file results in a ParameterException: Missing required parameter for field 'file'
+CommandLine.parse(new App(), "-f");
+
+App app = CommandLine.parse(new App(), "-f", "input.txt");
+assert app.file.equals(new File("input.txt"));
+----
+
+
 
 == Type Conversion
 When command line options and parameters are mapped to the annotated fields,
@@ -371,7 +404,7 @@ The below example shows how common options like `help` and `version` can be decl
 
 [source,java]
 ----
-@Command(synopsisHeading      = "%nUsage:%n%n,       descriptionHeading = "%nDescription:%n%n,
+@Command(synopsisHeading      = "%nUsage:%n%n",      descriptionHeading = "%nDescription:%n%n",
          parameterListHeading = "%nParameters:%n%n", optionListHeading  = "%nOptions:%n%n",
          commandListHeading   = "%nCommands:%n%n",   showDefaultValues  = false)
 public abstract class AbstractCommand {
