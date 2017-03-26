@@ -63,21 +63,13 @@ class PositionalParameters {
     @Parameters(hidden = true) // don't show this parameter in usage help message
     List<String> allParameters;
     
-    @Parameters(index = 0, valueLabel = "<source_host>",
-                description = "Host name or IP address of the data source")
-    InetAddress sourceHost;
+    @Parameters(index = 0, valueLabel = "<host>",
+                description = "Host name or IP address to connect to")
+    InetAddress host;
 
-    @Parameters(index = 1, valueLabel = "<source_port>",
-                description = "Port number of the data source")
-    int sourcePort;
-    
-    @Parameters(index = 2, valueLabel = "<dest_host>",
-                description = "Host name or IP address of the data destination")
-    InetAddress destinationHost;
-
-    @Parameters(index = 3, valueLabel = "<dest_port>",
-                description = "Port number of the data destination")
-    int destinationPort;
+    @Parameters(index = 1, valueLabel = "<port>",
+                description = "Port number to connect to")
+    int port;
 }
 ----
 
@@ -92,8 +84,6 @@ class Convert {
     List<File> files;
 }
 ----
-
-
 
 === Double dash (`--`)
 When one of the command line arguments is two dashes without any characters attached (`--`), picocli interprets all following arguments as positional parameters, even arguments that match an option name. 
