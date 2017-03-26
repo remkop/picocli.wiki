@@ -48,8 +48,8 @@ assert  app.inputFiles != null && app.inputFiles.length == 2;
 == Options and Parameters
 Options have a name, positional parameters (sometimes called operands) come after the named options.
 There are no hard and fast rules for when to use options or parameters,
-but a common theme seems to be that options are optional and parameters are used for mandatory values. 
-Picocli lets you make options required if you want to, see <<Required Options>>. 
+but a common theme seems to be that options are optional and parameters are used for mandatory values.
+Picocli lets you make options required if you want to, see <<Required Options>>.
 
 TIP: The https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.html#Command_002dLine-Interfaces[GNU recommendations] for command line interfaces and http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap12.html#tag_12_02[POSIX Utility Guidelines] may be useful.
 
@@ -58,18 +58,41 @@ An option can have multiple names. Options usually have a prefix to distinguish 
 
 TIP: You may be interested in this http://catb.org/~esr/writings/taoup/html/ch10s05.html#id2948149[list of common option names]. Following these conventions may make your application more intuitive to use.
 
+The below uses the popular utility `tar` as an example to show how one could use picocli to code options with one or more names, options that take an option parameter, positional parameters, and "help" options.
 [source,java]
 ----
-class OptionDemo {
-    @Option(names = "-a", description = "Displays all connections and listening ports.")
-    boolean all;
+class Tar {
+    @Option(names = { "-c", "--create" }, description = "create a new archive")
+    boolean create;
 
-    @Option(names = "-a", description = "Displays all connections and listening ports.")
-    boolean all;
+    @Option(names = "--delete", description = "delete from the archive")
+    boolean delete;
+
+    @Option(names = { "-x", "--extract", "--get" }, description = "extract files from an archive")
+    boolean extract;
+
+    @Option(names = { "-f", "--file" }, valueLabel = "ARCHIVE",
+            description = "use archive file or device ARCHIVE")
+    File archive;
+
+    @Option(names = { "-v", "--verbose" }, description = "verbosely list files processed")
+    boolean verbose;
+
+    @Option(names = { "-h", "-?", "--help" }, help = true,
+            description = "give this help list")
+    boolean helpRequested;
+
+    @Option(names = { "-V", "--version" }, help = true,
+            description = "print program version")
+    boolean versionRequested;
+
+    @Parameters(valueLabel = "FILE", description = "one ore more files to archive")
+    File[] files;
 }
 ----
 
 === Positional Parameters
+Positional parameters (also called operands) are the command line arguments following the options.
 Positional parameters can be captured together as an array or a List, or you can capture individual parameters in separate fields. The advantage of capturing individual parameters in separate fields is that you can enforce strong typing. For example:
 
 [source,java]
@@ -77,7 +100,7 @@ Positional parameters can be captured together as an array or a List, or you can
 class PositionalParameters {
     @Parameters(hidden = true) // don't show this parameter in usage help message
     List<String> allParameters;
-    
+
     @Parameters(index = 0, valueLabel = "<host>",
                 description = "Host name or IP address to connect to")
     InetAddress host;
@@ -99,17 +122,22 @@ class Convert {
 }
 ----
 
-NOTE: With array fields picocli uses reflection to discover the array element type, but with collections, Java type erasure means picocli cannot find out the generic type of the collection. The above example uses the `type` attribute to explicitly tell picocli what type to convert the command line arguments to.
+IMPORTANT: With array fields picocli uses reflection to discover the array element type, but with collections, Java type erasure means picocli cannot find out the generic type of the collection. The above example uses the `type` attribute to explicitly tell picocli what type to convert the command line arguments to.
 
 === Double dash (`--`)
-When one of the command line arguments is two dashes without any characters attached (`--`), picocli interprets all following arguments as positional parameters, even arguments that match an option name. 
+When one of the command line arguments is two dashes without any characters attached (`--`), picocli interprets all following arguments as positional parameters, even arguments that match an option name.
 
 [source,java]
 ----
 class DoubleDash {
-    @Parameters List<String> params;
-    @Option(names = "--files") List<String> files;
-    @Option(names = { "-v", "--verbose" }) boolean verbose;
+    @Parameters
+    List<String> params;
+    
+    @Option(names = "--files")
+    List<String> files;
+    
+    @Option(names = { "-v", "--verbose" })
+    boolean verbose;
 }
 
 String[] args = {"-v", "--", "--files", "inputFile1", "inputFile2"};
