@@ -86,34 +86,11 @@ Tar tar = CommandLine.parse(new Tar(), args);
 assert  tar.create;
 assert !tar.extract;
 assert !tar.helpRequested;
-assert  tar.files.equals(Arrays.asList("file1.txt", "file2.txt"));
+assert  tar.files.equals(Arrays.asList(new File("file1.txt"), new File("file2.txt")));
 ----
 
 === Positional Parameters
 Positional parameters (also called operands) are the command line arguments following the options.
-Positional parameters can be captured together as an array or a List, or you can capture individual parameters in separate fields. The advantage of capturing individual parameters in separate fields is that you can enforce strong typing. For example:
-
-[source,java]
-----
-class PositionalParameters {
-    @Parameters(hidden = true)  // "hidden": don't show this parameter in usage help message
-    List<String> allParameters; // no "index" attribute: captures _all_ command line arguments
-
-    @Parameters(index = 0, valueLabel = "<host>", // index=0: the first positional parameter
-                description = "Host name or IP address to connect to")
-    InetAddress host;
-
-    @Parameters(index = 1, valueLabel = "<port>", // index=1: the second positional parameter
-                description = "Port number to connect to")
-    int port;
-}
-
-String[] args = { "localhost", "12345", "other", "values" };
-PositionalParameters params = CommandLine.parse(new PositionalParameters(), args);
-assert  params.host;
-assert params.port == 12345;
-assert params.allParameters;
-----
 
 If all parameters are the same type, you can capture them together in a single array or `Collection` field.  For example:
 
@@ -127,6 +104,37 @@ class Convert {
 ----
 
 IMPORTANT: With array fields picocli uses reflection to discover the array element type, but with collections, Java type erasure means picocli cannot find out the generic type of the collection. The above example uses the `type` attribute to explicitly tell picocli what type to convert the command line arguments to.
+
+Use the (zero-based) `index` attribute to specify exactly which parameters to capture. Omitting the `index` attribute means the field is initialized with all parameters (so the field should be an array or a collection).
+The `index` attribute accepts "range" values, so an annotation like `@Parameters(index="2..4")` captures arguments at index 2, 3 and 4. Range values can be open-ended. For example, `@Parameters(index="3..*")` captures all arguments from index 3 and up.
+
+The advantage of capturing individual parameters in separate fields is that you can enforce strong typing. For example:
+
+[source,java]
+----
+class PositionalParameters {
+    @Parameters(hidden = true)  // "hidden": don't show this parameter in usage help message
+    List<String> allParameters; // no "index" attribute: captures _all_ arguments (as Strings)
+
+    @Parameters(index = "0", valueLabel = "<host>", // index=0: the first positional parameter
+                description = "Host name or IP address to connect to")
+    InetAddress host;
+
+    @Parameters(index = "1", valueLabel = "<port>", // index=1: the second positional parameter
+                description = "Port number to connect to")
+    int port;
+
+    @Parameters(index = "2..*", valueLabel = "<files>", description = "the files to process")
+    File[] files;
+}
+
+String[] args = { "localhost", "12345", "file1.txt", "file2.txt" };
+PositionalParameters params = CommandLine.parse(new PositionalParameters(), args);
+assert params.host.getHostName().equals("localhost");
+assert params.port == 12345;
+assert params.files.equals(Arrays.asList(new File("file1.txt"), new File("file2.txt")));
+assert params.allParameters.equals(Arrays.asList("localhost", "12345", "file1.txt", "file2.txt"));
+----
 
 === Double dash (`--`)
 When one of the command line arguments is two dashes without any characters attached (`--`), picocli interprets all following arguments as positional parameters, even arguments that match an option name.
