@@ -81,7 +81,6 @@ String[] args = { "-cf", "file1.txt", "file2.txt" };
 Tar tar = CommandLine.parse(new Tar(), args);
 assert  tar.create;
 assert !tar.extract;
-assert !tar.helpRequested;
 assert  tar.files.equals(Arrays.asList(new File("file1.txt"), new File("file2.txt")));
 ----
 
