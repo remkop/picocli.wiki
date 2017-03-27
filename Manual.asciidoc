@@ -58,11 +58,11 @@ Options have a name, parameters are the values that follow the options.
             |      |        |       |
             |      |        |       +--- option-parameter for "--out"
             |      |        |
-            |      |        +--- "--out" long option (separated from its parameter)
+            |      |        +--- option
             |      |
-            |      +--- option-parameter for the "-f" option (attached with '=')
+            |      +--- option-parameter for "-f" 
             |
-            +--- three short options ("-c", "-v", "-f") clustered together
+            +--- clustered options "-c", "-v", and "-f"
 ----
 Picocli has separate annotations for options and positional parameters because they work slightly differently.
 
