@@ -73,10 +73,6 @@ class Tar {
             description = "use archive file or device ARCHIVE")
     File archive;
 
-    @Option(names = { "-h", "-?", "--help" }, help = true,
-            description = "give this help list")
-    boolean helpRequested;
-
     @Parameters(valueLabel = "FILE", description = "one ore more files to archive")
     File[] files;
 }
