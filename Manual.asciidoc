@@ -107,7 +107,17 @@ Picocli supports http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_cha
 One or more options without option-arguments, followed by at most one option that takes an option-argument, should be accepted when grouped behind one '-' delimiter.
 
 
-For example, the following are all equivalent:
+For example, given this annotated class:
+[source,java]
+----
+class ClusteredShortOptions {
+    @Option(names = "-a") boolean a;
+    @Option(names = "-b") boolean b;
+    @Option(names = "-c") boolean c;
+    @Option(names = "-f") String  f;
+}
+----
+The following command line arguments are all equivalent and parsing them will give the same result:
 
 [source,java]
 ----
@@ -181,60 +191,80 @@ assert doubleDash.params != null && doubleDash.params.length == 3;
 assert doubleDash.params.equals(Arrays.asList("--files", "file1", "file2"));
 ----
 
-=== Option Parameters
-Boolean options, by default, take no parameters on the command line. (See <<Arity>> for how to control this.)
+=== Option-Parameters
+Options may take an _option parameter_ (also called _option-argument_).
+For POSIX-style short options (like `-f` or `-c`), the option parameter may be attached to the option,
+or it may be separated by a space or the _separator string_ (`=` by default).
+That is, all of the below are equivalent:
+[source,java]
+----
+<command> -foutput.txt
+<command> -f output.txt
+<command> -f=output.txt
+----
 
+Long option names (like `--file`) must be separated from their option parameter by a space or the
+_separator string_ (`=` by default). That is, the first two below examples are valid but the last example is invalid:
+[source,java]
+----
+// valid
+<command> --file output.txt
+<command> --file=output.txt
+
+// invalid (picocli will not recognize the --file option)
+<command> --fileoutput.txt
+----
+
+The separator string can be customized programmatically or declaratively.
+
+The separator string can be changed programmatically with the `CommandLine.setSeparator(String separator)` method.
 For example:
 [source,java]
 ----
-class App {
-    @Option(names = { "-v", "--verbose" }, description = "print details during execution")
-    boolean verbose;
+class OptionArg {
+    @Option(names = { "-f", "--file" }) String file;
 }
+OptionArg optionArg     = new OptionArg();
+CommandLine commandLine = new CommandLine(optionArg);
 
-String[] args = { "-v" };
-App app = CommandLine.parse(new App(), args);
-assert app.verbose;
+commandLine.setSeparator(":"); // programmatically set a separator
+commandLine.parse("-f:output.txt");
+assert optionArg.file.equals("output.txt");
 ----
 
-An `@Option` annotation on any other type of field is an option that _does_ take a parameter:
-For example:
+Alternatively, use the `separator` attribute of the `@Command` annotation to declaratively set a separator string:
 [source,java]
 ----
-class App {
-    @Option(names = { "-f", "--file" }, valueLabel = "FILE", description = "the file to process")
-    File file;
+@Command(separator = ":")  // declaratively set a separator
+class OptionArg {
+    @Option(names = { "-f", "--file" }) String file;
 }
+OptionArg optionArg     = new OptionArg();
+CommandLine commandLine = new CommandLine(optionArg);
 
-// Omitting the file results in a ParameterException: Missing required parameter for field 'file'
-String[] invalidArgs = { "-f" };
-CommandLine.parse(new App(), invalidArgs);
-
-String[] args = { "-f", "input.txt" };
-App app = CommandLine.parse(new App(), args);
-assert app.file.equals(new File("input.txt"));
+commandLine.parse("-f:output.txt");
+assert optionArg.file.equals("output.txt");
 ----
 
-TODO: ambiguous short options: ambiguity with the -f FILE and -fFILE notation.
-TODO: ambiguous options: writing --input ARG (as opposed to --input=ARG) is ambiguous,
+== Arity
+Arity is the number of parameters that will be consumed by an option.
+Most of the time picocli will consume the right number of parameters automatically and you don't need to worry about this.
 
-== Command Line Flags and Switches
-Boolean options don't need a parameter. If the option name is specified on the command line, the corresponding field is set to `true`:
+When an option or parameters field has a type that can hold multiple values (an array or a collection),
+the `arity` attribute lets you control exactly how many parameters are captured by this field.
 
-[source, java]
-----
-class MyProgram {
-    @Option(names = { "-v", "--verbose" }, description = "Verbose mode")
-    boolean verbose;
-}
-----
+=== Default Arity
+The default arity value of a field annotated with `@Option` or `@Parameters` depends on the field's type.
 
-The boolean field `verbose` will have value `true` when the program is invoked with the "-v" option:
-----
-CommandLine.parse(new MyProgram(), { "-v", "arg1", "arg2" });
-----
+* Boolean fields: arity is zero (no parameter is consumed - the field is set to `true` when the option name is recognized)
+* Single-valued types like `int`, `String`, `File`: arity is one (consume one parameter)
+* Multi-valued types like arrays or collections: consume from zero up to all available parameters
 
-=== Explicit Boolean Parameters
+For single-valued types, omitting the option parameter results in a ParameterException: "Missing required parameter for field '<field-name>'".
+
+=== Explicit Arity
+
+==== Explicit Boolean Parameters
 It is possible to explicitly specify "true" or "false" as a parameter for a boolean option by defining an explicit <<Arity: Minimum and Maximum Number of Parameters,`arity`>> attribute. A boolean option with `arity = "0..1"` accepts zero to one parameters, `arity = "1"` means the option _must_ have one parameter. For example:
 
 [source, java]
@@ -258,8 +288,12 @@ The following ways to invoke the program will be accepted (values are not case s
 
 But trying to specify the `-x` option without a parameter, or with a value other than "true" or "false" (case insensitive) will result in a `ParameterException`.
 
-== Arity: Minimum and Maximum Number of Parameters
-Option fields of type array or `List` (or any class extending `Collection`) will be able to hold multiple values. The `arity` attribute can be used to specify the exact number of required parameters, or a range with a minimum and a maximum number of parameters. The maximum can be a fixed number, or can be `"*"` to denote "any number" of parameters. For example:
+==== Controlling the Arity of Arrays and Lists
+Option fields of type array or `List` (or any class extending `Collection`) will be able to hold multiple values.
+By default, picocli will capture arguments into these fields until it encounters a command line argument that is
+an option name or a registered command name.
+
+The `arity` attribute can be used to specify the exact number of required parameters, or a range with a minimum and a maximum number of parameters. The maximum can be a fixed number, or can be `"*"` to denote "any number" of parameters. For example:
 [source, java]
 ----
 class MyProgram {
@@ -275,15 +309,14 @@ class MyProgram {
 ----
 A `MissingParameterException` is thrown when fewer than the miminum number of required parameters is specified as command line arguments. Options with an exact number or an exact range will consume up to the maximum number of parameters.
 
-=== Auto-detect New Options
-Once the minimum number of parameters is consumed, picoCLI will check for each subsequent command line argument whether it is another parameter, or a new option. For example:
+Once the minimum number of parameters is consumed, picocli will check for each subsequent command line argument whether it is another parameter, or a new option. For example:
 
 ----
 <main> -s A B C -f 1.0 2.0 3.0
 ----
 The above command line arguments will be parsed as three parameters for the `-s` option, followed by three parameters for the `-f` option.
 
-=== Ambiguous Input
+==== Ambiguous Input
 Positional parameters do not have an option name, and the below example command line arguments will be parsed as six parameters for the `-s` option, not as three strings and three files:
 ----
 <main> -s A B C file1 file2 file3
@@ -294,13 +327,6 @@ The argument `--` is interpreted as a delimiter indicating the end of options. A
 ----
 <main> -s A B C -- file1 file2 file3
 ----
-
-== Default Arity: Number of Parameters Depends on Option Type
-Most of the time options don't need to define their arity explicitly. When the arity is not specified, the implicit arity of the option depends on the field's type:
-
-* Boolean fields: `"0"`. By default no parameters are required or expected.
-* Single-valued types (primitive fields, Number fields, String, File etc): `"1"`. By default option fields with these types expect a single value.
-* Multi-valued types (arrays or classes extending `Collection`): `"0..*"`. By default option fields with this type have no mandatory parameters but accept any number of parameters.
 
 
 
@@ -491,7 +517,7 @@ Imagine an application that takes some input files and compresses them to an out
 Compress -o outputFile file1 file2 file3
 ----
 The program takes one option (`-o`, the output file) and one or more input files.
-One way to accomplish this with picoCLI looks like this:
+One way to accomplish this with picocli looks like this:
 
 [source, java]
 ----
