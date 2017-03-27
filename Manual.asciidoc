@@ -88,24 +88,6 @@ assert  Arrays.equals(tar.files, new File[] {new File("file1.txt"), new File("fi
 === Positional Parameters
 Positional parameters (also called operands) are the command line arguments following the options.
 
-==== Strong Typing with Collections
-If all parameters are the same type, you can capture them together in a single array or `Collection` field. When using a collection, use the `type` attribute to specify the collection element type. For example:
-
-[source,java]
-----
-class Convert {
-    @Parameters(type = File.class, valueLabel = "FILES", description = "files to convert")
-    List<File> files;
-}
-
-String[] args = { "file1.txt", "file2.txt" };
-Convert convert = CommandLine.parse(new Convert(), args);
-assert convert.files.equals(Arrays.asList(new File("file1.txt"), new File("file2.txt")));
-----
-
-IMPORTANT: With array fields picocli uses reflection to discover the array element type, but with collections, Java type erasure means picocli cannot find out the generic type of the collection. The above example uses the `type` attribute to explicitly tell picocli what type to convert the command line arguments to.
-
-==== Assign Specific Parameters to Fields
 Use the (zero-based) `index` attribute to specify exactly which parameters to capture. Omitting the `index` attribute means the field is initialized with all parameters (so the field should be an array or a collection).
 The `index` attribute accepts "range" values, so an annotation like `@Parameters(index="2..4")` captures arguments at index 2, 3 and 4. Range values can be open-ended. For example, `@Parameters(index="3..*")` captures all arguments from index 3 and up.
 
@@ -254,6 +236,29 @@ as octal numbers, and otherwise the number is interpreted as a decimal number.
  commandLine.registerConverter(Integer.class, s -> Integer::decode);
  commandLine.registerConverter(Long.class,    s -> Long::decode);
 ----
+
+=== Strong Typing with Collections
+Multiple parameters can be captured together in a single array or `Collection` field. When using a collection, use the `type` attribute to specify the collection element type. For example:
+
+[source,java]
+----
+class Convert {
+    @Option(names = "-patterns", type = java.util.regex.Pattern.class, valueLabel = "PATTERN",
+            description = "the regular expressions to use for the conversion");
+    List<Pattern> patterns;
+
+    @Parameters(type = File.class, valueLabel = "FILE", description = "files to convert")
+    List<File> files;
+}
+
+String[] args = { "-patterns", "a*b", "[a-e][i-u]", "--", "file1.txt", "file2.txt" };
+Convert convert = CommandLine.parse(new Convert(), args);
+assert convert.patterns.equals(Arrays.asList(Pattern.compile("a*b"), Pattern.compile("[a-e][i-u]")));
+assert convert.files.equals(Arrays.asList(new File("file1.txt"), new File("file2.txt")));
+----
+
+IMPORTANT: With array fields picocli uses reflection to discover the array element type, but with collections, Java type erasure means picocli cannot find out the generic type of the collection. The above example uses the `type` attribute to explicitly tell picocli what type to convert the command line arguments to.
+
 
 
 == Putting it all Together
