@@ -7,7 +7,7 @@ v0.3.0, 2017-03-25
 :toc-title: Features
 
 A Java command line parsing framework in a single file, so you can include it _in source form_
-and your users can run your application without an external dependency.
+and let users run your application without an external dependency.
 Produces beautiful and easily tailored usage help messages.
 
 How it works: annotate your class and picocli initializes it from the command line arguments,
@@ -47,7 +47,7 @@ assert  app.inputFiles != null && app.inputFiles.length == 2;
 ----
 
 == Options and Parameters
-Command line arguments can be separated into _options_ (sometimes called _flags_ or _switches_), and parameters (sometimes called _positional parameters_ or _operands_).
+Command line arguments can be separated into _options_ (sometimes called _flags_ or _switches_), and _parameters_ (sometimes called _positional parameters_ or _operands_).
 Options have a name, parameters are the values that follow the options.
 
 [source]
@@ -68,7 +68,7 @@ Picocli has separate annotations for options and positional parameters because t
 
 .Best Practices
 [TIP]
-When designing your command line application you may wonder which arguments to capture in options and which arguments to capture as parameters. There are no hard and fast rules, a common theme seems to be that options are optional and parameters are used for mandatory values.
+When designing your command line application you may wonder which arguments to capture in options and which arguments to capture as parameters. While there are no hard and fast rules, a common theme seems to be that options are optional and parameters are used for mandatory values.
 Picocli lets you make options required if you want to, see <<Required Options>>.
 The https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.html#Command_002dLine-Interfaces[GNU recommendations] for command line interfaces and http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap12.html#tag_12_02[POSIX Utility Guidelines] may be useful.
 
