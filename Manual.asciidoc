@@ -191,7 +191,7 @@ assert doubleDash.params != null && doubleDash.params.length == 3;
 assert doubleDash.params.equals(Arrays.asList("--files", "file1", "file2"));
 ----
 
-=== Option-Parameters
+=== Option-Parameter Separators
 Options may take an _option parameter_ (also called _option-argument_).
 For POSIX-style short options (like `-f` or `-c`), the option parameter may be attached to the option,
 or it may be separated by a space or the _separator string_ (`=` by default).
@@ -256,15 +256,12 @@ the `arity` attribute lets you control exactly how many parameters are captured 
 === Default Arity
 The default arity value of a field annotated with `@Option` or `@Parameters` depends on the field's type.
 
-* Boolean fields: arity is zero (no parameter is consumed - the field is set to `true` when the option name is recognized)
-* Single-valued types like `int`, `String`, `File`: arity is one (consume one parameter)
-* Multi-valued types like arrays or collections: consume from zero up to all available parameters
+* Boolean fields: arity is zero (no parameter is consumed - the field is set to `true` when the option name is recognized).
+* Single-valued types like `int`, `String`, `File`: arity is one (consume one parameter). Omitting the option parameter results in a ParameterException: "Missing required parameter for field '<field-name>'".
+* Multi-valued types like arrays or collections: consume from zero up to all available parameters.
 
-For single-valued types, omitting the option parameter results in a ParameterException: "Missing required parameter for field '<field-name>'".
 
-=== Explicit Arity
-
-==== Explicit Boolean Parameters
+=== Boolean Options with Explicit Parameters
 It is possible to explicitly specify "true" or "false" as a parameter for a boolean option by defining an explicit <<Arity: Minimum and Maximum Number of Parameters,`arity`>> attribute. A boolean option with `arity = "0..1"` accepts zero to one parameters, `arity = "1"` means the option _must_ have one parameter. For example:
 
 [source, java]
@@ -288,7 +285,7 @@ The following ways to invoke the program will be accepted (values are not case s
 
 But trying to specify the `-x` option without a parameter, or with a value other than "true" or "false" (case insensitive) will result in a `ParameterException`.
 
-==== Controlling the Arity of Arrays and Lists
+=== Controlling the Arity of Arrays and Lists
 Option fields of type array or `List` (or any class extending `Collection`) will be able to hold multiple values.
 By default, picocli will capture arguments into these fields until it encounters a command line argument that is
 an option name or a registered command name.
@@ -316,7 +313,7 @@ Once the minimum number of parameters is consumed, picocli will check for each s
 ----
 The above command line arguments will be parsed as three parameters for the `-s` option, followed by three parameters for the `-f` option.
 
-==== Ambiguous Input
+=== Ambiguous Input
 Positional parameters do not have an option name, and the below example command line arguments will be parsed as six parameters for the `-s` option, not as three strings and three files:
 ----
 <main> -s A B C file1 file2 file3
