@@ -133,7 +133,7 @@ String[] args = { "localhost", "12345", "file1.txt", "file2.txt" };
 PositionalParameters params = CommandLine.parse(new PositionalParameters(), args);
 assert params.host.getHostName().equals("localhost");
 assert params.port == 12345;
-assert params.files.equals(Arrays.asList(new File("file1.txt"), new File("file2.txt")));
+assert Arrays.equals(params.files, new File[] {new File("file1.txt"), new File("file2.txt")});
 assert params.allParameters.equals(Arrays.asList("localhost", "12345", "file1.txt", "file2.txt"));
 ----
 
