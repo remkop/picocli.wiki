@@ -106,7 +106,7 @@ assert  Arrays.equals(tar.files, new File[] {new File("file1.txt"), new File("fi
 === Positional Parameters
 Positional parameters (also called operands) are the command line arguments following the options.
 
-Use the (zero-based) `index` attribute to specify exactly which parameters to capture. Omitting the `index` attribute means the field is initialized with all parameters (so the field should be an array or a collection).
+Use the (zero-based) `index` attribute to specify exactly which parameters to capture. Omitting the `index` attribute means the field is initialized with all positional parameters (so the field should be an array or a collection).
 The `index` attribute accepts "range" values, so an annotation like `@Parameters(index="2..4")` captures arguments at index 2, 3 and 4. Range values can be open-ended. For example, `@Parameters(index="3..*")` captures all arguments from index 3 and up.
 
 The advantage of capturing individual parameters in separate fields is that you can enforce strong typing. For example:
@@ -155,13 +155,13 @@ class DoubleDash {
     boolean verbose;
 }
 
-String[] args = {"-v", "--", "--files", "inputFile1", "inputFile2"};
+String[] args = {"-v", "--", "--files", "file1", "file2"};
 DoubleDash doubleDash = CommandLine.parse(new DoubleDash(), args);
 
 assert doubleDash.verbose;
 assert doubleDash.files == null;
 assert doubleDash.params != null && doubleDash.params.length == 3;
-assert doubleDash.params.equals(Arrays.asList("--files", "inputFile1", "inputFile2"));
+assert doubleDash.params.equals(Arrays.asList("--files", "file1", "file2"));
 ----
 
 === Option Parameters
