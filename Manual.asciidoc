@@ -62,9 +62,9 @@ Options have a name, parameters are the values that follow the options.
             |      |
             |      +--- option-parameter for the "-f" option (attached with '=')
             |
-            +--- three short options ("-c", "-v", "-f") clustered together 
+            +--- three short options ("-c", "-v", "-f") clustered together
 ----
-Picocli has separate annotations for options and positional parameters because they work slightly differently. 
+Picocli has separate annotations for options and positional parameters because they work slightly differently.
 
 .Best Practices
 [TIP]
@@ -103,7 +103,7 @@ assert  tar.archive.equals(new File("result.tar"));
 assert  Arrays.equals(tar.files, new File[] {new File("file1.txt"), new File("file2.txt")});
 ----
 
-Picocli supports http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap12.html#tag_12_02[POSIX clustered short options]: 
+Picocli supports http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap12.html#tag_12_02[POSIX clustered short options]:
 One or more options without option-arguments, followed by at most one option that takes an option-argument, should be accepted when grouped behind one '-' delimiter.
 
 
@@ -164,10 +164,10 @@ When one of the command line arguments is two dashes without any characters atta
 class DoubleDash {
     @Parameters
     List<String> params;
-    
+
     @Option(names = "--files")
     List<String> files;
-    
+
     @Option(names = { "-v", "--verbose" })
     boolean verbose;
 }
@@ -365,10 +365,11 @@ assert app.path.equals(Paths.get("file1.txt"));
 assert app.duration.equals(Duration.parse("PT15M"));
 ----
 
-
-NOTE: Numeric values are interpreted as decimal numbers by default. If you want picocli to be more flexible, you can
+Numeric values are interpreted as decimal numbers by default. If you want picocli to be more flexible, you can
 use the https://docs.oracle.com/javase/8/docs/api/java/lang/Integer.html#decode-java.lang.String-[decode] method
-to convert strings to numbers. The `decode` method looks at the prefix to determine the radix, so numbers
+to convert strings to numbers.
+
+NOTE: The `decode` method looks at the prefix to determine the radix, so numbers
 starting with `0x`, `0X` or `#` are interpreted as hexadecimal numbers, numbers starting with `0` are interpreted
 as octal numbers, and otherwise the number is interpreted as a decimal number.
 
@@ -436,9 +437,9 @@ IMPORTANT: if arity>1 and args="-opt=val1 val2", arity overrules the "=": both v
 
 
 == Help Options
-Options with the `help` attribute set to `true` are special: if one of the command line arguments is a "help" option, picocli will stop parsing the remaining arguments and will not check for required options. 
+Options with the `help` attribute set to `true` are special: if one of the command line arguments is a "help" option, picocli will stop parsing the remaining arguments and will not check for required options.
 
-This is suitable for options that should trigger the usage help message or application version information being shown on the console. 
+This is suitable for options that should trigger the usage help message or application version information being shown on the console.
 
 == Hidden Options and Parameters
 Options and Parameters with the `hidden` attribute set to `true` will not be shown in the usage help message.
