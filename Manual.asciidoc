@@ -103,6 +103,25 @@ assert  tar.archive.equals(new File("result.tar"));
 assert  Arrays.equals(tar.files, new File[] {new File("file1.txt"), new File("file2.txt")});
 ----
 
+[NOTE]
+.Picocli supports http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap12.html#tag_12_02[POSIX clustered short options]
+======
+One or more options without option-arguments, followed by at most one option that takes an option-argument, should be accepted when grouped behind one '-' delimiter.
+======
+
+For example, the following are all equivalent:
+
+[source,java]
+----
+<command> -abcfInputFile.txt
+<command> -a -b -c -fInputFile.txt
+<command> -a -b -c -f InputFile.txt
+<command> -a -b -c -f=InputFile.txt
+<command> -ab -cf=InputFile.txt
+...
+----
+
+
 === Positional Parameters
 Positional parameters (also called operands) are the command line arguments following the options.
 
@@ -198,6 +217,8 @@ App app = CommandLine.parse(new App(), args);
 assert app.file.equals(new File("input.txt"));
 ----
 
+TODO: ambiguous short options: ambiguity with the -f FILE and -fFILE notation.
+TODO: ambiguous options: writing --input ARG (as opposed to --input=ARG) is ambiguous,
 
 == Command Line Flags and Switches
 Boolean options don't need a parameter. If the option name is specified on the command line, the corresponding field is set to `true`:
@@ -421,14 +442,10 @@ Options with the `help` attribute set to `true` are special: if one of the comma
 
 This is suitable for options that should trigger the usage help message or application version information being shown on the console. 
 
+== Hidden Options and Parameters
+Options and Parameters with the `hidden` attribute set to `true` will not be shown in the usage help message.
 
-== Clustered Short Options
-Single-character options preceded with a '-', like `-v` or `-r`, can be grouped, so `-vxr` is equivalent to `-v -x -r`.
-
-TODO: ambiguous short options: ambiguity with the -f FILE and -fFILE notation.
-TODO: ambiguous options: writing --input ARG (as opposed to --input=ARG) is ambiguous,
-
-== Reusing Options and Command Attributes
+== Subclassing to Reuse Options and Command Attributes
 Picocli will walk the class hierarchy to check for annotations, so you can declare common @Options and @Command attributes on a superclass and override these fields or attributes on a subclass.
 
 The below example shows how common options like `help` and `version` can be declared as fields in a superclass so they are available in all subclasses. Similarly, annotating the superclass with default `@Command` attributes means subclasses won't need to set these attributes.
