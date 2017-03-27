@@ -439,7 +439,9 @@ IMPORTANT: if arity>1 and args="-opt=val1 val2", arity overrules the "=": both v
 
 
 == Help Options
-Options 
+Options with the `help` attribute set to `true` are special: if one of the command line arguments is a "help" option, picocli will stop parsing the remaining arguments and will not check for required options. 
+
+This is suitable for options that should trigger the usage help message or application version information being shown on the console. 
 
 
 == Clustered Short Options
