@@ -64,6 +64,7 @@ Options have a name, parameters is everything that follows the options.
             |
             +--- three options ("-c", "-v", "-f") clustered together 
 ----
+Picocli has separate annotations for options and for positional parameters because they work slightly different. 
 
 .Best Practices
 [TIP]
