@@ -155,7 +155,7 @@ class DoubleDash {
     boolean verbose;
 }
 
-String[] args = {"-v", "--", "--files", "file1", "file2"};
+String[] args = { "-v", "--", "--files", "file1", "file2" };
 DoubleDash doubleDash = CommandLine.parse(new DoubleDash(), args);
 
 assert doubleDash.verbose;
@@ -338,7 +338,7 @@ CommandLine commandLine = new CommandLine(new App());
 commandLine.registerConverter(java.nio.file.Path.class, s -> java.nio.file.Paths.get(s));
 commandLine.registerConverter(java.time.Duration.class, s -> java.time.Duration.parse(s));
 
-String[] args = { "-d", "PT15M", "file1.txt"};
+String[] args = { "-d", "PT15M", "file1.txt" };
 List<Object> parsed = commandLine.parse(args); // returns parsed commands and subcommands
 
 App app = parsed.get(0);
@@ -382,50 +382,6 @@ assert convert.files.equals(Arrays.asList(new File("file1.txt"), new File("file2
 ----
 
 IMPORTANT: With array fields picocli uses reflection to discover the array element type, but with collections, Java type erasure means picocli cannot find out the generic type of the collection. The above example uses the `type` attribute to explicitly tell picocli what type to convert the command line arguments to.
-
-
-
-== Putting it all Together
-Imagine an application that takes some input files and compresses them to an output file.
-----
-Compress -o outputFile file1 file2 file3
-----
-The program takes one option (`-o`, the output file) and one or more input files.
-One way to accomplish this with picoCLI looks like this:
-
-[source, java]
-----
-import picocli.CommandLine.*;
-import java.io.File;
-
-@Command(name = "Compress", header = "Compresses the specified input files to an output file")
-public class Compress {
-    @Parameters(arity = "1..*", description = "one or more files to compress")
-    File[] inputFiles;
-
-    @Option(names = {"-o", "--outfile"}, description = "optional output file name. If omitted directory name is used.")
-    File outputFile;
-
-    @Option(names = {"-h", "--help"}, help = true, description = "display this help message")
-    boolean helpRequested;
-
-    public static void main(String... args) {
-        try {
-            Compress compress = CommandLine.parse(new Compress(), args);
-            if (compress.helpRequested) {
-                CommandLine.usage(new Compress(), System.err);
-                return;
-            }
-            doCompress();
-        } catch (ParseException ex) {
-            System.err.println(ex.getMessage());
-            CommandLine.usage(new Compress(), System.err);
-        }
-    }
-
-    private void doCompress() { ... } // business logic of the application
-}
-----
 
 == Required Options
 Options can be marked `required` to make it mandatory for the user to specify them on the command line. When a required option is not specified, a `MissingParameterException` is thrown from the `parse` method. For example:
@@ -492,7 +448,12 @@ public abstract class AbstractCommand {
             description = "print program version")
     protected boolean versionRequested;
 }
+----
 
+All commands that extend `AbstractCommand` support the `--help` and `--version` options, and generate a usage help message in the same spacious style. For example:
+
+[source,java]
+----
 @Command(name        = "zip",
          header      = "Compresses the specified FILE(s).",
          description = "The default action is to add or replace zipfile entries from list, " +
@@ -506,6 +467,50 @@ public class ZipCommand extends AbstractCommand {
     private File[] files;
 }
 ----
+
+
+== Putting it all Together
+Imagine an application that takes some input files and compresses them to an output file.
+----
+Compress -o outputFile file1 file2 file3
+----
+The program takes one option (`-o`, the output file) and one or more input files.
+One way to accomplish this with picoCLI looks like this:
+
+[source, java]
+----
+import picocli.CommandLine.*;
+import java.io.File;
+
+@Command(name = "Compress", header = "Compresses the specified input files to an output file")
+public class Compress {
+    @Parameters(arity = "1..*", description = "one or more files to compress")
+    File[] inputFiles;
+
+    @Option(names = {"-o", "--outfile"}, description = "optional output file name. If omitted directory name is used.")
+    File outputFile;
+
+    @Option(names = {"-h", "--help"}, help = true, description = "display this help message")
+    boolean helpRequested;
+
+    public static void main(String... args) {
+        try {
+            Compress compress = CommandLine.parse(new Compress(), args);
+            if (compress.helpRequested) {
+                CommandLine.usage(new Compress(), System.err);
+                return;
+            }
+            doCompress();
+        } catch (ParseException ex) {
+            System.err.println(ex.getMessage());
+            CommandLine.usage(new Compress(), System.err);
+        }
+    }
+
+    private void doCompress() { ... } // business logic of the application
+}
+----
+
 
 == Download
 
