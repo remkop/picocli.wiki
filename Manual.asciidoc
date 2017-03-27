@@ -94,8 +94,7 @@ If all parameters are the same type, you can capture them together in a single a
 [source,java]
 ----
 class Convert {
-    @Parameters(type = File.class, valueLabel = "FILES",
-                description = "The files to convert.")
+    @Parameters(type = File.class, valueLabel = "FILES", description = "files to convert")
     List<File> files;
 }
 
@@ -137,6 +136,8 @@ assert params.port == 12345;
 assert params.files.equals(Arrays.asList(new File("file1.txt"), new File("file2.txt")));
 assert params.allParameters.equals(Arrays.asList("localhost", "12345", "file1.txt", "file2.txt"));
 ----
+
+See <<Type Conversion>> for which types are supported out of the box and how to add custom types.
 
 === Double dash (`--`)
 When one of the command line arguments is two dashes without any characters attached (`--`), picocli interprets all following arguments as positional parameters, even arguments that match an option name.
