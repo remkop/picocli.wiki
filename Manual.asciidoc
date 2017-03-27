@@ -403,7 +403,7 @@ as octal numbers, and otherwise the number is interpreted as a decimal number.
  commandLine.registerConverter(Long.class,    s -> Long::decode);
 ----
 
-=== Converting to Collection Elements
+=== Type Conversation to Collection Elements
 Multiple parameters can be captured together in a single array or `Collection` field. When using a collection, use the `type` attribute to specify the collection element type. For example:
 
 [source,java]
