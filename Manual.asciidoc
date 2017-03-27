@@ -56,10 +56,13 @@ Options have a name, parameters is everything that follows the options.
             |      |        |       |      |   |   |   |
             |      |        |       |      +---+---+---+--- positional parameters
             |      |        |       |
-            |      |        |       +--- option-parameter for the "--out" option
+            |      |        |       +--- option-parameter for "--out"
             |      |        |
-            |      |        +--- "--out" option
-            +
+            |      |        +--- "--out" option (separated from its parameter)
+            |      |
+            |      +--- option-parameter for the "-f" option (attached with '=')
+            |
+            +--- three options ("-c", "-v", "-f") clustered together 
 ----
 
 .Best Practices
