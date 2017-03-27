@@ -82,13 +82,13 @@ Tar tar = CommandLine.parse(new Tar(), args);
 assert  tar.create;
 assert !tar.extract;
 assert  tar.archive.equals(new File("result.tar"));
-assert  tar.files.equals(Arrays.asList(new File("file1.txt"), new File("file2.txt")));
+assert  Arrays.equals(tar.files, new File[] {new File("file1.txt"), new File("file2.txt")});
 ----
 
 === Positional Parameters
 Positional parameters (also called operands) are the command line arguments following the options.
 
-If all parameters are the same type, you can capture them together in a single array or `Collection` field.  For example:
+If all parameters are the same type, you can capture them together in a single array or `Collection` field. When using a collection, use the `type` attribute to specify the collection element type. For example:
 
 [source,java]
 ----
@@ -97,6 +97,10 @@ class Convert {
                 description = "The files to convert.")
     List<File> files;
 }
+
+String[] args = { "file1.txt", "file2.txt" };
+Convert convert = CommandLine.parse(new Convert(), args);
+assert convert.files.equals(Arrays.asList(new File("file1.txt"), new File("file2.txt")));
 ----
 
 IMPORTANT: With array fields picocli uses reflection to discover the array element type, but with collections, Java type erasure means picocli cannot find out the generic type of the collection. The above example uses the `type` attribute to explicitly tell picocli what type to convert the command line arguments to.
