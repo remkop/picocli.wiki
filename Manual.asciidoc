@@ -435,14 +435,12 @@ CommandLine.parse(new MyProgram(), args);
 ----
 
 
-// TODO document that if arity>1 and args="-opt=val1 val2", arity overrules the "=": both values are assigned
+IMPORTANT: if arity>1 and args="-opt=val1 val2", arity overrules the "=": both values are assigned
 
 
-== Options with Parameters
-== parameters are strongly typed
-== built-in type converters
-== registering custom type converters
-== option short form
+== Help Options
+Options 
+
 
 == Clustered Short Options
 Single-character options preceded with a '-', like `-v` or `-r`, can be grouped, so `-vxr` is equivalent to `-v -x -r`.
