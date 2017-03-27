@@ -88,6 +88,7 @@ assert  Arrays.equals(tar.files, new File[] {new File("file1.txt"), new File("fi
 === Positional Parameters
 Positional parameters (also called operands) are the command line arguments following the options.
 
+==== Strong Typing with Collections
 If all parameters are the same type, you can capture them together in a single array or `Collection` field. When using a collection, use the `type` attribute to specify the collection element type. For example:
 
 [source,java]
@@ -105,6 +106,7 @@ assert convert.files.equals(Arrays.asList(new File("file1.txt"), new File("file2
 
 IMPORTANT: With array fields picocli uses reflection to discover the array element type, but with collections, Java type erasure means picocli cannot find out the generic type of the collection. The above example uses the `type` attribute to explicitly tell picocli what type to convert the command line arguments to.
 
+==== Assign Specific Parameters to Fields
 Use the (zero-based) `index` attribute to specify exactly which parameters to capture. Omitting the `index` attribute means the field is initialized with all parameters (so the field should be an array or a collection).
 The `index` attribute accepts "range" values, so an annotation like `@Parameters(index="2..4")` captures arguments at index 2, 3 and 4. Range values can be open-ended. For example, `@Parameters(index="3..*")` captures all arguments from index 3 and up.
 
