@@ -80,6 +80,13 @@ class Tar {
     @Parameters(valueLabel = "FILE", description = "one ore more files to archive")
     File[] files;
 }
+
+String[] args = { "-cf", "file1.txt", "file2.txt" };
+Tar tar = CommandLine.parse(new Tar(), args);
+assert  tar.create;
+assert !tar.extract;
+assert !tar.helpRequested;
+assert  tar.files.equals(Arrays.asList("file1.txt", "file2.txt"));
 ----
 
 === Positional Parameters
@@ -100,6 +107,12 @@ class PositionalParameters {
                 description = "Port number to connect to")
     int port;
 }
+
+String[] args = { "localhost", "12345", "other", "values" };
+PositionalParameters params = CommandLine.parse(new PositionalParameters(), args);
+assert  params.host;
+assert params.port == 12345;
+assert params.allParameters;
 ----
 
 If all parameters are the same type, you can capture them together in a single array or `Collection` field.  For example:
