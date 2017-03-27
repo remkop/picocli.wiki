@@ -199,128 +199,6 @@ assert app.file.equals(new File("input.txt"));
 ----
 
 
-
-== Type Conversion
-When command line options and parameters are mapped to the annotated fields,
-the text value is converted to the type of the annotated field.
-
-=== Built-in Type Converters
-Out of the box, picocli can convert command line argument strings to any Java primitive type or their wrapper,
-File, BigDecimal, BigInteger, InetAddress, URL, URI, Charset, UUID, regex Pattern, String, StringBuilder, CharSequence,
-`java.sql.Time` (for values in any of the `"HH:mm"`, `"HH:mm:ss"`, `"HH:mm:ss.SSS"`, or `"HH:mm:ss,SSS"` formats), and
-`java.util.Date` (for values in `"yyyy-MM-dd"` format).
-
-=== Custom Type Converters
-Register a custom converter to handle data types other than the above built-in ones.
-
-Custom converters need to implement the `picocli.CommandLine.ITypeConverter` interface:
-
-[source,java]
-----
-public interface ITypeConverter<K> {
-    /**
-     * Converts the specified command line option value to some domain object.
-     * @param value the command line option String value
-     * @return the resulting domain object
-     * @throws Exception an exception detailing what went wrong during the conversion
-     */
-    K convert(String value) throws Exception;
-}
-----
-
-Custom type converters can be registered with the `CommandLine.registerConverter(Class<K> cls, ITypeConverter<K> converter)`
-method.
-
-
-NOTE: Picocli works with Java 5 and higher, so it does not have default converters for Java 8 types like `Path` or
-`Duration`. Lambdas make it easy to register custom converters for these types:
-
-[source,java]
-----
- commandLine.registerConverter(java.nio.file.Path.class, s -> java.nio.file.Paths.get(s));
- commandLine.registerConverter(java.time.Duration.class, s -> java.time.Duration.parse(s));
-----
-
-NOTE: Numeric values are interpreted as decimal numbers by default. If you want picocli to be more flexible, you can
-use the https://docs.oracle.com/javase/8/docs/api/java/lang/Integer.html#decode-java.lang.String-[decode] method
-to convert strings to numbers. The `decode` method looks at the prefix to determine the radix, so numbers
-starting with `0x`, `0X` or `#` are interpreted as hexadecimal numbers, numbers starting with `0` are interpreted
-as octal numbers, and otherwise the number is interpreted as a decimal number.
-
-[source,java]
-----
- commandLine.registerConverter(Byte.class,    s -> Byte::decode);
- commandLine.registerConverter(Short.class,   s -> Short::decode);
- commandLine.registerConverter(Integer.class, s -> Integer::decode);
- commandLine.registerConverter(Long.class,    s -> Long::decode);
-----
-
-=== Converting to Collection Elements
-Multiple parameters can be captured together in a single array or `Collection` field. When using a collection, use the `type` attribute to specify the collection element type. For example:
-
-[source,java]
-----
-class Convert {
-    @Option(names = "-patterns", type = java.util.regex.Pattern.class, valueLabel = "PATTERN",
-            description = "the regular expressions to use for the conversion");
-    List<Pattern> patterns;
-
-    @Parameters(type = File.class, valueLabel = "FILE", description = "files to convert")
-    List<File> files;
-}
-
-String[] args = { "-patterns", "a*b", "[a-e][i-u]", "--", "file1.txt", "file2.txt" };
-Convert convert = CommandLine.parse(new Convert(), args);
-assert convert.patterns.equals(Arrays.asList(Pattern.compile("a*b"), Pattern.compile("[a-e][i-u]")));
-assert convert.files.equals(Arrays.asList(new File("file1.txt"), new File("file2.txt")));
-----
-
-IMPORTANT: With array fields picocli uses reflection to discover the array element type, but with collections, Java type erasure means picocli cannot find out the generic type of the collection. The above example uses the `type` attribute to explicitly tell picocli what type to convert the command line arguments to.
-
-
-
-== Putting it all Together
-Imagine an application that takes some input files and compresses them to an output file.
-----
-Compress -o outputFile file1 file2 file3
-----
-The program takes one option (`-o`, the output file) and one or more input files.
-One way to accomplish this with picoCLI looks like this:
-
-[source, java]
-----
-import picocli.CommandLine.*;
-import java.io.File;
-
-@Command(name = "Compress", header = "Compresses the specified input files to an output file")
-public class Compress {
-    @Parameters(arity = "1..*", description = "one or more files to compress")
-    File[] inputFiles;
-
-    @Option(names = {"-o", "--outfile"}, description = "optional output file name. If omitted directory name is used.")
-    File outputFile;
-
-    @Option(names = {"-h", "--help"}, help = true, description = "display this help message")
-    boolean helpRequested;
-
-    public static void main(String... args) {
-        try {
-            Compress compress = CommandLine.parse(new Compress(), args);
-            if (compress.helpRequested) {
-                CommandLine.usage(new Compress(), System.err);
-                return;
-            }
-            doCompress();
-        } catch (ParseException ex) {
-            System.err.println(ex.getMessage());
-            CommandLine.usage(new Compress(), System.err);
-        }
-    }
-
-    private void doCompress() { ... } // business logic of the application
-}
-----
-
 == Command Line Flags and Switches
 Boolean options don't need a parameter. If the option name is specified on the command line, the corresponding field is set to `true`:
 
@@ -405,6 +283,150 @@ Most of the time options don't need to define their arity explicitly. When the a
 * Single-valued types (primitive fields, Number fields, String, File etc): `"1"`. By default option fields with these types expect a single value.
 * Multi-valued types (arrays or classes extending `Collection`): `"0..*"`. By default option fields with this type have no mandatory parameters but accept any number of parameters.
 
+
+
+== Type Conversion
+When command line options and parameters are mapped to the annotated fields,
+the text value is converted to the type of the annotated field.
+
+=== Built-in Type Converters
+Out of the box, picocli can convert command line argument strings to any Java primitive type or their wrapper,
+File, BigDecimal, BigInteger, InetAddress, URL, URI, Charset, UUID, regex Pattern, String, StringBuilder, CharSequence,
+`java.sql.Time` (for values in any of the `"HH:mm"`, `"HH:mm:ss"`, `"HH:mm:ss.SSS"`, or `"HH:mm:ss,SSS"` formats), and
+`java.util.Date` (for values in `"yyyy-MM-dd"` format).
+
+=== Custom Type Converters
+Register a custom converter to handle data types other than the above built-in ones.
+
+Custom converters need to implement the `picocli.CommandLine.ITypeConverter` interface:
+
+[source,java]
+----
+public interface ITypeConverter<K> {
+    /**
+     * Converts the specified command line option value to some domain object.
+     * @param value the command line option String value
+     * @return the resulting domain object
+     * @throws Exception an exception detailing what went wrong during the conversion
+     */
+    K convert(String value) throws Exception;
+}
+----
+
+Custom type converters can be registered with the `CommandLine.registerConverter(Class<K> cls, ITypeConverter<K> converter)`
+method.
+
+
+NOTE: Picocli works with Java 5 and higher, so it does not have default converters for Java 8 types like `Path` or
+`Duration`. Lambdas make it easy to register custom converters for these types:
+
+[source,java]
+----
+commandLine.registerConverter(java.nio.file.Path.class, s -> java.nio.file.Paths.get(s));
+commandLine.registerConverter(java.time.Duration.class, s -> java.time.Duration.parse(s));
+----
+
+After registering custom converters, call the `parse(String...)` method on the `CommandLine` instance where the converters are registered. The static `parse` method cannot be used. For example:
+
+[source,java]
+----
+class App {
+    @Parameters Path path;
+    @Option(names = "-d") Duration duration;
+}
+CommandLine commandLine = new CommandLine(new App());
+commandLine.registerConverter(java.nio.file.Path.class, s -> java.nio.file.Paths.get(s));
+commandLine.registerConverter(java.time.Duration.class, s -> java.time.Duration.parse(s));
+
+String[] args = { "-d", "PT15M", "file1.txt"};
+List<Object> parsed = commandLine.parse(args); // returns parsed commands and subcommands
+
+App app = parsed.get(0);
+assert app.path.equals(Paths.get("file1.txt"));
+assert app.duration.equals(Duration.parse("PT15M"));
+----
+
+
+NOTE: Numeric values are interpreted as decimal numbers by default. If you want picocli to be more flexible, you can
+use the https://docs.oracle.com/javase/8/docs/api/java/lang/Integer.html#decode-java.lang.String-[decode] method
+to convert strings to numbers. The `decode` method looks at the prefix to determine the radix, so numbers
+starting with `0x`, `0X` or `#` are interpreted as hexadecimal numbers, numbers starting with `0` are interpreted
+as octal numbers, and otherwise the number is interpreted as a decimal number.
+
+[source,java]
+----
+ commandLine.registerConverter(Byte.class,    s -> Byte::decode);
+ commandLine.registerConverter(Short.class,   s -> Short::decode);
+ commandLine.registerConverter(Integer.class, s -> Integer::decode);
+ commandLine.registerConverter(Long.class,    s -> Long::decode);
+----
+
+=== Converting to Collection Elements
+Multiple parameters can be captured together in a single array or `Collection` field. When using a collection, use the `type` attribute to specify the collection element type. For example:
+
+[source,java]
+----
+class Convert {
+    @Option(names = "-patterns", type = java.util.regex.Pattern.class, valueLabel = "PATTERN",
+            description = "the regular expressions to use for the conversion");
+    List<Pattern> patterns;
+
+    @Parameters(type = File.class, valueLabel = "FILE", description = "files to convert")
+    List<File> files;
+}
+
+String[] args = { "-patterns", "a*b", "[a-e][i-u]", "--", "file1.txt", "file2.txt" };
+Convert convert = CommandLine.parse(new Convert(), args);
+assert convert.patterns.equals(Arrays.asList(Pattern.compile("a*b"), Pattern.compile("[a-e][i-u]")));
+assert convert.files.equals(Arrays.asList(new File("file1.txt"), new File("file2.txt")));
+----
+
+IMPORTANT: With array fields picocli uses reflection to discover the array element type, but with collections, Java type erasure means picocli cannot find out the generic type of the collection. The above example uses the `type` attribute to explicitly tell picocli what type to convert the command line arguments to.
+
+
+
+== Putting it all Together
+Imagine an application that takes some input files and compresses them to an output file.
+----
+Compress -o outputFile file1 file2 file3
+----
+The program takes one option (`-o`, the output file) and one or more input files.
+One way to accomplish this with picoCLI looks like this:
+
+[source, java]
+----
+import picocli.CommandLine.*;
+import java.io.File;
+
+@Command(name = "Compress", header = "Compresses the specified input files to an output file")
+public class Compress {
+    @Parameters(arity = "1..*", description = "one or more files to compress")
+    File[] inputFiles;
+
+    @Option(names = {"-o", "--outfile"}, description = "optional output file name. If omitted directory name is used.")
+    File outputFile;
+
+    @Option(names = {"-h", "--help"}, help = true, description = "display this help message")
+    boolean helpRequested;
+
+    public static void main(String... args) {
+        try {
+            Compress compress = CommandLine.parse(new Compress(), args);
+            if (compress.helpRequested) {
+                CommandLine.usage(new Compress(), System.err);
+                return;
+            }
+            doCompress();
+        } catch (ParseException ex) {
+            System.err.println(ex.getMessage());
+            CommandLine.usage(new Compress(), System.err);
+        }
+    }
+
+    private void doCompress() { ... } // business logic of the application
+}
+----
+
 == Required Options
 Options can be marked `required` to make it mandatory for the user to specify them on the command line. When a required option is not specified, a `MissingParameterException` is thrown from the `parse` method. For example:
 [source, java]
@@ -447,8 +469,8 @@ This is suitable for options that should trigger the usage help message or appli
 == Clustered Short Options
 Single-character options preceded with a '-', like `-v` or `-r`, can be grouped, so `-vxr` is equivalent to `-v -x -r`.
 
-// TODO ambiguous short options: ambiguity with the -f FILE and -fFILE notation.
-// TODO ambiguous options: writing --input ARG (as opposed to --input=ARG) is ambiguous,
+TODO: ambiguous short options: ambiguity with the -f FILE and -fFILE notation.
+TODO: ambiguous options: writing --input ARG (as opposed to --input=ARG) is ambiguous,
 
 == Reusing Options and Command Attributes
 Picocli will walk the class hierarchy to check for annotations, so you can declare common @Options and @Command attributes on a superclass and override these fields or attributes on a subclass.
