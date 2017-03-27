@@ -58,11 +58,11 @@ Options have a name, parameters are the values that follow the options.
             |      |        |       |
             |      |        |       +--- option-parameter for "--out"
             |      |        |
-            |      |        +--- "--out" option (separated from its parameter)
+            |      |        +--- "--out" long option (separated from its parameter)
             |      |
             |      +--- option-parameter for the "-f" option (attached with '=')
             |
-            +--- three options ("-c", "-v", "-f") clustered together 
+            +--- three short options ("-c", "-v", "-f") clustered together 
 ----
 Picocli has separate annotations for options and positional parameters because they work slightly differently. 
 
@@ -255,7 +255,7 @@ as octal numbers, and otherwise the number is interpreted as a decimal number.
  commandLine.registerConverter(Long.class,    s -> Long::decode);
 ----
 
-=== Strong Typing with Collections
+=== Converting to Collection Elements
 Multiple parameters can be captured together in a single array or `Collection` field. When using a collection, use the `type` attribute to specify the collection element type. For example:
 
 [source,java]
