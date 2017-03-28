@@ -22,7 +22,7 @@ import picocli.CommandLine.Parameters;
 import java.io.File;
 
 public class Example {
-    @Parameters(description = "Specifies the input file(s).")
+    @Parameters(arity = "1..*", valueLabel = "FILE", description = "Specifies the input file(s).")
     private File[] inputFiles;
 
     @Option(names = { "-v", "--verbose" }, description = "Be verbose.")
@@ -543,17 +543,16 @@ if (app.helpRequested) {
 Options and Parameters with the `hidden` attribute set to `true` will not be shown in the usage help message.
 
 == Usage Help Message
+=== Example
+=== Parameter Labels
 
-=== Default Usage Help
-==== Example
-==== Parameter Labels
 
-=== Customizing the Usage Message
-==== Abbreviated Synopsis
-==== Custom Synopsis
-==== Command Header and Description
-==== Footer
-==== Section Headings
+== Customizing the Usage Message
+=== Abbreviated Synopsis
+=== Custom Synopsis
+=== Command Header and Description
+=== Footer
+=== Section Headings
 
 
 
@@ -563,7 +562,7 @@ Options and Parameters with the `hidden` attribute set to `true` will not be sho
 
 
 == Subcommands
-=== Registering subcommands
+=== Registering Subcommands
 === Usage Help for Subcommands
 
 
