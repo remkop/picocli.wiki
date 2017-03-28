@@ -544,6 +544,7 @@ Options and Parameters with the `hidden` attribute set to `true` will not be sho
 
 == Usage Help Message
 === Example
+=== Command Name
 === Parameter Labels
 
 
