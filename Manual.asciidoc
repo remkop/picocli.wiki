@@ -254,6 +254,18 @@ assert optionArg.file.equals("output.txt");
 ----
 
 
+IMPORTANT: A separator clarifies that a parameter belongs to an option, but does not prevent subsequent parameters from also being assigned to the same option. For example:
+
+[source,java]
+----
+@Option(names = "-opt", arity = "2") List<String> values;
+@Parameters                          List<String> remainder;
+----
+Because arity is 2, both parameters in the below example are assigned to the `-opt` option:
+----
+<command> -opt=val1 val2
+----
+
 == Type Conversion
 When command line options and parameters are mapped to the annotated fields,
 the text value is converted to the type of the annotated field.
@@ -319,7 +331,7 @@ assert app.duration.equals(Duration.parse("PT15M"));
 
 === Type Conversation to Collection Elements
 
-IMPORTANT: With array fields picocli uses reflection to discover the array element type, but with collections, Java type erasure means picocli cannot find out the generic type of the collection. The above example uses the `type` attribute to explicitly tell picocli what type to convert the command line arguments to.
+IMPORTANT: With array fields picocli uses reflection to discover the array element type, but with collections, Java type erasure means picocli cannot find out the generic type of the collection. For non-String collections, use the `type` attribute to explicitly tell picocli what type to convert the command line arguments to.
 
 Multiple parameters can be captured together in a single array or `Collection` field. When using a collection, use the `type` attribute to specify the collection element type. For example:
 
@@ -405,10 +417,10 @@ class MyProgram {
 
 The following ways to invoke the program will be accepted (values are not case sensitive):
 ----
-<main> -x true
-<main> -x FALSE
-<main> -x TRUE -y
-<main> -x True -y False
+<command> -x true
+<command> -x FALSE
+<command> -x TRUE -y
+<command> -x True -y False
 ----
 
 But trying to specify the `-x` option without a parameter, or with a value other than "true" or "false" (case insensitive) will result in a `ParameterException`.
@@ -437,20 +449,20 @@ A `MissingParameterException` is thrown when fewer than the miminum number of re
 Once the minimum number of parameters is consumed, picocli will check for each subsequent command line argument whether it is another parameter, or a new option. For example:
 
 ----
-<main> -s A B C -f 1.0 2.0 3.0
+<command> -s A B C -f 1.0 2.0 3.0
 ----
 The above command line arguments will be parsed as three parameters for the `-s` option, followed by three parameters for the `-f` option.
 
 === Ambiguous Input
 Positional parameters do not have an option name, and the below example command line arguments will be parsed as six parameters for the `-s` option, not as three strings and three files:
 ----
-<main> -s A B C file1 file2 file3
+<command> -s A B C file1 file2 file3
 ----
 
 Users can disambiguate the input by specifying a double dash (`--`) after the option parameters.
 The argument `--` is interpreted as a delimiter indicating the end of options. Any following arguments are treated as positional parameters. For example, the following command line arguments will be parsed as three strings and three files:
 ----
-<main> -s A B C -- file1 file2 file3
+<command> -s A B C -- file1 file2 file3
 ----
 
 
@@ -459,32 +471,46 @@ Options can be marked `required` to make it mandatory for the user to specify th
 [source, java]
 ----
 class MyProgram {
-    @Parameters(arity = "3", descriptions = "exactly three Files")
+    @Parameters
     File[] files;
-
-    @Option(names = "-x", description = "optional switch")
-    boolean x;
-
-    @Option(names = "-y", required = true, description = "mandatory switch")
-    boolean y;
 
     @Option(names = "-n", required = true, description = "mandatory number")
     int number;
 }
 ----
-The following command line arguments would result in an exception complaining that `y` and `number` are missing:
+The following command line arguments would result in an exception complaining that `number` is missing:
 ----
-String[] args = { "-x", "file1", "file2", "file3" };
+String[] args = { "file1", "file2", "file3" };
 CommandLine.parse(new MyProgram(), args);
 ----
 The following command line arguments would be accepted:
 ----
-String[] args = { "-x", "-y", "-n", "123", "file1", "file2", "file3" };
+String[] args = { "-n", "123", "file1", "file2", "file3" };
 CommandLine.parse(new MyProgram(), args);
 ----
 
+Use the `arity` attribute to make parameters mandatory:
+[source, java]
+----
+class MyProgram {
+    @Parameters(arity = "1..*", descriptions = "at least one File")
+    File[] files;
 
-IMPORTANT: if arity>1 and args="-opt=val1 val2", arity overrules the "=": both values are assigned
+    @Option(names = "-n", required = true, description = "mandatory number")
+    int number;
+}
+----
+The following command line arguments would result in an exception complaining that `files` are missing:
+----
+String[] args = { "-n", "123" };
+CommandLine.parse(new MyProgram(), args);
+----
+The following command line arguments would be accepted:
+----
+String[] args = { "-n", "123", "file1" };
+CommandLine.parse(new MyProgram(), args);
+----
+
 
 
 == Help Options
