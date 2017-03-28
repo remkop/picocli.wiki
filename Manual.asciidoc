@@ -522,7 +522,22 @@ The following command line arguments would be accepted:
 == Help Options
 Options with the `help` attribute set to `true` are special: if one of the command line arguments is a "help" option, picocli will stop parsing the remaining arguments and will not check for required options.
 
+[source,java]
+----
+@Option(names = {"-h", "--help"}, help = true, description = "display this help message")
+boolean helpRequested;
+----
 This is suitable for options that should trigger the usage help message or application version information being shown on the console.
+
+It is the responsibility of the application to check the field and show the usage help message:
+[source,java]
+----
+Compress app = CommandLine.parse(new App(), args);
+if (app.helpRequested) {
+   CommandLine.usage(new App(), System.err);
+   return;
+}
+----
 
 == Hidden Options and Parameters
 Options and Parameters with the `hidden` attribute set to `true` will not be shown in the usage help message.
