@@ -317,9 +317,10 @@ assert app.path.equals(Paths.get("file1.txt"));
 assert app.duration.equals(Duration.parse("PT15M"));
 ----
 
+=== Numeric Arguments
 Numeric values are interpreted as decimal numbers by default. If you want picocli to be more flexible, you can
 use the https://docs.oracle.com/javase/8/docs/api/java/lang/Integer.html#decode-java.lang.String-[decode] method
-to convert strings to numbers.
+to convert strings to numbers. (This also works for Java 5.)
 
 NOTE: The `decode` method looks at the prefix to determine the radix, so numbers
 starting with `0x`, `0X` or `#` are interpreted as hexadecimal numbers, numbers starting with `0` are interpreted
