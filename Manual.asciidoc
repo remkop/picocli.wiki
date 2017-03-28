@@ -254,18 +254,6 @@ assert optionArg.file.equals("output.txt");
 ----
 
 
-IMPORTANT: A separator clarifies that a parameter belongs to an option, but does not prevent subsequent parameters from also being assigned to the same option. For example:
-
-[source,java]
-----
-@Option(names = "-opt", arity = "2") List<String> values;
-@Parameters                          List<String> remainder;
-----
-Because arity is 2, both parameters in the below example are assigned to the `-opt` option:
-----
-<command> -opt=val1 val2
-----
-
 == Type Conversion
 When command line options and parameters are mapped to the annotated fields,
 the text value is converted to the type of the annotated field.
@@ -464,6 +452,21 @@ The argument `--` is interpreted as a delimiter indicating the end of options. A
 ----
 <command> -s A B C -- file1 file2 file3
 ----
+
+=== Option-Parameter Separators and Arity
+
+IMPORTANT: A separator clarifies that a parameter belongs to an option, but does not prevent subsequent parameters from also being assigned to the same option. For example:
+
+[source,java]
+----
+@Option(names = "-opt", arity = "2") List<String> values;
+@Parameters                          List<String> remainder;
+----
+Because arity is 2, both parameters in the below example are assigned to the `-opt` option:
+----
+<command> -opt=val1 val2
+----
+
 
 
 == Required Options
