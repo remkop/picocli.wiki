@@ -396,10 +396,10 @@ It is possible to explicitly specify "true" or "false" as a parameter for a bool
 [source, java]
 ----
 class MyProgram {
-    @Option(names = "-x", arity = "1", description = "boolean option with 1 mandatory parameter")
+    @Option(names = "-x", arity = "1", description = "1 mandatory parameter")
     boolean x;
 
-    @Option(names = "-y", arity = "0..1", description = "minimum 0 and maximum 1 parameter")
+    @Option(names = "-y", arity = "0..1", description = "min 0 and max 1 parameter")
     boolean y;
 }
 ----
