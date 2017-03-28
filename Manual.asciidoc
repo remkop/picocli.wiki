@@ -93,7 +93,10 @@ class Tar {
     @Parameters(valueLabel = "FILE", description = "one ore more files to archive")
     File[] files;
 }
-
+----
+Picocli matches the option names to set the field values.
+[source,java]
+----
 String[] args = { "-cf", "result.tar", "file1.txt", "file2.txt" };
 Tar tar = CommandLine.parse(new Tar(), args);
 assert  tar.create;
@@ -124,6 +127,7 @@ The following command line arguments are all equivalent and parsing them will gi
 <command> -a -b -c -fInputFile.txt
 <command> -a -b -c -f InputFile.txt
 <command> -a -b -c -f=InputFile.txt
+<command> -abc -f=InputFile.txt
 <command> -ab -cf=InputFile.txt
 ...
 ----
@@ -155,7 +159,11 @@ class PositionalParameters {
     @Parameters(index = "2..*", valueLabel = "<files>", description = "the files to process")
     File[] files;
 }
+----
 
+Picocli initializes fields with the values at the specified index in the arguments array.
+[source,java]
+----
 String[] args = { "localhost", "12345", "file1.txt", "file2.txt" };
 PositionalParameters params = CommandLine.parse(new PositionalParameters(), args);
 assert params.host.getHostName().equals("localhost");
@@ -181,7 +189,11 @@ class DoubleDash {
     @Option(names = { "-v", "--verbose" })
     boolean verbose;
 }
+----
 
+The `--` clarifies which of the arguments are positional parameters: 
+[source,java]
+----
 String[] args = { "-v", "--", "--files", "file1", "file2" };
 DoubleDash doubleDash = CommandLine.parse(new DoubleDash(), args);
 
@@ -217,22 +229,8 @@ _separator string_ (`=` by default). That is, the first two below examples are v
 
 The separator string can be customized programmatically or declaratively.
 
-The separator string can be changed programmatically with the `CommandLine.setSeparator(String separator)` method.
-For example:
-[source,java]
-----
-class OptionArg {
-    @Option(names = { "-f", "--file" }) String file;
-}
-OptionArg optionArg     = new OptionArg();
-CommandLine commandLine = new CommandLine(optionArg);
 
-commandLine.setSeparator(":"); // programmatically set a separator
-commandLine.parse("-f:output.txt");
-assert optionArg.file.equals("output.txt");
-----
-
-Alternatively, use the `separator` attribute of the `@Command` annotation to declaratively set a separator string:
+Use the `separator` attribute of the `@Command` annotation to declaratively set a separator string:
 [source,java]
 ----
 @Command(separator = ":")  // declaratively set a separator
@@ -243,85 +241,17 @@ OptionArg optionArg = CommandLine.parse(new OptionArg(), "-f:output.txt");
 assert optionArg.file.equals("output.txt");
 ----
 
-== Arity
-Arity is the number of parameters that will be consumed by an option.
-Most of the time picocli will consume the right number of parameters automatically and you don't need to worry about this.
-
-When an option or parameters field has a type that can hold multiple values (an array or a collection),
-the `arity` attribute lets you control exactly how many parameters are captured by this field.
-
-=== Default Arity
-The default arity value of a field annotated with `@Option` or `@Parameters` depends on the field's type.
-
-* Boolean fields: arity is zero (no parameter is consumed - the field is set to `true` when the option name is recognized).
-* Single-valued types like `int`, `String`, `File`: arity is one (consume one parameter). Omitting the option parameter results in a ParameterException: "Missing required parameter for field '<field-name>'".
-* Multi-valued types like arrays or collections: consume from zero up to all available parameters.
-
-
-=== Boolean Options with Explicit Parameters
-It is possible to explicitly specify "true" or "false" as a parameter for a boolean option by defining an explicit <<Arity: Minimum and Maximum Number of Parameters,`arity`>> attribute. A boolean option with `arity = "0..1"` accepts zero to one parameters, `arity = "1"` means the option _must_ have one parameter. For example:
-
-[source, java]
+Alternatively, the separator string can be changed programmatically with the `CommandLine.setSeparator(String separator)` method.
+For example:
+[source,java]
 ----
-class MyProgram {
-    @Option(names = "-x", arity = "1", description = "boolean option with 1 mandatory parameter")
-    boolean x;
+OptionArg optionArg     = new OptionArg();
+CommandLine commandLine = new CommandLine(optionArg);
 
-    @Option(names = "-y", arity = "0..1", description = "minimum 0 and maximum 1 parameter")
-    boolean y;
-}
+commandLine.setSeparator(":"); // programmatically set a separator
+commandLine.parse("-f:output.txt");
+assert optionArg.file.equals("output.txt");
 ----
-
-The following ways to invoke the program will be accepted (values are not case sensitive):
-----
-<main> -x true
-<main> -x FALSE
-<main> -x TRUE -y
-<main> -x True -y False
-----
-
-But trying to specify the `-x` option without a parameter, or with a value other than "true" or "false" (case insensitive) will result in a `ParameterException`.
-
-=== Controlling the Arity of Arrays and Lists
-Option fields of type array or `List` (or any class extending `Collection`) will be able to hold multiple values.
-By default, picocli will capture arguments into these fields until it encounters a command line argument that is
-an option name or a registered command name.
-
-The `arity` attribute can be used to specify the exact number of required parameters, or a range with a minimum and a maximum number of parameters. The maximum can be a fixed number, or can be `"*"` to denote "any number" of parameters. For example:
-[source, java]
-----
-class MyProgram {
-    @Parameters(arity = "3", descriptions = "exactly three Files")
-    File[] files;
-
-    @Option(names = "-f", arity = "2..4", description = "two to four floating point numbers")
-    double[] doubles;
-
-    @Option(names = "-s", arity = "1..*", description = "at least one string")
-    String[] strings;
-}
-----
-A `MissingParameterException` is thrown when fewer than the miminum number of required parameters is specified as command line arguments. Options with an exact number or an exact range will consume up to the maximum number of parameters.
-
-Once the minimum number of parameters is consumed, picocli will check for each subsequent command line argument whether it is another parameter, or a new option. For example:
-
-----
-<main> -s A B C -f 1.0 2.0 3.0
-----
-The above command line arguments will be parsed as three parameters for the `-s` option, followed by three parameters for the `-f` option.
-
-=== Ambiguous Input
-Positional parameters do not have an option name, and the below example command line arguments will be parsed as six parameters for the `-s` option, not as three strings and three files:
-----
-<main> -s A B C file1 file2 file3
-----
-
-Users can disambiguate the input by specifying a double dash (`--`) after the option parameters.
-The argument `--` is interpreted as a delimiter indicating the end of options. Any following arguments are treated as positional parameters. For example, the following command line arguments will be parsed as three strings and three files:
-----
-<main> -s A B C -- file1 file2 file3
-----
-
 
 
 == Type Conversion
@@ -422,6 +352,87 @@ assert convert.files.equals(Arrays.asList(new File("file1.txt"), new File("file2
 ----
 
 IMPORTANT: With array fields picocli uses reflection to discover the array element type, but with collections, Java type erasure means picocli cannot find out the generic type of the collection. The above example uses the `type` attribute to explicitly tell picocli what type to convert the command line arguments to.
+
+
+== Arity
+Arity is the number of parameters that will be consumed by an option.
+Most of the time picocli will consume the right number of parameters automatically and you don't need to worry about this.
+
+When an option or parameters field has a type that can hold multiple values (an array or a collection),
+the `arity` attribute lets you control exactly how many parameters are captured by this field.
+
+=== Default Arity
+The default arity value of a field annotated with `@Option` or `@Parameters` depends on the field's type.
+
+* Boolean fields: arity is zero (no parameter is consumed - the field is set to `true` when the option name is recognized).
+* Single-valued types like `int`, `String`, `File`: arity is one (consume one parameter). Omitting the option parameter results in a ParameterException: "Missing required parameter for field '<field-name>'".
+* Multi-valued types like arrays or collections: consume from zero up to all available parameters.
+
+
+=== Boolean Options with Explicit Parameters
+It is possible to explicitly specify "true" or "false" as a parameter for a boolean option by defining an explicit <<Arity: Minimum and Maximum Number of Parameters,`arity`>> attribute. A boolean option with `arity = "0..1"` accepts zero to one parameters, `arity = "1"` means the option _must_ have one parameter. For example:
+
+[source, java]
+----
+class MyProgram {
+    @Option(names = "-x", arity = "1", description = "boolean option with 1 mandatory parameter")
+    boolean x;
+
+    @Option(names = "-y", arity = "0..1", description = "minimum 0 and maximum 1 parameter")
+    boolean y;
+}
+----
+
+The following ways to invoke the program will be accepted (values are not case sensitive):
+----
+<main> -x true
+<main> -x FALSE
+<main> -x TRUE -y
+<main> -x True -y False
+----
+
+But trying to specify the `-x` option without a parameter, or with a value other than "true" or "false" (case insensitive) will result in a `ParameterException`.
+
+=== Controlling the Arity of Arrays and Lists
+Option fields of type array or `List` (or any class extending `Collection`) will be able to hold multiple values.
+By default, picocli will capture arguments into these fields until it encounters a command line argument that is
+an option name or a registered command name.
+
+The `arity` attribute can be used to specify the exact number of required parameters, or a range with a minimum and a maximum number of parameters. The maximum can be a fixed number, or can be `"*"` to denote "any number" of parameters. For example:
+[source, java]
+----
+class MyProgram {
+    @Parameters(arity = "3", descriptions = "exactly three Files")
+    File[] files;
+
+    @Option(names = "-f", arity = "2..4", description = "two to four floating point numbers")
+    double[] doubles;
+
+    @Option(names = "-s", arity = "1..*", description = "at least one string")
+    String[] strings;
+}
+----
+A `MissingParameterException` is thrown when fewer than the miminum number of required parameters is specified as command line arguments. Options with an exact number or an exact range will consume up to the maximum number of parameters.
+
+Once the minimum number of parameters is consumed, picocli will check for each subsequent command line argument whether it is another parameter, or a new option. For example:
+
+----
+<main> -s A B C -f 1.0 2.0 3.0
+----
+The above command line arguments will be parsed as three parameters for the `-s` option, followed by three parameters for the `-f` option.
+
+=== Ambiguous Input
+Positional parameters do not have an option name, and the below example command line arguments will be parsed as six parameters for the `-s` option, not as three strings and three files:
+----
+<main> -s A B C file1 file2 file3
+----
+
+Users can disambiguate the input by specifying a double dash (`--`) after the option parameters.
+The argument `--` is interpreted as a delimiter indicating the end of options. Any following arguments are treated as positional parameters. For example, the following command line arguments will be parsed as three strings and three files:
+----
+<main> -s A B C -- file1 file2 file3
+----
+
 
 == Required Options
 Options can be marked `required` to make it mandatory for the user to specify them on the command line. When a required option is not specified, a `MissingParameterException` is thrown from the `parse` method. For example:
