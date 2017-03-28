@@ -395,7 +395,7 @@ It is possible to explicitly specify "true" or "false" as a parameter for a bool
 
 [source, java]
 ----
-class MyProgram {
+class BooleanOptionWithParameters {
     @Option(names = "-x", arity = "1", description = "1 mandatory parameter")
     boolean x;
 
@@ -471,15 +471,16 @@ Because arity is 2, both parameters in the below example are assigned to the `-o
 
 
 == Required Options
+=== Mandatory Options
 Options can be marked `required` to make it mandatory for the user to specify them on the command line. When a required option is not specified, a `MissingParameterException` is thrown from the `parse` method. For example:
 [source, java]
 ----
-class MyProgram {
-    @Parameters
-    File[] files;
-
+class MandatoryOption {
     @Option(names = "-n", required = true, description = "mandatory number")
     int number;
+
+    @Parameters
+    File[] files;
 }
 ----
 The following command line arguments would result in an exception complaining that `number` is missing:
@@ -493,10 +494,11 @@ The following command line arguments would be accepted:
 <command> -n 123 file1 file2 file3
 ----
 
-Use the `arity` attribute to make parameters mandatory:
+=== Mandatory Parameters
+Use the `arity` attribute to make `@Parameters` mandatory:
 [source, java]
 ----
-class MyProgram {
+class BothOptionAndParametersMandatory {
     @Parameters(arity = "1..*", descriptions = "at least one File")
     File[] files;
 
