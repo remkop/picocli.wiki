@@ -554,7 +554,7 @@ Options and Parameters with the `hidden` attribute set to `true` will not be sho
 === Command Header and Description
 === Footer
 === Section Headings
-
+=== Option-Parameter Separators
 
 
 == Advanced Usage Help Customization
