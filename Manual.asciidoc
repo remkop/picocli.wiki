@@ -539,13 +539,13 @@ if (app.helpRequested) {
 }
 ----
 
-== Hidden Options and Parameters
-Options and Parameters with the `hidden` attribute set to `true` will not be shown in the usage help message.
-
 == Usage Help 
 === Example
 === Command Name
 === Parameter Labels
+
+=== Hidden Options and Parameters
+Options and Parameters with the `hidden` attribute set to `true` will not be shown in the usage help message.
 
 
 == Customizing Usage Help
