@@ -204,6 +204,7 @@ assert doubleDash.params.equals(Arrays.asList("--files", "file1", "file2"));
 ----
 
 === Option-Parameter Separators
+==== Separator is Optional
 Options may take an _option parameter_ (also called _option-argument_).
 For POSIX-style short options (like `-f` or `-c`), the option parameter may be attached to the option,
 or it may be separated by a space or the _separator string_ (`=` by default).
@@ -227,8 +228,8 @@ _separator string_ (`=` by default). That is, the first two below examples are v
 <command> --fileoutput.txt
 ----
 
+==== Custom Separators
 The separator string can be customized programmatically or declaratively.
-
 
 Use the `separator` attribute of the `@Command` annotation to declaratively set a separator string:
 [source,java]
