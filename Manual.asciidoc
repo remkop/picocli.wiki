@@ -484,13 +484,13 @@ class MyProgram {
 ----
 The following command line arguments would result in an exception complaining that `number` is missing:
 ----
-String[] args = { "file1", "file2", "file3" };
-CommandLine.parse(new MyProgram(), args);
+// invalid: missing option -n
+<command> file1 file2 file3
 ----
 The following command line arguments would be accepted:
 ----
-String[] args = { "-n", "123", "file1", "file2", "file3" };
-CommandLine.parse(new MyProgram(), args);
+// valid: required option -n has a value
+<command> -n 123 file1 file2 file3
 ----
 
 Use the `arity` attribute to make parameters mandatory:
@@ -506,13 +506,13 @@ class MyProgram {
 ----
 The following command line arguments would result in an exception complaining that `files` are missing:
 ----
-String[] args = { "-n", "123" };
-CommandLine.parse(new MyProgram(), args);
+// invalid: missing file parameters
+<command> -n 123
 ----
 The following command line arguments would be accepted:
 ----
-String[] args = { "-n", "123", "file1" };
-CommandLine.parse(new MyProgram(), args);
+// valid: both required fields have a value
+<command> -n 123 file1 
 ----
 
 
