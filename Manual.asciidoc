@@ -274,8 +274,8 @@ Custom converters need to implement the `picocli.CommandLine.ITypeConverter` int
 ----
 public interface ITypeConverter<K> {
     /**
-     * Converts the specified command line option value to some domain object.
-     * @param value the command line option String value
+     * Converts the specified command line argument value to some domain object.
+     * @param value the command line argument String value
      * @return the resulting domain object
      * @throws Exception an exception detailing what went wrong during the conversion
      */
@@ -541,6 +541,32 @@ if (app.helpRequested) {
 
 == Hidden Options and Parameters
 Options and Parameters with the `hidden` attribute set to `true` will not be shown in the usage help message.
+
+== Usage Help Message
+
+=== Default Usage Help
+==== Example
+==== Parameter Labels
+
+=== Customizing the Usage Message
+==== Abbreviated Synopsis
+==== Custom Synopsis
+==== Command Header and Description
+==== Footer
+==== Section Headings
+
+
+
+== Advanced Usage Help Customization
+=== Option List with Custom Layout
+
+
+
+== Subcommands
+=== Registering subcommands
+=== Usage Help for Subcommands
+
+
 
 == Subclassing to Reuse Options and Command Attributes
 Picocli will walk the class hierarchy to check for annotations, so you can declare common @Options and @Command attributes on a superclass and override these fields or attributes on a subclass.
