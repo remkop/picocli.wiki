@@ -303,14 +303,16 @@ class App {
     @Parameters Path path;
     @Option(names = "-d") Duration duration;
 }
-CommandLine commandLine = new CommandLine(new App());
+----
+
+[source,java]
+----
+App app = new App();
+CommandLine commandLine = new CommandLine(app);
 commandLine.registerConverter(java.nio.file.Path.class, s -> java.nio.file.Paths.get(s));
 commandLine.registerConverter(java.time.Duration.class, s -> java.time.Duration.parse(s));
 
 String[] args = { "-d", "PT15M", "file1.txt" };
-List<Object> parsed = commandLine.parse(args); // returns parsed commands and subcommands
-
-App app = parsed.get(0);
 assert app.path.equals(Paths.get("file1.txt"));
 assert app.duration.equals(Duration.parse("PT15M"));
 ----
