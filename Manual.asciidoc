@@ -443,7 +443,7 @@ Once the minimum number of parameters is consumed, picocli will check for each s
 The above command line arguments will be parsed as three parameters for the `-s` option, followed by three parameters for the `-f` option.
 
 === Ambiguous Input
-Positional parameters do not have an option name, and the below example command line arguments will be parsed as six parameters for the `-s` option, not as three strings and three files:
+Positional parameters do not have an option name, so it is not always easy to decide where they start. The below example command line arguments will be parsed as six parameters for the `-s` option, not as three strings and three files:
 ----
 <command> -s A B C file1 file2 file3
 ----
