@@ -414,7 +414,7 @@ The following ways to invoke the program will be accepted (values are not case s
 
 But trying to specify the `-x` option without a parameter, or with a value other than "true" or "false" (case insensitive) will result in a `ParameterException`.
 
-=== Controlling the Arity of Arrays and Lists
+=== Arrays and Lists
 Option fields of type array or `List` (or any class extending `Collection`) will be able to hold multiple values.
 By default, picocli will capture arguments into these fields until it encounters a command line argument that is
 an option name or a registered command name.
