@@ -22,7 +22,7 @@ import picocli.CommandLine.Parameters;
 import java.io.File;
 
 public class Example {
-    @Parameters(arity = "1..*", valueLabel = "FILE", description = "Specifies the input file(s).")
+    @Parameters(arity = "1..*", valueLabel = "FILE", description = "File(s) to process.")
     private File[] inputFiles;
 
     @Option(names = { "-v", "--verbose" }, description = "Be verbose.")
