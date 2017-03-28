@@ -317,23 +317,6 @@ assert app.path.equals(Paths.get("file1.txt"));
 assert app.duration.equals(Duration.parse("PT15M"));
 ----
 
-=== Numeric Arguments
-Numeric values are interpreted as decimal numbers by default. If you want picocli to be more flexible, you can
-use the https://docs.oracle.com/javase/8/docs/api/java/lang/Integer.html#decode-java.lang.String-[decode] method
-to convert strings to numbers. (This also works for Java 5.)
-
-NOTE: The `decode` method looks at the prefix to determine the radix, so numbers
-starting with `0x`, `0X` or `#` are interpreted as hexadecimal numbers, numbers starting with `0` are interpreted
-as octal numbers, and otherwise the number is interpreted as a decimal number.
-
-[source,java]
-----
- commandLine.registerConverter(Byte.class,    s -> Byte::decode);
- commandLine.registerConverter(Short.class,   s -> Short::decode);
- commandLine.registerConverter(Integer.class, s -> Integer::decode);
- commandLine.registerConverter(Long.class,    s -> Long::decode);
-----
-
 === Type Conversation to Collection Elements
 Multiple parameters can be captured together in a single array or `Collection` field. When using a collection, use the `type` attribute to specify the collection element type. For example:
 
@@ -355,6 +338,33 @@ assert convert.files.equals(Arrays.asList(new File("file1.txt"), new File("file2
 ----
 
 IMPORTANT: With array fields picocli uses reflection to discover the array element type, but with collections, Java type erasure means picocli cannot find out the generic type of the collection. The above example uses the `type` attribute to explicitly tell picocli what type to convert the command line arguments to.
+
+
+=== Numeric Arguments
+Numeric values are interpreted as decimal numbers by default. If you want picocli to be more flexible, you can
+register a custom type converter for the https://docs.oracle.com/javase/8/docs/api/java/lang/Integer.html#decode-java.lang.String-[decode] method to convert strings to numbers.
+
+NOTE: The `decode` method looks at the prefix to determine the radix, so numbers
+starting with `0x`, `0X` or `#` are interpreted as hexadecimal numbers, numbers starting with `0` are interpreted
+as octal numbers, and otherwise the number is interpreted as a decimal number.
+
+Java 8-style lambdas:
+[source,java]
+----
+commandLine.registerConverter(Byte.class,    s -> Byte::decode);
+commandLine.registerConverter(Short.class,   s -> Short::decode);
+commandLine.registerConverter(Integer.class, s -> Integer::decode);
+commandLine.registerConverter(Long.class,    s -> Long::decode);
+----
+
+In Java 5 this is a bit more verbose:
+[source,java]
+----
+commandLine.registerConverter(Byte.class,    new ITypeConverter<Byte>()   { public Byte    convert(String s) {return Byte.decode(s);}});
+commandLine.registerConverter(Short.class,   new ITypeConverter<Short>()  { public Short   convert(String s) {return Short.decode(s);}});
+commandLine.registerConverter(Integer.class, new ITypeConverter<Integer>(){ public Integer convert(String s) {return Integer.decode(s);}});
+commandLine.registerConverter(Long.class,    new ITypeConverter<Long>()   { public Long    convert(String s) {return Long.decode(s);}});
+----
 
 
 == Arity
