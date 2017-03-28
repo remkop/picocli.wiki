@@ -133,6 +133,7 @@ The following command line arguments are all equivalent and parsing them will gi
 Positional parameters (also called operands) are the command line arguments following the options.
 
 Use the (zero-based) `index` attribute to specify exactly which parameters to capture. Omitting the `index` attribute means the field is initialized with all positional parameters (so the field should be an array or a collection).
+
 The `index` attribute accepts "range" values, so an annotation like `@Parameters(index="2..4")` captures arguments at index 2, 3 and 4. Range values can be open-ended. For example, `@Parameters(index="3..*")` captures all arguments from index 3 and up.
 
 The advantage of capturing individual parameters in separate fields is that you can enforce strong typing. For example:
@@ -238,10 +239,7 @@ Alternatively, use the `separator` attribute of the `@Command` annotation to dec
 class OptionArg {
     @Option(names = { "-f", "--file" }) String file;
 }
-OptionArg optionArg     = new OptionArg();
-CommandLine commandLine = new CommandLine(optionArg);
-
-commandLine.parse("-f:output.txt");
+OptionArg optionArg = CommandLine.parse(new OptionArg(), "-f:output.txt");
 assert optionArg.file.equals("output.txt");
 ----
 
