@@ -577,15 +577,15 @@ StringBuilder sb = new StringBuilder()
         .append(help.headerHeading())
         .append(help.header())
         .append(help.synopsisHeading())      //e.g. Usage:
-        .append(help.synopsis())             //e.g. <main> [OPTIONS] <subcommand> [COMMAND-OPTIONS] [ARGUMENTS]
+        .append(help.synopsis())             //e.g. <main> [OPTIONS] [ARGUMENTS]
         .append(help.descriptionHeading())   //e.g. %nDescription:%n%n
-        .append(help.description())          //e.g. {"Converts foos to bars.", "Use options to control conversion mode."}
+        .append(help.description())          //e.g. "application description"
         .append(help.parameterListHeading()) //e.g. %nPositional parameters:%n%n
         .append(help.parameterList())        //e.g. [FILE...] the files to convert
         .append(help.optionListHeading())    //e.g. %nOptions:%n%n
-        .append(help.optionList())           //e.g. -h, --help   displays this help and exits
+        .append(help.optionList())           //e.g. -h, --help   displays this help
         .append(help.commandListHeading())   //e.g. %nCommands:%n%n
-        .append(help.commandList())          //e.g.    add       adds the frup to the frooble
+        .append(help.commandList())          //e.g.    add       adds a to b
         .append(help.footerHeading())
         .append(help.footer());
 ----
@@ -599,12 +599,16 @@ These arguments can be referenced by the format specifiers in the heading https:
 [source,java]
 ----
 @Command(descriptionHeading = "%nDescription (%1$tb %1$te, %1$tY)%n%n")
+class MainClass {}
 ----
+The `descriptionHeading` attribute is a format string with some date/time conversion format specifiers and some line separators. Picocli will format this string with any arguments that are passed to the `Help::descriptionHeading(Object...)` method. For example:
 [source,java]
 ----
 Help help = new Help(new MainClass());
 Calendar c = new GregorianCalendar(2017, MAY, 23);
-assert "\nDescription (May 23, 2017)\n\n".equals(help.descriptionHeading(c));
+String formatted = help.descriptionHeading(c);
+
+assert "\nDescription (May 23, 2017)\n\n".equals(formatted);
 ----
 
 
