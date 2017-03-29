@@ -577,34 +577,25 @@ The usage help message is generated from annotation attributes, like below:
 class Cat {
   @Parameters(valueLabel = "FILE", description = "Files whose contents to display")
   List<File> files;
-  
   @Option(names = "--help", help = true, description = "display this help and exit")
   boolean help;
-
   @Option(description = "output version information and exit",
           names = "--version", help = true) boolean version;
-
   @Option(names = "-u", description = "(ignored)")          boolean u;
   @Option(names = "-t", description = "equivalent to -vT")  boolean t;
   @Option(names = "-e", description = "equivalent to -vET") boolean e;
   @Option(names = {"-A", "--show-all"}, description = "equivalent to -vET")
   boolean showAll;
-
   @Option(description = "suppress repeated empty output lines",
           names = {"-s", "--squeeze-blank"})    boolean squeeze;
-
   @Option(description = "use ^ and M- notation, except for LDF and TAB",
           names = {"-v", "--show-nonprinting"}) boolean v;
-
   @Option(description = "number nonempty output lines, overrides -n",
           names = {"-b", "--number-nonblank"})  boolean b;
-
   @Option(names = {"-T", "--show-tabs"}, description = "display TAB characters as ^I")
   boolean T;
-
   @Option(names = {"-E", "--show-ends"}, description = "display $ at end of each line")
   boolean E;
-
   @Option(names = {"-n", "--number"}, description = "number all output lines")
   boolean n;
 }
@@ -614,7 +605,7 @@ class Cat {
 In the above example, the program name is taken from the `name` attribute of the `Command` annotation:
 [source,java]
 ----
-@Command(name = "cat)
+@Command(name = "cat")
 ----
 Without a `name` attribute, picocli will show a generic `<main class>` in the synopsis:
 ----
