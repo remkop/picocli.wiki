@@ -549,7 +549,7 @@ if (app.helpRequested) {
 
 == Usage Help
 === Example
-A default minimal picocli usage help message looks like this:
+A default picocli usage help message looks like this:
 ----
 Usage: cat [-AbeEnstTuv] [--help] [--version] [FILE...]
 Concatenate FILE(s), or standard input, to standard output.
@@ -611,6 +611,15 @@ Without a `name` attribute, picocli will show a generic `<main class>` in the sy
 Usage: <main class> [-AbeEnstTuv] [--help] [--version] [FILE...]
 ----
 === Parameter Labels
+Option parameters and positional parameters are shown in the synopsis and the options list by the name of the annotated field in `<` and `>` fish brackets.  
+Use the `paramLabel` attribute to display a different name. For example:
+[source,java]
+----
+@Option(names = "-f", paramLabel = "FILE") File f;
+@Option(names = "-n") int number;
+@Parameters(index = "0", paramLabel = "NUM") int n;
+@Parameters(index = "1") InetAddress host;
+----
 
 === Positional Parameters
 [source,java]
