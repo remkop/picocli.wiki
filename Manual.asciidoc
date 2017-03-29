@@ -528,7 +528,7 @@ The following command line arguments would be accepted:
 
 
 == Help Options
-Options with the `help` attribute set to `true` are special: if one of the command line arguments is a "help" option, picocli will stop parsing the remaining arguments and will not check for required options.
+Options with the attribute `help = true` are special: if one of the command line arguments is a "help" option, picocli will stop parsing the remaining arguments and will not check for required options.
 
 [source,java]
 ----
@@ -584,20 +584,20 @@ class Cat {
   @Option(description = "output version information and exit",
           names = "--version", help = true) boolean version;
 
-  @Option(names = "-u", description = "(ignored)") boolean u;
-  @Option(names = "-t", description = "equivalent to -vT") boolean t;
+  @Option(names = "-u", description = "(ignored)")          boolean u;
+  @Option(names = "-t", description = "equivalent to -vT")  boolean t;
   @Option(names = "-e", description = "equivalent to -vET") boolean e;
   @Option(names = {"-A", "--show-all"}, description = "equivalent to -vET")
   boolean showAll;
 
   @Option(description = "suppress repeated empty output lines",
-          names = {"-s", "--squeeze-blank"}) boolean squeeze;
+          names = {"-s", "--squeeze-blank"})    boolean squeeze;
 
   @Option(description = "use ^ and M- notation, except for LDF and TAB",
           names = {"-v", "--show-nonprinting"}) boolean v;
 
   @Option(description = "number nonempty output lines, overrides -n",
-          names = {"-b", "--number-nonblank"}) boolean b;
+          names = {"-b", "--number-nonblank"})  boolean b;
 
   @Option(names = {"-T", "--show-tabs"}, description = "display TAB characters as ^I")
   boolean T;
@@ -611,6 +611,15 @@ class Cat {
 ----
 
 === Command Name
+In the above example, the program name is taken from the `name` attribute of the `Command` annotation:
+[source,java]
+----
+@Command(name = "cat)
+----
+Without a `name` attribute, picocli will show a generic `<main class>` in the synopsis:
+----
+Usage: <main class> [-AbeEnstTuv] [--help] [--version] [FILE...]
+----
 === Parameter Labels
 
 === Positional Parameters
