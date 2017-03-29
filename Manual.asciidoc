@@ -581,7 +581,8 @@ class Cat {
   @Option(names = "--help", help = true, description = "display this help and exit")
   boolean help;
 
-  @Option(names = "--version", help = true, description = "output version information and exit")
+  @Option(names = "--version", help = true,
+          description = "output version information and exit")
   boolean version;
 
   @Option(names = "-u", description = "(ignored)")
@@ -596,7 +597,8 @@ class Cat {
   @Option(names = {"-A", "--show-all"}, description = "equivalent to -vET")
   boolean showAll;
 
-  @Option(names = {"-s", "--squeeze-blank"}, description = "suppress repeated empty output lines")
+  @Option(names = {"-s", "--squeeze-blank"},
+          description = "suppress repeated empty output lines")
   boolean squeeze;
 
   @Option(names = {"-v", "--show-nonprinting"},
