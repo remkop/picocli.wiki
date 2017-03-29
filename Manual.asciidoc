@@ -564,6 +564,50 @@ Options and Parameters with the `hidden` attribute set to `true` will not be sho
 === Section Headings
 === Option-Parameter Separators
 
+=== Reordering Sections
+To reorder sections of the usage message, you need to use the `CommandLine.Help` class directly. The `CommandLine::usage` method implementation looks like this:
+
+[source,java]
+----
+Map<String, Object> subcommandMap = new HashMap<String, Object>();
+subcommandMap.put("add", new AddCommand());
+...
+Help help = new Help(new MainClass()).addAllCommands(subcommandMap);
+StringBuilder sb = new StringBuilder()
+        .append(help.headerHeading())
+        .append(help.header())
+        .append(help.synopsisHeading())      //e.g. Usage:
+        .append(help.synopsis())             //e.g. <main> [OPTIONS] <subcommand> [COMMAND-OPTIONS] [ARGUMENTS]
+        .append(help.descriptionHeading())   //e.g. %nDescription:%n%n
+        .append(help.description())          //e.g. {"Converts foos to bars.", "Use options to control conversion mode."}
+        .append(help.parameterListHeading()) //e.g. %nPositional parameters:%n%n
+        .append(help.parameterList())        //e.g. [FILE...] the files to convert
+        .append(help.optionListHeading())    //e.g. %nOptions:%n%n
+        .append(help.optionList())           //e.g. -h, --help   displays this help and exits
+        .append(help.commandListHeading())   //e.g. %nCommands:%n%n
+        .append(help.commandList())          //e.g.    add       adds the frup to the frooble
+        .append(help.footerHeading())
+        .append(help.footer());
+----
+In your application, instead of calling `CommandLine.usage(new MainClass(), System.err)`, you can alter the above code to, for example, list subcommands first, then global options and finally the parameters.
+
+=== Formatted Headings
+By using the `Help` class directly as explained in the previous section, 
+the `xxxHeading()` methods can be passed arguments. 
+These arguments can be referenced by the format specifiers in the heading https://docs.oracle.com/javase/8/docs/api/java/util/Formatter.html[format strings]. For example:
+
+[source,java]
+----
+@Command(descriptionHeading = "%nDescription (%1$tb %1$te, %1$tY)%n%n")
+----
+[source,java]
+----
+Help help = new Help(new MainClass());
+Calendar c = new GregorianCalendar(2017, MAY, 23);
+assert "\nDescription (May 23, 2017)\n\n".equals(help.descriptionHeading(c));
+----
+
+
 
 == Advanced Usage Help Customization
 === Option List with Custom Layout
