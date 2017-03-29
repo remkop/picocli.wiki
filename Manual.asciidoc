@@ -586,16 +586,16 @@ class Cat {
   @Option(names = "-e", description = "equivalent to -vET") boolean e;
   @Option(names = {"-A", "--show-all"}, description = "equivalent to -vET") boolean all;
   @Option(description = "suppress repeated empty output lines",
-          names = {"-s", "--squeeze-blank"})    boolean squeeze;
+          names       = {"-s", "--squeeze-blank"})    boolean squeeze;
   @Option(description = "use ^ and M- notation, except for LDF and TAB",
-          names = {"-v", "--show-nonprinting"}) boolean v;
+          names       = {"-v", "--show-nonprinting"}) boolean v;
   @Option(description = "number nonempty output lines, overrides -n",
-          names = {"-b", "--number-nonblank"})  boolean b;
+          names       = {"-b", "--number-nonblank"})  boolean b;
   @Option(names = {"-T", "--show-tabs"}, description = "display TAB characters as ^I")
   boolean T;
   @Option(names = {"-E", "--show-ends"}, description = "display $ at end of each line")
   boolean E;
-  @Option(names = {"-n", "--number"}, description = "number all output lines")
+  @Option(names = {"-n", "--number"},    description = "number all output lines")
   boolean n;
 }
 ----
