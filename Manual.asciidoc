@@ -552,8 +552,31 @@ if (app.helpRequested) {
 === Command Name
 === Parameter Labels
 
+=== Positional Parameters
+[source,java]
+----
+@Command(showDefaultValues = false)
+class App {
+    @Parameters(index = "0", description = "source host") InetAddress host1;
+    @Parameters(index = "1", description = "source port") int port1;
+    @Parameters(index = "2", description = "destination host") InetAddress host2;
+    @Parameters(index = "3..4", arity = "1..2", description = "destination port range") int[] port2range;
+    @Parameters(index = "4..*", description = "files to transfer") String[] files;
+    @Parameters(hidden = true) String[] all;
+}
+----
+The above will generate the following usage help message:
+----
+Usage: <main class> <host1> <port1> <host2> <port2range> [<port2range>] [<files>...]
+      host1                   source host
+      port1                   source port
+      host2                   destination host
+      port2range              destination port range
+      files                   files to transfer
+----
 === Hidden Options and Parameters
 Options and Parameters with the `hidden` attribute set to `true` will not be shown in the usage help message.
+This is useful for example when a parameter at some index is captured into multiple fields: by default each of these fields would be shown in the usage message, which would be confusing for users.
 
 
 == Customizing Usage Help
