@@ -580,12 +580,11 @@ class Cat {
   @Option(names = "--help", help = true, description = "display this help and exit")
   boolean help;
   @Option(description = "output version information and exit",
-          names = "--version", help = true) boolean version;
+          names = "--version", help = true)                 boolean version;
   @Option(names = "-u", description = "(ignored)")          boolean u;
   @Option(names = "-t", description = "equivalent to -vT")  boolean t;
   @Option(names = "-e", description = "equivalent to -vET") boolean e;
-  @Option(names = {"-A", "--show-all"}, description = "equivalent to -vET")
-  boolean showAll;
+  @Option(names = {"-A", "--show-all"}, description = "equivalent to -vET") boolean all;
   @Option(description = "suppress repeated empty output lines",
           names = {"-s", "--squeeze-blank"})    boolean squeeze;
   @Option(description = "use ^ and M- notation, except for LDF and TAB",
