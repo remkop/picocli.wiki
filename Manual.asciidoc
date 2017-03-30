@@ -579,6 +579,7 @@ The usage help message is generated from annotation attributes, like below:
 @Command(name = "cat", footer = "Copyright(c) 2017",
          description = "Concatenate FILE(s), or standard input, to standard output.")
 class Cat {
+
   @Parameters(paramLabel = "FILE", description = "Files whose contents to display")
   List<File> files;
 
@@ -640,6 +641,7 @@ class App {
     @Parameters(index = "0",    description = "destination host")  InetAddress host;
     @Parameters(index = "1",    description = "destination port")  int port;
     @Parameters(index = "2..*", description = "files to transfer") String[] files;
+
     @Parameters(hidden = true) String[] all;
 }
 ----
