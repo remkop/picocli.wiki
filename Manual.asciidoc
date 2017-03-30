@@ -581,26 +581,15 @@ The usage help message is generated from annotation attributes, like below:
 class Cat {
   @Parameters(paramLabel = "FILE", description = "Files whose contents to display")
   List<File> files;
+
   @Option(names = "--help", help = true, description = "display this help and exit")
   boolean help;
-  @Option(description = "output version information and exit",
-          names = "--version", help = true)                 boolean version;
-  @Option(names = "-u", description = "(ignored)")          boolean u;
-  @Option(names = "-t", description = "equivalent to -vT")  boolean t;
-  @Option(names = "-e", description = "equivalent to -vET") boolean e;
+
+  @Option(names = "-t",                 description = "equivalent to -vT")  boolean t;
+  @Option(names = "-e",                 description = "equivalent to -vET") boolean e;
   @Option(names = {"-A", "--show-all"}, description = "equivalent to -vET") boolean all;
-  @Option(description = "suppress repeated empty output lines",
-          names       = {"-s", "--squeeze-blank"})    boolean squeeze;
-  @Option(description = "use ^ and M- notation, except for LDF and TAB",
-          names       = {"-v", "--show-nonprinting"}) boolean v;
-  @Option(description = "number nonempty output lines, overrides -n",
-          names       = {"-b", "--number-nonblank"})  boolean b;
-  @Option(names = {"-T", "--show-tabs"}, description = "display TAB characters as ^I")
-  boolean T;
-  @Option(names = {"-E", "--show-ends"}, description = "display $ at end of each line")
-  boolean E;
-  @Option(names = {"-n", "--number"},    description = "number all output lines")
-  boolean n;
+
+  // ...
 }
 ----
 
@@ -648,8 +637,8 @@ For example, the `all` field below is annotated as `hidden = true`:
 ----
 @Command(showDefaultValues = false)
 class App {
-    @Parameters(index = "0", description = "destination host") InetAddress host;
-    @Parameters(index = "1", description = "destination port") int port;
+    @Parameters(index = "0",    description = "destination host")  InetAddress host;
+    @Parameters(index = "1",    description = "destination port")  int port;
     @Parameters(index = "2..*", description = "files to transfer") String[] files;
     @Parameters(hidden = true) String[] all;
 }
