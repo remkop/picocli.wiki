@@ -238,6 +238,9 @@ Use the `separator` attribute of the `@Command` annotation to declaratively set 
 class OptionArg {
     @Option(names = { "-f", "--file" }) String file;
 }
+----
+[source,java]
+----
 OptionArg optionArg = CommandLine.parse(new OptionArg(), "-f:output.txt");
 assert optionArg.file.equals("output.txt");
 ----
