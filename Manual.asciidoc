@@ -136,7 +136,7 @@ The following command line arguments are all equivalent and parsing them will gi
 === Positional Parameters
 Positional parameters (also called operands) are the command line arguments following the options.
 
-Use the (zero-based) `index` attribute to specify exactly which parameters to capture. Omitting the `index` attribute means the field is initialized with all positional parameters (so the field should be an array or a collection).
+Use the (zero-based) `index` attribute to specify exactly which parameters to capture. Omitting the `index` attribute means the field is initialized with all positional parameters (so the field should be a multi-value type like an array or a collection).
 
 The `index` attribute accepts "range" values, so an annotation like `@Parameters(index="2..4")` captures arguments at index 2, 3 and 4. Range values can be open-ended. For example, `@Parameters(index="3..*")` captures all arguments from index 3 and up.
 
@@ -148,15 +148,15 @@ class PositionalParameters {
     @Parameters(hidden = true)  // "hidden": don't show this parameter in usage help message
     List<String> allParameters; // no "index" attribute: captures _all_ arguments (as Strings)
 
-    @Parameters(index = "0", paramLabel = "<host>", // index=0: the first positional parameter
+    @Parameters(index = "0",    // index=0: the first positional parameter
                 description = "Host name or IP address to connect to")
     InetAddress host;
 
-    @Parameters(index = "1", paramLabel = "<port>", // index=1: the second positional parameter
+    @Parameters(index = "1",    // index=1: the second positional parameter
                 description = "Port number to connect to")
     int port;
 
-    @Parameters(index = "2..*", paramLabel = "<files>", description = "the files to process")
+    @Parameters(index = "2..*", description = "the files to process")
     File[] files;
 }
 ----
