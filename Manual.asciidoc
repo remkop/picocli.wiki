@@ -350,7 +350,7 @@ Convert convert = CommandLine.parse(new Convert(), args);
 // convert.files now has two File objects
 ----
 
-NOTE: If a collection is returned from a type converter, picocli will add the values to the field, not the collection itself. 
+NOTE: If a collection is returned from a type converter, picocli will add the values to the field, not the collection itself.
 
 === Numeric Arguments
 Numeric values are interpreted as decimal numbers by default. If you want picocli to be more flexible, you can
@@ -655,14 +655,81 @@ Usage: <main class> <host> <port> [<files>...]
 
 
 == Customizing Usage Help
+=== Example
+The below example demonstrates what a customized usage message can look like.
+Note how section headings with line separators can create a more spacious usage message,
+and also that options are listed in declaration order (instead of in alphabetic order).
+----
+Usage
+
+Record changes to the repository
+
+git-commit [-ap] [--fixup=<commit>] [--squash=<commit>] [-c=<commit>]
+           [-C=<commit>] [-F=<file>] [-m[=<msg>...]] [<files>...]
+
+Description
+
+Stores the current contents of the index in a new commit along with a log
+message from the user describing the changes.
+
+Parameters
+      <files>                 the files to commit
+
+Options
+  -a, --all                   Tell the command to automatically stage files
+                                that have been modified and deleted, but new
+                                files you have not told Git about are not
+                                affected.
+  -p, --patch                 Use the interactive patch selection interface to
+                                chose which changes to commit
+  -C, --reuse-message=<commit>
+                              Take an existing commit object, and reuse the log
+                                message and the authorship information
+                                (including the timestamp) when creating the
+                                commit.
+  -c, --reedit-message=<commit>
+                              Like -C, but with -c the editor is invoked, so
+                                that the user canfurther edit the commit
+                                message.
+
+      --fixup=<commit>        Construct a commit message for use with rebase
+                                --autosquash.
+      --squash=<commit>        Construct a commit message for use with rebase
+                                --autosquash. The commitmessage subject line is
+                                taken from the specified commit with a prefix
+                                of "squash! ". Can be used with additional
+                                commit message options (-m/-c/-C/-F).
+  -F, --file=<file>           Take the commit message from the given file. Use
+                                - to read the message from the standard input.
+  -m, --message[=<msg>...]     Use the given <msg> as the commit message. If
+                                multiple -m options are given, their values are
+                                concatenated as separate paragraphs.
+----
+
+=== Section Headings
+The above spacious layout is mainly due to the section headings:
+[code,java]
+----
+@CommandLine.Command(name = "git-commit",
+        sortOptions = false,
+        headerHeading = "Usage%n%n",
+        synopsisHeading = "%n",
+        descriptionHeading = "%nDescription%n%n",
+        parameterListHeading = "%nParameters%n",
+        optionListHeading = "%nOptions%n",
+        header = "Record changes to the repository",
+        description = "Stores the current contents of the index in a new commit along with a " +
+                "log message from the user describing the changes.")
+class GitCommit { ... }
+----
+
 === Unsorted Option List
-By default the options list displays options in alphabetical order. Use the `sortOptions = false` attribute to display options in the order they are declared in your class. 
+By default the options list displays options in alphabetical order. Use the `sortOptions = false` attribute to display options in the order they are declared in your class.
 
 
 === Show Default Values
-Use the `showDefaultValues = true` attribute to append the default value of the options and positional parameters to the description column. 
- 
-=== Section Headings
+Use the `showDefaultValues = true` attribute to append the default value of the options and positional parameters to the description column.
+
 === Abbreviated Synopsis
 === Custom Synopsis
 === Command Header and Description
