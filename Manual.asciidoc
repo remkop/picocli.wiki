@@ -691,7 +691,6 @@ Options:
                               Like -C, but with -c the editor is invoked, so
                                 that the user canfurther edit the commit
                                 message.
-
       --fixup=<commit>        Construct a commit message for use with rebase
                                 --autosquash.
       --squash=<commit>        Construct a commit message for use with rebase
