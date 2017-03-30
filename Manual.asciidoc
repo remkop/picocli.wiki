@@ -310,7 +310,7 @@ class App {
 ----
 App app = new App();
 CommandLine commandLine = new CommandLine(app);
-commandLine.registerConverter(Path.class, s -> Paths.get(s));
+commandLine.registerConverter(Path.class,     s -> Paths.get(s));
 commandLine.registerConverter(Duration.class, s -> Duration.parse(s));
 
 commandLine.parse("-d", "PT15M", "file1.txt");
@@ -328,12 +328,12 @@ Multiple parameters can be captured together in a single array or `Collection` f
 ----
 class Convert {
     @Option(type = java.util.regex.Pattern.class, // List elements are Pattern objects
-            names = "-patterns", paramLabel = "PATTERN",
+            names = "-patterns",
             description = "the regular expressions to use for the conversion");
     List<Pattern> patterns;
 
     @Parameters(type = File.class, // convert arguments to File before adding to the List
-                paramLabel = "FILE", description = "files to convert")
+                description = "files to convert")
     List<File> files;
 }
 ----
@@ -342,9 +342,9 @@ class Convert {
 ----
 String[] args = { "-patterns", "a*b", "[a-e][i-u]", "--", "file1.txt", "file2.txt" };
 Convert convert = CommandLine.parse(new Convert(), args);
-assert convert.patterns.equals(Arrays.asList(Pattern.compile("a*b"),
-                                             Pattern.compile("[a-e][i-u]")));
-assert convert.files.equals(Arrays.asList(new File("file1.txt"), new File("file2.txt")));
+
+// convert.patterns now has two Pattern objects
+// convert.files now has two File objects
 ----
 
 NOTE: If a collection is returned from a type converter, picocli will add the values to the field, not the collection itself. 
