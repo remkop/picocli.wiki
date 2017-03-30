@@ -648,34 +648,34 @@ For example, the `all` field below is annotated as `hidden = true`:
 ----
 @Command(showDefaultValues = false)
 class App {
-    @Parameters(index = "0", description = "source host") InetAddress host1;
-    @Parameters(index = "1", description = "source port") int port1;
-    @Parameters(index = "2", description = "destination host") InetAddress host2;
-    @Parameters(index = "3..4", arity = "1..2", description = "destination port range")
-    int[] port2range;
-    @Parameters(index = "4..*", description = "files to transfer") String[] files;
+    @Parameters(index = "0", description = "destination host") InetAddress host;
+    @Parameters(index = "1", description = "destination port") int port;
+    @Parameters(index = "2..*", description = "files to transfer") String[] files;
     @Parameters(hidden = true) String[] all;
 }
 ----
 The above will generate the following usage help message, where the `all` field is not shown:
 ----
-Usage: <main class> <host1> <port1> <host2> <port2range> [<port2range>] [<files>...]
-      host1                   source host
-      port1                   source port
-      host2                   destination host
-      port2range              destination port range
+Usage: <main class> <host> <port> [<files>...]
+      host                    destination host
+      port                    destination port
       files                   files to transfer
 ----
 
 
 == Customizing Usage Help
 === Unsorted Option List
+By default the options list displays options in alphabetical order. Use the `sortOptions = false` attribute to display options in the order they are declared in your class. 
+
+
 === Show Default Values
+Use the `showDefaultValues = true` attribute to append the default value of the options and positional parameters to the description column. 
+ 
+=== Section Headings
 === Abbreviated Synopsis
 === Custom Synopsis
 === Command Header and Description
 === Footer
-=== Section Headings
 === Option-Parameter Separators
 
 === Reordering Sections
