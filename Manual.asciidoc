@@ -662,7 +662,7 @@ and also that options are listed in declaration order (instead of in alphabetic 
 ----
 Usage:
 
-Record changes to the repository
+Record changes to the repository.
 
 git-commit [-ap] [--fixup=<commit>] [--squash=<commit>] [-c=<commit>]
            [-C=<commit>] [-F=<file>] [-m[=<msg>...]] [<files>...]
@@ -712,14 +712,14 @@ The above spacious layout is mainly due to the section headings:
 ----
 @CommandLine.Command(name = "git-commit",
         sortOptions = false,
-        headerHeading = "Usage%n%n",
+        headerHeading = "Usage:%n%n",
         synopsisHeading = "%n",
-        descriptionHeading = "%nDescription%n%n",
-        parameterListHeading = "%nParameters%n",
-        optionListHeading = "%nOptions%n",
-        header = "Record changes to the repository",
-        description = "Stores the current contents of the index in a new commit along with a " +
-                "log message from the user describing the changes.")
+        descriptionHeading = "%nDescription:%n%n",
+        parameterListHeading = "%nParameters:%n",
+        optionListHeading = "%nOptions:%n",
+        header = "Record changes to the repository.",
+        description = "Stores the current contents of the index in a new commit " +
+                "along with a log message from the user describing the changes.")
 class GitCommit { ... }
 ----
 
