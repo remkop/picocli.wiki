@@ -660,22 +660,22 @@ The below example demonstrates what a customized usage message can look like.
 Note how section headings with line separators can create a more spacious usage message,
 and also that options are listed in declaration order (instead of in alphabetic order).
 ----
-Usage
+Usage:
 
 Record changes to the repository
 
 git-commit [-ap] [--fixup=<commit>] [--squash=<commit>] [-c=<commit>]
            [-C=<commit>] [-F=<file>] [-m[=<msg>...]] [<files>...]
 
-Description
+Description:
 
 Stores the current contents of the index in a new commit along with a log
 message from the user describing the changes.
 
-Parameters
+Parameters:
       <files>                 the files to commit
 
-Options
+Options:
   -a, --all                   Tell the command to automatically stage files
                                 that have been modified and deleted, but new
                                 files you have not told Git about are not
