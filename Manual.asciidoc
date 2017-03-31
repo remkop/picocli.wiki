@@ -826,7 +826,9 @@ Options:
 For further customization, picocli has a Help API. Details of the API are out of scope for this document, but the following sections show some of the highlights.
 
 === Reordering Sections
-To reorder sections of the usage message, you need to use the `CommandLine.Help` class directly. The `CommandLine::usage` method implementation looks like this:
+One thing you may want to do is reorder sections of the usage message or add custom sections.
+
+To reorder sections, you need to use the `CommandLine.Help` class directly. The `CommandLine::usage` method implementation looks like this:
 
 [source,java]
 ----
@@ -852,7 +854,7 @@ In your application, instead of calling `CommandLine.usage(new MainClass(), Syst
 
 
 === Custom Layout
-Picocli also supports unconventional layouts. It is possible to show multiple options per row, like the `zip` application. For example:
+Picocli also supports unconventional option list layouts. An example of an unconventional layout is the `zip` application, which shows multiple options per row:
 ----
 Copyright (c) 1990-2008 Info-ZIP - Type 'zip "-L"' for software license.
 Zip 3.0 (July 5th 2008). Command:
@@ -877,6 +879,7 @@ zip [-options] [-b path] [-t mmddyyyy] [-n suffixes] [zipfile list] [-xi list]
   -h2  show more help
 ----
 
+This can be achieved in picocli by subclassing the Help.Layout class.
 See the picocli tests for how to achieve this.
 
 
