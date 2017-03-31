@@ -830,7 +830,7 @@ Details of the Help API are out of scope for this document, but the following se
 === Reordering Sections
 One thing you may want to do is reorder sections of the usage message or add custom sections.
 
-To reorder sections, you need to use the `CommandLine.Help` class directly. The `CommandLine::usage` method implementation looks like this:
+To reorder sections, you need to use the `CommandLine.Help` class directly. The `CommandLine.usage` method implementation looks like this:
 
 [source,java]
 ----
