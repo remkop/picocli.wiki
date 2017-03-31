@@ -24,7 +24,7 @@
 |Software +
  License
 
-| http://remkop.github.io/picocli[**picoCLI**]
+| http://remkop.github.io/picocli[**picocli**]
 |Remko Popma |2017-0?-??|1.0.0|2017-0?-??|5|Apache 2.0
 
 |https://github.com/airlift/airline[**Airline**]
@@ -89,7 +89,7 @@
 |Cédric Beust |2010-10-12 |1.58 |2016-09-30 |8 |Apache 2.0
 
 | http://jcommando.sourceforge.net/[**jcommando**]
-|Brett Wooldridge |2005-06-22 |1.2 |2011-08-19 |? |zlib/libpng (binary distribution)
+|Brett Wool- dridge |2005-06-22 |1.2 |2011-08-19 |? |zlib/libpng (binary distribution)
 
 | http://jewelcli.lexicalscope.com/[**jewelcli**]
 |Tim Wood |2011-10-20 |0.8.9 |2014-02-13 |6 |Apache 2.0
@@ -128,7 +128,8 @@
 |Generates +
  Usage +
  Help
-|Customizable +
+|Custom- +
+ izable +
  Usage +
  Help
 |User +
@@ -140,7 +141,7 @@
  depen- +
  dencies
 
-| http://remkop.github.io/picocli[**picoCLI**]
+| http://remkop.github.io/picocli[**picocli**]
 |annotations & reflection|yes|yes|yes|yes|-
 
 |https://github.com/airlift/airline[**Airline**]
@@ -256,7 +257,7 @@
 |Multi-value
  Options
 
-| http://remkop.github.io/picocli[**picoCLI**]
+| http://remkop.github.io/picocli[**picocli**]
 |yes |yes |yes |TODO |yes 
 
 |https://github.com/airlift/airline[**Airline**]
@@ -365,7 +366,7 @@
 |i18n
 
 
-| http://remkop.github.io/picocli[**picoCLI**]
+| http://remkop.github.io/picocli[**picocli**]
 |TODO|no |minimal|no
 
 |https://github.com/airlift/airline[**Airline**]
