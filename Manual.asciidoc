@@ -938,6 +938,8 @@ assert  gitstatus.mode == GitStatusMode.no : "git status -u=no"
 ----
 
 === Usage Help for Subcommands
+After registering subcommands, calling the `commandLine.usage` method will show a usage help message that includes all registered commands. For example:
+
 ----
 Usage: git [-hV] [--git-dir=<gitDir>]
 Git is a fast, scalable, distributed revision control system with an unusually
@@ -987,7 +989,7 @@ class Git {
 
 The usage help message for each subcommand is produced by calling `CommandLine.usage(new SubCommand(), out)`. 
 For example, see <<section-headings>> for an example subcommand (`git-commit`), which produces the help message shown 
-in <<extended-example>>.
+in <<expanded-example>>.
 
 == Subclassing for Reuse
 Picocli will walk the class hierarchy to check for annotations, so you can declare common @Options and @Command attributes on a superclass and override these fields or attributes on a subclass.
