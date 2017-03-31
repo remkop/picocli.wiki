@@ -1012,9 +1012,11 @@ The below example shows how common options like `help` and `version` can be decl
 
 [source,java]
 ----
-@Command(synopsisHeading      = "%nUsage:%n%n",      descriptionHeading = "%nDescription:%n%n",
-         parameterListHeading = "%nParameters:%n%n", optionListHeading  = "%nOptions:%n%n",
-         commandListHeading   = "%nCommands:%n%n",   showDefaultValues  = false)
+@Command(synopsisHeading      = "%nUsage:%n%n",
+         descriptionHeading   = "%nDescription:%n%n",
+         parameterListHeading = "%nParameters:%n%n",
+         optionListHeading    = "%nOptions:%n%n",
+         commandListHeading   = "%nCommands:%n%n")
 public abstract class AbstractCommand {
 
     @Option(names = { "-h", "-?", "--help" }, help = true,
