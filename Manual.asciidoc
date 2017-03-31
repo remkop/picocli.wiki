@@ -949,6 +949,25 @@ The most commonly used git commands are:
   tag       Create, list, delete or verify a tag object signed with GPG.
 ----
 
+[source,java]
+----
+@CommandLine.Command(name = "git", sortOptions = false, showDefaultValues = false,
+        description = "Git is a fast, scalable, distributed revision control " +
+                      "system with an unusually rich command set that provides both " +
+                      "high-level operations and full access to internals.",
+        commandListHeading = "%nCommands:%n%nThe most commonly used git commands are:%n")
+class Git {
+    @CommandLine.Option(names = {"-V", "--version"}, help = true, description = "Prints version information and exits")
+    private boolean isVersionRequested;
+
+    @CommandLine.Option(names = {"-h", "--help"}, help = true, description = "Prints this help message and exits")
+    private boolean isHelpRequested;
+
+    @CommandLine.Option(names = "--git-dir", description = "Set the path to the repository")
+    private File gitDir;
+}
+----
+
 
 == Subclassing for Reuse
 Picocli will walk the class hierarchy to check for annotations, so you can declare common @Options and @Command attributes on a superclass and override these fields or attributes on a subclass.
