@@ -637,7 +637,7 @@ in the synopsis and the option list can be configured with the `separator` attri
 @Command(separator = " ")
 ----
 
-NOTE: the `@Command(separator = " ")` annotation also affects how picocli parses the command line. If you want the command parser to recognize one separator (`=` for example), but display a different separator (a space for example) in the usage help message, you need to call the `CommandLine.setSeparator` to configure the parser. See <<option-parameter-separators>>.
+NOTE: the `@Command(separator = " ")` annotation also affects how picocli parses the command line. If you want the command parser to recognize one separator (`=` for example), but display a different separator (a space for example) in the usage help message, you need to programmatically configure the parser with the `CommandLine.setSeparator` method. See <<option-parameter-separators>>.
 
 === Hidden Options and Parameters
 Options and Parameters with the `hidden` attribute set to `true` will not be shown in the usage help message.
