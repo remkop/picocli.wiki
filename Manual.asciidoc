@@ -929,7 +929,7 @@ assert git.gitDir.equals(new File("/home/rpopma/picocli"));
 GitStatus gitstatus = (GitStatus) parsed.get(1);
 assert  gitstatus.shortFormat              : "status -s"
 assert  gitstatus.branchInfo               : "status -b"
-assert !gitstatus.showIgnored              : "status --showIgnored option was not specified"
+assert !gitstatus.showIgnored              : "status --showIgnored option not specified"
 assert  gitstatus.mode == GitStatusMode.no : "status -u=no"
 ----
 
