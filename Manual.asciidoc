@@ -823,7 +823,9 @@ Options:
 
 
 == Help API 
-For further customization, picocli has a Help API. Details of the API are out of scope for this document, but the following sections show some of the highlights.
+For further customization, picocli has a Help API. 
+The `Help` class provides a number of high-level operations, and a set of components like `Layout`, `TextTable`, `IOptionRenderer`, etc., that can be used to build custom help messages.
+Details of the Help API are out of scope for this document, but the following sections show some of the highlights.
 
 === Reordering Sections
 One thing you may want to do is reorder sections of the usage message or add custom sections.
