@@ -931,10 +931,10 @@ Git git = (Git) parsed.get(0);
 assert git.gitDir.equals(new File("/home/rpopma/picocli"));
 
 GitStatus gitstatus = (GitStatus) parsed.get(1);
-assert  gitstatus.shortFormat              : "status -s"
-assert  gitstatus.branchInfo               : "status -b"
-assert !gitstatus.showIgnored              : "status --showIgnored option not specified"
-assert  gitstatus.mode == GitStatusMode.no : "status -u=no"
+assert  gitstatus.shortFormat              : "git status -s"
+assert  gitstatus.branchInfo               : "git status -b"
+assert !gitstatus.showIgnored              : "git status --showIgnored not specified"
+assert  gitstatus.mode == GitStatusMode.no : "git status -u=no"
 ----
 
 === Usage Help for Subcommands
