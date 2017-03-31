@@ -832,7 +832,7 @@ To reorder sections, you need to use the `CommandLine.Help` class directly. The 
 
 [source,java]
 ----
-Help help = new Help(new MainClass());
+Help help = new Help(annotatedObject);
 StringBuilder sb = new StringBuilder()
         .append(help.headerHeading())
         .append(help.header())
@@ -855,6 +855,10 @@ In your application, instead of calling `CommandLine.usage(new MainClass(), Syst
 
 === Custom Layout
 Picocli also supports unconventional option list layouts. An example of an unconventional layout is the `zip` application, which shows multiple options per row:
+[source,java]
+----
+CommandLine.usage(new ZipDemo(), System.out);
+----
 ----
 Copyright (c) 1990-2008 Info-ZIP - Type 'zip "-L"' for software license.
 Zip 3.0 (July 5th 2008). Command:
