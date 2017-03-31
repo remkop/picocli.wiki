@@ -886,7 +886,7 @@ See the picocli tests for how to achieve this.
 
 
 
-== Subclassing to Reuse Options and Command Attributes
+== Subclassing for Reuse
 Picocli will walk the class hierarchy to check for annotations, so you can declare common @Options and @Command attributes on a superclass and override these fields or attributes on a subclass.
 
 The below example shows how common options like `help` and `version` can be declared as fields in a superclass so they are available in all subclasses. Similarly, annotating the superclass with default `@Command` attributes means subclasses won't need to set these attributes.
