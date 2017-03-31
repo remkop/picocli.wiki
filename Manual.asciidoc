@@ -957,14 +957,16 @@ The most commonly used git commands are:
                       "high-level operations and full access to internals.",
         commandListHeading = "%nCommands:%n%nThe most commonly used git commands are:%n")
 class Git {
-    @CommandLine.Option(names = {"-V", "--version"}, help = true, description = "Prints version information and exits")
-    private boolean isVersionRequested;
+  @CommandLine.Option(names = {"-V", "--version"}, help = true,
+                      description = "Prints version information and exits")
+  private boolean isVersionRequested;
 
-    @CommandLine.Option(names = {"-h", "--help"}, help = true, description = "Prints this help message and exits")
-    private boolean isHelpRequested;
+  @CommandLine.Option(names = {"-h", "--help"}, help = true, 
+                      description = "Prints this help message and exits")
+  private boolean isHelpRequested;
 
-    @CommandLine.Option(names = "--git-dir", description = "Set the path to the repository")
-    private File gitDir;
+  @CommandLine.Option(names = "--git-dir", description = "Set the path to the repository")
+  private File gitDir;
 }
 ----
 
