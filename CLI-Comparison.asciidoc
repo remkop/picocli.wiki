@@ -258,7 +258,7 @@
  Options
 
 | http://remkop.github.io/picocli[**picocli**]
-|yes |yes |yes |TODO |yes 
+|yes |yes |yes |yes |yes 
 
 |https://github.com/airlift/airline[**Airline**]
 |yes |no |yes |yes |yes 
@@ -358,7 +358,7 @@
 .Advanced Parsing Features Comparison
 |===
 |Name
-|Commands
+|Subcommands
 |Exclusive +
  Options
 |Configurable +
@@ -367,7 +367,7 @@
 
 
 | http://remkop.github.io/picocli[**picocli**]
-|TODO|no |minimal|no
+|yes|no |minimal|no
 
 |https://github.com/airlift/airline[**Airline**]
 |yes |no|no|no
