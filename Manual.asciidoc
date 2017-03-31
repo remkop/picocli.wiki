@@ -794,10 +794,13 @@ To produce a synopsis like the above, specify the literal text in the `customSyn
 class Ln { ... }
 ----
 
-=== Footer
+=== Header and Footer
+The `header` will be shown at the top of the usage help message (before the synopsis). The first header line is also the line shown in the subcommand list if your command has subcommands (see <<usage-help-for-subcommands>>).
+
 Use the `footer` attribute to specify one or more lines to show below the generated usage help message. 
 Each element of the attribute String array is displayed on a separate line. 
-The `footerHeading` may contain format specifiers. See <<compact-example>>.
+
+The `headerHeading` and `footerHeading` may contain format specifiers. See <<compact-example>>.
 
 
 == Help API 
