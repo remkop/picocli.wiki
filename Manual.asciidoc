@@ -636,7 +636,7 @@ in the synopsis and the option list can be configured with the `separator` attri
 @Command(separator = " ")
 ----
 
-NOTE: the `@Command(separator = " ")` annotation also affects how picocli parses the command line. If you want the command parser to recognize one separator (`=` for example), but display a different separator (` ` for example) in the usage help message, you need to call the `CommandLine.setSeparator` to configure the parser. See <<Option-Parameter-Separators>>.
+NOTE: the `@Command(separator = " ")` annotation also affects how picocli parses the command line. If you want the command parser to recognize one separator (`=` for example), but display a different separator (` ` for example) in the usage help message, you need to call the `CommandLine.setSeparator` to configure the parser. See <<option-parameter-separators>>.
 
 === Hidden Options and Parameters
 Options and Parameters with the `hidden` attribute set to `true` will not be shown in the usage help message.
@@ -747,7 +747,7 @@ Use the `showDefaultValues = true` attribute to append the default value of the 
 === Footer
 Use the `footer` attribute to specify one or more lines to show below the generated usage help message. 
 Each element of the attribute String array is displayed on a separate line. 
-The `footerHeading` may contain format specifiers. 
+The `footerHeading` may contain format specifiers. See <<compact-example>>.
 
 
 == Help API 
