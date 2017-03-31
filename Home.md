@@ -11,7 +11,8 @@
 ### picocli has a modern feature set while only requiring Java 5
 
 * annotation-based
-* strongly typed option parameters and positional parameters
+* strongly typed option parameters
+* strongly typed positional parameters
 * customizable type conversion
 * allows any option prefix
 * supports multi-value options
