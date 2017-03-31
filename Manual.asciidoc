@@ -918,14 +918,15 @@ assert parsed.get(0).getClass() == Git.class       : "main command"
 assert parsed.get(1).getClass() == GitStatus.class : "subcommand"
 
 Git git = (Git) parsed.get(0);
-assertEquals(new File("/home/rpopma/picocli"), git.gitDir);
+assert git.gitDir.equals(new File("/home/rpopma/picocli"));
 
-GitStatus status = (GitStatus) parsed.get(1);
-assertTrue("status -s", status.shortFormat);
-assertTrue("status -b", status.branchInfo);
-assertFalse("NOT status --showIgnored", status.showIgnored);
-assertEquals("status -u=no", GitStatusMode.no, status.mode);
+GitStatus gitstatus = (GitStatus) parsed.get(1);
+assert  gitstatus.shortFormat              : "status -s"
+assert  gitstatus.branchInfo               : "status -b"
+assert !gitstatus.showIgnored              : "status --showIgnored option was not specified"
+assert  gitstatus.mode == GitStatusMode.no : "status -u=no"
 ----
+
 === Usage Help for Subcommands
 ----
 Usage: git [-hV] [--git-dir=<gitDir>]
