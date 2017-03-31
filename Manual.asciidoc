@@ -469,7 +469,7 @@ The argument `--` is interpreted as a delimiter indicating the end of options. A
 
 ==== Unambiguous
 
-IMPORTANT: A separator clarifies that a parameter belongs to an option, but does not prevent subsequent parameters from also being assigned to the same option. For example:
+NOTE: A separator clarifies that a parameter belongs to an option, but does not prevent subsequent parameters from also being assigned to the same option. For example:
 
 [source,java]
 ----
