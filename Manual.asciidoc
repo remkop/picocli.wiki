@@ -908,6 +908,8 @@ commandLine.addCommand("tag",      new GitTag());
 ----
 
 === Parsing Subcommands
+The `CommandLine.parse` method returns a List with the recognized commands. The main command (`git` in this example) is always the first element in the list.
+
 [source,java]
 ----
 String[] args = { "--git-dir=/home/rpopma/picocli", "status", "-sbuno"};
@@ -916,7 +918,11 @@ assert parsed.size() == 2 : "1 command and 1 subcommand found"
 
 assert parsed.get(0).getClass() == Git.class       : "main command"
 assert parsed.get(1).getClass() == GitStatus.class : "subcommand"
+----
 
+Your application needs to inspect this list to see what subcommand was invoked and take appropriate action. For example:
+[source,java]
+----
 Git git = (Git) parsed.get(0);
 assert git.gitDir.equals(new File("/home/rpopma/picocli"));
 
