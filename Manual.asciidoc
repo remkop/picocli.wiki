@@ -889,30 +889,33 @@ See the picocli tests for how to achieve this.
 
 == Subcommands
 === Registering Subcommands
+Subcommands can be registered with the `CommandLine.addCommand` method. You pass in the name of the command (used by the parser to recognize subcommands in the command line arguments) and the annotated object to populate with the subcommand options.
+
 [source,java]
 ----
 CommandLine commandLine = new CommandLine(new Git());
-commandLine.addCommand("status", new GitStatus());
-commandLine.addCommand("commit", new GitCommit());
-commandLine.addCommand("add", new GitAdd());
-commandLine.addCommand("branch", new GitBranch());
+commandLine.addCommand("status",   new GitStatus());
+commandLine.addCommand("commit",   new GitCommit());
+commandLine.addCommand("add",      new GitAdd());
+commandLine.addCommand("branch",   new GitBranch());
 commandLine.addCommand("checkout", new GitCheckout());
-commandLine.addCommand("clone", new GitClone());
-commandLine.addCommand("diff", new GitDiff());
-commandLine.addCommand("merge", new GitMerge());
-commandLine.addCommand("push", new GitPush());
-commandLine.addCommand("rebase", new GitRebase());
-commandLine.addCommand("tag", new GitTag());
+commandLine.addCommand("clone",    new GitClone());
+commandLine.addCommand("diff",     new GitDiff());
+commandLine.addCommand("merge",    new GitMerge());
+commandLine.addCommand("push",     new GitPush());
+commandLine.addCommand("rebase",   new GitRebase());
+commandLine.addCommand("tag",      new GitTag());
 ----
 
 === Parsing Subcommands
 [source,java]
 ----
-List<Object> parsed = commandLine.parse("--git-dir=/home/rpopma/picocli status -sbuno".split(" "));
-assertEquals("command count", 2, parsed.size());
+String[] args = { "--git-dir=/home/rpopma/picocli", "status", "-sbuno"};
+List<Object> parsed = commandLine.parse(args);
+assert parsed.size() == 2 : "1 command and 1 subcommand found"
 
-assertEquals(Git.class, parsed.get(0).getClass());
-assertEquals(GitStatus.class, parsed.get(1).getClass());
+assert parsed.get(0).getClass() == Git.class       : "main command"
+assert parsed.get(1).getClass() == GitStatus.class : "subcommand"
 
 Git git = (Git) parsed.get(0);
 assertEquals(new File("/home/rpopma/picocli"), git.gitDir);
@@ -949,27 +952,29 @@ The most commonly used git commands are:
   tag       Create, list, delete or verify a tag object signed with GPG.
 ----
 
+The above usage help message is produced from the annotations on the class below:
 [source,java]
 ----
-@CommandLine.Command(name = "git", sortOptions = false, 
+@Command(name = "git", sortOptions = false, 
         description = "Git is a fast, scalable, distributed revision control " +
                       "system with an unusually rich command set that provides both " +
                       "high-level operations and full access to internals.",
         commandListHeading = "%nCommands:%n%nThe most commonly used git commands are:%n")
 class Git {
-  @CommandLine.Option(names = {"-V", "--version"}, help = true,
-                      description = "Prints version information and exits")
+  @Option(names = {"-V", "--version"}, help = true, description = "Prints version information and exits")
   private boolean versionRequested;
 
-  @CommandLine.Option(names = {"-h", "--help"}, help = true, 
-                      description = "Prints this help message and exits")
+  @Option(names = {"-h", "--help"}, help = true, description = "Prints this help message and exits")
   private boolean helpRequested;
 
-  @CommandLine.Option(names = "--git-dir", description = "Set the path to the repository")
+  @Option(names = "--git-dir", description = "Set the path to the repository")
   private File gitDir;
 }
 ----
 
+The usage help message for each subcommand is produced by calling `CommandLine.usage(new SubCommand(), out)`. 
+For example, see <<section-headings>> for an example subcommand (`git-commit`), which produces the help message shown 
+in <<extended-example>>.
 
 == Subclassing for Reuse
 Picocli will walk the class hierarchy to check for annotations, so you can declare common @Options and @Command attributes on a superclass and override these fields or attributes on a subclass.
