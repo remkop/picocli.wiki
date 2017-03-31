@@ -552,7 +552,7 @@ if (app.helpRequested) {
 ----
 
 == Usage Help
-=== Example
+=== Compact Example
 A default picocli usage help message looks like this:
 ----
 Usage: cat [-AbeEnstTuv] [--help] [--version] [FILE...]
@@ -654,8 +654,7 @@ Usage: <main class> <host> <port> [<files>...]
 ----
 
 
-== Customizing Usage Help
-=== Example
+=== Expanded Example
 The below example demonstrates what a customized usage message can look like.
 Note how section headings with line separators can create a more spacious usage message,
 and also that options are listed in declaration order (instead of in alphabetic order).
@@ -705,8 +704,8 @@ Options:
                                 concatenated as separate paragraphs.
 ----
 
-=== Section Headings
-The above spacious layout is mainly due to the section headings:
+=== Section Headings 
+The above layout appears more spacious due to the section headings. Section headings may contain embedded line separator (`%n`) format specifiers:
 [code,java]
 ----
 @CommandLine.Command(name = "git-commit",
@@ -724,17 +723,32 @@ class GitCommit { ... }
 
 === Unsorted Option List
 By default the options list displays options in alphabetical order. Use the `sortOptions = false` attribute to display options in the order they are declared in your class.
-
+[source,java]
+----
+@Command(sortOptions = false)
+----
 
 === Show Default Values
 Use the `showDefaultValues = true` attribute to append the default value of the options and positional parameters to the description column.
 
 === Abbreviated Synopsis
 === Custom Synopsis
-=== Command Header and Description
-=== Footer
-=== Option-Parameter Separators
 
+=== Footer
+Use the `footer` attribute to specify one or more lines to show below the generated usage help message. 
+Each element of the attribute String array is displayed on a separate line. 
+The `footerHeading` may contain format specifiers. 
+
+=== Option-Parameter Separators
+The separator displayed between options and option parameters (`=` by default) 
+in the synopsis and the option list can be configured with the `separator` attribute. 
+[source,java]
+----
+@Command(separator = " ")
+----
+If you want the command parser to recognize 
+
+== Help API 
 === Reordering Sections
 To reorder sections of the usage message, you need to use the `CommandLine.Help` class directly. The `CommandLine::usage` method implementation looks like this:
 
@@ -781,7 +795,7 @@ assert "\nDescription (May 23, 2017)\n\n".equals(formatted);
 
 
 
-== Advanced Usage Help Customization
+
 === Custom Layout
 === Table and Columns
 === Option Renderer
