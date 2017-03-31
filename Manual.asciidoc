@@ -68,7 +68,8 @@ Picocli has separate annotations for options and positional parameters because t
 
 .Best Practices
 [TIP]
-The https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.html#Command_002dLine-Interfaces[GNU recommendations] for command line interfaces and http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap12.html#tag_12_02[POSIX Utility Guidelines] may be useful. Generally, many applications use options for optional values and parameters for mandatory values.
+When designing your command line application,
+the https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.html#Command_002dLine-Interfaces[GNU recommendations] for command line interfaces and http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap12.html#tag_12_02[POSIX Utility Guidelines] may be useful. Generally, many applications use options for optional values and parameters for mandatory values.
 However, picocli lets you make options required if you want to, see <<Required Options>>.
 
 === Options
@@ -466,7 +467,7 @@ The argument `--` is interpreted as a delimiter indicating the end of options. A
 <command> -s A B C -- file1 file2 file3
 ----
 
-=== Option-Parameter Separators and Arity
+==== Unambiguous
 
 IMPORTANT: A separator clarifies that a parameter belongs to an option, but does not prevent subsequent parameters from also being assigned to the same option. For example:
 
@@ -682,6 +683,22 @@ Usage: <main class> -f=<file>
                               Default: config.xml
 ----
 
+=== Required Option Marker
+Required options can be marked in the option list by the character specified with the `requiredOptionMarker` attribute. By default options are not marked because the synopsis shows users which options are required and which are optional. This feature may be useful in combination with `abbreviatedSynopsis`. For example:
+[source,java]
+----
+@Command(requiredOptionMarker = '*', abbreviateSynopsis = true)
+class Example {
+    @Option(names = {"-a", "--alpha"}, description = "optional alpha") String alpha;
+    @Option(names = {"-b", "--beta"}, required = true, description = "mandatory beta") String beta;
+}
+----
+Produces the following usage help message:
+----
+Usage: <main class> [OPTIONS]
+  -a, --alpha=<alpha>         optional alpha
+* -b, --beta=<beta>           mandatory beta
+----
 
 === Header and Footer
 The `header` will be shown at the top of the usage help message (before the synopsis). The first header line is also the line shown in the subcommand list if your command has subcommands (see <<usage-help-for-subcommands>>).
@@ -806,6 +823,8 @@ Options:
 
 
 == Help API 
+For further customization, picocli has a Help API. Details of the API are out of scope for this document, but the following sections show some of the highlights.
+
 === Reordering Sections
 To reorder sections of the usage message, you need to use the `CommandLine.Help` class directly. The `CommandLine::usage` method implementation looks like this:
 
@@ -830,31 +849,10 @@ StringBuilder sb = new StringBuilder()
 ----
 In your application, instead of calling `CommandLine.usage(new MainClass(), System.err)`, you can alter the above code to, for example, list subcommands first, then global options and finally the parameters.
 
-=== Formatted Headings
-By using the `Help` class directly as explained in the previous section,
-the `xxxHeading()` methods can be passed arguments.
-These arguments can be referenced by the format specifiers in the heading https://docs.oracle.com/javase/8/docs/api/java/util/Formatter.html[format strings]. For example:
-
-[source,java]
-----
-@Command(descriptionHeading = "%nDescription (%1$tb %1$te, %1$tY)%n%n")
-class MainClass {}
-----
-The `descriptionHeading` attribute is a format string with some date/time conversion format specifiers and some line separators. Picocli will format this string with any arguments that are passed to the `Help::descriptionHeading(Object...)` method. For example:
-[source,java]
-----
-Help help = new Help(new MainClass());
-Calendar c = new GregorianCalendar(2017, MAY, 23);
-String formatted = help.descriptionHeading(c);
-
-assert "\nDescription (May 23, 2017)\n\n".equals(formatted);
-----
-
-
 
 
 === Custom Layout
-Picocli also supports unconventional layouts. For example:
+Picocli also supports unconventional layouts. It is possible to show multiple options per row, like the `zip` application. For example:
 ----
 Copyright (c) 1990-2008 Info-ZIP - Type 'zip "-L"' for software license.
 Zip 3.0 (July 5th 2008). Command:
@@ -879,11 +877,7 @@ zip [-options] [-b path] [-t mmddyyyy] [-n suffixes] [zipfile list] [-xi list]
   -h2  show more help
 ----
 
-
-=== Table and Columns
-=== Option Renderer
-=== Parameter Renderer
-=== Param Label Renderer
+See the picocli tests for how to achieve this.
 
 
 == Subcommands
