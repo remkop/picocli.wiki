@@ -739,10 +739,61 @@ By default the options list displays options in alphabetical order. Use the `sor
 ----
 
 === Show Default Values
-Use the `showDefaultValues = true` attribute to append the default value of the options and positional parameters to the description column.
+Use the `showDefaultValues = true` attribute to append the default value of the options and positional parameters to the description column. Picocli uses reflection to get the default values from the annotated fields. For example:
+[source,java]
+----
+@Command(showDefaultValues = true)
+class DefaultValues {
+    @Option(names = {"-f", "--file"}, description = "the file to use")
+    File file = new File("config.xml");
+}
+
+CommandLine.usage(new DefaultValues(), System.out);
+----
+This produces the following usage help:
+----
+Usage: <main class> -f=<file>
+  -f, --file=<file>           the file to use
+                              Default: config.xml
+----
 
 === Abbreviated Synopsis
+If a command is very complex and has many options, it is sometimes desirable to suppress details from the synopsis with the `abbreviateSynopsis` attribute. For example:
+[source,java]
+----
+@CommandLine.Command(abbreviateSynopsis = true)
+class App {
+    @Option(names = {"--verbose", "-v"}) boolean verbose;
+    @Option(names = {"--count", "-c"}) int count;
+    @Option(names = {"--help", "-h"}, hidden = true) boolean helpRequested;
+    @Parameters File[] files;
+}
+----
+This produces the following synopsis:
+----
+Usage: <main class> [OPTIONS] [<files>...]
+----
+
+
 === Custom Synopsis
+For even more control of the synopsis, use the `customSynopsis` attribute to specify one ore more synopsis lines. For example:
+----
+Usage: ln [OPTION]... [-T] TARGET LINK_NAME   (1st form)
+  or:  ln [OPTION]... TARGET                  (2nd form)
+  or:  ln [OPTION]... TARGET... DIRECTORY     (3rd form)
+  or:  ln [OPTION]... -t DIRECTORY TARGET...  (4th form)
+----
+To produce a synopsis like the above, specify the literal text in the `customSynopsis` attribute: 
+[source,java]
+----
+@Command(synopsisHeading = "", customSynopsis = {
+        "Usage: ln [OPTION]... [-T] TARGET LINK_NAME   (1st form)",
+        "  or:  ln [OPTION]... TARGET                  (2nd form)",
+        "  or:  ln [OPTION]... TARGET... DIRECTORY     (3rd form)",
+        "  or:  ln [OPTION]... -t DIRECTORY TARGET...  (4th form)",
+})
+class Ln { ... }
+----
 
 === Footer
 Use the `footer` attribute to specify one or more lines to show below the generated usage help message. 
