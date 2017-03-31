@@ -908,7 +908,7 @@ commandLine.addCommand("tag",      new GitTag());
 ----
 
 === Parsing Subcommands
-The `CommandLine.parse` method returns a List with the recognized commands. The main command (`git` in this example) is always the first element in the list.
+The `CommandLine.parse` method returns a List with the recognized commands. The main command (`git` in this example) is always the first element in the returned list.
 
 [source,java]
 ----
@@ -939,6 +939,14 @@ assert  gitstatus.mode == GitStatusMode.no : "git status -u=no"
 
 === Usage Help for Subcommands
 After registering subcommands, calling the `commandLine.usage` method will show a usage help message that includes all registered commands. For example:
+
+[source,java]
+----
+CommandLine commandLine = new CommandLine(new Git());
+commandLine.addCommand("status",   new GitStatus());
+...
+commandLine.usage(System.out);
+----
 
 ----
 Usage: git [-hV] [--git-dir=<gitDir>]
