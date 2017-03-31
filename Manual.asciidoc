@@ -537,6 +537,9 @@ Options with the attribute `help = true` are special: if one of the command line
 
 [source,java]
 ----
+@Option(names = {"-V", "--version"}, help = true, description = "display version info")
+boolean versionRequested;
+
 @Option(names = {"-h", "--help"}, help = true, description = "display this help message")
 boolean helpRequested;
 ----
