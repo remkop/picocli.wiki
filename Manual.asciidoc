@@ -912,6 +912,10 @@ The `CommandLine.parse` method returns a List with the recognized commands. The 
 
 [source,java]
 ----
+CommandLine commandLine = new CommandLine(new Git());
+commandLine.addCommand("status",   new GitStatus());
+...
+
 String[] args = { "--git-dir=/home/rpopma/picocli", "status", "-sbuno"};
 List<Object> parsed = commandLine.parse(args);
 assert parsed.size() == 2 : "1 command and 1 subcommand found"
@@ -968,10 +972,12 @@ The above usage help message is produced from the annotations on the class below
                       "high-level operations and full access to internals.",
         commandListHeading = "%nCommands:%n%nThe most commonly used git commands are:%n")
 class Git {
-  @Option(names = {"-V", "--version"}, help = true, description = "Prints version information and exits")
+  @Option(names = {"-V", "--version"}, help = true,
+          description = "Prints version information and exits")
   private boolean versionRequested;
 
-  @Option(names = {"-h", "--help"}, help = true, description = "Prints this help message and exits")
+  @Option(names = {"-h", "--help"}, help = true,
+          description = "Prints this help message and exits")
   private boolean helpRequested;
 
   @Option(names = "--git-dir", description = "Set the path to the repository")
