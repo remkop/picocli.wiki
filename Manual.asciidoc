@@ -947,7 +947,7 @@ commandLine.addCommand("status",   new GitStatus());
 ...
 commandLine.usage(System.out);
 ----
-
+The usage help message shows the commands in the order they were registered:
 ----
 Usage: git [-hV] [--git-dir=<gitDir>]
 Git is a fast, scalable, distributed revision control system with an unusually
