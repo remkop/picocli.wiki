@@ -951,7 +951,7 @@ The most commonly used git commands are:
 
 [source,java]
 ----
-@CommandLine.Command(name = "git", sortOptions = false, showDefaultValues = false,
+@CommandLine.Command(name = "git", sortOptions = false, 
         description = "Git is a fast, scalable, distributed revision control " +
                       "system with an unusually rich command set that provides both " +
                       "high-level operations and full access to internals.",
@@ -959,11 +959,11 @@ The most commonly used git commands are:
 class Git {
   @CommandLine.Option(names = {"-V", "--version"}, help = true,
                       description = "Prints version information and exits")
-  private boolean isVersionRequested;
+  private boolean versionRequested;
 
   @CommandLine.Option(names = {"-h", "--help"}, help = true, 
                       description = "Prints this help message and exits")
-  private boolean isHelpRequested;
+  private boolean helpRequested;
 
   @CommandLine.Option(names = "--git-dir", description = "Set the path to the repository")
   private File gitDir;
