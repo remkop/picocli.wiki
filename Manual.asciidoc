@@ -857,7 +857,7 @@ In your application, instead of calling `CommandLine.usage(new MainClass(), Syst
 Picocli also supports unconventional option list layouts. An example of an unconventional layout is the `zip` application, which shows multiple options per row:
 [source,java]
 ----
-CommandLine.usage(new ZipDemo(), System.out);
+CommandLine.usage(new ZipHelpDemo(), System.out);
 ----
 ----
 Copyright (c) 1990-2008 Info-ZIP - Type 'zip "-L"' for software license.
@@ -889,8 +889,65 @@ See the picocli tests for how to achieve this.
 
 == Subcommands
 === Registering Subcommands
-=== Usage Help for Subcommands
+[source,java]
+----
+CommandLine commandLine = new CommandLine(new Git());
+commandLine.addCommand("status", new GitStatus());
+commandLine.addCommand("commit", new GitCommit());
+commandLine.addCommand("add", new GitAdd());
+commandLine.addCommand("branch", new GitBranch());
+commandLine.addCommand("checkout", new GitCheckout());
+commandLine.addCommand("clone", new GitClone());
+commandLine.addCommand("diff", new GitDiff());
+commandLine.addCommand("merge", new GitMerge());
+commandLine.addCommand("push", new GitPush());
+commandLine.addCommand("rebase", new GitRebase());
+commandLine.addCommand("tag", new GitTag());
+----
 
+=== Parsing Subcommands
+[source,java]
+----
+List<Object> parsed = commandLine.parse("--git-dir=/home/rpopma/picocli status -sbuno".split(" "));
+assertEquals("command count", 2, parsed.size());
+
+assertEquals(Git.class, parsed.get(0).getClass());
+assertEquals(GitStatus.class, parsed.get(1).getClass());
+
+Git git = (Git) parsed.get(0);
+assertEquals(new File("/home/rpopma/picocli"), git.gitDir);
+
+GitStatus status = (GitStatus) parsed.get(1);
+assertTrue("status -s", status.shortFormat);
+assertTrue("status -b", status.branchInfo);
+assertFalse("NOT status --showIgnored", status.showIgnored);
+assertEquals("status -u=no", GitStatusMode.no, status.mode);
+----
+=== Usage Help for Subcommands
+----
+Usage: git [-hV] [--git-dir=<gitDir>]
+Git is a fast, scalable, distributed revision control system with an unusually
+rich command set that provides both high-level operations and full access to
+internals.
+  -V, --version               Prints version information and exits
+  -h, --help                  Prints this help message and exits
+      --git-dir=<gitDir>      Set the path to the repository
+
+Commands:
+
+The most commonly used git commands are:
+  status    Show the working tree status.
+  commit    Record changes to the repository.
+  add       Add file contents to the index.
+  branch    List, create, or delete branches.
+  checkout  Checkout a branch or paths to the working tree.
+  clone     Clone a repository into a new directory.
+  diff      Show changes between commits, commit and working tree, etc.
+  merge     Join two or more development histories together.
+  push      Update remote refs along with associated objects.
+  rebase    Forward-port local commits to the updated upstream head.
+  tag       Create, list, delete or verify a tag object signed with GPG.
+----
 
 
 == Subclassing for Reuse
