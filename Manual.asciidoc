@@ -765,6 +765,7 @@ Section headers can be used to make usage message layout appear more spacious. S
                 "along with a log message from the user describing the changes.")
 class GitCommit { ... }
 ----
+The usage help message generated from this class is shown below in <<expanded-example>>.
 
 === Unsorted Option List
 By default the options list displays options in alphabetical order. Use the `sortOptions = false` attribute to display options in the order they are declared in your class.
@@ -823,7 +824,7 @@ Options:
                                 multiple -m options are given, their values are
                                 concatenated as separate paragraphs.
 ----
-
+The annotated class that this usage help message is generated from is shown in <<section-headings>>.
 
 == Help API 
 For further customization, picocli has a Help API. 
