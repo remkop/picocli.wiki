@@ -633,14 +633,14 @@ class ParamLabels {
 NOTE: For demonstration purposes the above example mixes the all-uppercase (e.g., `NUM`) style label and the fish bracket (e.g., `<number>`) style labels. For real applications, mixing these label styles should be avoided. An application should consistently use only one style.
 
 === Option-Parameter Separators
-The separator displayed between options and option parameters (`=` by default) 
-in the synopsis and the option list can be configured with the `separator` attribute. 
+The separator displayed between options and option parameters (`=` by default)
+in the synopsis and the option list can be configured with the `separator` attribute.
 [source,java]
 ----
 @Command(separator = " ")
 ----
 
-NOTE: the `@Command(separator = " ")` annotation also affects how picocli parses the command line. If you want the command parser to recognize one separator (`=` for example), but display a different separator (a space for example) in the usage help message, you need to programmatically configure the parser with the `CommandLine.setSeparator` method. See <<option-parameter-separators>>.
+NOTE: the `@Command(separator = " ")` annotation also affects how picocli parses the command line. If you want the command parser to recognize one separator (`=` for example), but display a different separator (a space for example) in the usage help message, you need to programmatically configure the parser with the `CommandLine.setSeparator` method. See <<Option-Parameter Separators>>.
 
 === Hidden Options and Parameters
 Options and Parameters with the `hidden` attribute set to `true` will not be shown in the usage help message.
@@ -704,12 +704,12 @@ Usage: <main class> [OPTIONS]
 ----
 
 === Header and Footer
-The `header` will be shown at the top of the usage help message (before the synopsis). The first header line is also the line shown in the subcommand list if your command has subcommands (see <<usage-help-for-subcommands>>).
+The `header` will be shown at the top of the usage help message (before the synopsis). The first header line is also the line shown in the subcommand list if your command has subcommands (see <<Usage Help for Subcommands>>).
 
-Use the `footer` attribute to specify one or more lines to show below the generated usage help message. 
-Each element of the attribute String array is displayed on a separate line. 
+Use the `footer` attribute to specify one or more lines to show below the generated usage help message.
+Each element of the attribute String array is displayed on a separate line.
 
-The `headerHeading` and `footerHeading` may contain format specifiers. See <<compact-example>>.
+The `headerHeading` and `footerHeading` may contain format specifiers. See <<Compact Example>>.
 
 
 === Abbreviated Synopsis
@@ -737,7 +737,7 @@ Usage: ln [OPTION]... [-T] TARGET LINK_NAME   (1st form)
   or:  ln [OPTION]... TARGET... DIRECTORY     (3rd form)
   or:  ln [OPTION]... -t DIRECTORY TARGET...  (4th form)
 ----
-To produce a synopsis like the above, specify the literal text in the `customSynopsis` attribute: 
+To produce a synopsis like the above, specify the literal text in the `customSynopsis` attribute:
 [source,java]
 ----
 @Command(synopsisHeading = "", customSynopsis = {
@@ -749,7 +749,7 @@ To produce a synopsis like the above, specify the literal text in the `customSyn
 class Ln { ... }
 ----
 
-=== Section Headings 
+=== Section Headings
 Section headers can be used to make usage message layout appear more spacious. Section headings may contain embedded line separator (`%n`) format specifiers:
 [code,java]
 ----
@@ -765,7 +765,7 @@ Section headers can be used to make usage message layout appear more spacious. S
                 "along with a log message from the user describing the changes.")
 class GitCommit { ... }
 ----
-The usage help message generated from this class is shown below in <<expanded-example>>.
+The usage help message generated from this class is shown below in <<Expanded Example>>.
 
 === Unsorted Option List
 By default the options list displays options in alphabetical order. Use the `sortOptions = false` attribute to display options in the order they are declared in your class.
@@ -824,10 +824,10 @@ Options:
                                 multiple -m options are given, their values are
                                 concatenated as separate paragraphs.
 ----
-The annotated class that this usage help message is generated from is shown in <<section-headings>>.
+The annotated class that this usage help message is generated from is shown in <<Section Headings>>.
 
-== Help API 
-For further customization, picocli has a Help API. 
+== Help API
+For further customization, picocli has a Help API.
 The `Help` class provides a number of high-level operations, and a set of components like `Layout`, `TextTable`, `IOptionRenderer`, etc., that can be used to build custom help messages.
 Details of the Help API are out of scope for this document, but the following sections show some of the highlights.
 
@@ -982,7 +982,7 @@ The most commonly used git commands are:
 The above usage help message is produced from the annotations on the class below:
 [source,java]
 ----
-@Command(name = "git", sortOptions = false, 
+@Command(name = "git", sortOptions = false,
         description = "Git is a fast, scalable, distributed revision control " +
                       "system with an unusually rich command set that provides both " +
                       "high-level operations and full access to internals.",
@@ -1001,9 +1001,9 @@ class Git {
 }
 ----
 
-The usage help message for each subcommand is produced by calling `CommandLine.usage(new SubCommand(), out)`. 
-For example, see <<section-headings>> for an example subcommand (`git-commit`), which produces the help message shown 
-in <<expanded-example>>.
+The usage help message for each subcommand is produced by calling `CommandLine.usage(new SubCommand(), out)`.
+For example, see <<Section Headings>> for an example subcommand (`git-commit`), which produces the help message shown
+in <<Expanded Example>>.
 
 == Subclassing for Reuse
 Picocli will walk the class hierarchy to check for annotations, so you can declare common @Options and @Command attributes on a superclass and override these fields or attributes on a subclass.
