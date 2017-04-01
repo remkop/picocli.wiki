@@ -489,17 +489,17 @@ An Option or Parameter field may consume multiple command line arguments if it h
 [source,java]
 ----
 @Option(names = "-option")
-List<String> values;
+int[] values;
 ----
 ----
--option value1 value2 value3
+-option 111 222 333
 ----
-The number of arguments consumed depends on the option's arity. See <<Arity of Arrays and Collections>>.
+The number of arguments consumed depends on the option's arity. (See <<Arity of Arrays and Collections>>.) 
 
 === Multiple Occurrences
 Users may also specify the same option multiple times. For example:
 ----
--option value1 -option value2 -option value3
+-option 111 -option 222 -option 333
 ----
 Each value is appended to the array or collection. 
 
@@ -512,7 +512,7 @@ int[] values;
 ----
 Command line arguments like the following are interpreted as three `int` values instead of a single string:
 ----
--option 1,2,3
+-option 111,222,333
 ----
 
 == Required Options
