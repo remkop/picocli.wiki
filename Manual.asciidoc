@@ -485,9 +485,18 @@ Because arity is 2, both parameters in the below example are assigned to the `-o
 
 == Multiple Values 
 === Arity 
-An Option or Parameter field may consume multiple command line arguments if it has a multi-value type like array or Collection. 
+An Option or Parameter field may consume multiple command line arguments if it has a multi-value type like array or Collection. For example:
+----
+-option value1 value2 value3
+----
+The number of arguments consumed depends on the <<Arity>>.
 
-=== Multiple Occurrences  
+=== Multiple Occurrences
+Users may also specify the same option multiple times. For example:
+----
+-option value1 -option value2 -option value3
+----
+Each value is appended to the array or collection. 
 
 === Split 
 
