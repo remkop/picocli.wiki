@@ -483,6 +483,14 @@ Because arity is 2, both parameters in the below example are assigned to the `-o
 
 
 
+== Multiple Values 
+=== Arity 
+An Option or Parameter field may consume multiple command line arguments if it has a multi-value type like array or Collection. 
+
+== Multiple Occurrences  
+
+== Split 
+
 == Required Options
 === Options
 Options can be marked `required` to make it mandatory for the user to specify them on the command line. When a required option is not specified, a `MissingParameterException` is thrown from the `parse` method. For example:
