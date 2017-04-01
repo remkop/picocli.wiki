@@ -487,9 +487,9 @@ Because arity is 2, both parameters in the below example are assigned to the `-o
 === Arity 
 An Option or Parameter field may consume multiple command line arguments if it has a multi-value type like array or Collection. 
 
-== Multiple Occurrences  
+=== Multiple Occurrences  
 
-== Split 
+=== Split 
 
 == Required Options
 === Options
