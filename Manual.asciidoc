@@ -503,7 +503,7 @@ Users may also specify the same option multiple times. For example:
 ----
 Each value is appended to the array or collection. 
 
-=== Split 
+=== Split Regex
 Options and parameters may also specify a `split` regular expression used to split each option parameter into smaller substrings. Each of these strings is converted to the type of the collection or array. See <<Arrays and Collections>>.
 [source,java]
 ----
