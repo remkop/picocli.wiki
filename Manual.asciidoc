@@ -483,8 +483,8 @@ Because arity is 2, both parameters in the below example are assigned to the `-o
 
 
 
-== Multiple Values 
-=== Arity 
+== Multiple Values
+=== Arity
 An Option or Parameter field may consume multiple command line arguments if it has a multi-value type like array or Collection. For example:
 [source,java]
 ----
@@ -494,14 +494,14 @@ int[] values;
 ----
 -option 111 222 333
 ----
-The number of arguments consumed depends on the option's arity. (See <<Arity of Arrays and Collections>>.) 
+The number of arguments consumed depends on the option's arity. (See <<Arity of Arrays and Collections>>.)
 
 === Multiple Occurrences
 Users may also specify the same option multiple times. For example:
 ----
 -option 111 -option 222 -option 333
 ----
-Each value is appended to the array or collection. 
+Each value is appended to the array or collection.
 
 === Split Regex
 Options and parameters may also specify a `split` regular expression used to split each option parameter into smaller substrings. Each of these strings is converted to the type of the collection or array. See <<Arrays and Collections>>.
@@ -860,15 +860,15 @@ The annotated class that this usage help message is generated from is shown in <
 
 
 
-== Usage Help with Style 
+== Usage Help with Style
 === Expanded Example with Ansi Colors
 
 Below shows the same usage help message as shown in <<Expanded Example>>, with Ansi Colors and Style escape codes enabled.
 
 image:../raw/master/docs/UsageHelpWithStyle.png[Screenshot of usage help with Ansi codes enabled]
 
-=== Supported Platforms 
-Picocli will only try to use Ansi codes on supported platforms. 
+=== Supported Platforms
+Picocli will only try to use Ansi codes on supported platforms.
 
 Most Unix and Linux platforms support Ansi colors natively.
 On Windows, when picocli detects it is running under a Unix variant like Cygwin or MSYS(2) on Windows it will display Ansi colors and styles, otherwise it will not emit Ansi codes.
@@ -883,9 +883,9 @@ App app = CommandLine.usage(new App(), args);
 ...
 ----
 Setting `CommandLine.ansi = true` in your application forces picocli to use Ansi colors regardless of the platform,
-and regardless of the value of system property `picocli.ansi`. 
+and regardless of the value of system property `picocli.ansi`.
 
-=== Configuration 
+=== Configuration
 
 
 
@@ -1160,17 +1160,15 @@ This allows you to invoke `CommandLine.run(new Compress(), args)`, which is the 
 
 [source,java
 ----
-public static <R extends Runnable> void run(R annotatedObject, String... args) {
-    Runnable runnable = null;
-    try {
-        runnable = parse(annotatedObject, args);
-    } catch (Exception ex) {
-        System.err.println(ex);
-        usage(annotatedObject, System.err);
-        return;
-    }
-    runnable.run();
+Runnable runnable = null;
+try {
+    runnable = parse(annotatedObject, args);
+} catch (Exception ex) {
+    System.err.println(ex.getMessage());
+    usage(annotatedObject, System.err);
+    return;
 }
+runnable.run();
 ----
 Note that the `CommandLine.run` convenience method cannot be used with subcommands.
 
