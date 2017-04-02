@@ -861,7 +861,7 @@ The annotated class that this usage help message is generated from is shown in <
 == Usage Help with Style 
 === Ansi Colors Example 
 
-image:../docs/UsageHelpWithStyle.png[Screenshot of usage help with Ansi codes enabled]
+image:../tree/master/docs/UsageHelpWithStyle.png[Screenshot of usage help with Ansi codes enabled]
 
 === Supported Platforms 
 Most Unix and Linux platforms support Ansi colors natively.
