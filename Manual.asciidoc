@@ -858,7 +858,7 @@ Options:
 ----
 The annotated class that this usage help message is generated from is shown in <<Section Headings>>.
 
-== Stylish Usage Help 
+== Usage Help with Style 
 === Ansi Colors Example 
 === Supported Platforms 
 Most Unix and Linux platforms support Ansi colors. 
@@ -866,7 +866,16 @@ On Windows, Powershell and Cygwin will display Ansi colors and styles.
 
 === Configuration 
 Picocli will only try to use Ansi codes on supported platforms. 
-When designing a command line application, you can decide 
+When designing a command line application, you can decide to disable Ansi codes with the `CommandLine.colors` static field. For example:
+[source,java]
+----
+CommandLine.colors = false;
+App app = CommandLine.usage(new App(), args);
+...
+----
+Setting `CommandLine.colors = true` in your application forces picocli to use Ansi colors regardless of the platform. 
+
+Your users may 
 
 == Usage Help API
 For further customization of the usage help message, picocli has a Help API.
