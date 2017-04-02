@@ -860,22 +860,30 @@ The annotated class that this usage help message is generated from is shown in <
 
 == Usage Help with Style 
 === Ansi Colors Example 
-=== Supported Platforms 
-Most Unix and Linux platforms support Ansi colors. 
-On Windows, Powershell and Cygwin will display Ansi colors and styles. 
 
-=== Configuration 
+image:../../docs/UsageHelpWithStyle.png[Screenshot of usage help with Ansi codes enabled]
+
+=== Supported Platforms 
+Most Unix and Linux platforms support Ansi colors natively.
+On Windows, when picocli detects it is running under a Unix variant like Cygwin or MSYS(2) on Windows it will display Ansi colors and styles, otherwise it will not emit Ansi codes.
+
 Picocli will only try to use Ansi codes on supported platforms. 
-When designing a command line application, you can decide to disable Ansi codes with the `CommandLine.colors` static field. For example:
+
+Setting system property `picocli.ansi` to `true` forces picocli to use Ansi codes; setting `picocli.ansi` to `true` forces picocli to *not* use Ansi codes. This may be a useful facility to document for users of your command line application.
+
+You can decide to force disable or force enable Ansi codes with the `CommandLine.ansi` static field. For example:
 [source,java]
 ----
-CommandLine.colors = false;
+CommandLine.ansi = false; // force Ansi OFF
 App app = CommandLine.usage(new App(), args);
 ...
 ----
-Setting `CommandLine.colors = true` in your application forces picocli to use Ansi colors regardless of the platform. 
+Setting `CommandLine.ansi = true` in your application forces picocli to use Ansi colors regardless of the platform,
+and regardless of the value of system property `picocli.ansi`. 
 
-Your users may 
+=== Configuration 
+
+
 
 == Usage Help API
 For further customization of the usage help message, picocli has a Help API.
