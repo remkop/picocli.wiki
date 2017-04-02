@@ -858,12 +858,15 @@ Options:
 ----
 The annotated class that this usage help message is generated from is shown in <<Section Headings>>.
 
-== Ansi Colors
-=== Stylish Example 
+== Stylish Usage Help 
+=== Ansi Colors Example 
 === Supported Platforms 
+Most Unix and Linux platforms support Ansi colors. 
+On Windows, Powershell and Cygwin will display Ansi colors and styles. 
 
 === Configuration 
-
+Picocli will only try to use Ansi codes on supported platforms. 
+When designing a command line application, you can decide 
 
 == Usage Help API
 For further customization of the usage help message, picocli has a Help API.
