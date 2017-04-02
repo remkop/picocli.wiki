@@ -858,8 +858,15 @@ Options:
 ----
 The annotated class that this usage help message is generated from is shown in <<Section Headings>>.
 
-== Help API
-For further customization, picocli has a Help API.
+== Ansi Colors
+=== Stylish Example 
+=== Supported Platforms 
+
+=== Configuration 
+
+
+== Usage Help API
+For further customization of the usage help message, picocli has a Help API.
 The `Help` class provides a number of high-level operations, and a set of components like `Layout`, `TextTable`, `IOptionRenderer`, etc., that can be used to build custom help messages.
 Details of the Help API are out of scope for this document, but the following sections show some of the highlights.
 
