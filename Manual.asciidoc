@@ -868,22 +868,21 @@ Below shows the same usage help message as shown in <<Expanded Example>>, with A
 image:../raw/master/docs/UsageHelpWithStyle.png[Screenshot of usage help with Ansi codes enabled]
 
 === Supported Platforms
-Picocli will only try to use ANSI codes on supported platforms.
+Picocli will only emit ANSI escape codes on supported platforms.
 
 Most Unix and Linux platforms support ANSI colors natively.
 On Windows, when picocli detects it is running under a Unix variant like Cygwin or MSYS(2) on Windows it will display ANSI colors and styles, otherwise it will not emit ANSI codes.
 
-Setting system property `picocli.ansi` to `true` forces picocli to use Ansi codes; setting `picocli.ansi` to `false` forces picocli to *not* use Ansi codes. This may be a useful facility to document for users of your command line application.
+You can force picocli to either always use ASCII codes or never use ASCII codes regardless of the platform:
 
-You can decide to force disable or force enable Ansi codes with the `CommandLine.ansi` static field. For example:
+* Setting system property `picocli.ansi` to `true` forces picocli to use Ansi codes; setting `picocli.ansi` to `false` forces picocli to *not* use Ansi codes. This may be a useful facility to document for users of your command line application.
+* You can decide to force disable or force enable Ansi codes with the `CommandLine.ansi` static field. This overrides the value of system property `picocli.ansi`. For example:
 [source,java]
 ----
 CommandLine.ansi = false; // force Ansi OFF
 App app = CommandLine.usage(new App(), args);
 ...
 ----
-Setting `CommandLine.ansi = true` in your application forces picocli to use Ansi colors regardless of the platform,
-and regardless of the value of system property `picocli.ansi`.
 
 
 === Configuration
@@ -911,7 +910,7 @@ You may also want to use colors and styles for specific parts of the description
 of some elements or the usage help message header or footer. 
 
 Picocli supports a custom notation for mixing colors and styles in text,
-following a convention introduced by Jansi, where 
+following a convention introduced by http://fusesource.github.io/jansi/[Jansi], where 
 `@|` starts a styled section, and `|@` ends it. 
 Immediately following the `@|` is a comma-separated list of colors and styles.
 For example:
@@ -947,7 +946,7 @@ You can set _background_ colors by specifying `bg(<color>)`.
 For example, `@|bg(red) text with red background|@`. 
 Similarly, `fg(<color>)` explicitly sets the foreground color. 
 
-Custom RGB colors (ISO-8613-3 24-bit foreground and background colors) can be specified in any format supported by the `Color.decode()` method. 
+Custom RGB https://en.wikipedia.org/wiki/ANSI_escape_code#Colors[colors] (ISO-8613-3 24-bit foreground and background colors) can be specified in any format supported by the `Color.decode()` method. 
 For example, `fg(0x9933EE)` renders a color equivalent to `java.awt.Color.decode(Ox9933EE)`.
 
 The example below shows how this can be used to add colors and styles to the headings and descriptions of a usage help message:
