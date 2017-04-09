@@ -922,6 +922,7 @@ For example:
 ----
 
 Supported styles are:
+
 * bold
 * faint
 * underline
@@ -931,6 +932,7 @@ Supported styles are:
 * reset
 
 Pre-defined colors are:
+
 * black
 * red
 * green
