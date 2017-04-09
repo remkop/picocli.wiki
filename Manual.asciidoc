@@ -897,8 +897,7 @@ The below code snippet shows how a color scheme can be used to configure the usa
 ----
 // see also CommandLine.Help.defaultColorScheme()
 ColorScheme colorScheme = new ColorScheme()
-        .headings(Style.bold, Style.underline) // combine multiple styles
-        .commands(Style.bold)
+        .commands(Style.bold, Style.underline) // combine multiple styles
         .options(Style.fg_yellow) // foreground color
         .parameters(Style.fg_yellow)
         .optionParams(Style.fg_yellow, Style.italic); // combine color and style
@@ -923,8 +922,25 @@ following  a convention introduced by Jansi.
 ----
 As the above example shows, `@|` starts a styled section, `|@` ends it.
 
-Styles cannot be nested, for example: `@|bold this @|underline will not work|@|@`. This will not work.
-You can achieve the same by combining styles, for example: `@|bold this|@ @|bold,underline will work fine|@`.
+
+The example below shows how this can be used to add colors and styles to the headings and descriptions of a usage help message:
+[source,java]
+----
+@CommandLine.Command(name = "git-commit",
+        sortOptions = false,
+        headerHeading = "@|bold,underline Usage|@:%n%n",
+        synopsisHeading = "%n",
+        descriptionHeading = "%n@|bold,underline Description|@:%n%n",
+        parameterListHeading = "%n@|bold,underline Parameters|@:%n",
+        optionListHeading = "%n@|Options|@:%n",
+        header = "Record changes to the repository.",
+        description = "Stores the current contents of the index in a new commit " +
+                "along with a log message from the user describing the changes.")
+class GitCommit { ... }
+----
+
+CAUTION: Styles cannot be nested, for example: `@|bold this @|underline will not work|@|@`. This will not work. You can achieve the same by combining styles, for example: `@|bold this|@ @|bold,underline will work fine|@`.
+
 
 
 == Usage Help API
