@@ -911,17 +911,42 @@ You may also want to use colors and styles for specific parts of the description
 of some elements or the usage help message header or footer. 
 
 Picocli supports a custom notation for mixing colors and styles in text,
-following  a convention introduced by Jansi.   
+following a convention introduced by Jansi, where 
+`@|` starts a styled section, and `|@` ends it. 
+Immediately following the `@|` is a comma-separated list of colors and styles.
+For example:
 
 [source,java]
 ----
-@Command(description = {
-        "Demonstrate some @|bold styles|@ and @|fg(red) colors|@.",
-        "You may @|underline,fg(yellow) combine comma-separated styles|@."}
-...
+@Command(description = "Custom @|bold,underline styles|@ and @|fg(red) colors|@.")
 ----
-As the above example shows, `@|` starts a styled section, `|@` ends it.
 
+Supported styles are:
+* bold
+* faint
+* underline
+* italic
+* blink
+* reverse
+* reset
+
+Pre-defined colors are:
+* black
+* red
+* green
+* yellow
+* blue
+* magenta
+* cyan
+* white
+
+Colors are applied as _foreground_ colors by default. 
+You can set _background_ colors by specifying `bg(<color>)`. 
+For example, `@|bg(red) text with red background|@`. 
+Similarly, `fg(<color>)` explicitly sets the foreground color. 
+
+Custom RGB colors (ISO-8613-3 24-bit foreground and background colors) can be specified in any format supported by the `Color.decode()` method. 
+For example, `fg(0x9933EE)` renders a color equivalent to `java.awt.Color.decode(Ox9933EE)`.
 
 The example below shows how this can be used to add colors and styles to the headings and descriptions of a usage help message:
 [source,java]
