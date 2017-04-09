@@ -888,8 +888,8 @@ and regardless of the value of system property `picocli.ansi`.
 
 === Configuration
 ==== Color Scheme
-When Ansi escape codes are enabled, usage help messages use colors and styles for some common elements. 
 Picocli defines a color scheme where the colors and styles for common elements can be configured. 
+The color scheme instance can be passed to the `CommandLine.usage` method.
 
 The below code snippet shows how a color scheme can be used to configure the usage help message style:
 
@@ -897,11 +897,11 @@ The below code snippet shows how a color scheme can be used to configure the usa
 ----
 // see also CommandLine.Help.defaultColorScheme()
 ColorScheme colorScheme = new ColorScheme()
-        .headings(Style.bold, Style.underline)
+        .headings(Style.bold, Style.underline) // combine multiple styles
         .commands(Style.bold)
-        .options(Style.fg_yellow)
+        .options(Style.fg_yellow) // foreground color
         .parameters(Style.fg_yellow)
-        .optionParams(Style.fg_yellow, Style.italic);
+        .optionParams(Style.fg_yellow, Style.italic); // combine color and style
 
 CommandLine.usage(annotatedObject, System.out, colorScheme);
 ...
@@ -916,11 +916,14 @@ following  a convention introduced by Jansi.
 
 [source,java]
 ----
-CommandLine.ansi = false; // force Ansi OFF
-App app = CommandLine.usage(new App(), args);
+@Command(description = {
+        "Demonstrate some @|bold styles|@ and @|fg(red) colors|@.",
+        "You may @|underline,fg(yellow) combine comma-separated styles|@."}
 ...
 ----
+As the above example shows, `@|` starts a styled section, `|@` ends it.
 
+Styles cannot be nested, for example: `@|bold this @|underline will not work|@|@`. This will not work.
 
 
 == Usage Help API
