@@ -885,22 +885,35 @@ App app = CommandLine.usage(new App(), args);
 Setting `CommandLine.ansi = true` in your application forces picocli to use Ansi colors regardless of the platform,
 and regardless of the value of system property `picocli.ansi`.
 
+
 === Configuration
-====Color Scheme
+==== Color Scheme
+When Ansi escape codes are enabled, usage help messages use colors and styles for some common elements. 
+Picocli defines a color scheme where the colors and styles for common elements can be configured. 
+
+The below code snippet shows how a color scheme can be used to configure the usage help message style:
+
 [source,java]
 ----
-ColorScheme scheme = new ColorScheme()
+// see also CommandLine.Help.defaultColorScheme()
+ColorScheme colorScheme = new ColorScheme()
         .headings(Style.bold, Style.underline)
         .commands(Style.bold)
         .options(Style.fg_yellow)
         .parameters(Style.fg_yellow)
         .optionParams(Style.fg_yellow, Style.italic);
 
-CommandLine.usage(annotatedObject, System.out, scheme);
+CommandLine.usage(annotatedObject, System.out, colorScheme);
 ...
 ----
 
-====Custom Styles and Colors
+==== Custom Styles and Colors
+You may also want to use colors and styles for specific parts of the description 
+of some elements or the usage help message header or footer. 
+
+Picocli supports a custom notation for mixing colors and styles in text,
+following  a convention introduced by Jansi.   
+
 [source,java]
 ----
 CommandLine.ansi = false; // force Ansi OFF
