@@ -924,6 +924,7 @@ following  a convention introduced by Jansi.
 As the above example shows, `@|` starts a styled section, `|@` ends it.
 
 Styles cannot be nested, for example: `@|bold this @|underline will not work|@|@`. This will not work.
+You can achieve the same by combining styles, for example: `@|bold this|@ @|bold,underline will work fine|@`.
 
 
 == Usage Help API
