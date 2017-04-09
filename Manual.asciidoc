@@ -873,10 +873,10 @@ Picocli will only emit ANSI escape codes on supported platforms.
 Most Unix and Linux platforms support ANSI colors natively.
 On Windows, when picocli detects it is running under a Unix variant like Cygwin or MSYS(2) on Windows it will display ANSI colors and styles, otherwise it will not emit ANSI codes.
 
-You can force picocli to either always use ASCII codes or never use ASCII codes regardless of the platform:
+You can force picocli to either always use ANSI codes or never use ANSI codes regardless of the platform:
 
-* Setting system property `picocli.ansi` to `true` forces picocli to use Ansi codes; setting `picocli.ansi` to `false` forces picocli to *not* use Ansi codes. This may be a useful facility to document for users of your command line application.
-* You can decide to force disable or force enable Ansi codes with the `CommandLine.ansi` static field. This overrides the value of system property `picocli.ansi`. For example:
+* Setting system property `picocli.ansi` to `true` forces picocli to use ANSI codes; setting `picocli.ansi` to `false` forces picocli to *not* use ANSI codes. This may be a useful facility to document for users of your command line application.
+* You can decide to force disable or force enable ANSI codes with the `CommandLine.ansi` static field. This overrides the value of system property `picocli.ansi`. For example:
 [source,java]
 ----
 CommandLine.ansi = false; // force Ansi OFF
@@ -896,8 +896,8 @@ The below code snippet shows how a color scheme can be used to configure the usa
 ----
 // see also CommandLine.Help.defaultColorScheme()
 ColorScheme colorScheme = new ColorScheme()
-        .commands(Style.bold, Style.underline) // combine multiple styles
-        .options(Style.fg_yellow) // foreground color
+        .commands(Style.bold, Style.underline)        // combine multiple styles
+        .options(Style.fg_yellow)                     // yellow foreground color
         .parameters(Style.fg_yellow)
         .optionParams(Style.fg_yellow, Style.italic); // combine color and style
 
