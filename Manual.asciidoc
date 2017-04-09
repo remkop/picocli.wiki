@@ -860,20 +860,20 @@ The annotated class that this usage help message is generated from is shown in <
 
 
 
-== Usage Help with Style
-=== Expanded Example with Ansi Colors
+== ANSI Colors and Styles
+=== Expanded Example with ANSI Colors
 
-Below shows the same usage help message as shown in <<Expanded Example>>, with Ansi Colors and Style escape codes enabled.
+Below shows the same usage help message as shown in <<Expanded Example>>, with ANSI escape codes enabled.
 
 image:../raw/master/docs/UsageHelpWithStyle.png[Screenshot of usage help with Ansi codes enabled]
 
 === Supported Platforms
-Picocli will only try to use Ansi codes on supported platforms.
+Picocli will only try to use ANSI codes on supported platforms.
 
-Most Unix and Linux platforms support Ansi colors natively.
-On Windows, when picocli detects it is running under a Unix variant like Cygwin or MSYS(2) on Windows it will display Ansi colors and styles, otherwise it will not emit Ansi codes.
+Most Unix and Linux platforms support ANSI colors natively.
+On Windows, when picocli detects it is running under a Unix variant like Cygwin or MSYS(2) on Windows it will display ANSI colors and styles, otherwise it will not emit ANSI codes.
 
-Setting system property `picocli.ansi` to `true` forces picocli to use Ansi codes; setting `picocli.ansi` to `true` forces picocli to *not* use Ansi codes. This may be a useful facility to document for users of your command line application.
+Setting system property `picocli.ansi` to `true` forces picocli to use Ansi codes; setting `picocli.ansi` to `false` forces picocli to *not* use Ansi codes. This may be a useful facility to document for users of your command line application.
 
 You can decide to force disable or force enable Ansi codes with the `CommandLine.ansi` static field. For example:
 [source,java]
