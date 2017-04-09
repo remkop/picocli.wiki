@@ -861,7 +861,7 @@ The annotated class that this usage help message is generated from is shown in <
 
 
 == ANSI Colors and Styles
-=== Expanded Example with ANSI Colors
+=== Usage Help with ANSI Colors
 
 Below shows the same usage help message as shown in <<Expanded Example>>, with ANSI escape codes enabled.
 
