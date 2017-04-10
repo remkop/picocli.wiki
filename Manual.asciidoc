@@ -741,7 +741,7 @@ The `header` will be shown at the top of the usage help message (before the syno
 Use the `footer` attribute to specify one or more lines to show below the generated usage help message.
 Each element of the attribute String array is displayed on a separate line.
 
-The `headerHeading` and `footerHeading` may contain format specifiers. See <<Compact Example>>.
+The `headerHeading` and `footerHeading` may contain format specifiers. See <<Section Headings>>.
 
 
 === Abbreviated Synopsis
