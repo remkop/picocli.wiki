@@ -934,7 +934,7 @@ You may also want to use colors and styles for specific parts of the description
 of some elements or the usage help message header or footer. 
 
 Picocli supports a custom notation for mixing colors and styles in text,
-following a convention introduced by http://fusesource.github.io/jansi/[Jansi], where 
+following a convention introduced by https://github.com/fusesource/jansi[Jansi], where 
 `@|` starts a styled section, and `|@` ends it. 
 Immediately following the `@|` is a comma-separated list of colors and styles.
 For example:
