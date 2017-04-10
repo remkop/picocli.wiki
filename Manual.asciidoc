@@ -983,7 +983,7 @@ The example below shows how this can be used to add colors and styles to the hea
 class GitCommit { ... }
 ----
 
-CAUTION: Styles cannot be nested, for example: `@|bold this @|underline will not work|@|@`. This will not work. You can achieve the same by combining styles, for example: `@|bold this|@ @|bold,underline will work fine|@`.
+CAUTION: Styles cannot be nested, for example: `@|bold this @|underline that|@|@` will not work. You can achieve the same by combining styles, for example: `@|bold this|@ @|bold,underline that|@` will work fine.
 
 
 
