@@ -1213,7 +1213,7 @@ public class ZipCommand extends AbstractCommand {
 You can omit some of the boilerplate code from your application by letting the annotated object implement `Runnable`.
 This allows you to invoke `CommandLine.run(new MyApp(), args)`, which is the equivalent of:
 
-[source,java
+[source,java]
 ----
 Runnable runnable = null;
 try {
