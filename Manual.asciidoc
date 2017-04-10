@@ -944,26 +944,20 @@ For example:
 @Command(description = "Custom @|bold,underline styles|@ and @|fg(red) colors|@.")
 ----
 
-Supported styles are:
+.Pre-defined styles and colors that can be used in descriptions and headers using the `@|` notation
+[grid=cols,cols=2*,options="header"]
+|===
+|Pre-defined Styles | Pre-defined Colors
+| bold         | black
+| faint        | red
+| underline    | green
+| italic       | yellow
+| blink        | blue
+| reverse      | magenta
+| reset        | cyan
+|              | white
+|===
 
-* bold
-* faint
-* underline
-* italic
-* blink
-* reverse
-* reset
-
-Pre-defined colors are:
-
-* black
-* red
-* green
-* yellow
-* blue
-* magenta
-* cyan
-* white
 
 Colors are applied as _foreground_ colors by default. 
 You can set _background_ colors by specifying `bg(<color>)`. 
