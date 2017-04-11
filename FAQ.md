@@ -8,5 +8,7 @@
 
 ### How does picocli compare to JCommander and Args4j?
 
+### How does picocli compare to other commandline parsers?
+
 ### Aren't you just reinventing the wheel?
 
