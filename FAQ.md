@@ -1,4 +1,4 @@
-# FAQ: Fearfully Anticipated Questions
+# Fearfully Anticipated Questions
 
 ### What's the big deal about the single source file?
 
