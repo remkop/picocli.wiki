@@ -1,11 +1,10 @@
 # Fearfully Anticipated Questions
 
 ### What's the big deal about the single source file?
-There have been several times when I needed to write a command line tool or utility,
-and after considering using a library for parsing the arguments, I decided against that 
-because I didn't burden my users with the extra dependency. 
+How often have you chosen to write code to parse command line arguments 
+yourself instead of using a library because you didn't want to burden your users with the extra dependency? 
  
-I really dislike it when I get a command line application and in order to run it I need to download and specify another library, especially when the _only_ purpose of this library is to make life easier for the application author. The author chose to make me do more work so that they can do less work. Not nice. 
+It won't make your users happy when they get a command line application and in order to run it they need to download and specify another library, especially when the _only_ purpose of this library is to make life easier for the application author. It tells the end user that the author chose to make them do more work so that the author could do less work. Not nice. 
 
 This is one way to solve that problem. It is easy to understand, easy to do, and it doesn't require any special tooling. 
 
