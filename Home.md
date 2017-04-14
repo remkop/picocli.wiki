@@ -20,4 +20,4 @@
 * allows any option prefix
 * POSIX-style clustered short options
 
-![](https://media.licdn.com/mpr/mpr/AAEAAQAAAAAAAARIAAAAJDRlMzk3Y2Y0LWQ0OTktNDU1Yi05MDk0LTJiYTVhODE0ODZjNA.jpg)
+
