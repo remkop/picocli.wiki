@@ -36,11 +36,39 @@ Uses ANSI styles and colors when supported.
 |Fixed format, not customizable.
 
 |POSIX-style short options
-| Supported.
-| Not supported.
-| Not supported.
+| Yes
+| No
+| No
 
+| Strongly Typed Option Parameters
+| Yes
+| Yes
+| Yes
 
+|Strongly Typed Positional Parameters
+| Yes
+| No
+| Yes
+
+|Documentation
+|User manual and javadoc
+|User manual and javadoc
+|Javadoc only
+
+|Suppress password echo on console
+| No
+| Yes
+| No
+
+|Validation
+| Not supported - is the responsibility of the application
+| Partially supported (single value validation)
+| Not supported
+
+|Internationalization
+| No
+| Yes
+| Yes
 |===
 
 
