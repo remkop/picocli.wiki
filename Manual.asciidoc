@@ -7,10 +7,10 @@ v0.9.0, 2017-04-15
 :toc-title: Features
 
 Picocli is a one-file Java framework for parsing command line arguments
-and generating polished and easily tailored usage help messages.
+and generating polished but easily tailored usage help messages.
 
 A distinguishing feature of picocli is how it aims
-to let users run your application without requiring picocli as an external dependency:
+to let users run command line applications without requiring picocli as an external dependency:
 all the source code lives in a single file, to encourage application authors to include it _in source form_.
 
 How it works: annotate your class and picocli initializes it from the command line arguments,
@@ -1257,7 +1257,7 @@ runnable.run();
 Note that the `CommandLine.run` convenience method cannot be used with subcommands.
 
 == API Javadoc
-Picocli API Javadoc can be found https://github.com/remkop/picocli/docs/apidocs[here].
+Picocli API Javadoc can be found https://remkop.github.io/picocli/apidocs[here].
 
 == GitHub Project
 The https://github.com/remkop/picocli[GitHub project] has the source code, tests, build scripts, etc.
@@ -1269,6 +1269,7 @@ Please use the https://github.com/remkop/picocli/issues[Issue Tracker] to report
 Picocli is licensed under the https://github.com/remkop/picocli/blob/master/LICENSE[Apache License 2.0].
 
 == Download
+Binaries are available from the GitHub project https://github.com/remkop/picocli/releases[Releases].
 
 NOTE: Here is the source. Copy and paste it into a file called `CommandLine.java`, add it to your project, and enjoy!
 
