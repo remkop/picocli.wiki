@@ -273,7 +273,7 @@
 |no |yes |yes |yes |yes 
 
 | http://args4j.kohsuke.org/[**args4j**]
-|no |no |yes |no |yes 
+|no |yes |yes |yes |yes 
 
 | http://clajr.sourceforge.net/[**clajr**]
 |no |no |yes |no |yes 
