@@ -1,3 +1,5 @@
+:icons: font
+
 = Fearfully Anticipated Questions
 
 === What's the big deal about the single source file?
@@ -36,7 +38,7 @@ Uses ANSI styles and colors when supported.
 |Fixed format, not customizable.
 
 |POSIX-style short options
-| Yes
+| icon:check[] Yes
 | No
 | No
 
