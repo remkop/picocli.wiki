@@ -18,6 +18,7 @@
 * supports multi-value options
 * intuitive model for how many arguments a field consumes
 * allows any option prefix
+* fluent API 
 * POSIX-style clustered short options
 
 
