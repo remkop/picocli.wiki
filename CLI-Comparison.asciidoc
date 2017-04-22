@@ -24,8 +24,8 @@
 |Software +
  License
 
-| http://remkop.github.io/picocli[**picocli**]
-|Remko Popma |2017-04-15|0.9.1|2017-04-19|5|Apache 2.0
+| http://picocli.info[**picocli**]
+|Remko Popma |2017-04-15|0.9.2|2017-04-21|5|Apache 2.0
 
 |https://github.com/airlift/airline[**Airline**]
 |Airlift|2012-01-15|0.7 |2015-02-03 |8|Apache 2.0
@@ -141,7 +141,7 @@
  depen- +
  dencies
 
-| http://remkop.github.io/picocli[**picocli**]
+| http://picocli.info[**picocli**]
 |annotations & reflection|yes|yes|yes|yes|-
 
 |https://github.com/airlift/airline[**Airline**]
@@ -257,7 +257,7 @@
 |Multi-value
  Options
 
-| http://remkop.github.io/picocli[**picocli**]
+| http://picocli.info[**picocli**]
 |yes |yes |yes |yes |yes 
 
 |https://github.com/airlift/airline[**Airline**]
@@ -366,7 +366,7 @@
 |i18n
 
 
-| http://remkop.github.io/picocli[**picocli**]
+| http://picocli.info[**picocli**]
 |yes|no |minimal|no
 
 |https://github.com/airlift/airline[**Airline**]
