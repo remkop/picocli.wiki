@@ -1,3 +1,4 @@
+:toc:
 :icons: font
 
 = Fearfully Anticipated Questions
