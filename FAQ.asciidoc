@@ -22,59 +22,26 @@ Good point. There is always a trade-off. In this case, the trade-off is that it 
 
 Under the hood there are actually quite a few inner classes and interfaces, so it's not as bad as you would think. The IDE does a good job here. We'll see if it becomes a problem down the road, but if it does, it'll be my problem and not the end user's. 
 
-=== How does picocli compare to JCommander and Args4j?
-Picocli is similar to JCommander and Args4j in that all three are annotation and reflection-based frameworks.
+=== How does picocli compare to JCommander?
 
-Some differences:
-[grid=cols,cols=4*,options="header"]
-|===
-|Differences|picocli | JCommander | Args4j
-|Usage help
-| Synopsis shows which arguments are mandatory and whether they are multi-valued.
-Can show optional headers, footers and section headings.
-Common customizations are easy, uncommon ones are possible.
-Uses ANSI styles and colors when supported.
-|Fixed format, not customizable.
-|Fixed format, not customizable.
+JCommander is a great product and picocli has been heavily inspired by it.
 
-|POSIX-style short options
-| icon:check[] Yes
-| No
-| No
+.Picocli offers some incremental improvements:
+* strongly typed positional parameters (in JCommander only options are strongly typed, positional parameters are a list of Strings)
+* support for POSIX short options (so you can say `<command> -xvfInputFile` as well as `<command> -x -v -f=InputFile`, JCommander only supports the latter)
+* an arity model that allows a minimum,  maximum and variable number of parameters, e.g, "1..*", "3..5"  (JCommander only has minimum _or_ variable arity, and these are weakly typed - Strings only)
 
-| Strongly Typed Option Parameters
-| Yes
-| Yes
-| Yes
+.Larger differences:
+* Picocli is designed to avoid becoming an external dependency. No other command line parser seems to have given this problem much thought.
+* Customizable usage help. People have requested customizable help in JCommander for years but it's not happening. Picocli provides annotations to easily customize common aspects of the usage help message. If that is not sufficient, picocli provides a Help API for uncommon customizations.
+* Ansi colors and styles. Unobtrusive defaults, that are easily customizable. Ships with a simple markup notation to allow application authors to colorize custom usage messages like header, footer, description, etc.
 
-|Strongly Typed Positional Parameters
-| Yes
-| No
-| Yes
-
-|Documentation
-|User manual and javadoc
-|User manual and javadoc
-|Javadoc only
-
-|Suppress password echo on console
-| No
-| Yes
-| No
-
-|Validation
-| Not supported - is the responsibility of the application
-| Partially supported (single value validation)
-| Not supported
-
-|Internationalization
-| No
-| Yes
-| Yes
-|===
-
-
-
+.Some JCommander features not yet implemented in picocli (but on the todo list):
+* support for suppressing password echo to the console 
+* case-insensitive option name matching 
+* support for abbreviated options 
+* support for Map fields 
+* internationalization 
 
 === How does picocli compare to other commandline parsers?
 Please see the link:../CLI-Comparison[CLI comparison] page for a detailed comparison.
