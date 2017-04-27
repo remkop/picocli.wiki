@@ -35,7 +35,7 @@ JCommander is a great product and picocli has been heavily inspired by it.
 .Larger differences:
 * Picocli is designed to avoid becoming an external dependency. No other command line parser seems to have given this problem much thought.
 * Customizable usage help. People have requested customizable help in JCommander for years but it's not happening. Picocli provides annotations to easily customize common aspects of the usage help message. If the annotations are not sufficient, picocli provides a Help API for uncommon customizations.
-* Ansi colors and styles. Picocli usage help uses unobtrusive and easily customizable colors and styles where supported. Ships with a simple markup notation to allow application authors to colorize custom usage messages like header, footer, description, etc.
+* Ansi colors and styles. Picocli usage help uses unobtrusive and easily customizable colors and styles where supported. Ships with a simple markup notation to allow application authors to colorize custom usage messages like headers, footers, description, etc.
 
 .Some JCommander features not yet implemented in picocli (but on the todo list):
 * support for suppressing password echo to the console 
@@ -48,6 +48,6 @@ JCommander is a great product and picocli has been heavily inspired by it.
 Please see the link:../CLI-Comparison[CLI comparison] page for a detailed comparison.
 
 === Aren't you just reinventing the wheel?
-Guilty as charged. 
+Nah. 
 
 image:https://media.licdn.com/mpr/mpr/AAEAAQAAAAAAAARIAAAAJDRlMzk3Y2Y0LWQ0OTktNDU1Yi05MDk0LTJiYTVhODE0ODZjNA.jpg[]
