@@ -25,7 +25,7 @@ Under the hood there are actually quite a few inner classes and interfaces, so i
 
 === How does picocli compare to JCommander?
 
-JCommander is a great product and is one of the sources of inspiration for picocli.
+JCommander is a great product and is one of the https://github.com/remkop/picocli/wiki/CLI-Comparison[sources] of inspiration for picocli.
 
 .Picocli offers some incremental improvements:
 * Strongly typed positional parameters (in JCommander only options are strongly typed, positional parameters are a list of Strings)
