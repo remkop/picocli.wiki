@@ -50,6 +50,6 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 Please see the link:../CLI-Comparison[CLI comparison] page for a detailed comparison.
 
 === Aren't you just reinventing the wheel?
-Absolutely, I guess... What's the problem?
+But I love wheels!
 
 image:https://media.licdn.com/mpr/mpr/AAEAAQAAAAAAAARIAAAAJDRlMzk3Y2Y0LWQ0OTktNDU1Yi05MDk0LTJiYTVhODE0ODZjNA.jpg[]
