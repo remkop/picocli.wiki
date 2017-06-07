@@ -47,7 +47,7 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 * internationalization 
 
 === How does picocli compare to other commandline parsers?
-Please see the link:../CLI-Comparison[CLI comparison] page for a detailed comparison.
+Please see the link:CLI-Comparison[CLI comparison] page for a detailed comparison.
 
 === Aren't you just reinventing the wheel?
 But I love wheels!
