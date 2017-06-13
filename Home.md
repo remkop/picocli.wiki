@@ -6,12 +6,13 @@
 
 ### picocli creates polished and easily tailored usage help
 
-...because the usage help is the face of your command line interface. 
+...because the usage help is the face of your command line interface. Colors!
 
 ### picocli has a powerful feature set while only requiring Java 5
 
 * annotation-based
 * git-style subcommands
+* nested sub-subcommands 
 * strongly typed option parameters
 * strongly typed positional parameters
 * customizable type conversion
