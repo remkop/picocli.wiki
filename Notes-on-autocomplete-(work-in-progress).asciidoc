@@ -44,6 +44,8 @@ CommandLine hierarchy = new CommandLine(new TopLevel())
 
 Pass this `CommandLine` instance and the name of the script to the `picocli.AutoComplete::bash` method. The method will return the source code of a completion script. Save the source code to a file and install it.
 
+CAUTION: *_The AutoComplete class is not yet in master but can be checked out from the https://github.com/remkop/picocli/tree/%23121-autocomplete[autocomplete branch]._*
+
 ```
 String script = AutoComplete.bash("hierarchy", hierarchy);
 // save to file
@@ -73,6 +75,8 @@ The http://picocli.info[picocli user manual] explains how to build Java command 
 
 == GitHub Project
 The https://github.com/remkop/picocli[GitHub project] has the source code, tests, build scripts, etc.
+
+*_The AutoComplete class is not yet in master but can be checked out from the https://github.com/remkop/picocli/tree/%23121-autocomplete[autocomplete branch]._*
 
 Star icon:star-o[] or fork icon:code-fork[] this project on GitHub if you like it!
 (Projects with many icon:code-fork[] forks are easier to find on GitHub Search.)
