@@ -1,0 +1,87 @@
+= Autocomplete for Java command line applications
+//:author: Remko Popma
+//:email: rpopma@apache.org
+:revnumber: 0.9.8-SNAPSHOT
+:revdate: 2017-06-08
+:toc: left
+:numbered:
+:toclevels: 2
+:toc-title: Table of Contents
+:source-highlighter: coderay
+:icons: font
+:imagesdir: images
+
+[link=https://github.com/remkop/picocli]
+image::https://s3.amazonaws.com/github/ribbons/forkme_right_red_aa0000.png[Fork me on GitHub,float="right"]
+[quote]
+Every main method deserves picocli!
+
+== Introduction
+Picocli-based applications can now have command line completion in Bash or Zsh Unix shells.
+Picocli can generate an autocompletion script tailored to your application.
+
+With this script installed, users can type the first few letters of a subcommand or an option,
+then press the TAB key, and the Unix shell will complete the subcommand or option.
+
+In the case of multiple possible completions, the Unix shell will display all subcommands or options beginning
+with those few characters. The user can type more characters and press TAB again to see a new, narrowed-down
+list if the typed characters are still ambiguous, or else complete the subcommand or option.
+
+=== Example
+
+
+== Generating the Completion Script
+
+Create a `CommandLine` instance with the full hierarchy of nested subcommands.
+```
+CommandLine hierarchy = new CommandLine(new TopLevel())
+        .addSubcommand("sub1", new Sub1())
+        .addSubcommand("sub2", new CommandLine(new Sub2())
+                .addSubcommand("subsub1", new Sub2Child1())
+                .addSubcommand("subsub2", new Sub2Child2())
+        );
+```
+
+Pass this `CommandLine` instance and the name of the script to the `picocli.AutoComplete::bash` method. The method will return the source code of a completion script. Save the source code to a file and install it.
+
+```
+String script = AutoComplete.bash("hierarchy", hierarchy);
+// save to file
+```
+
+
+TODO 1) generate the accompanying `hierarchy` script to run the application. This is the script that Bash will recognize and generate completion matches for.
+
+TODO 2) Save the generated completion script to a file
+
+== Installing the Completion Script
+
+Place this file in a `bash-completion.d` folder:
+
+* /etc/bash-completion.d
+* /usr/local/etc/bash-completion.d
+* ~/bash-completion.d
+
+TODO Test this. 
+
+== Supported Platforms
+
+TODO Special instructions for ZSH, Cygwin and Babun.
+
+== Picocli User Manual
+The http://picocli.info[picocli user manual] explains how to build Java command line applications with picocli.
+
+== GitHub Project
+The https://github.com/remkop/picocli[GitHub project] has the source code, tests, build scripts, etc.
+
+Star icon:star-o[] or fork icon:code-fork[] this project on GitHub if you like it!
+(Projects with many icon:code-fork[] forks are easier to find on GitHub Search.)
+
+== Issue Tracker
+Please use the https://github.com/remkop/picocli/issues[Issue Tracker] to report bugs or request features.
+
+== License
+Picocli is licensed under the https://github.com/remkop/picocli/blob/master/LICENSE[Apache License 2.0].
+
+== Releases
+Previous versions are available from the GitHub project https://github.com/remkop/picocli/releases[Releases].
