@@ -51,10 +51,12 @@ String script = AutoComplete.bash("hierarchy", hierarchy);
 // save to file
 ```
 
+TODO 1) Save the generated completion script to a file
 
-TODO 1) generate the accompanying `hierarchy` script to run the application. This is the script that Bash will recognize and generate completion matches for. It needs to contain something like
+TODO 2) generate the accompanying `hierarchy` command script to run the application. This is the script that Bash will recognize and generate completion matches for. It needs to contain something like
 
 ```
+// file: 'hierarchy'
 #!/usr/bin/env bash
 
 HIERARCHY_DIR=path/to/libs
@@ -62,11 +64,9 @@ HIERARCHY_CP="${HIERARCHY_DIR}/myApp.jar"
 java -cp "${HIERARCHY_CP}" 'com.myorg.myproject.MainClass' $@
 ```
 
-TODO 2) Save the generated completion script to a file
-
 == Installing the Completion Script
 
-Place this file in a `bash-completion.d` folder:
+Place the completion script file in a `bash-completion.d` folder:
 
 * /etc/bash-completion.d
 * /usr/local/etc/bash-completion.d
