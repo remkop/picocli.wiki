@@ -52,7 +52,15 @@ String script = AutoComplete.bash("hierarchy", hierarchy);
 ```
 
 
-TODO 1) generate the accompanying `hierarchy` script to run the application. This is the script that Bash will recognize and generate completion matches for.
+TODO 1) generate the accompanying `hierarchy` script to run the application. This is the script that Bash will recognize and generate completion matches for. It needs to contain something like
+
+```
+#!/usr/bin/env bash
+
+HIERARCHY_DIR=path/to/libs
+HIERARCHY_CP="${HIERARCHY_DIR}/myApp.jar"
+java -cp "${HIERARCHY_CP}" 'com.myorg.myproject.MainClass' $@
+```
 
 TODO 2) Save the generated completion script to a file
 
