@@ -134,11 +134,11 @@ java -cp "${HIERARCHY_CP}" 'com.myorg.myproject.MainClass' $@
 
 == Installing the Completion Script
 
-Place the completion script file in a `bash-completion.d` folder:
+Place the completion script file in a `bash_completion.d` folder:
 
-* /etc/bash-completion.d
-* /usr/local/etc/bash-completion.d
-* ~/bash-completion.d
+* /etc/bash_completion.d
+* /usr/local/etc/bash_completion.d
+* ~/bash_completion.d
 
 TODO Test this. 
 
