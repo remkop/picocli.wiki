@@ -951,7 +951,7 @@ The specified name is used by the parser to recognize subcommands in the command
 ----
 CommandLine commandLine = new CommandLine(new Git())
         .addSubcommand("status",   new GitStatus())
-        .addSubcommand("commit",   new GitCommit();
+        .addSubcommand("commit",   new GitCommit())
         .addSubcommand("add",      new GitAdd())
         .addSubcommand("branch",   new GitBranch())
         .addSubcommand("checkout", new GitCheckout())
@@ -969,7 +969,7 @@ To ensure a custom type converter is available to all subcommands, register the 
 adding subcommands.
 
 === Registering Subcommands Declaratively
-From version 0.9.8, picocli supports registering subcommands declaratively with the `subcommands` attribute on the `@Command` annotation.
+From version 0.9.8, picocli supports registering subcommands declaratively with the `@Command` annotation's `subcommands` attribute.
 
 [source,java]
 ----
@@ -989,9 +989,9 @@ From version 0.9.8, picocli supports registering subcommands declaratively with 
 public class Git { ... }
 ----
 
-By calling `new CommandLine(new MainCommand())`, the declared subcommands are automatically instantiated and added to the CommandLine instance. The result is the same as if subcommands were added <<Registering Subcommands Programmatically,programmatically>>.
+By calling `new CommandLine(new Git())`, the declared subcommands are automatically instantiated and added to the CommandLine instance. The result is the same as if subcommands were added <<Registering Subcommands Programmatically,programmatically>>.
 
-Subcommands referenced in a `subcommands` attribute _must_ have a `@Command` annotation with a `name` attribute, or an exception is thrown from the `CommandLine` constructor. This name will be used both for parsing and for generating usage help. 
+Subcommands referenced in a `subcommands` attribute _must_ have a `@Command` annotation with a `name` attribute, or an exception is thrown from the `CommandLine` constructor. This name will be used both for generating usage help and for recognizing subcommands when parsing the command line. 
 
 Custom type converters registered on a `CommandLine` instance will apply to all subcommands that were declared on the main command with the `subcommands` annotation. 
 
@@ -1002,8 +1002,11 @@ The `CommandLine.parse` method returns a List with the recognized commands. The 
 [source,java]
 ----
 CommandLine commandLine = new CommandLine(new Git());
-commandLine.addSubcommand("status",   new GitStatus());
-...
+
+// add subcommands (either programmatically or declaratively)
+commandLine.addSubcommand("status",   new GitStatus())
+           .addSubcommand("commit",   new GitCommit())
+            ...
 
 String[] args = { "--git-dir=/home/rpopma/picocli", "status", "-sbuno"};
 List<CommandLine> parsed = commandLine.parse(args);
@@ -1032,6 +1035,8 @@ After registering subcommands, calling the `commandLine.usage` method will show 
 [source,java]
 ----
 CommandLine commandLine = new CommandLine(new Git());
+
+// add subcommands (either programmatically or declaratively)
 commandLine.addSubcommand("status",   new GitStatus());
 ...
 commandLine.usage(System.out);
@@ -1105,6 +1110,40 @@ CommandLine commandLine = new CommandLine(new MainCommand())
             .addSubcommand("cmd3sub3sub2", new GreatGrandChild3Command3_2())
         )
     );
+----
+
+Declaratively, subcommands can be nested by specifying the `subcommands` attribute on subcommand classes:
+[source,java]
+----
+@Command(name = "main",
+         subcommands = { ChildCommand1.class, ChildCommand2.class, ChildCommand3.class })
+class MainCommand { }
+
+@Command(name = "cmd1")
+class ChildCommand1 { }
+
+@Command(name = "cmd2")
+class ChildCommand2 { }
+
+@Command(name = "cmd3",
+         subcommands = { GrandChild3Command1.class, GrandChild3Command2.class, GrandChild3Command3.class })
+class ChildCommand3 { }
+
+@Command(name = "cmd3sub1")
+class GrandChild3Command1 { }
+
+@Command(name = "cmd3sub2")
+class GrandChild3Command2 { }
+
+@Command(name = "cmd3sub3",
+         subcommands = { GreatGrandChild3Command3_1.class, GreatGrandChild3Command3_2.class })
+class GrandChild3Command3 { }
+
+@Command(name = "cmd3sub3sub1")
+class GreatGrandChild3Command3_1 { }
+
+@Command(name = "cmd3sub3sub2")
+class GreatGrandChild3Command3_2 { }
 ----
 
 
