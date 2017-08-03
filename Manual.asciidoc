@@ -1119,8 +1119,10 @@ CommandLine commandLine = new CommandLine(new MainCommand())
 Declaratively, subcommands can be nested by specifying the `subcommands` attribute on subcommand classes:
 [source,java]
 ----
-@Command(name = "main",
-         subcommands = { ChildCommand1.class, ChildCommand2.class, ChildCommand3.class })
+@Command(name = "main", subcommands = {
+    ChildCommand1.class,
+    ChildCommand2.class,
+    ChildCommand3.class })
 class MainCommand { }
 
 @Command(name = "cmd1")
@@ -1129,8 +1131,10 @@ class ChildCommand1 { }
 @Command(name = "cmd2")
 class ChildCommand2 { }
 
-@Command(name = "cmd3",
-         subcommands = { GrandChild3Command1.class, GrandChild3Command2.class, GrandChild3Command3.class })
+@Command(name = "cmd3", subcommands = {
+    GrandChild3Command1.class,
+    GrandChild3Command2.class,
+    GrandChild3Command3.class })
 class ChildCommand3 { }
 
 @Command(name = "cmd3sub1")
@@ -1139,8 +1143,9 @@ class GrandChild3Command1 { }
 @Command(name = "cmd3sub2")
 class GrandChild3Command2 { }
 
-@Command(name = "cmd3sub3",
-         subcommands = { GreatGrandChild3Command3_1.class, GreatGrandChild3Command3_2.class })
+@Command(name = "cmd3sub3", subcommands = {
+    GreatGrandChild3Command3_1.class,
+    GreatGrandChild3Command3_2.class })
 class GrandChild3Command3 { }
 
 @Command(name = "cmd3sub3sub1")
