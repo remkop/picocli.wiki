@@ -32,7 +32,7 @@ Assume we have a command line application with subcommands, all of which have so
 
 [source,java]
 ----
-@Command(name = "hierarchy")
+@Command(name = "hierarchy", subcommands = { Subcommand1.class, Subcommand2.class })
 public static class MainCommand {
     @Option(names = {"-V", "--version"}, help = true) boolean versionRequested;
     @Option(names = {"-h", "--help"},    help = true) boolean helpRequested;
