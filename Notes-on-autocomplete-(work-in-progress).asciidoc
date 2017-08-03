@@ -171,7 +171,7 @@ Alternatively, make a directory `mkdir ~/bash_completion.d`, and place the compl
 
 [source,bash]
 ----
-for bcfile in ~/.bash_completion.d/* ; do
+for bcfile in ~/bash_completion.d/* ; do
   . $bcfile
 done
 ----
