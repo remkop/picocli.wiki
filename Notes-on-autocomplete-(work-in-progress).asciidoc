@@ -37,19 +37,19 @@ import picocli.CommandLine.Option;
 import picocli.CommandLine.Parameters;
 
 @Command(name = "hierarchy", subcommands = { Subcommand1.class, Subcommand2.class })
-public static class MainCommand {
+class MainCommand {
     @Option(names = {"-V", "--version"}, help = true) boolean versionRequested;
     @Option(names = {"-h", "--help"},    help = true) boolean helpRequested;
 }
 
 @Command(name = "sub1", description = "subcommand 1")
-public static class Subcommand1 {
+class Subcommand1 {
     @Option(names = {"--directory", "-d"}, description = "a directory") File directory;
     @Option(names = {"-h", "--host"},      description = "a host")      InetAddress host;
 }
 
 @Command(name = "sub2", description = "subcommand 2")
-public static class Subcommand2 {
+class Subcommand2 {
     @Option(names = {"-u", "--timeUnit"}) private TimeUnit timeUnit;
     @Option(names = {"-t", "--timeout"})  private long timeout;
 }
