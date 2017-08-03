@@ -989,7 +989,7 @@ From version 0.9.8, picocli supports registering subcommands declaratively with 
 public class Git { ... }
 ----
 
-By calling `new CommandLine(new Git())`, the declared subcommands are automatically instantiated and added to the CommandLine instance. The result is the same as if subcommands were added <<Registering Subcommands Programmatically,programmatically>>.
+The declared subcommands are automatically instantiated and added when the `new CommandLine(new Git())` instance is constructed. The result is the same as if subcommands were added <<Registering Subcommands Programmatically,programmatically>>.
 
 Subcommands referenced in a `subcommands` attribute _must_ have a `@Command` annotation with a `name` attribute, or an exception is thrown from the `CommandLine` constructor. This name will be used both for generating usage help and for recognizing subcommands when parsing the command line. 
 
