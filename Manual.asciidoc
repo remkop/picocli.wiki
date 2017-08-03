@@ -987,8 +987,14 @@ From version 0.9.8, picocli supports registering subcommands declaratively with 
     GitTag.class
 })
 public class Git { ... }
-CommandLine commandLine = new CommandLine(new Git());
 ----
+
+By calling `new CommandLine(new MainCommand())`, the declared subcommands are automatically instantiated and added to the CommandLine instance. The result is the same as if subcommands were added <<Registering Subcommands Programmatically,programmatically>>.
+
+Subcommands referenced in a `subcommands` attribute _must_ have a `@Command` annotation with a `name` attribute, or an exception is thrown from the `CommandLine` constructor. This name will be used both for parsing and for generating usage help. 
+
+Custom type converters registered on a `CommandLine` instance will apply to all subcommands that were declared on the main command with the `subcommands` annotation. 
+
 
 === Parsing Subcommands
 The `CommandLine.parse` method returns a List with the recognized commands. The main command (`git` in this example) is always the first element in the returned list.
