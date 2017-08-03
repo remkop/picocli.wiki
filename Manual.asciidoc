@@ -964,7 +964,7 @@ CommandLine commandLine = new CommandLine(new Git())
 ----
 It is strongly recommended that subcommands have a `@Command` annotation with `name` and `description` attributes. 
 
-The `name` attribute value is not used when parsing the command line but only in the usage help synopsis of the subcommand. For example, a git command line could be `git commit -m "message"`, but the usage help for the `commit` subcommand could show `Usage: git-commit <options>`.
+Subcommands registered programmatically can have a `@Command name` attribute that is different from the command name they are registered with. The `name` attribute value is not used when parsing the command line but only in the usage help synopsis of the subcommand. For example, a git command line could be `git commit -m "message"`, but the usage help for the `commit` subcommand could show `Usage: git-commit <options>`.
 
 CAUTION: _Note on custom type converters:_ custom type converters are registered only with the subcommands and nested
 sub-subcommands that were added _before_ the custom type was registered.
