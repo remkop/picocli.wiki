@@ -181,22 +181,18 @@ Source your `~/.bash_profile` or launch a new terminal to start using this compl
 
 == Installing the Completion Script in ZSH
 
-Place the completion script in your `/path/to/zsh/completion`. For example, make a directory `mkdir ~/.zsh/completion/`, and place the completion script in this directory. 
+Zsh can handle bash completions functions. The latest development version of zsh has a function bashcompinit, that when run will allow zsh to read bash completion specifications and functions. This is documented in the zshcompsys man page. To use it all you need to do is run bashcompinit at any time after compinit. It will define complete and compgen functions corresponding to the bash builtins.
 
-Include the directory in your `$fpath`, e.g. by adding in `~/.zshrc`:
-
-[source,bash]
-----
-fpath=(~/.zsh/completion $fpath)
-----
-
-Make sure compinit is loaded or do it by adding in `~/.zshrc`:
+Make a directory `mkdir ~/bash_completion.d`, and place the completion script in this directory. Edit your `~/.zshrc` file and add the following: 
 
 [source,bash]
 ----
-autoload -Uz compinit && compinit -i
+autoload -U +X compinit && compinit
+autoload -U +X bashcompinit && bashcompinit
+for bcfile in ~/bash_completion.d/* ; do
+  . $bcfile
+done
 ----
-
 
 Then reload your shell:
 
