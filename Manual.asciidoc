@@ -1008,6 +1008,7 @@ commandLine.addSubcommand("status",   new GitStatus())
            .addSubcommand("commit",   new GitCommit())
             ...
 
+// use the parse method to get a List with matched commands
 String[] args = { "--git-dir=/home/rpopma/picocli", "status", "-sbuno"};
 List<CommandLine> parsed = commandLine.parse(args);
 assert parsed.size() == 2 : "1 command and 1 subcommand found"
