@@ -942,7 +942,7 @@ See the picocli tests for how to achieve this.
 
 
 == Subcommands
-=== Registering Subcommands
+=== Registering Subcommands Programmatically
 Subcommands can be registered with the `CommandLine.addSubcommand` method.
 You pass in the name of the command and the annotated object to populate with the subcommand options.
 The specified name is used by the parser to recognize subcommands in the command line arguments.
@@ -967,6 +967,28 @@ CAUTION: _Note on custom type converters:_ custom type converters are registered
 sub-subcommands that were added _before_ the custom type was registered.
 To ensure a custom type converter is available to all subcommands, register the type converter last, after
 adding subcommands.
+
+=== Registering Subcommands Declaratively
+From version 0.9.8, picocli supports registering subcommands declaratively with the `subcommands` attribute on the `@Command` annotation.
+
+[source,java]
+----
+@Command(subcommands = {
+    GitStatus.class,
+    GitCommit.class,
+    GitAdd.class,
+    GitBranch.class,
+    GitCheckout.class,
+    GitClone.class,
+    GitDiff.class,
+    GitMerge.class,
+    GitPush.class,
+    GitRebase.class,
+    GitTag.class
+})
+public class Git { ... }
+CommandLine commandLine = new CommandLine(new Git());
+----
 
 === Parsing Subcommands
 The `CommandLine.parse` method returns a List with the recognized commands. The main command (`git` in this example) is always the first element in the returned list.
