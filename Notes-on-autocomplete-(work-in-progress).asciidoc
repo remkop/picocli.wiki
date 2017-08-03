@@ -130,43 +130,55 @@ DAYS     HOURS     MICROSECONDS  MILLISECONDS  MINUTES    NANOSECONDS   SECONDS
 == Generating the Completion Script
 
 Create a `CommandLine` instance with the full hierarchy of nested subcommands.
-```
+[source,java]
+----
 CommandLine hierarchy = new CommandLine(new TopLevel())
         .addSubcommand("sub1", new Subcommand1())
         .addSubcommand("sub2", new Subcommand2());
-```
+----
 
 Pass this `CommandLine` instance and the name of the script to the `picocli.AutoComplete::bash` method. The method will return the source code of a completion script. Save the source code to a file and install it.
 
 CAUTION: *_The AutoComplete class is not yet in master but can be checked out from the https://github.com/remkop/picocli/tree/%23121-autocomplete[autocomplete branch]._*
 
-```
+[source,bash]
+----
 String script = AutoComplete.bash("hierarchy", hierarchy);
 // save to file
-```
+----
 
 TODO 1) Save the generated completion script to a file
 
 TODO 2) generate the accompanying `hierarchy` command script to run the application. This is the script that Bash will recognize and generate completion matches for. It needs to contain something like
 
-```
+[source,bash]
+----
 // file: 'hierarchy'
 #!/usr/bin/env bash
 
 HIERARCHY_DIR=path/to/libs
 HIERARCHY_CP="${HIERARCHY_DIR}/myApp.jar"
 java -cp "${HIERARCHY_CP}" 'com.myorg.myproject.MainClass' $@
-```
+----
 
 == Installing the Completion Script
 
-Place the completion script file in a `bash_completion.d` folder:
+Make sure bash completion is installed.
 
-* /etc/bash_completion.d
-* /usr/local/etc/bash_completion.d
-* ~/bash_completion.d
+If you have root access, place the completion script file in `/etc/bash_completion.d` (or `/usr/local/etc/bash_completion.d` on a Mac). If `bash-completion` is installed, placing the completion script in either of these directories should be sufficient. (Source your `~/.bash_profile` or launch a new terminal to start using this completion script.)
 
-TODO Test this. 
+Alternatively, make a directory `mkdir ~/bash_completion.d`, and place the completion script in this directory. Edit your `~/.bashrc` file, add the following:
+
+[source,bash]
+----
+for bcfile in ~/.bash_completion.d/* ; do
+  . $bcfile
+done
+----
+
+Source your `~/.bash_profile` or launch a new terminal to start using this completion script.
+
+
 
 == Supported Platforms
 
