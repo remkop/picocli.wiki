@@ -161,13 +161,13 @@ HIERARCHY_CP="${HIERARCHY_DIR}/myApp.jar"
 java -cp "${HIERARCHY_CP}" 'com.myorg.myproject.MainClass' $@
 ----
 
-== Installing the Completion Script
+== Installing the Completion Script in Bash
 
 Make sure bash completion is installed.
 
-If you have root access, place the completion script file in `/etc/bash_completion.d` (or `/usr/local/etc/bash_completion.d` on a Mac). If `bash-completion` is installed, placing the completion script in either of these directories should be sufficient. (Source your `~/.bash_profile` or launch a new terminal to start using this completion script.)
+Place the completion script file in `/etc/bash_completion.d` (or `/usr/local/etc/bash_completion.d` on a Mac). If `bash-completion` is installed, placing the completion script in either of these directories should be sufficient. (Source your `~/.bash_profile` or launch a new terminal to start using this completion script.)
 
-Alternatively, make a directory `mkdir ~/bash_completion.d`, and place the completion script in this directory. Edit your `~/.bashrc` file, add the following:
+Alternatively, make a directory `mkdir ~/bash_completion.d`, and place the completion script in this directory. Edit your `~/.bashrc` file and add the following:
 
 [source,bash]
 ----
@@ -179,10 +179,32 @@ done
 Source your `~/.bash_profile` or launch a new terminal to start using this completion script.
 
 
+== Installing the Completion Script in ZSH
 
-== Supported Platforms
+Place the completion script in your `/path/to/zsh/completion`. For example, make a directory `mkdir ~/.zsh/completion/`, and place the completion script in this directory. 
 
-TODO Special instructions for ZSH, Cygwin and Babun.
+Include the directory in your `$fpath`, e.g. by adding in `~/.zshrc`:
+
+[source,bash]
+----
+fpath=(~/.zsh/completion $fpath)
+----
+
+Make sure compinit is loaded or do it by adding in `~/.zshrc`:
+
+[source,bash]
+----
+autoload -Uz compinit && compinit -i
+----
+
+
+Then reload your shell:
+
+[source,bash]
+----
+exec $SHELL -l
+----
+
 
 == Picocli User Manual
 The http://picocli.info[picocli user manual] explains how to build Java command line applications with picocli.
