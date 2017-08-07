@@ -155,12 +155,10 @@ $ java -cp picocli-1.0.0.jar picocli.AutoComplete -n hierarchy com.myproject.MyC
 
 This will generate a  `hierarchy_completion` script in the current directory. 
 
-You may specify the full path to the completion script to generate with the `-o` or `--completionScript` option.
+Other options are:
 
-[source,bash]
-----
-$ java -cp picocli-1.0.0.jar picocli.AutoComplete -o ~/bash_completion.d/hierarchy_completion com.myproject.MyCommand
-----
+* Use `-o` or `--completionScript` to specify the full path to the completion script to generate 
+
 
 To overwrite existing files, use the `-f` or `--force` option.
 
