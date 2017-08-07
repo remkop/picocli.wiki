@@ -166,7 +166,7 @@ For commands with subcommands, bear in mind that `picocli.AutoComplete` needs th
 
 The above will work when subcommands are registered declaratively with annotations like `@Command(subcommands = { ... })`.
 
-=== Subcommands
+=== Subcommands (The Do-It-Yourself Way)
 Otherwise, you need to do a bit more work. You need to create a small program that does the following:
 
 * Create a `CommandLine` instance with the full hierarchy of nested subcommands.
@@ -181,11 +181,15 @@ CommandLine hierarchy = new CommandLine(new TopLevel())
 
 * Pass this `CommandLine` instance and the name of the script to the `picocli.AutoComplete::bash` method. The method will return the source code of a completion script. Save the source code to a file and install it.
 
-* Save the generated completion script to a file, and finally, create the accompanying command script to run the application. This is the script that Bash will recognize and generate completion matches for. It needs to contain something like this:
+=== Command Script
+Finally, create the accompanying command script to run the application. This is the script that Bash will recognize and generate completion matches for. 
+
+The name of this script is important!
+
+It should contain something like this:
 
 [source,bash]
 ----
-// file: 'hierarchy'
 #!/usr/bin/env bash
 
 LIBS=path/to/libs
