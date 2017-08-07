@@ -133,6 +133,8 @@ DAYS     HOURS     MICROSECONDS  MILLISECONDS  MINUTES    NANOSECONDS   SECONDS
 
 == Generating the Completion Script
 
+=== Overview
+
 To generate the completion script, run the `picocli.AutoComplete` class as a java application, passing it
 the fully qualified class name of the annotated command object. 
 
@@ -160,28 +162,11 @@ You may specify the full path to the completion script to generate with the `-o`
 $ java -cp picocli-1.0.0.jar picocli.AutoComplete -o ~/bash_completion.d/hierarchy_completion com.myproject.MyCommand
 ----
 
-----
-Usage: picocli.AutoComplete [-fw] [-n=<commandName>] [-o=<autoCompleteScript>]
-                            <commandLineFQCN>
+To overwrite existing files, use the `-f` or `--force` option.
 
-      commandLineFQCN         Fully qualified class name of the annotated
-                                @Command class to generate a completion script
-                                for.
-  -f, --force                 Overwrite existing script files.
-  -n, --name=<commandName>    Name of the command to create a completion script
-                                for. When omitted, the annotated class @Command
-                                'name' attribute is used. If no @Command 'name'
-                                attribute exists, '<CLASS-SIMPLE-NAME>' (in
-                                lower-case) is used.
-  -o, --completionScript=<autoCompleteScript>
-                              Name of the completion script file to generate.
-                                When omitted, a file named
-                                '<commandName>_completion' is generated in the
-                                current directory.
-  -w, --writeCommandScript    Write a '<commandName>' sample command script to
-                                the same directory as the completion script.
-----
+To generate a sample command script, use the `-w`, `--writeCommandScript` option.
 
+=== Subcommands
 For commands with subcommands, bear in mind that `picocli.AutoComplete` needs the full hierarchy of command and subcommands to generate a completion script that also works for the subcommands.
 
 The above will work when subcommands are registered declaratively with annotations like `@Command(subcommands = { ... })`.
