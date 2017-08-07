@@ -158,17 +158,15 @@ This will generate a  `hierarchy_completion` script in the current directory.
 Other options are:
 
 * Use `-o` or `--completionScript` to specify the full path to the completion script to generate 
-
-
-To overwrite existing files, use the `-f` or `--force` option.
-
-To generate a sample command script, use the `-w`, `--writeCommandScript` option.
+* use the `-f` or `--force` option to overwrite existing files.
+* Use the `-w`, `--writeCommandScript` option to generate a sample command script.
 
 === Subcommands
 For commands with subcommands, bear in mind that `picocli.AutoComplete` needs the full hierarchy of command and subcommands to generate a completion script that also works for the subcommands.
 
 The above will work when subcommands are registered declaratively with annotations like `@Command(subcommands = { ... })`.
 
+=== Subcommands
 Otherwise, you need to do a bit more work. You need to create a small program that does the following:
 
 * Create a `CommandLine` instance with the full hierarchy of nested subcommands.
