@@ -1,8 +1,8 @@
 = picocli - a mighty tiny command line interface
 //:author: Remko Popma
 //:email: rpopma@apache.org
-:revnumber: 0.9.8-SNAPSHOT
-:revdate: 2017-06-08
+:revnumber: 1.0.0-SNAPSHOT
+:revdate: 2017-08-07
 :toc: left
 :numbered:
 :toclevels: 2
@@ -19,6 +19,7 @@ Every main method deserves picocli!
 == Introduction
 Picocli is a one-file Java framework for parsing command line arguments
 and generating polished, easily tailored usage help messages. With <<ANSI Colors and Styles,colors>>.
+Now in BETA: http://picocli.info/1.0.0-SNAPSHOT/autocomplete.html[command line autocompletion]. (Comments, bug reports, pull requests welcome!)
 
 image:ExampleUsageANSI.png[Screenshot of usage help with Ansi codes enabled]
 
@@ -1422,6 +1423,10 @@ the https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.htm
 Generally, many applications use options for optional values and parameters for mandatory values.
 However, picocli lets you make options required if you want to, see <<Required Arguments>>.
 
+
+== TAB Autocomplete
+Picocli-based applications can now have command line completion in Bash or Zsh Unix shells.
+See the link:autocomplete.html[Autocomplete for Java Command Line Applications] manual for how to generate an autocompletion script tailored to your application.
 
 
 == API Javadoc
