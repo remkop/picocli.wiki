@@ -28,9 +28,10 @@ Under the hood there are actually quite a few inner classes and interfaces, so i
 JCommander is a great product and is one of the https://github.com/remkop/picocli/wiki/CLI-Comparison[sources] of inspiration for picocli.
 
 .Unique in picocli:
-* Picocli is designed to avoid becoming an external dependency. No other command line parser seems to have given this problem much thought.
-* Customizable usage help. People have requested customizable help in JCommander for years but it's not happening. Picocli provides annotations to easily customize common aspects of the usage help message. If the annotations are not sufficient, picocli provides a Help API for uncommon customizations.
-* Ansi colors and styles. Picocli usage help uses unobtrusive and easily customizable colors and styles where supported. Ships with a simple markup notation to allow application authors to colorize custom usage messages like headers, footers, description, etc.
+* Picocli is designed to *avoid becoming an external dependency*. No other command line parser seems to have given this problem much thought.
+* *Customizable usage help*. People have requested customizable help in JCommander for years but it's not happening. Picocli provides annotations to easily customize common aspects of the usage help message. If the annotations are not sufficient, picocli provides a Help API for uncommon customizations.
+* *Ansi colors and styles*. Picocli usage help uses unobtrusive and easily customizable colors and styles where supported. Ships with a simple markup notation to allow application authors to colorize custom usage messages like headers, footers, description, etc.
+* *Autocomplete*. Picocli can generate a completion script for Bash and ZSH to autocomplete options and subcommands, for any level of subcommand depth. 
 
 .Compared to JCommander:
 * Positional parameters are 1st-class citizens in picocli: strong typing, arity and self-documented in the usage help message (JCommander effectively discourages positional parameters)
