@@ -284,8 +284,8 @@ import java.util.regex.Pattern;
 import java.io.File;
 
 class Convert {
-    @Option(names = "-patterns"); // no `type` annotation attribute needed for array fields
-    Pattern[] patterns;
+    @Option(names = "-patterns"); // no `type` annotation attribute needed
+    Pattern[] patterns;           // for array fields
 
     @Parameters(type = File.class)
     List<File> files;
@@ -312,7 +312,7 @@ import java.net.InetAddress;
 import java.net.Proxy.Type;
 import java.util.concurrent.TimeUnit;
 
-class Convert {
+class MapDemo {
     @Option(names = {"-h", "--proxyHost"}, type = {Proxy.Type.class, InetAddress.class});
     Map<Proxy.Type, InetAddress> proxies;
 
