@@ -330,7 +330,7 @@ For map options, the same option name may be specified multiple times with diffe
 <command> -uDAYS=3 -u HOURS=23 -u=MINUTES=59 --timeUnit=SECONDS=13
 ----
 
-On the command line, the key and the value must be separated by a `=` character.
+NOTE: On the command line, the key and the value must be separated by a `=` character.
 
 == Multiple Values
 Arity is the number of parameters that will be consumed by an option.
