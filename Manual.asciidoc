@@ -324,8 +324,8 @@ For map options, the same option name may be specified multiple times with diffe
 
 [source,bash]
 ----
-<command> -uDAYS=3 -uHOURS=23 -uMINUTES=59 -uSECONDS=13
 <command> -hHTTP=123.123.123.123 --proxyHost SOCKS=212.212.212.212
+<command> -uDAYS=3 -u HOURS=23 -u=MINUTES=59 --timeUnit=SECONDS=13
 ----
 
 
@@ -337,7 +337,7 @@ The default arity value of an `@Option` or `@Parameters` field depends on its ty
 
 * Boolean fields: the default arity is 0 (consume zero parameters) the field is toggled to its logical negative when the option name is recognized. (You can <<Boolean Parameters,change this>>.)
 * Single-valued types like `int`, `String`, `File`: arity is 1 (consume one parameter). Omitting the option parameter results in a ParameterException: "Missing required parameter for field '<field-name>'".
-* Multi-valued types like arrays or collections: consume from zero up to all available parameters (until encountering another option or <<Subcommands,subcommand>>).
+* Multi-valued types like arrays, collections or maps: consume from zero up to all available parameters (until encountering another option or <<Subcommands,subcommand>>).
 
 === Arity
 
@@ -381,6 +381,16 @@ Command line arguments like the following are interpreted as three `int` values 
 -option 111,222,333
 ----
 
+Similarly for <<Maps>>:
+[source,java]
+----
+@Option(names = "-fix", split = "|", type = {Integer.class, String.class})
+Map<Integer,String> message;
+----
+Command line arguments like the following are interpreted as ten key-value pairs instead of a single string:
+----
+-fix 8=FIX.4.4|9=69|35=A|49=MBT|56=TargetCompID|34=9|52=20130625-04:05:32.682|98=0|108=30|10=052
+----
 
 === Multiple Occurrences
 Users may also specify the same option multiple times. For example:
