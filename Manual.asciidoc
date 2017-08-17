@@ -304,6 +304,8 @@ Convert convert = CommandLine.populateCommand(new Convert(), args);
 NOTE: If a collection is returned from a type converter, the _contents_ of the collection are added to the field, not the collection itself.
 
 ==== Maps
+Picocli supports `java.util.Map` fields since 1.0.0.
+
 For `Map` fields, use the `type` attribute to specify the both the _key type_ and the _value type_. For example:
 
 [source,java]
@@ -328,6 +330,7 @@ For map options, the same option name may be specified multiple times with diffe
 <command> -uDAYS=3 -u HOURS=23 -u=MINUTES=59 --timeUnit=SECONDS=13
 ----
 
+On the command line, the key and the value must be separated by a `=` character.
 
 == Multiple Values
 Arity is the number of parameters that will be consumed by an option.
@@ -387,7 +390,7 @@ Similarly for <<Maps>>:
 @Option(names = "-fix", split = "\\|", type = {Integer.class, String.class})
 Map<Integer,String> message;
 ----
-Command line arguments like the following are interpreted as ten key-value pairs instead of a single string:
+With the above option, command line arguments like the following are interpreted as a set of key-value pairs instead of a single string:
 ----
 -fix 8=FIX.4.4|9=69|35=A|49=MBT|56=TargetCompID|34=9|52=20130625-04:05:32.682|98=0|108=30|10=052
 ----
