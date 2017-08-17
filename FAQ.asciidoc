@@ -41,8 +41,8 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 ** a more intuitive arity model (see previous point)
 ** no need to implement a `IStringConverterFactory` interface; simply register converters on the `CommandLine` object
 ** no need to implement a `IParameterSplitter` interface; simply specify a `split` regular expression
-** no need for a `listConverter` attribute for special `IStringConverter`s: simply specify the `type` and all Collections (not just Lists) just work
-** no need for a `@DynamicParameter` annotation: simply specify key and value `type`s and all Maps (not just `Map<String, String>`) just work
+** no need for a `listConverter` attribute for special `IStringConverters`: simply specify the `type` and all Collections (not just Lists) just work
+** no need for a `@DynamicParameter` annotation: simply specify key and value `types` and all Maps (not just `Map<String, String>`) just work
 ** no `IDefaultProvider`, no `IParameterValidator`: in my opinion these interfaces do not add much value since the application needs to provide the implementation anyway. Such implementations don't require a picocli interface to be useful and reusable.
 * Fluent and compact API to http://picocli.info/#_less_boilerplate[minimize boilerplate] client code.
 * Many built-in type converters for commonly used types
