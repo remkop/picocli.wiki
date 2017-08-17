@@ -268,19 +268,24 @@ and all subcommands (and nested sub-subcommands) that were added _before_ the co
 Subcommands added later will not have the converter added automatically.
 To ensure a custom type converter is available to all subcommands, register the type converter last, after adding subcommands.
 
-=== Arrays and Collections
+=== Arrays, Collections, Maps
 
 IMPORTANT: With array fields picocli uses reflection to discover the array element type, but with collections,
 Java type erasure means picocli cannot find out the generic type of the collection.
 For non-String collections, use the `type` attribute to specify what type to convert the command line arguments to.
 
+==== Arrays and Collections
+
 Multiple parameters can be captured together in a single array or `Collection` field. When using a collection, use the `type` attribute to specify the collection element type. For example:
 
 [source,java]
 ----
+import java.util.regex.Pattern;
+import java.io.File;
+
 class Convert {
-    @Option(type = java.util.regex.Pattern.class, names = "-patterns");
-    List<Pattern> patterns;
+    @Option(names = "-patterns"); // no `type` annotation attribute needed for array fields
+    Pattern[] patterns;
 
     @Parameters(type = File.class)
     List<File> files;
@@ -297,6 +302,31 @@ Convert convert = CommandLine.populateCommand(new Convert(), args);
 ----
 
 NOTE: If a collection is returned from a type converter, the _contents_ of the collection are added to the field, not the collection itself.
+
+==== Maps
+Ma
+[source,java]
+----
+import java.net.InetAddress;
+import java.net.Proxy.Type;
+import java.util.concurrent.TimeUnit;
+
+class Convert {
+    @Option(names = {"-h", "--proxyHost"}, type = {Proxy.Type.class, InetAddress.class}, split = ",");
+    Map<Proxy.Type, InetAddress> proxies;
+
+    @Option(names = {"-u", "--timeUnit"}, type = {Proxy.Type.class, Long.class}, split = ",");
+    Map<Proxy.Type, Long> timeout;
+}
+----
+When the `split = ","` attribute is specified, multiple comma-separated key-value pairs can be specified.
+For map options, the same option name may be specified multiple times with different key-value pairs.
+
+[source,bash]
+----
+<command> -uDAYS=3,HOURS=23,MINUTES=59,SECONDS=13
+<command> -uDAYS=3 -uHOURS=23 -uMINUTES=59 -uSECONDS=13
+----
 
 
 == Multiple Values
