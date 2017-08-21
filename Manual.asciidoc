@@ -19,9 +19,11 @@ Every main method deserves picocli!
 == Introduction
 Picocli is a one-file Java framework for parsing command line arguments
 and generating polished, easily tailored usage help messages. With <<ANSI Colors and Styles,colors>>.
-Now in BETA: http://picocli.info/1.0.0-SNAPSHOT/autocomplete.html[command line autocompletion]. (Comments, bug reports, pull requests welcome!)
 
 image:ExampleUsageANSI.png[Screenshot of usage help with Ansi codes enabled]
+
+Now in BETA: http://picocli.info/1.0.0-SNAPSHOT/autocomplete.html[command line autocompletion]. (Comments, bug reports, pull requests welcome!)
+
 
 A distinguishing feature of picocli is how it aims
 to let users run picocli-based applications without requiring picocli as an external dependency:
@@ -55,6 +57,59 @@ Example app = CommandLine.populateCommand(new Example(), args);
 assert  app.verbose;
 assert  app.inputFiles != null && app.inputFiles.length == 2;
 ----
+
+A more realistic example:
+
+[source,java]
+----
+@Command(name = "checksum", description = "Prints the checksum (MD5 by default) of a file to STDOUT.")
+class CheckSum implements Callable<Void> {
+
+    @Parameters(index = "0", description = "The file whose checksum to calculate.")
+    private File file;
+
+    @Option(names = {"-a", "--algorithm"}, description = "MD5, SHA-1, SHA-256, ...")
+    private String algorithm = "MD5";
+
+    @Option(names = {"-h", "--help"}, usageHelp = true, description = "Show this help message and exit.")
+    private boolean helpRequested;
+
+    public static void main(String[] args) throws Exception {
+        CommandLine.call(new CheckSum(), System.err, args);
+    }
+
+    @Override
+    public Void call() throws Exception {
+        if (helpRequested) {
+            CommandLine.usage(this, System.err);
+            return null;
+        }
+        byte[] digest = MessageDigest.getInstance(algorithm).digest(readBytes(file));
+        print(digest, System.out);
+        return null;
+    }
+
+    byte[] readBytes(File f) throws IOException {...}
+    void print(byte[] digest, PrintStream out) {...}
+}
+----
+
+The `CommandLine.call` method is a convenience method that parses the command line arguments and
+only invokes the `Callable` when the command line parameters are valid.
+Otherwise it shows the usage help message.
+For example, when this application is run without any parameters, the following usage help message is displayed:
+[source,bash]
+----
+$ java CheckSum
+
+Missing required parameter: file
+Usage: checksum [-a=<algorithm>] <file>
+Prints the checksum (MD5 by default) of a file to STDOUT.
+      file                    The file whose checksum to calculate.
+  -a, --algorithm=<algorithm> MD5, SHA-1, SHA-256, ...
+----
+
+
 
 == Options and Parameters
 Command line arguments can be separated into _options_  and _positional parameters_.
@@ -91,7 +146,8 @@ Picocli matches the option names to set the field values.
 [source,java]
 ----
 String[] args = { "-c", "--file", "result.tar", "file1.txt", "file2.txt" };
-Tar tar = CommandLine.populateCommand(new Tar(), args);
+Tar tar = new Tar();
+new CommandLine(tar).parse(args);
 
 assert !tar.helpRequested;
 assert  tar.create;
@@ -182,7 +238,8 @@ The `--` clarifies which of the arguments are positional parameters:
 [source,java]
 ----
 String[] args = { "-v", "--", "--files", "file1", "file2" };
-DoubleDashDemo demo = CommandLine.populateCommand(new DoubleDashDemo(), args);
+DoubleDashDemo demo = new DoubleDashDemo();
+new CommandLine(demo).parse(args);
 
 assert demo.verbose;
 assert demo.files == null;
@@ -1266,8 +1323,7 @@ class GrandChild3Command3 { }
 == Tips & Tricks
 
 === Less Boilerplate
-You can omit some of the boilerplate code from your application when the annotated object implements `Runnable`:
-
+You can omit some of the boilerplate code from your application when the annotated object implements `Runnable` or `Callable`:
 
 .Before
 
@@ -1293,6 +1349,13 @@ CommandLine.run(new MyApp(), System.err, args);
 
 Note that the `CommandLine.run` convenience method cannot be used with subcommands.
 
+When the annotated object implements `Callable`, use the `call` method. For example:
+[source,java]
+----
+Object result = CommandLine.call(new MyCallable(), System.err, args);
+----
+The `call` method returns the result of the `Callable`, or `null` if the command line options were invalid.
+Exceptions thrown by the `Callable` are not caught by the `CommandLine.call` method.
 
 === Boolean Parameters
 By default the value of a boolean field is toggled to its logical negative when the field's option is specified on the command line.
