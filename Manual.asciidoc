@@ -58,12 +58,12 @@ assert  app.verbose;
 assert  app.inputFiles != null && app.inputFiles.length == 2;
 ----
 
-A more realistic example:
+A more realistic example in a small application:
 
 [source,java]
 ----
 @Command(name = "checksum", description = "Prints the checksum (MD5 by default) of a file to STDOUT.")
-class CheckSum implements Callable<Void> {
+class CheckSum {
 
     @Parameters(index = "0", description = "The file whose checksum to calculate.")
     private File file;
@@ -75,18 +75,22 @@ class CheckSum implements Callable<Void> {
     private boolean helpRequested;
 
     public static void main(String[] args) throws Exception {
-        CommandLine.call(new CheckSum(), System.err, args);
+        CheckSum checkSum = new CheckSum();
+        try {
+            new CommandLine(checkSum).parse(args);
+        } catch (ParameterException ex) { // invalid input
+            CommandLine.usage(new CheckSum(), System.err);
+            return;
+        }
+        checkSum.call();
     }
 
-    @Override
-    public Void call() throws Exception {
+    public void call() throws Exception {
         if (helpRequested) {
             CommandLine.usage(this, System.err);
-            return null;
         }
         byte[] digest = MessageDigest.getInstance(algorithm).digest(readBytes(file));
         print(digest, System.out);
-        return null;
     }
 
     byte[] readBytes(File f) throws IOException {...}
