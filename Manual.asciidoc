@@ -79,6 +79,7 @@ class CheckSum {
         try {
             new CommandLine(checkSum).parse(args);
         } catch (ParameterException ex) { // invalid input
+            System.err.println(ex.getMessage());
             CommandLine.usage(new CheckSum(), System.err);
             return;
         }
