@@ -365,7 +365,7 @@ import java.net.Proxy.Type;
 import java.util.concurrent.TimeUnit;
 
 class MapDemo {
-    @Option(names = {"-h", "--proxyHost"}, type = {Proxy.Type.class, InetAddress.class});
+    @Option(names = {"-p", "--proxyHost"}, type = {Proxy.Type.class, InetAddress.class});
     Map<Proxy.Type, InetAddress> proxies;
 
     @Option(names = {"-u", "--timeUnit"}, type = {TimeUnit.class, Long.class});
@@ -376,7 +376,7 @@ Map options may be specified multiple times with different key-value pairs. (See
 
 [source,bash]
 ----
-<command> -hHTTP=123.123.123.123 --proxyHost SOCKS=212.212.212.212
+<command> -p HTTP=123.123.123.123 --proxyHost SOCKS=212.212.212.212
 <command> -uDAYS=3 -u HOURS=23 -u=MINUTES=59 --timeUnit=SECONDS=13
 ----
 
