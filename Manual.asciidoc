@@ -58,7 +58,7 @@ assert  app.verbose;
 assert  app.inputFiles != null && app.inputFiles.length == 2;
 ----
 
-A more realistic example in a small application:
+A small example application:
 
 [source,java]
 ----
@@ -78,9 +78,9 @@ class CheckSum {
         CheckSum checkSum = new CheckSum();
         try {
             new CommandLine(checkSum).parse(args);
-        } catch (ParameterException ex) { // invalid input
+        } catch (ParameterException ex) { // handle invalid input
             System.err.println(ex.getMessage());
-            CommandLine.usage(new CheckSum(), System.err);
+            CommandLine.usage(checkSum, System.err);
             return;
         }
         checkSum.call();
@@ -89,6 +89,7 @@ class CheckSum {
     public void call() throws Exception {
         if (helpRequested) {
             CommandLine.usage(this, System.err);
+            return;
         }
         byte[] digest = MessageDigest.getInstance(algorithm).digest(readBytes(file));
         print(digest, System.out);
