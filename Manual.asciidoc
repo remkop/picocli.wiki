@@ -1522,7 +1522,7 @@ Generally, many applications use options for optional values and parameters for 
 However, picocli lets you make options required if you want to, see <<Required Arguments>>.
 
 == Tracing
-From version 1.0.0, picocli supports a tracing feature to facilitate troubleshooting for application developers and end users. 
+From version 1.0.0, picocli supports parser tracing to facilitate troubleshooting.
 
 System property `picocli.trace` controls the trace level. Supported levels are `OFF`, `WARN`, `INFO`, and `DEBUG`. The default trace level is `WARN`.
 
@@ -1539,6 +1539,7 @@ Example:
 ----
 alias git='java -Dpicocli.trace=DEBUG -cp picocli-all.jar picocli.Demo$Git'
 git --git-dir=/home/rpopma/picocli commit -m "Fixed typos" -- src1.java src2.java src3.java
+unalias git
 ----
 
 Output:
@@ -1548,21 +1549,21 @@ Output:
 [picocli DEBUG] Processing argument '--git-dir=/home/rpopma/picocli'. Remainder=[commit, -m, "Fixed typos", --, src1.java, src2.java, src3.java]
 [picocli DEBUG] Separated '--git-dir' option from '/home/rpopma/picocli' option parameter
 [picocli DEBUG] Found option named '--git-dir': field java.io.File picocli.Demo$Git.gitDir, arity=1
-[picocli INFO] Setting File field 'gitDir' to '\home\rpopma\picocli'
+[picocli INFO] Setting File field 'Git.gitDir' to '\home\rpopma\picocli'
 [picocli DEBUG] Processing argument 'commit'. Remainder=[-m, "Fixed typos", --, src1.java, src2.java, src3.java]
 [picocli DEBUG] Found subcommand 'commit' (picocli.Demo$GitCommit)
 [picocli DEBUG] Initializing picocli.Demo$GitCommit: 8 options, 1 positional parameters, 0 required, 0 subcommands.
 [picocli DEBUG] Processing argument '-m'. Remainder=["Fixed typos", --, src1.java, src2.java, src3.java]
 [picocli DEBUG] '-m' cannot be separated into <option>=<option-parameter>
 [picocli DEBUG] Found option named '-m': field java.util.List picocli.Demo$GitCommit.message, arity=0..*
-[picocli INFO] Adding [Fixed typos] to List<String> field 'message'
+[picocli INFO] Adding [Fixed typos] to List<String> field 'GitCommit.message'
 [picocli DEBUG] Processing argument '--'. Remainder=[src1.java, src2.java, src3.java]
-[picocli INFO] Found '--'. Stopping option parsing and processing remainder as positional parameters.
+[picocli INFO] Found end-of-options delimiter '--'. Treating remainder as positional parameters
 [picocli DEBUG] Processing positional parameters. Remainder=[src1.java, src2.java, src3.java]
 [picocli DEBUG] Trying to assign args at index 0..* [src1.java, src2.java, src3.java] to java.util.List picocli.Demo$GitCommit.files, arity=0..*
-[picocli INFO] Adding [src1.java] to List<String> field 'files'
-[picocli INFO] Adding [src2.java] to List<String> field 'files'
-[picocli INFO] Adding [src3.java] to List<String> field 'files'
+[picocli INFO] Adding [src1.java] to List<String> field 'GitCommit.files'
+[picocli INFO] Adding [src2.java] to List<String> field 'GitCommit.files'
+[picocli INFO] Adding [src3.java] to List<String> field 'GitCommit.files'
 ----
 
 == TAB Autocomplete
