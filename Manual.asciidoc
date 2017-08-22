@@ -1533,10 +1533,16 @@ Specifying system property `-Dpicocli.trace` without a value will set the trace 
 * INFO: Shows a high-level overview of what happens during command line parsing.
 * DEBUG: Shows details of the decisions made by the parser during command line parsing.
 
-Example output:
-----
-git --git-dir=/home/rpopma/picocli commit -m "Fixed typos" -- source1.java source2.java source3.java
+Example:
 
+[source,bash]
+----
+alias git='java -Dpicocli.trace=DEBUG -cp picocli-all.jar picocli.Demo$Git'
+git --git-dir=/home/rpopma/picocli commit -m "Fixed typos" -- source1.java source2.java source3.java
+----
+
+Output:
+----
 [picocli INFO] Parsing 8 command line args [--git-dir=/home/rpopma/picocli, commit, -m, "Fixed typos", --, source1.java, source2.java, source3.java]
 [picocli DEBUG] Initializing picocli.Demo$Git: 3 options, 0 positional parameters, 0 required, 11 subcommands.
 [picocli DEBUG] Processing argument '--git-dir=/home/rpopma/picocli'. Remainder=[commit, -m, "Fixed typos", --, source1.java, source2.java, source3.java]
