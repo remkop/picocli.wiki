@@ -1529,7 +1529,7 @@ System property `picocli.trace` controls the trace level. Supported levels are `
 Specifying system property `-Dpicocli.trace` without a value will set the trace level to `INFO`.
 
 * OFF: Suppresses all tracing including warnings.
-* WARN: Shown when a single-value option is specified multiple times (and `CommandLine.setOverwrittenOptions` is set to `true`), or when a command line argument could not be matched as an option or positional parameter (and `CommandLine.setUnmatchedArgumentsAllowed` is set to `true`).
+* WARN: Shows single-value options that were specified multiple times (when `CommandLine.overwrittenOptionsAllowed` is `true`), and command line arguments that could not be matched as an option or positional parameter (when `CommandLine.unmatchedArgumentsAllowed` is `true`).
 * INFO: Shows a high-level overview of what happens during command line parsing.
 * DEBUG: Shows details of the decisions made by the parser during command line parsing.
 
