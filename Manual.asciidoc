@@ -1535,21 +1535,21 @@ Specifying system property `-Dpicocli.trace` without a value will set the trace 
 
 Example output:
 ----
-git --git-dir=/home/rpopma/picocli commit -m "Fixed some typos, reformatted code." -- source1.java source2.java source3.java
+git --git-dir=/home/rpopma/picocli commit -m "Fixed typos" -- source1.java source2.java source3.java
 
-[picocli INFO] Parsing 8 command line args [--git-dir=/home/rpopma/picocli, commit, -m, "Fixed some typos, reformatted code.", --, source1.java, source2.java, source3.java]
+[picocli INFO] Parsing 8 command line args [--git-dir=/home/rpopma/picocli, commit, -m, "Fixed typos", --, source1.java, source2.java, source3.java]
 [picocli DEBUG] Initializing picocli.Demo$Git: 3 options, 0 positional parameters, 0 required, 11 subcommands.
-[picocli DEBUG] Processing argument '--git-dir=/home/rpopma/picocli'. Remainder=[commit, -m, "Fixed some typos, reformatted code.", --, source1.java, source2.java, source3.java]
+[picocli DEBUG] Processing argument '--git-dir=/home/rpopma/picocli'. Remainder=[commit, -m, "Fixed typos", --, source1.java, source2.java, source3.java]
 [picocli DEBUG] Separated '--git-dir' option from '/home/rpopma/picocli' option parameter
 [picocli DEBUG] Found option named '--git-dir': field java.io.File picocli.Demo$Git.gitDir, arity=1
 [picocli INFO] Setting File field 'gitDir' to '\home\rpopma\picocli'
-[picocli DEBUG] Processing argument 'commit'. Remainder=[-m, "Fixed some typos, reformatted code.", --, source1.java, source2.java, source3.java]
+[picocli DEBUG] Processing argument 'commit'. Remainder=[-m, "Fixed typos", --, source1.java, source2.java, source3.java]
 [picocli DEBUG] Found subcommand 'commit' (picocli.Demo$GitCommit)
 [picocli DEBUG] Initializing picocli.Demo$GitCommit: 8 options, 1 positional parameters, 0 required, 0 subcommands.
-[picocli DEBUG] Processing argument '-m'. Remainder=["Fixed some typos, reformatted code.", --, source1.java, source2.java, source3.java]
+[picocli DEBUG] Processing argument '-m'. Remainder=["Fixed typos", --, source1.java, source2.java, source3.java]
 [picocli DEBUG] '-m' cannot be separated into <option>=<option-parameter>
 [picocli DEBUG] Found option named '-m': field java.util.List picocli.Demo$GitCommit.message, arity=0..*
-[picocli INFO] Adding [Fixed some typos, reformatted code.] to List<String> field 'message'
+[picocli INFO] Adding [Fixed typos] to List<String> field 'message'
 [picocli DEBUG] Processing argument '--'. Remainder=[source1.java, source2.java, source3.java]
 [picocli INFO] Found '--'. Stopping option parsing and processing remainder as positional parameters.
 [picocli DEBUG] Processing positional parameters. Remainder=[source1.java, source2.java, source3.java]
