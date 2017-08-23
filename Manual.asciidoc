@@ -620,7 +620,7 @@ Format argument values can be passed to the `printVersionHelp` method:
 ----
 String licensedUser = System.getProperty("user.name");
 new CommandLine(new VersionedCommand())
-    .printVersionHelp(System.err, "1234", licensedUser);
+    .printVersionHelp(System.err, Help.Ansi.AUTO, "1234", licensedUser);
 ----
 
 == Usage Help
