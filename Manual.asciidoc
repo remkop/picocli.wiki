@@ -1322,30 +1322,30 @@ You can omit some of the boilerplate code from your application when the annotat
 
 [source,java]
 ----
-Runnable runnable = null;
+Callable<Object> callable = null;
 try {
-    runnable = CommandLine.populateCommand(annotatedObject, args);
+    callable = CommandLine.populateCommand(annotatedObject, args);
 } catch (Exception ex) {
     System.err.println(ex.getMessage());
     CommandLine.usage(annotatedObject, System.err);
-    return;
+    return null;
 }
-runnable.run();
+return callable.call();
 ----
 
 .After
 
 [source,java]
 ----
-CommandLine.run(new MyApp(), System.err, args);
+Object result = CommandLine.call(new MyApp(), System.err, args);
 ----
 
-Note that the `CommandLine.run` convenience method cannot be used with subcommands.
+Note that the `CommandLine.call` and `CommandLine.run` convenience methods cannot be used with subcommands.
 
-When the annotated object implements `Callable`, use the `call` method. For example:
+When the annotated object implements `Runnable`, use the `run` method. For example:
 [source,java]
 ----
-Object result = CommandLine.call(new MyCallable(), System.err, args);
+CommandLine.run(new MyCallable(), System.err, args);
 ----
 The `call` method returns the result of the `Callable`, or `null` if the command line options were invalid.
 Exceptions thrown by the `Callable` are not caught by the `CommandLine.call` method.
