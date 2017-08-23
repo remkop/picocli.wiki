@@ -1337,7 +1337,7 @@ return callable.call();
 
 [source,java]
 ----
-Object result = CommandLine.call(new MyApp(), System.err, args);
+Object result = CommandLine.call(new MyCallable(), System.err, args);
 ----
 The `CommandLine.call` method returns the result of the `Callable`, or `null` if the command line options were invalid. Exceptions during command line parsing are caught and the error as well as a usage message is printed to the specified PrintStream. Exceptions thrown from the `Callable.call` method are not caught by the `CommandLine.call` method.
 
