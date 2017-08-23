@@ -1346,7 +1346,7 @@ Note that the `CommandLine.call` and `CommandLine.run` convenience methods canno
 When the annotated object implements `Runnable`, use the `run` method. For example:
 [source,java]
 ----
-CommandLine.run(new MyCallable(), System.err, args);
+CommandLine.run(new MyRunnable(), System.err, args);
 ----
 
 
