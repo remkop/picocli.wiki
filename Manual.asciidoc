@@ -604,6 +604,24 @@ The markup will be rendered as ANSI escape codes on supported systems.
 
 image:VersionInfoWithColors.png[Screenshot of version information containing markup with Ansi styles and colors]
 
+From 1.0.0, the version may contain formatting parameters:
+
+[source,java]
+----
+@Command(version = { 
+    "Versioned Command 1.0", 
+    "Build %1$s", 
+    "(c) 2017, licensed to %2$s" })
+class VersionedCommand { ... }
+----
+Formatting parameter values can be passed to the `printVersionHelp` method:
+
+[source,java]
+----
+String licencedUser = System.getProperty("user.name");
+new CommandLine(new VersionedCommand())
+    .printVersionHelp(System.err, "1234", licencedUser);
+----
 
 == Usage Help
 === Compact Example
