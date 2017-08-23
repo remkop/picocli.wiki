@@ -221,22 +221,22 @@ When one of the command line arguments is just two dashes without any characters
 [source,java]
 ----
 class DoubleDashDemo {
-    @Option(names = "-v")      boolean verbose;
-    @Option(names = "--files") List<String> files;
-    @Parameters                List<String> params;
+    @Option(names = "-v")     boolean verbose;
+    @Option(names = "-files") List<String> files;
+    @Parameters               List<String> params;
 }
 ----
 
 The `--` clarifies which of the arguments are positional parameters:
 [source,java]
 ----
-String[] args = { "-v", "--", "--files", "file1", "file2" };
+String[] args = { "-v", "--", "-files", "file1", "file2" };
 DoubleDashDemo demo = new DoubleDashDemo();
 new CommandLine(demo).parse(args);
 
 assert demo.verbose;
 assert demo.files == null;
-assert demo.params.equals(Arrays.asList("--files", "file1", "file2"));
+assert demo.params.equals(Arrays.asList("-files", "file1", "file2"));
 ----
 
 
