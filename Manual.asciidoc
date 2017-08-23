@@ -1339,15 +1339,16 @@ return callable.call();
 ----
 Object result = CommandLine.call(new MyCallable(), System.err, args);
 ----
-The `CommandLine.call` method returns the result of the `Callable`, or `null` if the command line options were invalid. Exceptions during command line parsing are caught and the error as well as a usage message is printed to the specified PrintStream. Exceptions thrown from the `Callable.call` method are not caught by the `CommandLine.call` method.
+The `CommandLine.call` method returns the result of the `Callable`, or `null` if the command line options were invalid. An error message and a usage help message are printed when the command line options were invalid. Exceptions thrown from the `Callable.call` method are not caught by the `CommandLine.call` method.
 
-Note that the `CommandLine.call` and `CommandLine.run` convenience methods cannot be used with subcommands.
 
 When the annotated object implements `Runnable`, use the `run` method. For example:
 [source,java]
 ----
 CommandLine.run(new MyRunnable(), System.err, args);
 ----
+
+CAUTION: Note that the `CommandLine.call` and `CommandLine.run` convenience methods cannot be used with subcommands.
 
 
 === Boolean Parameters
