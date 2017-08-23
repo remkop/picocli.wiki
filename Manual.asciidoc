@@ -575,7 +575,7 @@ if (commandLine.isVersionHelpRequested()) {
 }
 ----
 
-The version may specify multiple Strings. Each will be printed on a separate line.
+The `version` may specify multiple Strings. Each will be printed on a separate line.
 
 [source,java]
 ----
@@ -604,23 +604,23 @@ The markup will be rendered as ANSI escape codes on supported systems.
 
 image:VersionInfoWithColors.png[Screenshot of version information containing markup with Ansi styles and colors]
 
-From 1.0.0, the version may contain formatting parameters:
+From 1.0.0, the `version` may contain https://docs.oracle.com/javase/7/docs/api/java/util/Formatter.html[format specifiers]:
 
 [source,java]
 ----
-@Command(version = { 
-    "Versioned Command 1.0", 
-    "Build %1$s", 
+@Command(version = {
+    "Versioned Command 1.0",
+    "Build %1$s",
     "(c) 2017, licensed to %2$s" })
 class VersionedCommand { ... }
 ----
-Formatting parameter values can be passed to the `printVersionHelp` method:
+Format argument values can be passed to the `printVersionHelp` method:
 
 [source,java]
 ----
-String licencedUser = System.getProperty("user.name");
+String licensedUser = System.getProperty("user.name");
 new CommandLine(new VersionedCommand())
-    .printVersionHelp(System.err, "1234", licencedUser);
+    .printVersionHelp(System.err, "1234", licensedUser);
 ----
 
 == Usage Help
