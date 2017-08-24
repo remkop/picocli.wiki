@@ -30,8 +30,7 @@ list if the typed characters are still ambiguous, or else complete the subcomman
 image:picocli-autocompletion-demo.gif[Autocompletion demo animation]
 
 == Quick Start Tutorial 
-Picocli uses the programmable completion functionality available in the Bash and ZSH Unix shells
-to create scripts that allow users to tab-complete arguments for specific commands.
+Follow these steps to give your application command line autocompletion.
 
 === Create Command
 First, create a picocli-based application. In this tutorial we will use the link:index.html#CheckSum-application[CheckSum example application] from the picocli user manual. 
