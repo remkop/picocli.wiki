@@ -32,11 +32,11 @@ image:picocli-autocompletion-demo.gif[Autocompletion demo animation]
 == Quick Start Tutorial 
 Follow these steps to give your application command line autocompletion.
 
-In this Quick Tutorial, we use:
+This Quick Tutorial uses:
 
 * command name `jchecksum`
 * main command class `com.myproject.CheckSum`
-* the above class is in a jar called `myproject.jar`
+* a jar called `myproject.jar` containing the above class
 
 
 === Create Command
