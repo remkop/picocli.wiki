@@ -48,8 +48,12 @@ Let's test that the command works:
 
 [source,bash]
 ----
-$ jchecksum -a MD5 myproject.jar
-48857f5e617c2ab4c6eb98be2b775142
+$  jchecksum --help
+Usage: jchecksum [-h] [-a=<algorithm>] <file>
+Prints the checksum (MD5 by default) of a file to STDOUT.
+      file                    The file whose checksum to calculate.
+  -a, --algorithm=<algorithm> MD5, SHA-1, SHA-256, ...
+  -h, --help                  Show this help message and exit.
 ----
 
 === Generate Completion Script
