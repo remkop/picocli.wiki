@@ -33,6 +33,7 @@ image:picocli-autocompletion-demo.gif[Autocompletion demo animation]
 Follow these steps to give your application command line autocompletion.
 
 In this Quick Tutorial, we use:
+
 * command name `jchecksum`
 * annotated `@Command` class `com.myproject.CheckSum`
 * the above class is in a jar called `myproject.jar`
@@ -89,7 +90,7 @@ autoload -U +X bashcompinit && bashcompinit
 . ./jchecksum_completion
 ----
 
-... and we are done. The `jchecksum` command now has autocompletion:
+...and we are done. The `jchecksum` command now has autocompletion:
 
 [source,bash]
 ----
