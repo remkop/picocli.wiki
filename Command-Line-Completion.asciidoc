@@ -35,7 +35,7 @@ This tutorial uses the link:index.html#CheckSum-application[CheckSum example app
 Follow these steps to give this application command line autocompletion.
 
 === Create Command
-First, create an executable command that runs the main application class. We use an https://en.wikipedia.org/wiki/Alias_(command)[alias] here to create the command (see <<Creating Commands,alternatives>>).
+First, create an executable command that runs the main application class. We use an https://en.wikipedia.org/wiki/Alias_(command)[alias] here to create the command (see <<Alternative Ways to Create Commands,alternatives>>).
 
 For this tutorial, the command name is `jchecksum`:
 
@@ -57,7 +57,7 @@ Prints the checksum (MD5 by default) of a file to STDOUT.
 ----
 
 === Generate Completion Script
-To generate the completion script, we run the `picocli.AutoComplete` class as a java application. We pass it the command name and the fully qualified class name of the annotated command class. (See also <<Generating the Completion Script,full description>> for using this class.)
+To generate the completion script, we run the `picocli.AutoComplete` class as a java application. We pass it the command name and the fully qualified class name of the annotated command class. (See also <<Completion Script Generation Details,full description>> for using this class.)
 
 [source,bash]
 ----
@@ -168,7 +168,7 @@ DAYS     HOURS     MICROSECONDS  MILLISECONDS  MINUTES    NANOSECONDS   SECONDS
 
 
 
-== Creating Commands
+== Alternative Ways to Create Commands
 This section describes creating commands in more depth than the <<Quick Start Tutorial>>.
 
 In Bash and ZSH, there are multiple ways to create an executable command for a java class. 
@@ -205,7 +205,7 @@ A third way is to define a function:
 (TODO)
 
 
-== Generating the Completion Script
+== Completion Script Generation Details 
 This section describes generating completion scripts in more depth than the <<Quick Start Tutorial>>.
 
 === Overview
@@ -261,7 +261,7 @@ CommandLine hierarchy = new CommandLine(new TopLevel())
 * Pass this `CommandLine` instance and the name of the script to the `picocli.AutoComplete::bash` method. The method will return the source code of a completion script. Save the source code to a file and install it.
 
 
-== Installing the Completion Script in Bash
+== Installing Completion Scripts Permanently in Bash
 This section describes installing completion scripts in more depth than the <<Quick Start Tutorial>>.
 
 Make sure bash completion is installed.
@@ -284,7 +284,7 @@ All completion scripts in the `~/bash_completion.d` directory will now be availa
 Source your `~/.bash_profile` or launch a new terminal to start using this completion script.
 
 
-== Installing the Completion Script in ZSH
+== Installing Completion Scripts Permanently in ZSH
 This section describes installing completion scripts in more depth than the <<Quick Start Tutorial>>.
 
 Zsh can handle bash completions functions. The latest development version of zsh has a function bashcompinit, that when run will allow zsh to read bash completion specifications and functions. The zshcompsys man page has details. To use it, run bashcompinit at any time after compinit. It will define complete and compgen functions corresponding to the bash builtins.
