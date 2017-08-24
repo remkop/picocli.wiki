@@ -98,14 +98,15 @@ $ jchecksum <TAB><TAB>
 -a           --algorithm  -h           --help
 ----
 
-NOTE: The above will last for the duration of your bash session. If you want to make this permanent you need to modify your ~/.bashrc or ~/.zshrc file to add the command alias and sourcing the completion script:
+NOTE: The above will last for the duration of your bash session. If you want to make this permanent you need to modify your ~/.bashrc or ~/.zshrc file to add a line that defines the command alias and a line that sources the completion script:
+
 .Bash
 [source,bash]
 ----
 echo "alias jchecksum='java -cp \"picocli-1.0.0.jar;myproject.jar\" com.myproject.CheckSum'" >> ~/.bashrc
 echo ". jchecksum_completion" >> ~/.bashrc
 ----
-Make sure to use `>>` (append), if you use a single `>` you will overwrite the file.
+Make sure to use `>>` (append), using a single `>` would overwrite the file.
 `~/.bashrc` indicates `.bashrc` is in your home directory.
 
 
