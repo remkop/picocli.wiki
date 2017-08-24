@@ -200,7 +200,7 @@ CommandLine hierarchy = new CommandLine(new TopLevel())
 
 Make sure bash completion is installed.
 
-The generated completion script needs to be http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x237.html[sourced] to install it in your current bash session.
+http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x237.html[Source] the generated completion script to install it in your current bash session.
 
 To install it more permanently, place the completion script file in `/etc/bash_completion.d` (or `/usr/local/etc/bash_completion.d` on a Mac). If `bash-completion` is installed, placing the completion script in either of these directories should be sufficient. (Source your `~/.bash_profile` or launch a new terminal to start using this completion script.)
 
@@ -213,14 +213,16 @@ for bcfile in ~/bash_completion.d/* ; do
 done
 ----
 
+All completion scripts in the `~/bash_completion.d` directory will now be available every time you launch a new shell.
+
 Source your `~/.bash_profile` or launch a new terminal to start using this completion script.
 
 
 == Installing the Completion Script in ZSH
 
-Zsh can handle bash completions functions. The latest development version of zsh has a function bashcompinit, that when run will allow zsh to read bash completion specifications and functions. This is documented in the zshcompsys man page. To use it all you need to do is run bashcompinit at any time after compinit. It will define complete and compgen functions corresponding to the bash builtins.
+Zsh can handle bash completions functions. The latest development version of zsh has a function bashcompinit, that when run will allow zsh to read bash completion specifications and functions. The zshcompsys man page has details. To use it, run bashcompinit at any time after compinit. It will define complete and compgen functions corresponding to the bash builtins.
 
-The generated completion script needs to be http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x237.html[sourced] to install it in your current session.
+http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x237.html[Source] the generated completion script to install it in your current shell session.
 
 To install it more permanently, make a directory `mkdir ~/bash_completion.d`, and place the completion script in this directory. Edit your `~/.zshrc` file and add the following:
 
@@ -232,6 +234,8 @@ for bcfile in ~/bash_completion.d/* ; do
   . $bcfile
 done
 ----
+
+All completion scripts in the `~/bash_completion.d` directory will now be available every time you launch a new shell.
 
 Then reload your shell:
 
