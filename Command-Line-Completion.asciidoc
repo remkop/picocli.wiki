@@ -64,7 +64,7 @@ To generate the completion script, we run the `picocli.AutoComplete` class as a 
 java -cp "picocli-1.0.0.jar;myproject.jar" picocli.AutoComplete -n jchecksum com.myproject.CheckSum
 ----
 
-This will generate a `jchecksum_completion` script in the current directory:
+This generated a `jchecksum_completion` script in the current directory. To verify:
 
 [source,bash]
 ----
@@ -73,7 +73,7 @@ jchecksum_completion  myproject.jar  picocli-1.0.0.jar
 ----
 
 === Install Completion Script
-http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x237.html[Source] the completion script:
+Finally, http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x237.html[source] the completion script:
 
 .Bash
 [source,bash]
