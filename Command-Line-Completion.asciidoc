@@ -122,6 +122,8 @@ Register subcommands link:index.html#_registering_subcommands_declaratively[decl
 
 This way, you can generate a completion script by passing a single command class name to `picocli.AutoComplete`, and picocli will be able to infer the full hierarchy of command and subcommands from that top-level command class.
 
+If your application registers subcommands programmatically, you can still generate a completion script, it is just <<Programmatically Registered Subcommands,more work>>.
+
 === Use Strong Typing
 When generating the completion script, picocli inspects the type of the fields annotated with `@Option`. For some types, 
 tab completion can also generate possible option _values_. 
