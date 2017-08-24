@@ -16,8 +16,8 @@ image::https://s3.amazonaws.com/github/ribbons/forkme_right_red_aa0000.png[Fork 
 [quote]
 Every main method deserves picocli!
 
-== Introduction
-Picocli-based applications can now have command line completion in Bash or ZSH Unix shells.
+== Command Line Completion
+From version 1.0.0, picocli-based applications can have command line completion in Bash or ZSH Unix shells.
 Picocli can generate an autocompletion script tailored to your application.
 
 With this script installed, users can type the first few letters of a subcommand or an option,
@@ -29,7 +29,7 @@ list if the typed characters are still ambiguous, or else complete the subcomman
 
 image:picocli-autocompletion-demo.gif[Autocompletion demo animation]
 
-== Customizable Completion Functions
+== Quick Tutorial 
 Picocli uses the programmable completion functionality available in the Bash and ZSH Unix shells.
 
 How does this work?
