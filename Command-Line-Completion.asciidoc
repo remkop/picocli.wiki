@@ -30,12 +30,12 @@ list if the typed characters are still ambiguous, or else complete the subcomman
 image:picocli-autocompletion-demo.gif[Autocompletion demo animation]
 
 == Quick Start Tutorial 
-Follow these steps to give your application command line autocompletion.
-
 This tutorial uses the link:index.html#CheckSum-application[CheckSum example application] from the picocli user manual. We saved the source in a file `CheckSum.java` in package `com.myproject`, compiled it and created a jar file, `myproject.jar` that contains the `com/myproject/CheckSum.class` file.
 
+Follow these steps to give this application command line autocompletion.
+
 === Create Command
-First, create a picocli-based application. This Quick Tutorial uses:
+First, create a picocli-based application. This tutorial uses:
 
 * main command class `com.myproject.CheckSum`
 * a jar called `myproject.jar` containing the above class
