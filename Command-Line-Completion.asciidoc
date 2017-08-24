@@ -57,7 +57,7 @@ Prints the checksum (MD5 by default) of a file to STDOUT.
 ----
 
 === Generate Completion Script
-To generate the completion script, we run the `picocli.AutoComplete` class as a java application. We pass it the command name and the fully qualified class name of the annotated command class. (See also <<Completion Script Generation Details,full description>> for using this class.)
+To generate the completion script, run the `picocli.AutoComplete` class as a java application. Pass it the command name and the fully qualified class name of the annotated command class. (See also <<Completion Script Generation Details,full description>> for using this class.)
 
 [source,bash]
 ----
@@ -110,6 +110,7 @@ Make sure to use `>>` (append), using a single `>` would overwrite the file.
 
 `~/.bashrc` indicates `.bashrc` is in your home directory.
 
+(See <<Installing Completion Scripts Permanently in Bash,detailed Bash installation>>, <<Installing Completion Scripts Permanently in ZSH>>.)
 
 == Designing for Completion
 
@@ -168,7 +169,7 @@ DAYS     HOURS     MICROSECONDS  MILLISECONDS  MINUTES    NANOSECONDS   SECONDS
 
 
 
-== Alternatives to Define Commands
+== Alternative Ways to Define Commands
 This section describes creating commands in more depth than the <<Quick Start Tutorial>>.
 
 In Bash and ZSH, there are multiple ways to create an executable command for a java class. 
