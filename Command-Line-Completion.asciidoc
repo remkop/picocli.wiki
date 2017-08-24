@@ -189,24 +189,32 @@ To make it permanent, add it to your `~/.bashrc` or `~/.zshrc` file.
 
 You may also want to specify the full path to the jar files in the classpath so that the command can be executed anywhere.
 
+=== Function
+Another way is to define a function:
+
+[source,bash]
+----
+jchecksum() {
+    java -cp "picocli-1.0.0.jar;myproject.jar" com.myproject.CheckSum "$@"
+}
+----
+
+To make it permanent, add it to your `~/.bashrc` or `~/.zshrc` file.
+
+
 === Script
-Another way is to create a script:
+Yet another way is to create a script:
 
 [source,bash]
 ----
 $ echo '#!/usr/bin/env bash' > jchecksum
 $ echo 'java -cp "picocli-1.0.0.jar;myproject.jar" com.myproject.CheckSum $@' >> jchecksum
 $ chmod 755 jchecksum
+
 $ cat jchecksum
 #!/usr/bin/env bash
 java -cp "picocli-1.0.0.jar;myproject.jar" com.myproject.CheckSum $@
 ----
-
-=== Function
-A third way is to define a function:
-
-(TODO)
-
 
 == Completion Script Generation Details
 This section describes generating completion scripts in more depth than the <<Quick Start Tutorial>>.
