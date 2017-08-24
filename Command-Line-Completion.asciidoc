@@ -29,7 +29,7 @@ list if the typed characters are still ambiguous, or else complete the subcomman
 
 image:picocli-autocompletion-demo.gif[Autocompletion demo animation]
 
-== Quick Start Tutorial 
+== Quick Start Tutorial
 This tutorial uses the link:index.html#CheckSum-application[CheckSum example application] from the picocli user manual. We created a class `com.myproject.CheckSum` and put it in a jar file, `myproject.jar`.
 
 Follow these steps to give this application command line autocompletion.
@@ -125,8 +125,8 @@ This way, you can generate a completion script by passing a single command class
 If your application registers subcommands programmatically, you can still generate a completion script, it is just <<Programmatically Registered Subcommands,more work>>.
 
 === Use Strong Typing
-When generating the completion script, picocli inspects the type of the fields annotated with `@Option`. For some types, 
-tab completion can also generate possible option _values_. 
+When generating the completion script, picocli inspects the type of the fields annotated with `@Option`. For some types,
+tab completion can also generate possible option _values_.
 
 Picocli can generate completion matches for the following types:
 
@@ -174,7 +174,7 @@ DAYS     HOURS     MICROSECONDS  MILLISECONDS  MINUTES    NANOSECONDS   SECONDS
 == Alternative Ways to Define Commands
 This section describes creating commands in more depth than the <<Quick Start Tutorial>>.
 
-In Bash and ZSH, there are multiple ways to create an executable command for a java class. 
+In Bash and ZSH, there are multiple ways to create an executable command for a java class.
 
 === Alias
 One way is to define an alias:
@@ -208,10 +208,10 @@ A third way is to define a function:
 (TODO)
 
 
-== Completion Script Generation Details 
+== Completion Script Generation Details
 This section describes generating completion scripts in more depth than the <<Quick Start Tutorial>>.
 
-=== Overview
+=== Running AutoComplete
 
 To generate the completion script, run the `picocli.AutoComplete` class as a java application, passing it
 the fully qualified class name of the annotated command object.
@@ -224,6 +224,8 @@ $ java -cp "picocli-1.0.0.jar;myproject.jar" picocli.AutoComplete com.myproject.
 This will instantiate your command, and inspect it for http://picocli.info/apidocs/picocli/CommandLine.Option.html[`@Option`]
 and http://picocli.info/apidocs/picocli/CommandLine.Command.html[`@Command`] annotations.
 Based on these annotations it will generate a completion script in the current directory.
+
+Because of this, the command class needs to be on the classpath when running the `picocli.AutoComplete` class.
 
 === Command Name
 The name of the generated completion script is based on the `@Command(name ="<COMMAND-NAME>")` link:index.html#_command_name[annotation], or, if that is missing, the command class name.
