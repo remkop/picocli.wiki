@@ -48,7 +48,7 @@ Let's test that the command works:
 
 [source,bash]
 ----
-$  jchecksum --help
+$ jchecksum --help
 Usage: jchecksum [-h] [-a=<algorithm>] <file>
 Prints the checksum (MD5 by default) of a file to STDOUT.
       file                    The file whose checksum to calculate.
@@ -61,7 +61,7 @@ To generate the completion script, we run the `picocli.AutoComplete` class as a 
 
 [source,bash]
 ----
-$ java -cp "picocli-1.0.0.jar;myproject.jar" picocli.AutoComplete -n jchecksum com.myproject.CheckSum
+java -cp "picocli-1.0.0.jar;myproject.jar" picocli.AutoComplete -n jchecksum com.myproject.CheckSum
 ----
 
 This will generate a `jchecksum_completion` script in the current directory:
