@@ -35,9 +35,9 @@ This tutorial uses the link:index.html#CheckSum-application[CheckSum example app
 Follow these steps to give this application command line autocompletion.
 
 === Create Command
-First, create an executable command that runs the main application class. We use an https://en.wikipedia.org/wiki/Alias_(command)[alias] here to create the command (see <<Alternative Ways to Create Commands,alternatives>>).
+First, create an executable command that runs the main application class. For this tutorial, the command name is `jchecksum`.
 
-For this tutorial, the command name is `jchecksum`:
+We use an https://en.wikipedia.org/wiki/Alias_(command)[alias] here to create the command (see <<Alternative Ways to Create Commands,alternatives>>):
 
 [source,bash]
 ----
