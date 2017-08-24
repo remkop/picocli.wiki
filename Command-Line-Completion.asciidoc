@@ -111,7 +111,66 @@ Make sure to use `>>` (append), using a single `>` would overwrite the file.
 `~/.bashrc` indicates `.bashrc` is in your home directory.
 
 
+== Designing for Completion
+
+When writing a link:index.html[picocli]-based command line application there are a few things to consider that facilitate autocompletion.
+
+=== Register Subcommands Declaratively
+
+Register subcommands link:index.html#_registering_subcommands_declaratively[declaratively] in your application with `@Command(subcommands = { ... })` annotations where possible.
+
+This way, you can generate a completion script by passing a single command class name to `picocli.AutoComplete`, and picocli will be able to infer the full hierarchy of command and subcommands from that top-level command class.
+
+=== Use Strong Typing
+When generating the completion script, picocli inspects the type of the fields annotated with `@Option`. For some types, 
+tab completion can also generate possible option _values_. 
+
+Picocli can generate completion matches for the following types:
+
+* `java.io.File`
+* `java.nio.file.Path`
+* `java.net.InetAddress`
+* any java `enum`
+
+==== Files and Directories
+Generating autocomplete matches for `@Option` fields of type `java.io.File` or `java.nio.file.Path` will display a list of all files and directories in the current directory.
+
+[source,bash]
+----
+$ demo --file <TAB><TAB>
+basic.bash              hierarchy               nestedSubcommands.bash
+----
+
+==== Host Names
+Generating autocomplete matches for `@Option` fields of type `java.net.InetAddress` will display a list of known hosts (from your `/etc/hosts` file).
+
+[source,bash]
+----
+$ demo --host <TAB><TAB>
+cluster-p-1                          openvpn-client.myvpn.picocli.com
+cluster-p-2                          picop1
+cluster-p-3                          picop2
+cluster-p-4                          picop3
+cluster-scm-1                        picop4
+client.openvpn.net                   picoscm1
+----
+
+==== Java `enum` Values
+Generating autocomplete matches for `@Option` fields of any Java `enum` type `java.net.InetAddress` will display the list of enum values.
+
+For example:
+
+[source,bash]
+----
+$ demo --timeUnit <TAB><TAB>
+DAYS     HOURS     MICROSECONDS  MILLISECONDS  MINUTES    NANOSECONDS   SECONDS
+----
+
+
+
 == Creating Commands
+This section describes creating commands in more depth than the <<Quick Start Tutorial>>.
+
 In Bash and ZSH, there are multiple ways to create an executable command for a java class. 
 
 === Alias
@@ -121,6 +180,11 @@ One way is to define an alias:
 ----
 alias jchecksum='java -cp "picocli-1.0.0.jar;myproject.jar" com.myproject.CheckSum'
 ----
+
+Be aware that the alias only lasts as long as the current shell session.
+To make it permanent, add it to your `~/.bashrc` or `~/.zshrc` file.
+
+You may also want to specify the full path to the jar files in the classpath so that the command can be executed anywhere.
 
 === Script
 Another way is to create a script:
@@ -142,6 +206,7 @@ A third way is to define a function:
 
 
 == Generating the Completion Script
+This section describes generating completion scripts in more depth than the <<Quick Start Tutorial>>.
 
 === Overview
 
@@ -197,6 +262,7 @@ CommandLine hierarchy = new CommandLine(new TopLevel())
 
 
 == Installing the Completion Script in Bash
+This section describes installing completion scripts in more depth than the <<Quick Start Tutorial>>.
 
 Make sure bash completion is installed.
 
@@ -219,6 +285,7 @@ Source your `~/.bash_profile` or launch a new terminal to start using this compl
 
 
 == Installing the Completion Script in ZSH
+This section describes installing completion scripts in more depth than the <<Quick Start Tutorial>>.
 
 Zsh can handle bash completions functions. The latest development version of zsh has a function bashcompinit, that when run will allow zsh to read bash completion specifications and functions. The zshcompsys man page has details. To use it, run bashcompinit at any time after compinit. It will define complete and compgen functions corresponding to the bash builtins.
 
@@ -242,62 +309,6 @@ Then reload your shell:
 [source,bash]
 ----
 exec $SHELL -l
-----
-
-
-== Designing for Completion
-
-When writing a link:index.html[picocli]-based command line application there are a few things to consider that facilitate autocompletion.
-
-=== Register Subcommands Declaratively
-
-Register subcommands link:index.html#_registering_subcommands_declaratively[declaratively] in your application with `@Command(subcommands = { ... })` annotations where possible.
-
-This way, you can generate a completion script by passing a single command class name to `picocli.AutoComplete`, and picocli will be able to infer the full hierarchy of command and subcommands from that top-level command class.
-
-=== Use Strong Typing
-When generating the completion script, picocli inspects the type of the fields annotated with `@Option`. For some types, 
-tab completion can also generate possible option _values_. 
-
-Picocli can generate completion matches for the following types:
-
-* `java.io.File`
-* `java.nio.file.Path`
-* `java.net.InetAddress`
-* any java `enum`
-
-==== Files and Directories
-Generating autocomplete matches for `@Option` fields of type `java.io.File` or `java.nio.file.Path` will display a list of all files and directories in the current directory.
-
-[source,bash]
-----
-$ hierarchy sub1 -d <TAB><TAB>
-basic.bash              hierarchy               nestedSubcommands.bash
-----
-
-==== Host Names
-Generating autocomplete matches for `@Option` fields of type `java.net.InetAddress` will display a list of known hosts (from your `/etc/hosts` file).
-
-[source,bash]
-----
-$ hierarchy sub1 --host <TAB><TAB>
-cluster-p-1                          openvpn-client.myvpn.picocli.com
-cluster-p-2                          picop1
-cluster-p-3                          picop2
-cluster-p-4                          picop3
-cluster-scm-1                        picop4
-client.openvpn.net                   picoscm1
-----
-
-==== Java `enum` Values
-Generating autocomplete matches for `@Option` fields of any Java `enum` type `java.net.InetAddress` will display the list of enum values.
-
-For example:
-
-[source,bash]
-----
-$ hierarchy sub2 --timeUnit <TAB><TAB>
-DAYS     HOURS     MICROSECONDS  MILLISECONDS  MINUTES    NANOSECONDS   SECONDS
 ----
 
 
