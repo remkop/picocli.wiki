@@ -57,7 +57,7 @@ Prints the checksum (MD5 by default) of a file to STDOUT.
 ----
 
 === Generate Completion Script
-To generate the completion script, run the `picocli.AutoComplete` class as a java application. Pass it the command name and the fully qualified class name of the annotated command class. (See also <<Completion Script Generation Details,full description>> for using this class.)
+To generate the completion script, run the `picocli.AutoComplete` class as a java application. Pass it the command name and the fully qualified class name of the annotated command class. (See also <<Completion Script Generation Details,full description>> for using `AutoComplete`.)
 
 [source,bash]
 ----
