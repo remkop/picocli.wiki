@@ -114,7 +114,7 @@ Make sure to use `>>` (append), using a single `>` would overwrite the file.
 
 == Designing for Completion
 
-When writing a link:index.html[picocli]-based command line application there are a few things to consider that facilitate autocompletion.
+When writing a link:index.html[picocli]-based command line application there are a few things to consider to facilitate autocompletion.
 
 === Register Subcommands Declaratively
 
@@ -246,8 +246,8 @@ needs the full hierarchy of command and subcommands to generate a completion scr
 
 The above will work when subcommands are registered declaratively with annotations like `@Command(subcommands = { ... })`.
 
-=== Subcommands (The Do-It-Yourself Way)
-Otherwise, you need to do a bit more work. You need to create a small program that does the following:
+=== Programmatically Registered Subcommands
+When subcommands are not registered declaratively, you need to do a bit more work. You need to create a small program that does the following:
 
 * Create a `CommandLine` instance with the full hierarchy of nested subcommands.
 
