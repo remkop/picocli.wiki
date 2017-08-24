@@ -35,12 +35,9 @@ This tutorial uses the link:index.html#CheckSum-application[CheckSum example app
 Follow these steps to give this application command line autocompletion.
 
 === Create Command
-First, create a picocli-based application. This tutorial uses:
+First, create an executable command that runs the main application class. We use an https://en.wikipedia.org/wiki/Alias_(command)[alias] here to create the command (see <<Creating Commands,alternatives>>).
 
-* main command class `com.myproject.CheckSum`
-* a jar called `myproject.jar` containing the above class
-
-Create an executable command, `jchecksum`, that runs the application. We use an https://en.wikipedia.org/wiki/Alias_(command)[alias] here to create the command (see <<Creating Commands,alternatives>>):
+For this tutorial, the command name is `jchecksum`:
 
 [source,bash]
 ----
