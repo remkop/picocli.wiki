@@ -98,7 +98,8 @@ $ jchecksum <TAB><TAB>
 -a           --algorithm  -h           --help
 ----
 
-NOTE: The above will last for the duration of your bash session. If you want to make this permanent you need to add the corresponding commands in your Bash/ZSH profile.
+NOTE: The above will last for the duration of your bash session. If you want to make this permanent you need to modify your ~/.bashrc or ~/.zshrc file to add the command alias and sourcing the completion script.
+
 
 == Creating Commands
 In Bash and ZSH, there are multiple ways to create an executable command. 
