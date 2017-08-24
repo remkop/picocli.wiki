@@ -168,7 +168,7 @@ DAYS     HOURS     MICROSECONDS  MILLISECONDS  MINUTES    NANOSECONDS   SECONDS
 
 
 
-== Alternative Ways to Create Commands
+== Alternatives to Define Commands
 This section describes creating commands in more depth than the <<Quick Start Tutorial>>.
 
 In Bash and ZSH, there are multiple ways to create an executable command for a java class. 
