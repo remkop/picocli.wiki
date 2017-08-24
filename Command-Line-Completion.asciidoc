@@ -35,7 +35,7 @@ Follow these steps to give your application command line autocompletion.
 In this Quick Tutorial, we use:
 
 * command name `jchecksum`
-* annotated `@Command` class `com.myproject.CheckSum`
+* main command class `com.myproject.CheckSum`
 * the above class is in a jar called `myproject.jar`
 
 
@@ -100,7 +100,7 @@ $ jchecksum <TAB><TAB>
 
 NOTE: The above will last for the duration of your bash session. If you want to make this permanent you need to add the corresponding command in your Bash/ZSH profile.
 
-== Command Line Completion Example
+== Subcommand Completion Example
 Assume we have a link:index.html[picocli]-based command line application with link:index.html#_subcommands[subcommands],
 all of which have some link:index.html#_options_and_parameters[options]. Below is an example:
 
@@ -129,7 +129,7 @@ class Subcommand2 {
 }
 ----
 
-Assume we <<Generating the Completion Script,generated>> and <<Installing the Completion Script,installed>> a completion script for this application. Assume the command script to run the application is called `hierarchy`.
+Assume we <<Generate Completion Script,generated>> and <<Install Completion Script,installed>> a completion script for this application. Assume the command to run the application is named `hierarchy`.
 
 === Options and Subcommands
 After the command name, press the TAB key to trigger autocomplete. The shell will show all options and all subcommands for the `hierarchy` main command:
@@ -213,7 +213,7 @@ One way is to define an alias:
 
 [source,bash]
 ----
-alias jchecksum='java -cp picocli-1.0.0.jar:myproject.jar com.myproject.CheckSum'
+alias jchecksum='java -cp "picocli-1.0.0.jar;myproject.jar" com.myproject.CheckSum'
 ----
 
 === Script
@@ -222,11 +222,11 @@ Another way is to create a script:
 [source,bash]
 ----
 $ echo '#!/usr/bin/env bash' > jchecksum
-$ echo 'java -cp picocli-1.0.0.jar:myproject.jar com.myproject.CheckSum $@' >> jchecksum
+$ echo 'java -cp "picocli-1.0.0.jar;myproject.jar" com.myproject.CheckSum $@' >> jchecksum
 $ chmod 755 jchecksum
 $ cat jchecksum
 #!/usr/bin/env bash
-java -cp picocli-1.0.0.jar:myproject.jar com.myproject.CheckSum $@
+java -cp "picocli-1.0.0.jar;myproject.jar" com.myproject.CheckSum $@
 ----
 
 === Function
@@ -244,7 +244,7 @@ the fully qualified class name of the annotated command object.
 
 [source,bash]
 ----
-$ java -cp picocli-1.0.0.jar:myproject.jar picocli.AutoComplete com.myproject.CheckSum
+$ java -cp "picocli-1.0.0.jar;myproject.jar" picocli.AutoComplete com.myproject.CheckSum
 ----
 
 This will instantiate your command, and inspect it for http://picocli.info/apidocs/picocli/CommandLine.Option.html[`@Option`]
@@ -257,7 +257,7 @@ Use the `-n` or `--name` option to control the name of the command that the comp
 
 [source,bash]
 ----
-$ java -cp picocli-1.0.0.jar:myproject.jar picocli.AutoComplete -n jchecksum com.myproject.CheckSum
+$ java -cp "picocli-1.0.0.jar;myproject.jar" picocli.AutoComplete -n jchecksum com.myproject.CheckSum
 ----
 
 This will generate a  `jchecksum_completion` script in the current directory.
