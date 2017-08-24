@@ -58,7 +58,7 @@ $ jchecksum -a MD5 myproject.jar
 ----
 
 === Generate Completion Script
-To generate the completion script, we run the `picocli.AutoComplete` class as a java application. We pass it the command name and the fully qualified class name of the annotated command class. (See <<Generating the Completion Script>> for details.)
+To generate the completion script, we run the `picocli.AutoComplete` class as a java application. We pass it the command name and the fully qualified class name of the annotated command class. (See also <<Generating the Completion Script,full description>> for using this class.)
 
 [source,bash]
 ----
