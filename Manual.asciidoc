@@ -1,8 +1,8 @@
 = picocli - a mighty tiny command line interface
 //:author: Remko Popma
 //:email: rpopma@apache.org
-:revnumber: 1.0.0-SNAPSHOT
-:revdate: 2017-08-07
+:revnumber: 1.1.0-SNAPSHOT
+:revdate: 2017-08-26
 :toc: left
 :numbered:
 :toclevels: 2
@@ -217,7 +217,8 @@ assert params.allParameters.equals(Arrays.asList("localhost", "12345", "file1.tx
 See <<Strongly Typed Everything>> for which types are supported out of the box and how to add custom types.
 
 === Double dash (`--`)
-When one of the command line arguments is just two dashes without any characters attached (`--`), picocli interprets all following arguments as positional parameters, even arguments that match an option name.
+When one of the command line arguments is just two dashes without any characters attached (`--`),
+picocli interprets all following arguments as positional parameters, even arguments that match an option name.
 
 [source,java]
 ----
@@ -228,7 +229,7 @@ class DoubleDashDemo {
 }
 ----
 
-The `--` clarifies which of the arguments are positional parameters:
+The `--` end-of-options delimiter clarifies which of the arguments are positional parameters:
 [source,java]
 ----
 String[] args = { "-v", "--", "-files", "file1", "file2" };
@@ -373,7 +374,7 @@ class MapDemo {
     Map<TimeUnit, Long> timeout;
 }
 ----
-Map options may be specified multiple times with different key-value pairs. (See <<#default-arity,arity>>.)
+Map options may be specified multiple times with different key-value pairs. (See <<Default Arity,arity>>.)
 
 [source,bash]
 ----
@@ -506,50 +507,43 @@ The following command line arguments would be accepted:
 
 === Too Many Values
 
-Picocli is strict by default: when a single-value option is specified multiple times on the command line, a `MaxValuesforFieldExceededException` is thrown. 
-
+When a single-value option is specified multiple times on the command line, the default parser behaviour is
+to throw an `OverwrittenOptionException`. For example:
 [source,java]
 ----
 @Option(name = "-p") int port;
 ----
-For the above option, the following input is not accepted, and a `MaxValuesforFieldExceededException` is thrown:
+The following input results in an `OverwrittenOptionException`:
 ----
 <command> -p 80 -p 8080
 ----
-You can force picocli to accept this input by calling `CommandLine.setOverwrittenOptionsAllowed(true)`. After this, the last specified value takes effect (the above input will set the `port` field to `8080`) and a WARN level message is printed to the console. See <<Tracing>> for how to switch off the warnings. 
+Applications can change this by calling `CommandLine.setOverwrittenOptionsAllowed(true)` before parsing the input.
+When overwritten options are allowed, the last specified value takes effect (the above input will set the `port` field to `8080`)
+and a WARN level message is printed to the console. (See <<Tracing>> for how to switch off the warnings.)
 
-
-`MaxValuesforFieldExceededException` is also thrown when more values are specified than the max `arity` of a multi-valued option or positional parameter. This may happen when a command line argument is split into more parts than allowed by the option or positional parameter. For example:
-
-[source,java]
-----
-@Parameters(arity = "3", split = ",") String[] values;
-----
-
-For the above option, the following input is not accepted, and a `MaxValuesforFieldExceededException` is thrown:
-----
-<command> 1,2,3,4
-----
-The option needs to be defined with a larger `arity` value to make picocli accept this input.
-
-=== Unmatched Input 
-The parser throws an `UnmatchedArgumentException` when it cannot determine what option or positional parameter the argument should be assigned to. For example:
+=== Unmatched Input
+By default, an `UnmatchedArgumentException` is thrown when a command line argument cannot be assigned to
+an option or positional parameter. For example:
 
 [source,java]
 ----
-@Parameters(arity = "1..3") String[] values;
+@Parameters(arity = "3") String[] values;
 ----
-For the above option, the following input is not accepted, and an `UnmatchedArgumentException` is thrown:
+The command has only one annotated field, `values`, and it expects exactly three arguments,
+so the following input results in an `UnmatchedArgumentException`:
 ----
 <command> 1 2 3 4 5
 ----
 
-You can force picocli to accept this input by calling `CommandLine.setUnmatchedArgumentsAllowed(true)`. After this, the above input will be accepted and a WARN level message is printed to the console. See <<Tracing>> for how to switch off the warnings. 
+Applications can change this by calling `CommandLine.setUnmatchedArgumentsAllowed(true)` before parsing the input.
+When unmatched arguments are allowed, the above input will be accepted and a WARN level message is printed to the console.
+(See <<Tracing>> for how to switch off the warnings.)
 
-The unmatched argument values can be obtained with the `CommandLine.getUnmatchedArguments()` method. 
+The unmatched argument values can be obtained with the `CommandLine.getUnmatchedArguments()` method.
 
-=== Unknown Options 
-A special case of unmatched input are arguments that look like options but don't match any of the defined options. For example:
+=== Unknown Options
+A special case of unmatched input are arguments that look like options but don't match any of the defined options.
+For example:
 
 [source,java]
 ----
@@ -557,24 +551,34 @@ A special case of unmatched input are arguments that look like options but don't
 @Option(names = "-b") String beta;
 @Parameters String[] remainder;
 ----
-For the above options, what should the parser do with input like this?
+The above defines options `-a` and `-b`, but what should the parser do with input like this?
 
 ----
-<command> -x -a ALPHAVALUE
+<command> -x -a AAA
 ----
+The `-x` argument "looks like" an option but there is no `-x` option defined...
 
-From version 1.0.0, picocli throws an `UnmatchedArgumentException` for `-x` rather than treating it as a positional parameter. Use `CommandLine.setUnmatchedArgumentsAllowed(true)` to process such arguments in the  application. 
+One possibility is to silently accept such values as positional parameters but this is often not desirable.
+From version 1.0.0, picocli determines if the unmatched argument "looks like an option"
+by comparing its leading characters to the prefix characters of the known options.
 
-Note that input that doesn't resemble an option will be treated like a positional parameter:
+When the unmatched value is similar to the known options, picocli throws an `UnmatchedArgumentException`
+rather than treating it as a positional parameter.
+
+As usual, `CommandLine.setUnmatchedArgumentsAllowed(true)` will accept unmatched input and
+display a WARN-level message on the console.
+
+
+Arguments that are not considered similar to the known options are interpreted as positional parameters:
 ----
-<command> x -a ALPHAVALUE
+<command> x -a AAA
 ----
-The above input is treated as three positional parameters by the parser. 
+The above input is treated as three positional parameters by the parser.
 
 Use the `--` end-of-options delimiter to ensure that arguments resembling an option are treated as positional parameters without `UnmatchedArgumentException`:
 
 ----
-<command> -- -x -a ALPHAVALUE
+<command> -- -x -a AAA
 ----
 
 == Help Options
@@ -1677,7 +1681,7 @@ See the <<Source,source code>> below. Copy and paste it into a file called `Comm
 
 === Gradle
 ----
-compile 'info.picocli:picocli:1.0.0-SNAPSHOT'
+compile 'info.picocli:picocli:1.1.0-SNAPSHOT'
 ----
 
 === Maven
@@ -1685,19 +1689,19 @@ compile 'info.picocli:picocli:1.0.0-SNAPSHOT'
 <dependency>
   <groupId>info.picocli</groupId>
   <artifactId>picocli</artifactId>
-  <version>1.0.0-SNAPSHOT</version>
+  <version>1.1.0-SNAPSHOT</version>
 </dependency>
 ----
 
 === Scala SBT
 ----
-libraryDependencies += "info.picocli" % "picocli" % "1.0.0-SNAPSHOT"
+libraryDependencies += "info.picocli" % "picocli" % "1.1.0-SNAPSHOT"
 ----
 
 === Ivy
 
 ----
-<dependency org="info.picocli" name="picocli" rev="1.0.0-SNAPSHOT" />
+<dependency org="info.picocli" name="picocli" rev="1.1.0-SNAPSHOT" />
 ----
 
 === Source
