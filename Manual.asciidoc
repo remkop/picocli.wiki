@@ -558,11 +558,12 @@ A special case of unmatched input are arguments that look like options but don't
 @Parameters String[] remainder;
 ----
 For the above options, what should the parser do with input like this?
----
+
+----
 <command> -x -a ALPHAVALUE
 ----
 
-
+From version 1.0.0, picocli throws a `UnmatchedArgumentException` for `-x` rather than treating it as a positional parameter. By calling `CommandLine.setUnmatchedArgumentsAllowed(true)`, the above input will be accepted: field `alpha` will get value `ALPHAVALUE` and the list returned by `CommandLine.getUnmatchedArguments()` contains `-x`. 
 
 == Help Options
 Options with the attribute `help = true` are special: if one of the command line arguments is a "help" option, picocli will stop parsing the remaining arguments and will not check for required options.
