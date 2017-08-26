@@ -502,7 +502,7 @@ The following command line arguments would be accepted:
 ----
 
 
-== Lenient Parsing
+== Strict or Lenient Parsing
 
 === Too Many Values
 
@@ -516,7 +516,7 @@ For the above option, the following input is not accepted, and a `MaxValuesforFi
 ----
 <command> -p 80 -p 8080
 ----
-You can force picocli to accept this input by calling `CommandLine.setOverwrittenOptionsAllowed(true)`. After this, above input will set the `port` field to `8080` and print a WARN level message to the console. See <<Tracing>> for how to switch off the warnings. 
+You can force picocli to accept this input by calling `CommandLine.setOverwrittenOptionsAllowed(true)`. After this, the above input will set the `port` field to `8080` and print a WARN level message to the console. See <<Tracing>> for how to switch off the warnings. 
 
 
 `MaxValuesforFieldExceededException` is also thrown when more values are specified than the max `arity` of a multi-valued option or positional parameter. This may happen when a command line argument is split into more parts than allowed by the option or positional parameter. For example:
@@ -533,7 +533,7 @@ For the above option, the following input is not accepted, and a `MaxValuesforFi
 The option needs to be defined with a larger `arity` value to make picocli accept this input.
 
 === Unmatched Input 
-The parser throws a `UnmatchedArgumentException` when it cannot determine what option or positional parameter an argument should be assigned to. For example:
+The parser throws an `UnmatchedArgumentException` when it cannot determine what option or positional parameter the argument should be assigned to. For example:
 
 [source,java]
 ----
@@ -544,7 +544,7 @@ For the above option, the following input is not accepted, and an `UnmatchedArgu
 <command> 1 2 3 4 5
 ----
 
-You can force picocli to accept this input by calling `CommandLine.setUnmatchedArgumentsAllowed(true)`. After this, above input will be accepted and a WARN level message is printed to the console. See <<Tracing>> for how to switch off the warnings. 
+You can force picocli to accept this input by calling `CommandLine.setUnmatchedArgumentsAllowed(true)`. After this, the above input will be accepted and a WARN level message is printed to the console. See <<Tracing>> for how to switch off the warnings. 
 
 The unmatched argument values can be obtained with the `CommandLine.getUnmatchedArguments()` method. 
 
