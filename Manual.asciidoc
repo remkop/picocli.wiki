@@ -516,14 +516,14 @@ For the above option, the following input is not accepted, and a `MaxValuesforFi
 ----
 <command> -p 80 -p 8080
 ----
-You can force picocli to accept this input by calling `CommandLine.setOverwrittenOptionsAllowed(true)`. After this, the above input will set the `port` field to `8080` and print a WARN level message to the console. See <<Tracing>> for how to switch off the warnings. 
+You can force picocli to accept this input by calling `CommandLine.setOverwrittenOptionsAllowed(true)`. After this, the last specified value takes effect (the above input will set the `port` field to `8080`) and a WARN level message is printed to the console. See <<Tracing>> for how to switch off the warnings. 
 
 
 `MaxValuesforFieldExceededException` is also thrown when more values are specified than the max `arity` of a multi-valued option or positional parameter. This may happen when a command line argument is split into more parts than allowed by the option or positional parameter. For example:
 
 [source,java]
 ----
-@Parameters(arity = "3", split =",") String[] values;
+@Parameters(arity = "3", split = ",") String[] values;
 ----
 
 For the above option, the following input is not accepted, and a `MaxValuesforFieldExceededException` is thrown:
@@ -563,7 +563,19 @@ For the above options, what should the parser do with input like this?
 <command> -x -a ALPHAVALUE
 ----
 
-From version 1.0.0, picocli throws a `UnmatchedArgumentException` for `-x` rather than treating it as a positional parameter. By calling `CommandLine.setUnmatchedArgumentsAllowed(true)`, the above input will be accepted: field `alpha` will get value `ALPHAVALUE` and the list returned by `CommandLine.getUnmatchedArguments()` contains `-x`. 
+From version 1.0.0, picocli throws a `UnmatchedArgumentException` for `-x` rather than treating it as a positional parameter. Use `CommandLine.setUnmatchedArgumentsAllowed(true)` if you want to process such arguments in your application. 
+
+Note that input that doesn't resemble an option will be treated like a positional parameter:
+----
+<command> x -a ALPHAVALUE
+----
+The above input is treated as three positional parameters by the parser. 
+
+Use the `--` end-of-options separator to ensure that arguments that resemble an option are treated as positional parameters without `UnmatchedArgumentException`:
+
+----
+<command> -- -x -a ALPHAVALUE
+----
 
 == Help Options
 Options with the attribute `help = true` are special: if one of the command line arguments is a "help" option, picocli will stop parsing the remaining arguments and will not check for required options.
