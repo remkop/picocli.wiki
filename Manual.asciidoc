@@ -563,7 +563,7 @@ For the above options, what should the parser do with input like this?
 <command> -x -a ALPHAVALUE
 ----
 
-From version 1.0.0, picocli throws a `UnmatchedArgumentException` for `-x` rather than treating it as a positional parameter. Use `CommandLine.setUnmatchedArgumentsAllowed(true)` if you want to process such arguments in your application. 
+From version 1.0.0, picocli throws an `UnmatchedArgumentException` for `-x` rather than treating it as a positional parameter. Use `CommandLine.setUnmatchedArgumentsAllowed(true)` to process such arguments in the  application. 
 
 Note that input that doesn't resemble an option will be treated like a positional parameter:
 ----
@@ -571,7 +571,7 @@ Note that input that doesn't resemble an option will be treated like a positiona
 ----
 The above input is treated as three positional parameters by the parser. 
 
-Use the `--` end-of-options separator to ensure that arguments that resemble an option are treated as positional parameters without `UnmatchedArgumentException`:
+Use the `--` end-of-options delimiter to ensure that arguments resembling an option are treated as positional parameters without `UnmatchedArgumentException`:
 
 ----
 <command> -- -x -a ALPHAVALUE
