@@ -502,6 +502,23 @@ The following command line arguments would be accepted:
 ----
 
 
+== Lenient Parsing
+
+Picocli is strict by default: when a single-value option is specified multiple times on the command line, a `MaxValuesforFieldExceededException` is thrown. 
+
+[source,java]
+----
+@Option(name = "-p") int port;
+----
+The following input results in an exception:
+----
+<command> -p 80 -p 8080
+----
+
+
+* MaxValuesforFieldExceededException
+
+* UnmatchedArgumentException is thrown when 
 
 == Help Options
 Options with the attribute `help = true` are special: if one of the command line arguments is a "help" option, picocli will stop parsing the remaining arguments and will not check for required options.
