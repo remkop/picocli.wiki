@@ -18,8 +18,8 @@ Every main method deserves picocli!
 
 == Introduction
 Picocli is a one-file framework for creating Java command line applications with almost zero code. 
-Supports a variety of command line syntaxes including POSIX, GNU, MS-DOS and more. 
-Generates polished, easily tailored usage help messages. With <<ANSI Colors and Styles,colors>>.
+Supports a variety of command line syntax styles including POSIX, GNU, MS-DOS and more. 
+Generates highly customizable usage help messages with <<ANSI Colors and Styles,ANSI colors and styles>>.
 
 image:ExampleUsageANSI.png[Screenshot of usage help with Ansi codes enabled]
 
