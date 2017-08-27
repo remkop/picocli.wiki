@@ -17,8 +17,9 @@ image::https://s3.amazonaws.com/github/ribbons/forkme_right_red_aa0000.png[Fork 
 Every main method deserves picocli!
 
 == Introduction
-Picocli is a one-file Java framework for parsing command line arguments
-and generating polished, easily tailored usage help messages. With <<ANSI Colors and Styles,colors>>.
+Picocli is a one-file framework for creating Java command line applications with almost zero code. 
+Supports a variety of command line syntaxes including POSIX, GNU, MS-DOS and more. 
+Generates polished, easily tailored usage help messages. With <<ANSI Colors and Styles,colors>>.
 
 image:ExampleUsageANSI.png[Screenshot of usage help with Ansi codes enabled]
 
