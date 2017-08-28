@@ -61,7 +61,7 @@ assert  app.inputFiles != null && app.inputFiles.length == 2;
 ----
 
 Here is a small example application that uses the `CommandLine.call` <<Less Boilerplate,convenience method>>
-for parsing that takes care of handling invalid command line arguments.
+to do parsing and error handling in one line of code.
 
 [[CheckSum-application]]
 [source,java]
