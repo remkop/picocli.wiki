@@ -2,7 +2,7 @@
 //:author: Remko Popma
 //:email: rpopma@apache.org
 :revnumber: 1.1.0-SNAPSHOT
-:revdate: 2017-08-26
+:revdate: 2017-08-29
 :toc: left
 :numbered:
 :toclevels: 2
@@ -17,8 +17,8 @@ image::https://s3.amazonaws.com/github/ribbons/forkme_right_red_aa0000.png[Fork 
 Every main method deserves picocli!
 
 == Introduction
-Picocli is a one-file framework for creating Java command line applications with almost zero code. 
-Supports a variety of command line syntax styles including POSIX, GNU, MS-DOS and more. 
+Picocli is a one-file framework for creating Java command line applications with almost zero code.
+Supports a variety of command line syntax styles including POSIX, GNU, MS-DOS and more.
 Generates highly customizable usage help messages with <<ANSI Colors and Styles,ANSI colors and styles>>.
 Picocli-based applications can have link:autocomplete.html[command line TAB completion] showing available options, option parameters and subcommands, for any level of nested subcommands.
 
