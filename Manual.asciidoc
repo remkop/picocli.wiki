@@ -66,7 +66,7 @@ Here is a small example application:
 [source,java]
 ----
 @Command(name = "checksum", description = "Prints the checksum (MD5 by default) of a file to STDOUT.")
-class CheckSum {
+class CheckSum implements Callable<Void> {
 
     @Parameters(index = "0", description = "The file whose checksum to calculate.")
     private File file;
@@ -78,24 +78,29 @@ class CheckSum {
     private boolean helpRequested;
 
     public static void main(String[] args) throws Exception {
-        CheckSum checkSum = new CheckSum();
-        try {
-            new CommandLine(checkSum).parse(args);
-        } catch (ParameterException ex) { // handle invalid input
-            System.err.println(ex.getMessage());
-            CommandLine.usage(checkSum, System.err);
-            return;
-        }
-        checkSum.call();
+        // This one line takes care of parsing and error handling:
+        CommandLine.call(new CheckSum(), System.err, args);
+
+        // Previously, parsing and error handling looked like this:
+        // CheckSum checkSum = new CheckSum();
+        // try {
+        //     new CommandLine(checkSum).parse(args);
+        // } catch (ParameterException ex) { // handle invalid input
+        //     System.err.println(ex.getMessage());
+        //     CommandLine.usage(checkSum, System.err);
+        //     return;
+        // }
+        // checkSum.call();
     }
 
-    public void call() throws Exception {
+    public Void call() throws Exception {
         if (helpRequested) {
             CommandLine.usage(this, System.err);
-            return;
+            return null;
         }
         byte[] digest = MessageDigest.getInstance(algorithm).digest(readBytes(file));
         print(digest, System.out);
+        return null;
     }
 
     byte[] readBytes(File f) throws IOException {...}
