@@ -24,7 +24,7 @@ Picocli-based applications can have link:autocomplete.html[command line autocomp
 
 image:ExampleUsageANSI.png[Screenshot of usage help with Ansi codes enabled]
 
-Now in BETA: link:autocomplete.html[command line autocompletion]. (Comments, bug reports, pull requests welcome!)
+link:autocomplete.html[command line autocompletion] is in BETA. Comments, bug reports, pull requests welcome!
 
 
 A distinguishing feature of picocli is how it aims
