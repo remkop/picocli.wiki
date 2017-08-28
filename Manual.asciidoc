@@ -85,6 +85,7 @@ class CheckSum implements Callable<Void> {
     }
 
     public Void call() throws Exception {
+        // business logic: do different things depending on options the user specified
         if (helpRequested) {
             CommandLine.usage(this, System.err);
             return null;
