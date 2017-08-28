@@ -20,11 +20,11 @@ Every main method deserves picocli!
 Picocli is a one-file framework for creating Java command line applications with almost zero code. 
 Supports a variety of command line syntax styles including POSIX, GNU, MS-DOS and more. 
 Generates highly customizable usage help messages with <<ANSI Colors and Styles,ANSI colors and styles>>.
-Picocli-based applications can have link:autocomplete.html[command line autocompletion] showing the available subcommands, options and option parameters (also for nested subcommands).
+Picocli-based applications can have link:autocomplete.html[command line autocompletion] showing available subcommands, options and option parameters (also for nested subcommands).
 
 image:ExampleUsageANSI.png[Screenshot of usage help with Ansi codes enabled]
 
-link:autocomplete.html[command line autocompletion] is in BETA. Comments, bug reports, pull requests welcome!
+link:autocomplete.html[Command line autocompletion] is in BETA. Comments, bug reports, pull requests welcome!
 
 
 A distinguishing feature of picocli is how it aims
