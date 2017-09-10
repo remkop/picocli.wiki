@@ -1,0 +1,29 @@
+Picocli (http://picocli.info/) is a one-file framework for creating Java command line applications with almost zero code. A number of similar libraries already exist, so why create another one? There are three common concerns that have been mostly ignored by other command line parser libraries.
+
+* No extra dependencies for end users. How can we avoid adding a JAR?
+* Usage help should look beautiful, be customizable and use colors.
+* Command line TAB autocompletion. Because why not!
+
+Let's look at how picocli tries to address these issues.
+
+== One Single Source File - Include as Source
+
+How often have you chosen to write custom code to parse command line arguments instead of using a library because you didn’t want to burden your users with the extra dependency? 
+
+Picocli offers a way to let users run picocli-based applications without requiring the picocli library as an external dependency: all the source code lives in a single file, to encourage application authors to include it in source form. This is convenient for utility-like single-jar applications.
+
+There are other ways to accomplish this, like JAR shading, but this is an alternative. It is easy to understand, easy to do, and it doesn’t require any special tooling. Application authors can upgrade to newer versions of picocli by replacing a single source file.
+
+Binaries Available
+Including as source is optional. If you prefer to use picocli as a library, that is fine. Picocli is distributed in binary form as well as source and its JAR file is available on Maven, Bintray JCenter and GitHub.
+
+Customizable Usage Help - with ANSI Styles and Colors
+Usage help is the face of a command line application. The generated help message should look great out of the box, but should also be easy to tweak.
+
+Do you want your application's usage help to look compact, or do you prefer a more spacious look? A good command line library should let you customize the usage help message to accomodate a variety of styles.
+
+This is easily accomplished in picocli with annotations. Separate annotations exist for sections like description, header and footer. Text can be multi-line and each section has a customizable heading. If the annotations are not sufficient, picocli has a Help API that offers some building blocks for further customizing the help message. This may range from the basic (reordering sections and passing parameters for format specifiers in the headings or section text) to the more advanced (custom layouts for options).
+
+ANSI styles and colors are applied automatically to the generated sections of the help message on supported platforms. Picocli uses a default color scheme for options, parameters and subcommands. This color scheme can be customized.
+
+In addition, you can use ANSI colors and styles in your descriptions and headings by embedding markup like @|red text|@ in the annotations text. For example, generating usage for an annotated class like this:
