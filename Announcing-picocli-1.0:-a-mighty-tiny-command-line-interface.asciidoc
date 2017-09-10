@@ -14,7 +14,7 @@ Picocli offers a way to let users run picocli-based applications without requiri
 
 There are other ways to accomplish this, like JAR shading, but this is an alternative. It is easy to understand, easy to do, and it doesn’t require any special tooling. Application authors can upgrade to newer versions of picocli by replacing a single source file.
 
-== Binaries Available
+=== Binaries Available
 Including as source is optional. If you prefer to use picocli as a library, that is fine. Picocli is distributed in binary form as well as source and its JAR file is available on https://search.maven.org/#search%7Cga%7C1%7Cpicocli[Maven], https://bintray.com/remkop/picocli/picocli/[Bintray JCenter] and https://github.com/remkop/picocli/releases[GitHub].
 
 == Customizable Usage Help - with ANSI Styles and Colors
