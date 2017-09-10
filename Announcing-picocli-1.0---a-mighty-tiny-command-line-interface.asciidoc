@@ -22,11 +22,11 @@ Usage help is the face of a command line application. The generated help message
 
 Do you want your application's usage help to look http://picocli.info/index.html#_compact_example[compact], or do you prefer a more http://picocli.info/index.html#_expanded_example[spacious] look? A good command line library should let you customize the usage help message to accomodate a variety of styles.
 
-This is easily accomplished in picocli with annotations. Separate annotations exist for sections like description, header and footer. Text can be multi-line and each section has a customizable heading. If the annotations are not sufficient, picocli has a Help API that offers some building blocks for further customizing the help message. This may range from the basic (reordering sections and passing parameters for format specifiers in the headings or section text) to the more advanced (custom layouts for options).
+This is easily accomplished in picocli with http://picocli.info/index.html#_section_headings[annotations]. Separate annotations exist for sections like description, header and footer. Text can be multi-line and each section has a customizable heading. If the annotations are not sufficient, picocli has a Help http://picocli.info/index.html#_usage_help_api[API] that offers some building blocks for further customizing the help message. This may range from the basic (reordering sections and passing parameters for https://docs.oracle.com/javase/8/docs/api/java/util/Formatter.html#syntax[format specifiers] in the headings or section text) to the more advanced (http://picocli.info/index.html#_custom_layout[custom layouts] for options).
 
-ANSI styles and colors are applied automatically to the generated sections of the help message on supported platforms. Picocli uses a default color scheme for options, parameters and subcommands. This color scheme can be customized.
+http://picocli.info/index.html#_ansi_colors_and_styles[ANSI styles and colors] are applied automatically to the generated sections of the help message on supported platforms. Picocli uses a default http://picocli.info/index.html#_configuring_fixed_elements[color scheme] for options, parameters and subcommands. This color scheme can be http://picocli.info/index.html#_color_scheme_overrides[customized].
 
-In addition, you can use ANSI colors and styles in your descriptions and headings by embedding markup like @|red text|@ in the annotations text. For example, generating usage for an annotated class like this:
+In addition, you can use ANSI colors and styles in your descriptions and headings by embedding http://picocli.info/index.html#_usage_help_with_styles_and_colors[markup] like `@|red text|@` in the annotations text. For example, generating usage for an annotated class like this:
 
 [code,java]
 ----
@@ -42,15 +42,15 @@ Below is an example of what kind of usage help messages can be created with just
 image::http://picocli.info/images/picocli.Demo.png[Picocli demo help message]
 
 == Command Line Completion
-Picocli-based applications can have command line autocompletion on supported platforms. 
+Picocli-based applications can have http://picocli.info/autocomplete.html[command line autocompletion] on supported platforms. 
 
-Not all shells support programmable completion. Currently picocli autocompletion works only in the Bash and Zsh shells. Hopefully this is still useful: the Bash Unix shell has been distributed widely as the default login shell for most Linux distributions and Apple's macOS. Windows 10 now offers native support for Bash, on older versions of Windows you may want to look at Cygwin or Babun.
+Not all shells support programmable completion. Currently picocli autocompletion works only in the Bash and Zsh shells. Hopefully this is still useful: the Bash Unix shell has been distributed widely as the default login shell for most Linux distributions and Apple's macOS. Windows 10 now offers https://msdn.microsoft.com/en-us/commandline/wsl/about[native support for Bash], on older versions of Windows you may want to look at Cygwin or Babun.
 
-How does this work? Picocli inspects the  @Command  and  @Option  annotations of your command class and generates a completion function. When this completion function is installed, pressing the TAB key shows the available options, option parameters and subcommands, for any level of nested subcommands. For options that accept files or directories, hosts, or Java enums, the shell will show the possible option values that match what the user typed so far.
+How does this work? Picocli inspects the  `@Command`  and  `@Option`  annotations of your command class and http://picocli.info/autocomplete.html#_quick_start_tutorial[generates a completion function]. When this completion function is installed, pressing the TAB key shows the available options, option parameters and subcommands, for any level of nested subcommands. For options that accept files or directories, hosts, or Java enums, the shell will show the possible option values that match what the user typed so far.
 
 == Feedback Welcome
 There is much more to picocli but hopefully the above has whetted your appetite.
 
-Please give it a try and use the issue tracker to let me know your thoughts. Bug reports, documentation improvements, ideas, any feedback is welcome!
+Please give it a try and use the https://github.com/remkop/picocli/issues[issue tracker] to let me know your thoughts. Bug reports, documentation improvements, ideas, any feedback is welcome!
 
-Please star the project on GitHub if you like it and tell your friends!
+If you like the project, please star it https://github.com/remkop/picocli[on GitHub] and tell your friends!
