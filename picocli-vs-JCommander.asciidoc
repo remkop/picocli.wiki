@@ -19,7 +19,7 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 * Converters can be registered on the `CommandLine` object; no need to implement a `IStringConverterFactory` interface
 * Arguments can be broken up by specifying a `split` regular expression; no need to implement a `IParameterSplitter` interface
 * Strongly typed collections (not only Lists) are easy: simply specify the `type`; no need to provide a special `IStringConverters` implementation for lists
-* Maps (not only Map<String, String>) just work, simply specify key and value `types`; no need for a `@DynamicParameter` annotation
+* Strongly typed Maps (not only Map<String, String>) are easy, simply specify key and value `types`; no need for a `@DynamicParameter` annotation
 * No `IDefaultProvider`, no `IParameterValidator` (I'm open to be convinced otherwise, but I just didn't see how picocli interfaces would add more value than applications implementing a custom solution.)
 
 == Picocli Conveniences
