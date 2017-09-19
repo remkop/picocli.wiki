@@ -23,9 +23,9 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 * no `IDefaultProvider`, no `IParameterValidator`: I just didn't see much value in providing such picocli interfaces when applications can implement a custom solution that is just as (or more) fit for purpose, but I'm open to be convinced otherwise.
 
 === Various
-* Register nested subcommands via annotations or via fluent API.
+* Register nested subcommands via http://picocli.info/#_nested_sub_subcommands[annotations or fluent API].
 * Fluent and compact API to http://picocli.info/#_less_boilerplate[minimize boilerplate] client code.
-* More built-in type converters for commonly used types.
+* Many built-in type converters for commonly used types.
 * Works with Java 5 or higher (but is designed to facilitate the use of Java 8 lambdas). JCommander requires Java 8.
 
 
