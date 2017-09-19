@@ -20,7 +20,7 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 * Arguments can be broken up by specifying a `split` regular expression; no need to implement a `IParameterSplitter` interface
 * Collections (not only Lists) just work, simply specify the `type`; no need for a `listConverter` attribute for special `IStringConverters` implementations
 * Maps (not only Map<String, String>) just work, simply specify key and value `types`; no need for a `@DynamicParameter` annotation
-* No `IDefaultProvider`, no `IParameterValidator` (I'm open to be convinced otherwise, but I just didn't see how adding picocli interfaces would add value vs applications implementing a custom solution that is equially or more fit for purpose.)
+* No `IDefaultProvider`, no `IParameterValidator` (I'm open to be convinced otherwise, but I just didn't see how picocli interfaces would add value here vs. applications implementing a custom solution.)
 
 == Picocli Conveniences
 * Register nested subcommands via http://picocli.info/#_nested_sub_subcommands[annotations or fluent API].
