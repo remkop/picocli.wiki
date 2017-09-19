@@ -9,17 +9,23 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 * *Autocomplete*. Picocli can generate a completion script for Bash and ZSH to autocomplete options and subcommands, for any level of subcommand depth. 
 
 == Compared to JCommander
+
+=== Features
 * Positional parameters are 1st-class citizens in picocli: strong typing, arity and self-documented in the usage help message. JCommander effectively discourages positional parameters.
 * Support for clustered POSIX short options, so you can say `<command> -xvfInputFile` as well as `<command> -x -v -f=InputFile`, JCommander only supports the latter.
-* Simplified: 
-** more intuitive arity model that allows a minimum,  maximum and variable number of parameters, e.g, `"1..*"`, `"3..5"`. JCommander only has minimum _or_ variable arity, and these are weakly typed - Strings only
-** converters can be registered on the `CommandLine` object; no need to implement a `IStringConverterFactory` interface
-** arguments can be broken up by specifying a `split` regular expression; no need to implement a `IParameterSplitter` interface
-** all Collections (not only Lists) just work, simply specify the `type`; no need for a `listConverter` attribute for special `IStringConverters` implementations
-** all Maps (not only Map<String, String>) just work, simply specify key and value `types`; no need for a `@DynamicParameter` annotation
-** no `IDefaultProvider`, no `IParameterValidator`: I just didn't see much value in providing such picocli interfaces when applications can implement a custom solution that is just as (or more) fit for purpose, but I'm open to be convinced otherwise.
+
+=== Simplified
+* more intuitive arity model that allows a minimum,  maximum and variable number of parameters, e.g, `"1..*"`, `"3..5"`. JCommander only has minimum _or_ variable arity, and these are weakly typed - Strings only
+* converters can be registered on the `CommandLine` object; no need to implement a `IStringConverterFactory` interface
+* arguments can be broken up by specifying a `split` regular expression; no need to implement a `IParameterSplitter` interface
+* all Collections (not only Lists) just work, simply specify the `type`; no need for a `listConverter` attribute for special `IStringConverters` implementations
+* all Maps (not only Map<String, String>) just work, simply specify key and value `types`; no need for a `@DynamicParameter` annotation
+* no `IDefaultProvider`, no `IParameterValidator`: I just didn't see much value in providing such picocli interfaces when applications can implement a custom solution that is just as (or more) fit for purpose, but I'm open to be convinced otherwise.
+
+=== Various
+* Register nested subcommands via annotations or via fluent API.
 * Fluent and compact API to http://picocli.info/#_less_boilerplate[minimize boilerplate] client code.
-* Many built-in type converters for commonly used types
+* More built-in type converters for commonly used types.
 * Works with Java 5 or higher (but is designed to facilitate the use of Java 8 lambdas). JCommander requires Java 8.
 
 
