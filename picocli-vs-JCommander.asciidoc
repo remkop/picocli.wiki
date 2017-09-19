@@ -8,7 +8,7 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 * *Ansi colors and styles*. Picocli usage help uses unobtrusive and easily customizable colors and styles where supported. Ships with a simple markup notation to allow application authors to colorize custom usage messages like headers, footers, description, etc.
 * *Autocomplete*. Picocli can generate a completion script for Bash and ZSH to autocomplete options and subcommands, for any level of subcommand depth. 
 
-== Compared to JCommander
+== Parser Comparison
 
 === Features
 * http://picocli.info/#_positional_parameters[Positional parameters] are 1st-class citizens in picocli: strong typing, arity and self-documented in the usage help message. JCommander effectively discourages positional parameters.
@@ -22,7 +22,7 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 * Maps (not only Map<String, String>) just work, simply specify key and value `types`; no need for a `@DynamicParameter` annotation
 * No `IDefaultProvider`, no `IParameterValidator` (I'm open to be convinced otherwise, but I just didn't see how adding picocli interfaces would add value vs applications implementing a custom solution that is equially or more fit for purpose.)
 
-=== Various
+== Picocli Conveniences
 * Register nested subcommands via http://picocli.info/#_nested_sub_subcommands[annotations or fluent API].
 * Fluent and compact API to http://picocli.info/#_less_boilerplate[minimize boilerplate] client code.
 * Powerful parser http://picocli.info/#_tracing[tracing].
