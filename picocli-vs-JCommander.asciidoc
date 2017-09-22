@@ -10,19 +10,19 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 
 == Parser Comparison
 
-=== Picocli Features
+=== Picocli Parser Features
 * http://picocli.info/#_positional_parameters[Positional parameters] are 1st-class citizens in picocli: strong typing, arity and self-documented in the usage help message. JCommander effectively discourages positional parameters.
 * Support for http://picocli.info/#_short_options[clustered POSIX short options], so you can say `<command> -xvfInputFile` as well as `<command> -x -v -f=InputFile`, JCommander only supports the latter.
 * Powerful and intuitive http://picocli.info/#_arity[arity] model that allows a minimum,  maximum and variable number of parameters, e.g, `"1..*"`, `"3..5"`. With JCommander one needs to choose between minimum arity or variable arity, and both are weakly typed - Strings only.
 
-=== Simplified in picocli
+=== Picocli is simpler than JCommander
 * Converters can be registered on the `CommandLine` object; no need to implement a `IStringConverterFactory` interface
 * Arguments can be broken up by specifying a `split` regular expression; no need to implement a `IParameterSplitter` interface
 * Strongly typed collections (not only Lists) are easy: simply specify the `type`; no need to provide a special `IStringConverters` implementation for lists
 * Strongly typed Maps (not only Map<String, String>) are easy, simply specify key and value `types`; no need for a `@DynamicParameter` annotation
 * No `IDefaultProvider`, no `IParameterValidator` (I'm open to be convinced otherwise, but I just didn't see how picocli interfaces would add more value than applications implementing a custom solution.)
 
-== Picocli Conveniences
+=== Picocli Conveniences
 * Register nested subcommands via http://picocli.info/#_nested_sub_subcommands[annotations or fluent API].
 * Fluent and compact API to http://picocli.info/#_less_boilerplate[minimize boilerplate] client code.
 * Powerful parser http://picocli.info/#_tracing[tracing].
