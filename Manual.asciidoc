@@ -408,7 +408,7 @@ Map options may be specified multiple times with different key-value pairs. (See
 NOTE: On the command line, the key and the value must be separated by a `=` character.
 
 ==== Maps and Collections with Abstract Elements
-For raw maps and collections, or when using generics with unbounded wildcards like `Map<?, ?>`, or when the type parameters are themselves abstract classes like `List<CharSequence>` or `Map<? extends Number, ? super Number>`, picocli by default just adds the raw String values to the collection.
+For raw maps and collections, or when using generics with unbounded wildcards like `Map<?, ?>`, or when the type parameters are themselves abstract classes like `List<CharSequence>` or `Map<? extends Number, ? super Number>`, there is not enough information to convert to a stronger type. By default, the raw String values are added as is to such collections.
 
 The `type` attribute can be specified to convert to a stronger type than String. For example:
 [source,java]
