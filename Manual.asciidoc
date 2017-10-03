@@ -345,7 +345,9 @@ picocli will infer the collection element type from the generic type.
 
 ==== Arrays and Collections
 
-Multiple parameters can be captured together in a single array or `Collection` field. For example:
+Multiple parameters can be captured together in a single array or `Collection` field.
+The array or collection can be any type for which a <<Custom Type Converters,converter>> is registered.
+For example:
 
 [source,java]
 ----
@@ -369,14 +371,15 @@ Convert convert = CommandLine.populateCommand(new Convert(), args);
 // convert.patterns now has two Pattern objects
 // convert.files now has two File objects
 ----
-Starting from 2.0, picocli infers the conversion target type from the generic type. In the example above, the `List<File>` collection has a `File` type parameter so the positional parameter values are converted to `File` objects. `File` is a concrete class, so there is no need to specify a `type` attribute in this case.
 
 NOTE: If a collection is returned from a type converter, the _contents_ of the collection are added to the field, not the collection itself.
 
 ==== Maps
-Since 1.0.0, picocli supports `Map` fields similar to Java's system properties `-Dkey=value` or Gradle's project properties `-Pmyprop=myvalue`.
+Picocli v1.0 introduced support for `Map` fields similar to Java's system properties `-Dkey=value` or Gradle's project properties `-Pmyprop=myvalue`.
 
-`Map` fields may have any type for their key and value. For example:
+`Map` fields may have any type for their key and value
+as long as a <<Custom Type Converters,converter>> is registered for both the key and the value type.
+For example:
 
 [source,java]
 ----
