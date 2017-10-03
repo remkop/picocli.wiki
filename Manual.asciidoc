@@ -346,7 +346,7 @@ picocli will infer the collection element type from the generic type.
 ==== Arrays and Collections
 
 Multiple parameters can be captured together in a single array or `Collection` field.
-The array or collection can be any type for which a <<Custom Type Converters,converter>> is registered.
+The array or collection elements can be any type for which a <<Custom Type Converters,converter>> is registered.
 For example:
 
 [source,java]
