@@ -317,25 +317,29 @@ and all subcommands (and nested sub-subcommands) that were added _before_ the co
 Subcommands added later will not have the converter added automatically.
 To ensure a custom type converter is available to all subcommands, register the type converter last, after adding subcommands.
 
-=== Use the `type` attribute, Luke!
+=== Abstract Field Types
 The field's type can be an interface or an abstract class. 
-Use the `type` attribute to control what concrete class the string value should be converted to.
+As an alternative to registering a converter for the abstract type, you can
+use the `type` attribute to control what concrete class the string value should be converted to.
 
 [source,java]
 ----
 class App {
-    @Option(names = "--num", type = BigDecimal.class) // BigDecimal subclasses Number
-    Number[] number; // array type with abstract component class
+    @Option(names = "--big", type = BigDecimal.class) // concrete Number subclass
+    Number[] big; // array type with abstract component class
 
-    @Parameters(type = StringBuilder.class) // StringBuilder implements Appendable
-    Appendable address; // interface type
+    @Option(names = "--small", type = Short.class) // other Number subclass
+    Number[] small;
+
+    @Parameters(type = StringBuilder.class) // StringBuilder implements CharSequence
+    CharSequence address; // interface type
 }
 ----
-Picocli will use the <<Custom Type Converters,type converter>> that is registered for the specified `type` to convert the raw String values before modifying the field value.
+If a `type` attribute is specified, the <<Custom Type Converters,type converter>> registered for that type will be used to convert the raw String values.
 
 === Arrays, Collections, Maps
 INFO: Prior to 2.0, the `type` attribute was necessary for `Collection` and `Map` fields, 
-but starting from 2.0 picocli will infer the collection element type from the generic type.
+but starting from 2.0, picocli will infer the collection element type from the generic type.
 (The `type` attribute still works as before, it is just optional in most cases.)
 
 ==== Arrays and Collections
@@ -396,6 +400,25 @@ Map options may be specified multiple times with different key-value pairs. (See
 ----
 
 NOTE: On the command line, the key and the value must be separated by a `=` character.
+
+==== Maps and Collections with Abstract Elements
+For raw maps and collections, or when using generics with unbounded wildcards like `Map<?, ?>`, or when the type parameters are themselves abstract classes like `List<CharSequence>` or `Map<? extends Number, ? super Number>`, picocli will not convert the values but instead just add the String values as is.
+
+The `type` attribute can be specified to convert to a stronger type than String. For example:
+[source,java]
+----
+class TypeDemo {
+    @Option(names = "-x");
+    Map<?, ?> weaklyTyped; // contains String keys and values
+
+    @Option(names = "-y", type = {Short.class, BigDecimal.class});
+    Map<? extends Number, ? super Number> stronglyTyped;
+
+    @Option(names = "-s", type = CharBuffer.class);
+    List<CharSequence> text;
+}
+----
+
 
 == Multiple Values
 Arity is the number of parameters that will be consumed by an option.
