@@ -336,7 +336,7 @@ class App {
     CharSequence address; // interface type
 }
 ----
-If a `type` attribute is specified, the <<Custom Type Converters,type converter>> registered for that type will be used to convert the raw String values.
+If a `type` attribute is specified, the <<Strongly Typed Everything,type converter>> registered for that type will be used to convert the raw String values.
 
 === Arrays, Collections, Maps
 NOTE: Starting from picocli v2.0, the `type` attribute is no longer necessary for `Collection` and `Map` fields:
@@ -346,7 +346,7 @@ picocli will infer the collection element type from the generic type.
 ==== Arrays and Collections
 
 Multiple parameters can be captured together in a single array or `Collection` field.
-The array or collection elements can be any type for which a <<Custom Type Converters,converter>> is registered.
+The array or collection elements can be any type for which a <<Strongly Typed Everything,converter>> is registered.
 For example:
 
 [source,java]
@@ -378,7 +378,7 @@ NOTE: If a collection is returned from a type converter, the _contents_ of the c
 Picocli v1.0 introduced support for `Map` fields similar to Java's system properties `-Dkey=value` or Gradle's project properties `-Pmyprop=myvalue`.
 
 `Map` fields may have any type for their key and value
-as long as a <<Custom Type Converters,converter>> is registered for both the key and the value type.
+as long as a <<Strongly Typed Everything,converter>> is registered for both the key and the value type.
 For example:
 
 [source,java]
