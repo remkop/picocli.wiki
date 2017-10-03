@@ -492,8 +492,8 @@ Command line arguments like the following are interpreted as three `int` values 
 Similarly for <<Maps>>:
 [source,java]
 ----
-@Option(names = "-fix", split = "\\|", type = {Integer.class, String.class})
-Map<Integer,String> message;
+@Option(names = "-fix", split = "\\|")
+Map<Integer, String> message;
 ----
 With the above option, command line arguments like the following are interpreted as a set of key-value pairs instead of a single string:
 ----
