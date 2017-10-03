@@ -318,10 +318,8 @@ Subcommands added later will not have the converter added automatically.
 To ensure a custom type converter is available to all subcommands, register the type converter last, after adding subcommands.
 
 === Abstract Field Types
-The field's type can be an interface or an abstract class. 
-You can register a converter for the abstract class, or 
-you can register converters for multiple concrete concrete subclasses, and 
-use the `type` attribute to control for each field what concrete class the string value should be converted to.
+The field's type can be an interface or an abstract class.
+The `type` attribute can be used to control for each field what concrete class the string value should be converted to.
 
 If a `type` attribute is specified, the <<Strongly Typed Everything,type converter>> registered for that type will be used to convert the raw String values.
 For example:
@@ -438,8 +436,8 @@ The default arity value of an `@Option` or `@Parameters` field depends on its ty
 * For multi-valued _options_ (arrays, collections or maps), the default arity is 1: consume one parameter per option. Omitting the option parameter results in a ParameterException: "Missing required parameter for option '-option' (<name>)". To add multiple values, specify the option multiple times.
 * For multi-valued _positional parameters_ (arrays, collections or maps), the default arity is `0..*`: consume from zero up to all available parameters.
 
-CAUTION: Prior to picocli v2.0, multi-valued options used to greedily consume as many arguments as possible until 
-encountering another option or subcommand. 
+CAUTION: Prior to picocli v2.0, multi-valued options used to greedily consume as many arguments as possible until
+encountering another option or subcommand.
 If your application relies on this behaviour, you need to explicitly specify an arity of `0..*` when migrating to picocli v2.0.
 
 === Multiple Occurrences
