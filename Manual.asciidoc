@@ -320,8 +320,6 @@ To ensure a custom type converter is available to all subcommands, register the 
 === Abstract Field Types
 The field's type can be an interface or an abstract class.
 The `type` attribute can be used to control for each field what concrete class the string value should be converted to.
-
-If a `type` attribute is specified, the <<Strongly Typed Everything,type converter>> registered for that type will be used to convert the raw String values.
 For example:
 
 [source,java]
