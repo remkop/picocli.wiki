@@ -380,6 +380,7 @@ Picocli v1.0 introduced support for `Map` fields similar to Java's system proper
 
 `Map` fields may have any type for their key and value
 as long as a <<Strongly Typed Everything,converter>> is registered for both the key and the value type.
+Key and value types are inferred from the map's generic type parameters.
 For example:
 
 [source,java]
