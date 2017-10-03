@@ -321,6 +321,8 @@ To ensure a custom type converter is available to all subcommands, register the 
 The field's type can be an interface or an abstract class. 
 As an alternative to registering a converter for the abstract type, you can
 use the `type` attribute to control what concrete class the string value should be converted to.
+
+If a `type` attribute is specified, the <<Strongly Typed Everything,type converter>> registered for that type will be used to convert the raw String values.
 For example:
 
 [source,java]
@@ -336,7 +338,6 @@ class App {
     CharSequence address; // interface type
 }
 ----
-If a `type` attribute is specified, the <<Strongly Typed Everything,type converter>> registered for that type will be used to convert the raw String values.
 
 === Arrays, Collections, Maps
 NOTE: Starting from picocli v2.0, the `type` attribute is no longer necessary for `Collection` and `Map` fields:
