@@ -439,6 +439,14 @@ The default arity value of an `@Option` or `@Parameters` field depends on its ty
 
 CAUTION: Prior to picocli v2.0, the default arity of multi-valued options was to greedily consume as many arguments as possible until encountering another option or subcommand. The new behaviour is more consistent with Unix conventions, avoids ambiguity, and lays the foundation for future parser enhancements.
 
+=== Multiple Occurrences
+Users may specify the same option multiple times. For example:
+----
+-option 111 -option 222 -option 333
+----
+Each value is appended to the array or collection.
+
+
 === Arity
 
 When an option or parameters field has a type that can hold multiple values (an array or a collection),
@@ -491,13 +499,6 @@ With the above option, command line arguments like the following are interpreted
 ----
 -fix 8=FIX.4.4|9=69|35=A|49=MBT|56=TargetCompID|34=9|52=20130625-04:05:32.682|98=0|108=30|10=052
 ----
-
-=== Multiple Occurrences
-Users may also specify the same option multiple times. For example:
-----
--option 111 -option 222 -option 333
-----
-Each value is appended to the array or collection.
 
 
 == Required Arguments
