@@ -434,7 +434,7 @@ The default arity value of an `@Option` or `@Parameters` field depends on its ty
 
 * Boolean fields: the default arity is 0 (consume zero parameters) the field is toggled to its logical negative when the option name is recognized. (You can <<Boolean Parameters,change this>>.)
 * Single-valued types like `int`, `String`, `File`: arity is 1 (consume one parameter). Omitting the option parameter results in a ParameterException: "Missing required parameter for option '-option' (<name>)".
-* For multi-valued _options_ (arrays, collections or maps), the default arity is 1: consume one parameter. Omitting the option parameter results in a ParameterException: "Missing required parameter for option '-option' (<name>)".
+* For multi-valued _options_ (arrays, collections or maps), the default arity is 1: consume one parameter. Omitting the option parameter results in a ParameterException: "Missing required parameter for option '-option' (<name>)". To add multiple values, specify the option multiple times.
 * For multi-valued _positional parameters_ (arrays, collections or maps), the default arity is `0..*`: consume from zero up to all available parameters.
 
 CAUTION: Prior to picocli v2.0, the default arity of multi-valued options was to greedily consume as many arguments as possible until encountering another option or subcommand. The new behaviour is more consistent with Unix conventions, avoids ambiguity, and lays the foundation for future parser enhancements.
