@@ -438,7 +438,9 @@ The default arity value of an `@Option` or `@Parameters` field depends on its ty
 * For multi-valued _options_ (arrays, collections or maps), the default arity is 1: consume one parameter per option. Omitting the option parameter results in a ParameterException: "Missing required parameter for option '-option' (<name>)". To add multiple values, specify the option multiple times.
 * For multi-valued _positional parameters_ (arrays, collections or maps), the default arity is `0..*`: consume from zero up to all available parameters.
 
-CAUTION: Prior to picocli v2.0, multi-valued options used to greedily consume as many arguments as possible until encountering another option or subcommand. (Their default arity was `0..*`.) The new behaviour is more consistent with Unix conventions, avoids ambiguity, and lays the foundation for future parser enhancements.
+CAUTION: Prior to picocli v2.0, multi-valued options used to greedily consume as many arguments as possible until 
+encountering another option or subcommand. 
+If your application relies on this behaviour, you need to explicitly specify an arity of `0..*` when migrating to picocli v2.0.
 
 === Multiple Occurrences
 Users may specify the same option multiple times. For example:
@@ -606,7 +608,7 @@ The above defines options `-a` and `-b`, but what should the parser do with inpu
 The `-x` argument "looks like" an option but there is no `-x` option defined...
 
 One possibility is to silently accept such values as positional parameters but this is often not desirable.
-From version 1.0.0, picocli determines if the unmatched argument "looks like an option"
+From version 1.0, picocli determines if the unmatched argument "looks like an option"
 by comparing its leading characters to the prefix characters of the known options.
 
 When the unmatched value is similar to the known options, picocli throws an `UnmatchedArgumentException`
@@ -730,7 +732,7 @@ The markup will be rendered as ANSI escape codes on supported systems.
 
 image:VersionInfoWithColors.png[Screenshot of version information containing markup with Ansi styles and colors]
 
-From 1.0.0, the `version` may contain https://docs.oracle.com/javase/7/docs/api/java/util/Formatter.html[format specifiers]:
+From picocli v1.0, the `version` may contain https://docs.oracle.com/javase/7/docs/api/java/util/Formatter.html[format specifiers]:
 
 [source,java]
 ----
@@ -1668,7 +1670,7 @@ Generally, many applications use options for optional values and parameters for 
 However, picocli lets you make options required if you want to, see <<Required Arguments>>.
 
 == Tracing
-From version 1.0.0, picocli supports parser tracing to facilitate troubleshooting.
+Picocli v1.0 introduced support for parser tracing to facilitate troubleshooting.
 
 System property `picocli.trace` controls the trace level. Supported levels are `OFF`, `WARN`, `INFO`, and `DEBUG`. The default trace level is `WARN`.
 
