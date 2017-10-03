@@ -319,7 +319,8 @@ To ensure a custom type converter is available to all subcommands, register the 
 
 === Abstract Field Types
 The field's type can be an interface or an abstract class. 
-As an alternative to registering a converter for the abstract type, you can
+You can register a converter for the abstract class, or 
+you can register converters for multiple concrete concrete subclasses, and 
 use the `type` attribute to control what concrete class the string value should be converted to.
 
 If a `type` attribute is specified, the <<Strongly Typed Everything,type converter>> registered for that type will be used to convert the raw String values.
