@@ -1726,11 +1726,11 @@ Picocli 2.0 introduces special support for Groovy scripts.
 
 Scripts annotated with `@picocli.groovy.PicocliScript` are automatically transformed to use
 `picocli.groovy.PicocliBaseScript` as their base class and can also use the `@Command` annotation to
-customize elements shown in the usage message like command name, description, headers, footers etc.
+customize parts of the usage message like command name, description, headers, footers etc.
 
 Before the script body is executed, the `PicocliBaseScript` base class parses the command line and initializes
 `@Field` variables annotated with `@Option` or `@Parameters`.
-It also takes care of error handling and common use cases like requests for usage help.
+The script body is executed if the user input was valid and did not request usage help or version information.
 
 [source,groovy]
 ----
