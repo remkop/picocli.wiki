@@ -1767,10 +1767,38 @@ so be aware that you will have to write `arrayOf(...)` for the `names`, `descrip
 
 [source,kotlin]
 ----
-class Args {
-    @field:Option(names = arrayOf("-h", "--help"), usageHelp = true,
-            description = arrayOf("Print this help and exit"))
-    var helpRequested = false;
+@Command(name = "MyApp", version = arrayOf("Kotlin picocli demo v1.0"),
+        description = arrayOf("@|bold Kotlin|@ @|underline picocli|@ example"))
+class MyApp : Runnable {
+
+    @Option(names = arrayOf("-c", "--count"), paramLabel = "COUNT",
+            description = arrayOf("the count"))
+    private val count: Int = 0
+
+    @Option(names = arrayOf("-h", "--help"), usageHelp = true,
+            description = arrayOf("print this help and exit"))
+    private val helpRequested: Boolean = false
+
+    @Option(names = arrayOf("-V", "--version"), versionHelp = true,
+            description = arrayOf("print version info and exit"))
+    private val versionRequested: Boolean = false
+
+    override fun run() {
+        if (helpRequested) {
+            CommandLine(this).usage(System.err)
+        } else if (versionRequested) {
+            CommandLine(this).printVersionHelp(System.err)
+        } else {
+            for (i in 0 until count) {
+                println("hello world $i...")
+            }
+        }
+    }
+    companion object {
+        @JvmStatic fun main(args: Array<String>) {
+            CommandLine.run(MyApp(), System.err, *args)
+        }
+    }
 }
 ----
 (Kotlin https://blog.jetbrains.com/kotlin/2017/06/early-access-program-for-kotlin-1-2-has-been-started/[1.2 may support] array literals like `names = ["-h", "--help"]` in annotations.)
