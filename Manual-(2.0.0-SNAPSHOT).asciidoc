@@ -726,6 +726,7 @@ Methods that automatically print help:
 * `CommandLine::parseWithHandlers`
 
 Methods that *do not* automatically print help:
+
 * `CommandLine::parse`
 * `CommandLine::populateCommand`
 
