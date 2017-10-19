@@ -719,6 +719,7 @@ Picocli v0.9.8 introduced two new option attributes, `versionHelp` and `usageHel
 From picocli v2.0, the <<Less Boilerplate,convenience methods>> will automatically print usage help and version information when requested with the `versionHelp` and `usageHelp` option attributes (but not for the `help` attribute).
 
 Methods that automatically print help:
+
 * `CommandLine::call`
 * `CommandLine::run`
 * `CommandLine::parseWithHandler`
@@ -1606,11 +1607,13 @@ List<Object result = cmd.parseWithHandler(new RunAll(), System.err, args);
 ----
 
 The `CommandLine::parseWithHandler` method will take care of the following:
+
 * parse the specified command line arguments
 * if the input was invalid, delegate to `DefaultExceptionHandler`, which will print the error message followed by the usage help message
 * otherwise, delegate to the specified `IParseResultHandler` to do something with the parse result
 
 Picocli provides some default `IParseResultHandler` implementations for common tasks:
+
 * the `RunLast` handler prints help if requested, and otherwise gets the last specified command or subcommand and tries to execute it as a `Runnable` or `Callable`
 * the `RunFirst` handler prints help if requested, and otherwise executes the top-level command as a `Runnable` or `Callable`
 * the `RunAll` handler prints help if requested, and otherwise executes all recognized commands and subcommands as `Runnable` or `Callable` tasks
