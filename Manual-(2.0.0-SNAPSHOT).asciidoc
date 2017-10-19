@@ -1621,7 +1621,7 @@ The `CommandLine::parseWithHandler` method will take care of the following:
 
 * parse the specified command line arguments
 * if the input was invalid, delegate to `DefaultExceptionHandler`, which will print the error message followed by the usage help message
-* otherwise, delegate to the specified `IParseResultHandler` to do something with the parse result
+* otherwise, if the command line arguments were parsed successfully, let the specified `IParseResultHandler` handle the parse result
 
 Picocli provides some default `IParseResultHandler` implementations for common tasks:
 
