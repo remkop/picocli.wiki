@@ -760,8 +760,8 @@ Methods that automatically print help:
 
 * `CommandLine::call`
 * `CommandLine::run`
-* `CommandLine::parseWithHandler`
-* `CommandLine::parseWithHandlers`
+* `CommandLine::parseWithHandler` (with the built-in `Run...` handlers)
+* `CommandLine::parseWithHandlers` (with the built-in `Run...` handlers)
 
 Methods that *do not* automatically print help:
 
@@ -1444,6 +1444,7 @@ assert !gitstatus.showIgnored              : "git status --showIgnored not speci
 assert  gitstatus.mode == GitStatusMode.no : "git status -u=no"
 ----
 
+You may be interested in the <<Convenience Methods for Subcommands,convenience methods for subcommands>> to reduce error handling and other boilerplate code in your application. 
 
 === Usage Help for Subcommands
 After registering subcommands, calling the `commandLine.usage` method will show a usage help message that includes all registered commands. For example:
