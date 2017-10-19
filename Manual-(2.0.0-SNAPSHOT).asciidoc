@@ -716,20 +716,6 @@ if one of the command line arguments is a "help" option, picocli will stop parsi
 
 Picocli v0.9.8 introduced two new option attributes, `versionHelp` and `usageHelp`, and from v2.0, the `help` attribute is deprecated.
 
-From picocli v2.0, the <<Less Boilerplate,convenience methods>> will automatically print usage help and version information when requested with the `versionHelp` and `usageHelp` option attributes (but not for the `help` attribute).
-
-Methods that automatically print help:
-
-* `CommandLine::call`
-* `CommandLine::run`
-* `CommandLine::parseWithHandler`
-* `CommandLine::parseWithHandlers`
-
-Methods that *do not* automatically print help:
-
-* `CommandLine::parse`
-* `CommandLine::populateCommand`
-
 [source,java]
 ----
 @Option(names = {"-V", "--version"}, versionHelp = true, description = "display version info")
@@ -767,6 +753,20 @@ if (commandLine.isUsageHelpRequested()) {
    return;
 }
 ----
+
+From picocli v2.0, the <<Less Boilerplate,convenience methods>> will automatically print usage help and version information when requested with the `versionHelp` and `usageHelp` option attributes (but not for the `help` attribute).
+
+Methods that automatically print help:
+
+* `CommandLine::call`
+* `CommandLine::run`
+* `CommandLine::parseWithHandler`
+* `CommandLine::parseWithHandlers`
+
+Methods that *do not* automatically print help:
+
+* `CommandLine::parse`
+* `CommandLine::populateCommand`
 
 == Version Help
 Since 0.9.8, applications can specify version information in the `version` attribute of the `@Command` annotation.
