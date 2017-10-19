@@ -769,7 +769,7 @@ Methods that *do not* automatically print help:
 * `CommandLine::populateCommand`
 
 == Version Help
-Since 0.9.8, applications can specify version information in the `version` attribute of the `@Command` annotation.
+Since v0.9.8, applications can specify version information in the `version` attribute of the `@Command` annotation.
 
 [source,java]
 ----
@@ -1444,7 +1444,7 @@ assert !gitstatus.showIgnored              : "git status --showIgnored not speci
 assert  gitstatus.mode == GitStatusMode.no : "git status -u=no"
 ----
 
-You may be interested in the <<Convenience Methods for Subcommands,convenience methods for subcommands>> to reduce error handling and other boilerplate code in your application. 
+You may be interested in the <<Convenience Methods for Subcommands,convenience methods for subcommands>> to reduce error handling and other boilerplate code in your application.
 
 === Usage Help for Subcommands
 After registering subcommands, calling the `commandLine.usage` method will show a usage help message that includes all registered commands. For example:
@@ -1628,7 +1628,7 @@ Picocli provides some default `IParseResultHandler` implementations for common t
 
 * the `RunLast` handler prints help if requested, and otherwise gets the last specified command or subcommand and tries to execute it as a `Runnable` or `Callable`
 * the `RunFirst` handler prints help if requested, and otherwise executes the top-level command as a `Runnable` or `Callable`
-* the `RunAll` handler prints help if requested, and otherwise executes all recognized commands and subcommands as `Runnable` or `Callable` tasks
+* the `RunAll` handler prints help if requested, and otherwise executes all commands and subcommands that the user specified on the command line as `Runnable` or `Callable` tasks
 
 
 
@@ -1896,7 +1896,7 @@ count.times {
    println "hi"
 }
 assert this == theScript
-assert this.scriptCommandLine.commandName == "myCommand"
+assert this.commandLine.commandName == "myCommand"
 ----
 
 === Kotlin
@@ -1925,14 +1925,8 @@ class MyApp : Runnable {
     private val versionRequested: Boolean = false
 
     override fun run() {
-        if (helpRequested) {
-            CommandLine(this).usage(System.err)
-        } else if (versionRequested) {
-            CommandLine(this).printVersionHelp(System.err)
-        } else {
-            for (i in 0 until count) {
-                println("hello world $i...")
-            }
+        for (i in 0 until count) {
+            println("hello world $i...")
         }
     }
     companion object {
@@ -1966,14 +1960,8 @@ class MyApp extends Runnable {
   private val versionRequested: Boolean = false
 
   def run() : Unit = {
-    if (helpRequested) {
-      new CommandLine(this).usage(System.err)
-    } else if (versionRequested) {
-      new CommandLine(this).printVersionHelp(System.err)
-    } else {
-      for (i <- 0 until count) {
-        println(s"hello world $i...")
-      }
+    for (i <- 0 until count) {
+      println(s"hello world $i...")
     }
   }
 }
