@@ -1560,15 +1560,25 @@ You can omit some of the boilerplate code from your application when the annotat
 
 [source,java]
 ----
-Callable<Object> callable = null;
+Callable<Object> callable = new MyCallable();
+CommandLine cmd = new CommandLine(callable);
 try {
-    callable = CommandLine.populateCommand(annotatedObject, args);
+    cmd.parse(args);
+    if (cmd.isUsageHelpRequested()) {
+        cmd.usage(System.err);
+        return null;
+    } else if (commandLine.isVersionHelpRequested()) {
+        cmd.printVersionHelp(System.err);
+        return null;
+    }
+    return callable.call();
 } catch (ParameterException ex) {
     System.err.println(ex.getMessage());
     CommandLine.usage(annotatedObject, System.err);
     return null;
+} catch (Exception ex) {
+    throw new ExecutionException(cmd, "Error while calling " + callable, ex);
 }
-return callable.call();
 ----
 
 .After
@@ -1577,7 +1587,7 @@ return callable.call();
 ----
 Object result = CommandLine.call(new MyCallable(), System.err, args);
 ----
-The `CommandLine.call` method returns the result of the `Callable`, or `null` if the command line options were invalid. An error message and a usage help message are printed when the command line options were invalid. Exceptions thrown from the `Callable.call` method are not caught by the `CommandLine.call` method.
+The `CommandLine.call` method returns the result of the `Callable`, or `null` if the command line options were invalid. An error message and a usage help message are printed when the command line options were invalid. Exceptions thrown from the `Callable.call` method are caught, wrapped in an `ExecutionException` and rethrown.
 
 
 When the annotated object implements `Runnable`, use the `run` method. For example:
