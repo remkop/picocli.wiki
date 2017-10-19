@@ -84,17 +84,18 @@ class CheckSum implements Callable<Void> {
     private boolean helpRequested;
 
     public static void main(String[] args) throws Exception {
-        // CheckSum implements Callable,
-        // so parsing and error handling can be done in one line of code
+        // CheckSum implements Callable, so parsing, error handling and handling user
+        // requests for usage help or version help can be done with one line of code.
         CommandLine.call(new CheckSum(), System.err, args);
     }
 
     @Override
     public Void call() throws Exception {
-        if (helpRequested) {
-            CommandLine.usage(this, System.err);
-            return null;
-        }
+        // From picocli v2.0, usage help is printed automatically by the convenience methods.
+        // if (helpRequested) { // not needed any more
+        //     CommandLine.usage(this, System.err);
+        //     return null;
+        // }
         byte[] fileContents = Files.readAllBytes(file.toPath());
         byte[] digest = MessageDigest.getInstance(algorithm).digest(fileContents);
         System.out.println(javax.xml.bind.DatatypeConverter.printHexBinary(digest));
