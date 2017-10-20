@@ -19,6 +19,7 @@ Before the script body is executed, the `PicocliBaseScript` base class parses th
 The script body is executed if the user input was valid and did not request usage help or version information.
 
 ```
+// exampleScript.groovy
 @Grab('info.picocli:picocli:2.0.0-SNAPSHOT')
 @Command(name = "myCommand", description = "does something special")
 @PicocliScript
@@ -43,16 +44,17 @@ assert this == theScript
 assert this.commandLine.commandName == "myCommand"
 ```
 
-### Better Parsing
+### Parsing Improvements 
 Positional parameters can now be mixed with options on the command line.
 Various fixes related to the number of parameters an option can or must have.
 
 ### Better Usage Help
-Various bugfixes related to usage help for multi-value options and collections.
 Show key type and value type instead of internal Java field name for Maps that don't have a `paramLabel`.
+Various bugfixes related to usage help for multi-value options and collections.
+
 
 ### Better Subcommand Support
-New methods `CommandLine::parseWithHandler` methods were added. These methods intend to offer the same ease of use as the run and call methods, but with more flexibility and better support for nested subcommands.
+New methods `CommandLine::parseWithHandler` methods were added. These methods intend to offer the same ease of use as the `run` and `call` methods, but with more flexibility and better support for nested subcommands.
 
 The `CommandLine::call` and `CommandLine::run` now support subcommands and will execute the **last** subcommand specified by the user. Previously subcommands were ignored and the top-level command was executed unconditionally.
 
@@ -60,6 +62,9 @@ The `CommandLine::call` and `CommandLine::run` now support subcommands and will 
 method that returns the command or subcommand where the parsing failed.
 
 ### Easier To Use
+Collection and Map fields no longer require the `type` annotation attribute: 
+picocli now infers the conversion target type from the generic type parameters where possible.
+
 The convenience methods will automatically print usage help and version information
 when the user specifies options annotated with the `versionHelp` or `usageHelp` attributes.
 
@@ -74,9 +79,6 @@ Methods that do not automatically print help:
 
 * CommandLine::parse
 * CommandLine::populateCommand
-
-Collection and Map fields no longer require the `type` annotation attribute: 
-picocli now infers the conversion target type from the generic type parameters where possible.
 
 
 ## Promoted features
