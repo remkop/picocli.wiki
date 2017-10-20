@@ -44,11 +44,11 @@ assert this == theScript
 assert this.commandLine.commandName == "myCommand"
 ```
 
-### Parsing Improvements 
+### Parser Improvements 
 Positional parameters can now be mixed with options on the command line.
 Various fixes related to the number of parameters an option can or must have.
 
-### Better Usage Help
+### Usage Help Improvements
 Show key type and value type instead of internal Java field name for Maps that don't have a `paramLabel`.
 Various bugfixes related to usage help for multi-value options and collections.
 
