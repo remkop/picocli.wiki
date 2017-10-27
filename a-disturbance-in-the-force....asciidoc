@@ -1,0 +1,19 @@
+= ... so the world needs more picocli articles!
+
+== Picocli v2: Groovy Scripts on Steroids
+How the `@PicocliScript` annotation gives your Groovy script magical powers. User input is transformed and arranged into the right `@Field` before your script body starts. Bonus: ANSI colored and styled usage help. Extra bonus: command line TAB autocompletion.
+
+== Command Line TAB Autocompletion for Java with Picocli
+Java command line applications can now have TAB autocompletion when running on Bash. Now that Windows 10 natively supports Bash, that means pretty much anywhere! This is how you do it...
+
+== ANSI Colors and Style for Kotlin Command Line Apps via Picocli
+If you're creating Kotlin command line applications, you may want to consider using this small library to parse command line options and output a smart-looking usage help message with ANSI colors and styles. Bonus: command line TAB autocompletion.
+
+== ANSI Colors and Style for Scala Command Line Apps via Picocli
+If you're creating Scala command line applications, you may want to consider using this small library to parse command line options and output a smart-looking usage help message with ANSI colors and styles. Bonus: command line TAB autocompletion.
+
+== Command Line Applications with Subcommands Made Easy with Picocli
+Walk through the steps of building a command line application with subcommands. Demonstrates some of the things that picocli makes easy, and some of the things that you need to be aware of. Emphasize the convenience methods and error handling.
+
+== Testing Picocli-based Command Line Applications
+How do you write unit tests for command line applications built with picocli?
