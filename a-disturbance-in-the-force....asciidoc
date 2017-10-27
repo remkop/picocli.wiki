@@ -1,5 +1,7 @@
 = ... so the world needs more picocli articles!
 
+Below is my TODO list of picocli articles to write to restore the balance and make the world a better place.
+
 == Picocli v2: Groovy Scripts on Steroids
 How the `@PicocliScript` annotation gives your Groovy script magical powers. User input is transformed and arranged into the right `@Field` before your script body starts. Bonus: ANSI colored and styled usage help. Extra bonus: command line TAB autocompletion.
 
