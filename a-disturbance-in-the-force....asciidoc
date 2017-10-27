@@ -5,6 +5,9 @@ Below is my TODO list of picocli articles to write to restore the balance and ma
 == Picocli v2: Groovy Scripts on Steroids
 How the `@PicocliScript` annotation gives your Groovy script magical powers. User input is transformed and arranged into the right `@Field` before your script body starts. Bonus: ANSI colored and styled usage help. Extra bonus: command line TAB autocompletion.
 
+== Picocli v2: What’s New?
+Apart from the Groovy script support, there have been many changes to support mixing options with positional parameters on the command line. The `type` attribute is rarely needed anymore. Usage help and version information is now printed automatically with the convenience methods. The `help` option attribute is deprecated. The `run` and `call` convenience methods now work with subcommands. The `parseWithHandler` methods is great for subcommands but also decouples business logic from the infrastructure code. 
+
 == Command Line TAB Autocompletion for Java with Picocli
 Java command line applications can now have TAB autocompletion when running on Bash. Now that Windows 10 natively supports Bash, that means pretty much anywhere! This is how you do it...
 
