@@ -267,6 +267,21 @@ assert demo.files == null;
 assert demo.params.equals(Arrays.asList("-files", "file1", "file2"));
 ----
 
+=== @-files
+Users sometimes run into system limitations on the length of a command line when creating a command line with lots of options or with long arguments for options.
+
+Starting from v2.1.0, picocli supports "argument files" or "@-files". Command line arguments starting with the `@` character are taken as the path to a file containing argument strings. When this file is expanded, the `@file` argument is replaced by a list of arguments, one argument for each line in the file. Lines starting with `#` are comments and are ignored.
+
+For example, a file with arguments exists at `/home/me/testargs`, with these contests:
+— — 
+A
+BB
+CCC
+— —
+
+
+This can be switched off by calling `CommandLine::setExpandAtFiles` with `false`. 
+
 
 == Strongly Typed Everything
 When command line options and positional parameters are mapped to the annotated fields,
