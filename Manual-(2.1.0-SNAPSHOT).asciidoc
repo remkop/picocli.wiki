@@ -1,8 +1,8 @@
 = picocli - a mighty tiny command line interface
 //:author: Remko Popma
 //:email: rpopma@apache.org
-:revnumber: 2.0.0-SNAPSHOT
-:revdate: 2017-08-29
+:revnumber: 2.1.0-SNAPSHOT
+:revdate: 2017-10-25
 :toc: left
 :numbered:
 :toclevels: 2
@@ -267,20 +267,38 @@ assert demo.files == null;
 assert demo.params.equals(Arrays.asList("-files", "file1", "file2"));
 ----
 
+
 === @-files
-Users sometimes run into system limitations on the length of a command line when creating a command line with lots of options or with long arguments for options.
+Users sometimes run into system limitations on the length of a command line when creating a
+command line with lots of options or with long arguments for options.
 
-Starting from v2.1.0, picocli supports "argument files" or "@-files". Command line arguments starting with the `@` character are taken as the path to a file containing argument strings. When this file is expanded, the `@file` argument is replaced by a list of arguments, one argument for each line in the file. Lines starting with `#` are comments and are ignored.
+Starting from v2.1.0, picocli supports "argument files" or "@-files".
+Command line arguments starting with the `@` character are taken as the path to a file containing argument strings.
+When this file is expanded, the `@file` argument is replaced by a list of arguments,
+one argument for each line in the file. Lines starting with `#` are comments and are ignored.
+Multiple @-files may be specified on the command line.
+The specified path may be relative or absolute.
 
-For example, a file with arguments exists at `/home/me/testargs`, with these contests:
-— — 
+For example, suppose a file with arguments exists at `/home/foo/args`, with these contests:
+----
+# This line is a comment and is ignored.
 A
 BB
 CCC
-— —
+----
 
+A command may be invoked with the @file argument, like this:
+[source,bash]
+----
+java MyCommand @/home/foo/args
+----
+The above will be expanded to the contents of the file:
+[source,bash]
+----
+java MyCommand A BB CCC
+----
 
-This can be switched off by calling `CommandLine::setExpandAtFiles` with `false`. 
+@-file expansion can be switched off by calling `CommandLine::setExpandAtFiles` with `false`.
 
 
 == Strongly Typed Everything
@@ -1888,7 +1906,7 @@ The script body is executed if the user input was valid and did not request usag
 
 [source,groovy]
 ----
-@Grab('info.picocli:picocli:2.0.0-SNAPSHOT')
+@Grab('info.picocli:picocli:2.1.0-SNAPSHOT')
 @Command(name = "myCommand",
   description = "@|bold Groovy script|@ @|underline picocli|@ example")
 @PicocliScript
@@ -1910,8 +1928,18 @@ import groovy.transform.Field
 count.times {
    println "hi"
 }
-assert this == theScript
+// the CommandLine that parsed the args is available as a property
 assert this.commandLine.commandName == "myCommand"
+----
+
+CAUTION: When using a Groovy version older than 2.4.7, use this workaround for the https://issues.apache.org/jira/browse/GROOVY-7613[Grape bug] that causes this error:
+`java.lang.ClassNotFoundException: # Licensed to the Apache Software Foundation (ASF) under one or more`.
+
+[source,groovy]
+----
+@Grab('info.picocli:picocli:2.1.0-SNAPSHOT')
+@GrabExclude('org.codehaus.groovy:groovy-all') // work around GROOVY-7613
+...
 ----
 
 === Kotlin
@@ -2011,7 +2039,7 @@ See the <<Source,source code>> below. Copy and paste it into a file called `Comm
 
 === Gradle
 ----
-compile 'info.picocli:picocli:2.0.0-SNAPSHOT'
+compile 'info.picocli:picocli:2.1.0-SNAPSHOT'
 ----
 
 === Maven
@@ -2019,19 +2047,19 @@ compile 'info.picocli:picocli:2.0.0-SNAPSHOT'
 <dependency>
   <groupId>info.picocli</groupId>
   <artifactId>picocli</artifactId>
-  <version>2.0.0-SNAPSHOT</version>
+  <version>2.1.0-SNAPSHOT</version>
 </dependency>
 ----
 
 === Scala SBT
 ----
-libraryDependencies += "info.picocli" % "picocli" % "2.0.0-SNAPSHOT"
+libraryDependencies += "info.picocli" % "picocli" % "2.1.0-SNAPSHOT"
 ----
 
 === Ivy
 
 ----
-<dependency org="info.picocli" name="picocli" rev="2.0.0-SNAPSHOT" />
+<dependency org="info.picocli" name="picocli" rev="2.1.0-SNAPSHOT" />
 ----
 
 === Source
