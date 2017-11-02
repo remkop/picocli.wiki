@@ -282,9 +282,9 @@ The specified path may be relative or absolute.
 For example, suppose a file with arguments exists at `/home/foo/args`, with these contests:
 ----
 # This line is a comment and is ignored.
-A
-BB
-CCC
+ABC
+-option=123
+XYZ
 ----
 
 A command may be invoked with the @file argument, like this:
@@ -295,7 +295,7 @@ java MyCommand @/home/foo/args
 The above will be expanded to the contents of the file:
 [source,bash]
 ----
-java MyCommand A BB CCC
+java MyCommand ABC -option=123 XYZ
 ----
 
 @-file expansion can be switched off by calling `CommandLine::setExpandAtFiles` with `false`.
