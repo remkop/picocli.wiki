@@ -267,7 +267,6 @@ assert demo.files == null;
 assert demo.params.equals(Arrays.asList("-files", "file1", "file2"));
 ----
 
-
 === @-files
 Users sometimes run into system limitations on the length of a command line when creating a
 command line with lots of options or with long arguments for options.
@@ -279,7 +278,8 @@ one argument for each line in the file. Lines starting with `#` are comments and
 Multiple @-files may be specified on the command line.
 The specified path may be relative or absolute.
 
-For example, suppose a file with arguments exists at `/home/foo/args`, with these contests:
+For example, suppose a file with arguments exists at `/home/foo/args`, with these contents:
+
 ----
 # This line is a comment and is ignored.
 ABC
@@ -297,6 +297,7 @@ The above will be expanded to the contents of the file:
 ----
 java MyCommand ABC -option=123 XYZ
 ----
+
 
 @-file expansion can be switched off by calling `CommandLine::setExpandAtFiles` with `false`.
 
@@ -495,6 +496,8 @@ class TypeDemo {
 Multi-valued options and positional parameters are annotated fields that can capture multiple values from the command line.
 
 === Multiple Occurrences
+
+==== Options
 The simplest way to create a multi-valued option is to declare an annotated field whose type is an array, collection or a map.
 
 [source,java]
@@ -508,6 +511,7 @@ Users may specify the same option multiple times. For example:
 ----
 Each value is appended to the array or collection.
 
+==== Positional Parameters
 Similarly for multi-valued positional parameters:
 [source,java]
 ----
@@ -520,6 +524,20 @@ Users may specify multiple positional parameters. For example:
 ----
 Again, each value is appended to the array or collection.
 
+
+==== Boolean Options
+Boolean options with multiple values are supported from picocli v2.1.0.
+[source,java]
+----
+@Option(names = "-v", description = { "Specify multiple -v options to increase verbosity.",
+                                      "For example, `-v -v -v` or `-vvv`"})
+boolean[] verbosity;
+----
+Users may specify multiple boolean flag options without parameters. For example:
+----
+<command> -v -v -v -vvv
+----
+The above example results in six `true` values being added to the `verbosity` array.
 
 === Split Regex
 Options and parameters may also specify a `split` regular expression used to split each option parameter into smaller substrings.
