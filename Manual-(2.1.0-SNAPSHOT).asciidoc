@@ -267,6 +267,7 @@ assert demo.files == null;
 assert demo.params.equals(Arrays.asList("-files", "file1", "file2"));
 ----
 
+[[AtFiles]]
 === @-files
 Users sometimes run into system limitations on the length of a command line when creating a
 command line with lots of options or with long arguments for options.
@@ -497,7 +498,7 @@ Multi-valued options and positional parameters are annotated fields that can cap
 
 === Multiple Occurrences
 
-==== Options
+==== Multiple Options
 The simplest way to create a multi-valued option is to declare an annotated field whose type is an array, collection or a map.
 
 [source,java]
@@ -511,7 +512,7 @@ Users may specify the same option multiple times. For example:
 ----
 Each value is appended to the array or collection.
 
-==== Positional Parameters
+==== Multiple Positional Parameters
 Similarly for multi-valued positional parameters:
 [source,java]
 ----
@@ -525,7 +526,7 @@ Users may specify multiple positional parameters. For example:
 Again, each value is appended to the array or collection.
 
 
-==== Boolean Options
+==== Multiple Boolean Options
 Boolean options with multiple values are supported from picocli v2.1.0.
 [source,java]
 ----
