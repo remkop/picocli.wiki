@@ -22,3 +22,9 @@ Walk through the steps of building a command line application with subcommands. 
 
 == Testing Picocli-based Command Line Applications
 How do you write unit tests for command line applications built with picocli?
+
+== option modifiers
+Article on the idea to provide options with a similar prefix that give users different options for authenticating.
+See discussion in https://github.com/remkop/picocli/issues/176
+
+Good timing for this article may be after https://github.com/remkop/picocli/issues/82 is implemented. We could suggest this in the user manual section on that feature as well.
