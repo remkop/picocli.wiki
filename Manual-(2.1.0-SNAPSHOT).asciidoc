@@ -498,7 +498,7 @@ Multi-valued options and positional parameters are annotated fields that can cap
 
 === Multiple Occurrences
 
-==== Multiple Options
+==== Repeated Options
 The simplest way to create a multi-valued option is to declare an annotated field whose type is an array, collection or a map.
 
 [source,java]
@@ -526,7 +526,7 @@ Users may specify multiple positional parameters. For example:
 Again, each value is appended to the array or collection.
 
 
-==== Multiple Boolean Options
+==== Repeated Boolean Options
 Boolean options with multiple values are supported from picocli v2.1.0.
 [source,java]
 ----
