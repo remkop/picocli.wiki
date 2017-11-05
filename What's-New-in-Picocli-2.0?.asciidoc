@@ -1,0 +1,107 @@
+= What's New in Picocli 2.0?
+//:author: Remko Popma
+//:email: rpopma@apache.org
+//:revnumber: 2.1.0-SNAPSHOT
+//:revdate: 2017-11-05
+:prewrap!:
+:source-highlighter: coderay
+:icons: font
+:imagesdir: images
+
+As highlighted in a http://picocli.info/picocli-2.0-groovy-scripts-on-steroids.html[previous article], picocli 2.0 adds improved support for other JVM languages, especially Groovy.
+Apart from the Groovy script support, there have been many changes. In this article we will go over a few of them.
+A major change is that picocli now supports mixing options with positional parameters on the command line.
+The type attribute is rarely needed anymore.
+Usage help and version information is now printed automatically with the convenience methods.
+The help option attribute is deprecated. The run and call convenience methods now work with subcommands.
+The parseWithHandler methods is great for subcommands but also decouples business logic from the infrastructure code.
+
+
+== Better Subcommand Support
+New methods `CommandLine::parseWithHandler` were added. These methods intend to offer the same ease of use as
+the `run` and `call` methods, but with more flexibility and better support for nested subcommands.
+
+The `CommandLine::call` and `CommandLine::run` now support subcommands and will execute the **last** subcommand
+specified by the user. (Previously subcommands were ignored and only the top-level command was executed.)
+
+From this release, picocli exceptions provide a `getCommandLine` method
+that returns the command or subcommand where parsing or execution failed.
+Previously, if the user provided invalid input for applications with subcommands,
+it was difficult to pinpoint exactly which subcommand failed to parse the input.
+
+== Easier to Use
+The convenience methods will automatically print usage help and version information
+when the user specifies options annotated with the `versionHelp` or `usageHelp` attributes.
+
+Methods that automatically print help:
+
+* CommandLine::call
+* CommandLine::run
+* CommandLine::parseWithHandler (with the built-in Run...​ handlers)
+* CommandLine::parseWithHandlers (with the built-in Run...​ handlers)
+
+Methods that do not automatically print help:
+
+* CommandLine::parse
+* CommandLine::populateCommand
+
+Also notable: Collection and Map fields no longer require the `type` annotation attribute:
+picocli now infers the conversion target type from the generic type parameters where possible.
+
+== Parser Improvements
+Positional parameters can now be mixed with options on the command line. Previously, positional parameter had to follow the options.
+
+To make this feature possible, the default parsing behaviour of multi-value options and parameters changed to be non-greedy by default.
+
+== Usage Help Format Improvements
+This release contains various bugfixes related to improving the usage help format for multi-value options and collections.
+For example, for Maps that don't have a `paramLabel`, picocli now shows key type and value type instead of the internal Java field name.
+
+== Potentially Breaking Changes
+
+This release has a number of incompatible changes:
+* Multi-value options (array, list and map fields) are **not greedy by default** any more.
+* **Arity is not max values**: end users may specify multi-value options (array, list and map fields) an unlimited number of times.
+* A single argument that is split into parts with a regex now **counts as a single argument** (so `arity="1"` won't prevent all parts from being added to the field)
+* API change: replaced `java.awt.Point` with custom `Cell` class as return value type for public method `Help.TextTable.putValue()`.
+* API change: `@Option.type()` and `@Parameters.type()` now return an empty array by default (was `{String.class}`).
+* API change: `ParameterException` and all subclasses now require a `CommandLine` object indicating the command or subcommand that the user provided invalid input for.
+* The `CommandLine::call` and `CommandLine::run` now support subcommands and will execute the **last** subcommand specified by the user. Previously subcommands were ignored and the top-level command was executed unconditionally.
+
+I am not happy about the disruption these changes may cause, but I felt they were needed for three reasons:
+the old picocli v1.0 behaviour caused ambiguity in common use cases,
+was inconsistent with most Unix tools,
+and prevented supporting mixing options with positional arguments on the command line.
+
+To illustrate the new non-greedy behaviour, consider this common use case:
+```
+class Args {
+    @Option(names="-o") List<String> options;
+    @Parameters         List<String> positionalParams;
+}
+```
+With picocli v1.0, arguments like the below would all end up in the `options` list.
+From picocli v2.0, only the first argument following `-o` is added to the `options` list, the remainder is parsed as positional parameters.
+
+```
+Args args = CommandLine.populateCommand(new Args(), "-o", "1", "2", "3");
+
+// in picocli v1.0:
+assert args.options.size() == 3
+assert args.positionalParams.isEmpty()
+
+// in picocli v2.0:
+assert args.options.size() == 1
+assert args.positionalParams.size() == 2
+```
+To put multiple values in the options list in picocli v2.0, users need to specify the `-o` option multiple times:
+```
+<command> -o 1 -o 2 -o 3
+```
+Alternatively, application authors can make a multi-value option greedy in picocli v2.0 by explicitly setting a variable arity:
+```
+class Args {
+    @Option(names = "-o", arity = "1..*") List<String> options;
+}
+```
+(... with the caveat that "greedy" means consume until the next option, not all remaining command line arguments.)
