@@ -8,10 +8,15 @@
 :icons: font
 :imagesdir: images
 
-As highlighted in a http://picocli.info/picocli-2.0-groovy-scripts-on-steroids.html[previous article], picocli 2.0 adds improved support for other JVM languages, especially Groovy.
-Apart from the Groovy script support, there have been many changes. In this article we will go over a few of them.
 A major change is that picocli now supports mixing options with positional parameters on the command line.
+
+<whisk and bowl clipart>
+
+
 The type attribute is rarely needed anymore.
+
+image:https://www.bird-watching.net/wp-content/uploads/2016/05/binoculars.jpg
+
 Usage help and version information is now printed automatically with the convenience methods.
 The help option attribute is deprecated. The run and call convenience methods now work with subcommands.
 The parseWithHandler methods is great for subcommands but also decouples business logic from the infrastructure code.
