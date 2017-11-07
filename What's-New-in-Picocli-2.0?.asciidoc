@@ -8,7 +8,29 @@
 :icons: font
 :imagesdir: images
 
-Picocli is a one-file command line parsing framework that allows you to create command line applications with almost no code. You annotate fields with `@Option` (for named options) or `@Parameters` (for positional parameters), and picocli will populate these fields with values from the command line arguments. 
+Picocli is a one-file command line parsing framework that allows you to create command line applications with almost no code. Fields are annotated with `@Option` (for named options) or `@Parameters` (for positional parameters), and picocli will populate these fields with values from the command line arguments. For example:
+
+[code,java]
+----
+class App {
+    @Option(names = "--count", description = "the number of times to repeat")
+    int count;
+
+    @Option(names = {"-h", "--help"}, usageHelp = true, description = "print usage and exit")
+    boolean usageHelpRequested;
+
+    public static void main(String... args) {
+        App app = CommandLine.populateCommand(new App(), args); // error handling omitted
+        if (app.usageHelpRequested) {
+            CommandLine.usage(app, System.out);
+        } else {
+            for (int i = 0; i < count; i++) {
+                System.out.println("Hello world");
+            }
+        }
+    }
+}
+----
 
 Picocli generates usage help messages with Ansi colors and styles. It can generate an autocompletion script that allows end users to use `<TAB>` command line completion to discover which options and subcommands are available. Picocli supports subcommands and nested sub-subcommands to any level of depth.
 
