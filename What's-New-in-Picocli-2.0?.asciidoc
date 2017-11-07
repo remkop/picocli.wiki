@@ -105,13 +105,15 @@ class Previously {
 ----
 
 
-== Easier to Use
+== Automatic Help
 Picocli provides a number of convenience methods like `run` and `call` that parse the command line arguments, take care of error handling, and invoke an interface method to execute the application.
 
 From this release, the convenience methods will also automatically print usage help and version information
 when the user specifies options annotated with the `versionHelp` or `usageHelp` attributes.
 
-image:http://picocli.info/images/Ease-of-Use.jpg[]
+TODO before and after code snippets
+
+// image:http://picocli.info/images/Ease-of-Use.jpg[]
 
 Methods that automatically print help:
 
@@ -125,6 +127,10 @@ Methods that do not automatically print help:
 * CommandLine::parse
 * CommandLine::populateCommand
 
+
+== Usage Help Format Improvements
+Finally, this release contains various bugfixes related to improving the usage help format for multi-value options and collections.
+For example, for Maps that don't have a `paramLabel`, picocli now shows key type and value type instead of the internal Java field name.
 
 == Better Subcommand Support
 New methods `CommandLine::parseWithHandler` were added. These methods intend to offer the same ease of use as
@@ -141,7 +147,4 @@ Previously, if the user provided invalid input for applications with subcommands
 it was difficult to pinpoint exactly which subcommand failed to parse the input.
 
 
-== Usage Help Format Improvements
-Finally, this release contains various bugfixes related to improving the usage help format for multi-value options and collections.
-For example, for Maps that don't have a `paramLabel`, picocli now shows key type and value type instead of the internal Java field name.
 
