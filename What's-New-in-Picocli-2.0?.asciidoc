@@ -8,6 +8,12 @@
 :icons: font
 :imagesdir: images
 
+Picocli is a one-file command line parsing framework that allows you to create command line applications with almost no code. You annotate fields with `@Option` (for named options) or `@Parameters` (for positional parameters), and picocli will populate these fields with values from the command line arguments. 
+
+Picocli generates usage help messages with Ansi colors and styles. It can generate an autocompletion script that allows end users to use `<TAB>` command line completion to discover which options and subcommands are available. Picocli supports subcommands and nested sub-subcommands to any level of depth.
+
+The http://picocli.info[user manual] describes picocli's functionality in detail. This article highlights new and noteworthy features introduced with the picocli 2.0 release.
+
 == Mixing Options With Positional Parameters
 The parser has been improved and picocli now supports mixing options with positional parameters on the command line.
 
@@ -91,6 +97,8 @@ class Current {
 }
 ----
 
+In the above example, picocli will be able to automatically discover that the map key values need to be converted to `TimeUnit` and the values to `Long`.
+
 Prior to v2.0, picocli required the type attribute to do the type conversion:
 
 [source,java]
@@ -129,12 +137,11 @@ Methods that do not automatically print help:
 
 
 == Usage Help Format Improvements
-Finally, this release contains various bugfixes related to improving the usage help format for multi-value options and collections.
+This release contains various bugfixes that improve the usage help format for multi-value options and collections.
 For example, for Maps that don't have a `paramLabel`, picocli now shows key type and value type instead of the internal Java field name.
 
 == Better Subcommand Support
-New methods `CommandLine::parseWithHandler` were added. These methods intend to offer the same ease of use as
-the `run` and `call` methods, but with more flexibility and better support for nested subcommands.
+Finally, this release adds new methods `CommandLine::parseWithHandler`. These methods intend to offer the same ease of use as the `run` and `call` methods, but with more flexibility and better support for nested subcommands.
 
 image:http://picocli.info/images/noboilerplate.jpg[]
 
