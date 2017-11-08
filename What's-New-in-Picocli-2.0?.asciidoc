@@ -73,7 +73,7 @@ positional: [param0, param1, param2, param3]
 options   : [AAA, BBB]
 ----
 
-To support mixing options with positional parameters, the parsing behaviour was changed.
+To support mixing options with positional parameters, the parsing behaviour has changed in picocli 2.0.
 
 * Multi-value options (array, list and map fields) are **not greedy by default** any more.
 * End users may specify multi-value options (array, list and map fields) an unlimited number of times. Previously this was erroneously limited to the number specified in `arity`.
