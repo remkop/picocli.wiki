@@ -128,8 +128,20 @@ The `type` attribute is no longer necessary for `Collection` and `Map` fields: p
 
 image:http://picocli.info/images/binoculars.jpg[]
 
+Prior to v2.0, picocli required the type attribute to do the type conversion:
 
-For example, from v2.0, the following is possible:
+[source,java]
+----
+class Before {
+    @Option(names = "-u", type = {TimeUnit.class, Long.class});
+    Map<TimeUnit, Long> timeout;
+
+    @Parameters(type = File.class)
+    List<File> files;
+}
+----
+
+From v2.0, the `type` attribute can be omitted and the following is possible:
 
 [source,java]
 ----
@@ -144,18 +156,6 @@ class Current {
 
 In the above example, picocli will be able to automatically discover that the map key values need to be converted to `TimeUnit` and the values to `Long`.
 
-Prior to v2.0, picocli required the type attribute to do the type conversion:
-
-[source,java]
-----
-class Before {
-    @Option(names = "-u", type = {TimeUnit.class, Long.class});
-    Map<TimeUnit, Long> timeout;
-
-    @Parameters(type = File.class)
-    List<File> files;
-}
-----
 
 
 == Automatic Help
