@@ -14,7 +14,7 @@ Picocli is a one-file command line parsing framework that allows you to create c
 
 [source,java]
 ----
-class App {
+class App implements Runnable {
   @Option(names = "--count", description = "the number of times to repeat")
   int count;
 
@@ -22,18 +22,12 @@ class App {
   boolean usageHelpRequested;
 
   public static void main(String... args) {
-    try {
-      App app = CommandLine.populateCommand(new App(), args);
-      if (app.usageHelpRequested) {
-        CommandLine.usage(app, System.out);
-      } else {
-        for (int i = 0; i < count; i++) {
-          System.out.println("Hello world");
-        }
-      }
-    } catch (ParameterException ex) {
-      System.err.println(ex.getMessage());
-      ex.getCommandLine().usage(System.err);
+    CommandLine.run(new App(), System.err, args);
+  }
+  
+  public void run() {
+    for (int i = 0; i < count; i++) {
+      System.out.println("Hello world");
     }
   }
 }
@@ -44,7 +38,10 @@ Picocli generates usage help messages with Ansi colors and styles. It can genera
 The http://picocli.info[user manual] describes picocli's functionality in detail. This article highlights new and noteworthy features introduced with the picocli 2.0 release.
 
 == Mixing Options With Positional Parameters
-The parser has been improved and positional parameters can now be mixed with options on the command line. Previously, positional parameter had to follow the options.
+The parser has been improved and positional parameters can now be mixed with options on the command line. 
+Any command line argument that is not an option or subcommand is interpreted as a positional parameter. 
+Previously, positional parameters had to follow the options.
+
 
 image:http://picocli.info/images/whisk.png[]
 
@@ -52,24 +49,31 @@ For example:
 
 [source,java]
 ----
-class Mixed {
+class Mixed implements Runnable {
     @Parameters
     List<String> positional;
 
     @Option(names = "-o")
     List<String> options;
+  
+    public void run() {
+        System.out.println("positional: " + positional);
+        System.out.println("options   : " + options);
+    }
+
+    public static void main(String[] ignored) {
+        String[] demo = { "param0", "-o", "AAA", "param1", "param2", "-o", "BBB", "param3" };
+        CommandLine.run(new Mixed(), System.err, demo);
+    }
 }
 ----
 
-Any command line argument that is not an option or subcommand is interpreted as a positional parameter.
-[source,java]
-----
-String[] args = { "param0", "-o", "AAA", "param1", "param2", "-o", "BBB", "param3" };
-Mixed mixed = new Mixed();
-new CommandLine(mixed).parse(args);
+Runing the above class prints out:
 
-assert mixed.positional.equals(Arrays.asList("param0", "param1", "param2", "param3");
-assert mixed.options.equals   (Arrays.asList("AAA", "BBB"));
+[source,bash]
+----
+positional: [param0, param1, param2, param3]
+options   : [AAA, BBB]
 ----
 
 To support mixing options with positional parameters, the parsing behaviour was changed.
@@ -79,32 +83,49 @@ To support mixing options with positional parameters, the parsing behaviour was 
 * A single argument that is split into parts with a `split` regex now counts as a single argument. `arity="1"` won't prevent all parts from being added to the field.
 
 To illustrate the non-greedy behaviour, consider this common use case:
-```
-class Args {
+
+[source,java]
+----
+class GreedyDemo implements Runnable {
     @Option(names="-o") List<String> options;
     @Parameters         List<String> positionalParams;
+  
+    public void run() {
+        System.out.println("picocli-" + CommandLine.VERSION);
+        System.out.println("positional: " + positionalParams);
+        System.out.println("options   : " + options);
+    }
+
+    public static void main(String[] ignored) {
+        CommandLine.run(new GreedyDemo(), System.err, "-o", "1", "2", "3");
+    }
 }
-```
-With picocli v1.0, arguments like the below would all end up in the `options` list.
-From picocli v2.0, only the first argument following `-o` is added to the `options` list, the remainder is parsed as positional parameters.
+----
 
-```
-Args args = CommandLine.populateCommand(new Args(), "-o", "1", "2", "3");
+Running `GreedyDemo` with picocli v1.0, arguments like the below would all end up in the `options` list:
 
-// in picocli v1.0:
-assert args.options.size() == 3
-assert args.positionalParams.isEmpty()
+[source,bash]
+----
+picocli-1.0.1
+positional: null
+options   : [1, 2, 3]
+----
 
-// in picocli v2.0:
-assert args.options.size() == 1
-assert args.positionalParams.size() == 2
-```
+From picocli v2.0, only the first argument following `-o` is added to the `options` list, the remainder is parsed as positional parameters:
+
+[source,bash]
+----
+picocli-2.0.2
+positional: [2, 3]
+options   : [1]
+----
+
 To put multiple values in the options list in picocli v2.0, users need to specify the `-o` option multiple times:
-```
+----
 <command> -o 1 -o 2 -o 3
-```
+----
 
-== Dynamic Type Discovery
+== Discovering Collection Element Types
 
 The `type` attribute is no longer necessary for `Collection` and `Map` fields: picocli will infer the collection element type from the generic type. The `type` attribute still works as before, it is just optional in most cases.
 
@@ -168,6 +189,7 @@ This release contains various bugfixes that improve the usage help format for mu
 For example, for Maps that don't have a `paramLabel`, picocli now shows key type and value type instead of the internal Java field name.
 
 == Better Subcommand Support
+
 Finally, this release adds new methods `CommandLine::parseWithHandler`. These methods intend to offer the same ease of use as the `run` and `call` methods, but with more flexibility and better support for nested subcommands.
 
 image:http://picocli.info/images/noboilerplate.jpg[]
@@ -180,5 +202,31 @@ that returns the command or subcommand where parsing or execution failed.
 Previously, if the user provided invalid input for applications with subcommands,
 it was difficult to pinpoint exactly which subcommand failed to parse the input.
 
+[source,java]
+----
+class App {
+  @Option(names = "--count", description = "the number of times to repeat")
+  int count;
+
+  @Option(names = {"-h", "--help"}, usageHelp = true, description = "print usage and exit")
+  boolean usageHelpRequested;
+
+  public static void main(String... args) {
+    try {
+      App app = CommandLine.populateCommand(new App(), args);
+      if (app.usageHelpRequested) {
+        CommandLine.usage(app, System.out);
+      } else {
+        for (int i = 0; i < count; i++) {
+          System.out.println("Hello world");
+        }
+      }
+    } catch (ParameterException ex) {
+      System.err.println(ex.getMessage());
+      ex.getCommandLine().usage(System.err);
+    }
+  }
+}
+----
 
 
