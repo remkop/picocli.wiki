@@ -319,7 +319,7 @@ public class Git implements Callable<Void> {
 The `CommandLine::call` and `CommandLine::run` now support subcommands and will execute the **last** subcommand
 specified by the user. Previously subcommands were ignored and only the top-level command was executed.
 
-From this release, all picocli exceptions provide a `getCommandLine` method
+Finally, from this release, all picocli exceptions provide a `getCommandLine` method
 that returns the command or subcommand where parsing or execution failed.
 Previously, if the user provided invalid input for applications with subcommands,
 it was difficult to pinpoint exactly which subcommand failed to parse the input.
