@@ -194,6 +194,7 @@ class AppWithHelp implements Runnable {
         // } else if (versionHelpRequested) {
         //   new CommandLine(this).printVersionHelp(System.err);
         // }
+
         for (int i = 0; i < count; i++) {
             System.out.println("Hello world");
         }
@@ -223,13 +224,14 @@ For example, for Maps that don't have a `paramLabel`, picocli now shows key type
 This release adds new `CommandLine::parseWithHandler` methods. These methods intend to offer the same ease of use as the `run` and `call` methods, but with more flexibility and better support for nested subcommands.
 
 // image:https://www.intersoft.no/wp-content/uploads/2015/11/duplicate.png[]
-image:http://bennettjacksonsocialstudiesfinalexam.weebly.com/uploads/4/6/8/2/46820009/fig_strong_leadership.jpg[]
+image:http://picocli.info/strong_leadership.jpg[]
 
 Consider what an application with subcommands needs to do:
 
-1. Parse the command line
-2. If user input was invalid, print the error message and the usage help message for the subcommand where the parsing failed
-3. If parsing succeeded, execute the business logic. Usually this means executing the most specific subcommand.
+1. Parse the command line.
+2. If user input was invalid, print the error message and the usage help message for the subcommand where the parsing failed.
+3. If parsing succeeded, check if the user requested usage help or version information. If so, print the requested information and exit.
+4. Otherwise, execute the business logic. Usually this means executing the most specific subcommand.
 
 Previously, you would have to write code like this:
 [source,java]
