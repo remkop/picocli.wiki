@@ -28,7 +28,9 @@ class App implements Runnable {
 }
 ----
 
-Picocli generates usage help messages with Ansi colors and styles. It can generate an autocompletion script that allows end users to use `<TAB>` command line completion to discover which options and subcommands are available. Picocli supports subcommands and nested sub-subcommands to any level of depth.
+Picocli generates usage help messages with http://picocli.info/#_ansi_colors_and_styles[Ansi colors and styles]. 
+It can generate an http://picocli.info/autocomplete.html[autocompletion] script that allows end users to use `<TAB>` command line completion to discover which options and subcommands are available. 
+Picocli supports http://picocli.info/#_subcommands[subcommands] and http://picocli.info/#_nested_sub_subcommands[nested sub-subcommands] to any level of depth.
 
 The http://picocli.info[user manual] describes picocli's functionality in detail. This article highlights new and noteworthy features introduced with the picocli 2.0 release.
 
@@ -106,7 +108,7 @@ positional: null
 options   : [1, 2, 3]
 ----
 
-From picocli v2.0, only the first argument following `-o` is added to the `options` list, the remainder is parsed as positional parameters. Running `GreedyDemo` now gives different results:
+From picocli v2.0, only the first argument following `-o` is added to the `options` list, the remainder is parsed as positional parameters. Running `GreedyDemo` with picocli v2.0 gives different results:
 
 [source,bash]
 ----
