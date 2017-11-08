@@ -39,11 +39,9 @@ Picocli generates usage help messages with Ansi colors and styles. It can genera
 The http://picocli.info[user manual] describes picocli's functionality in detail. This article highlights new and noteworthy features introduced with the picocli 2.0 release.
 
 == Mixing Options With Positional Parameters
-The parser has been improved and picocli now supports mixing options with positional parameters on the command line.
+The parser has been improved and positional parameters can now be mixed with options on the command line. Previously, positional parameter had to follow the options.
 
 image:http://picocli.info/images/whisk.png[]
-
-Positional parameters can now be mixed with options on the command line. Previously, positional parameter had to follow the options.
 
 For example:
 
