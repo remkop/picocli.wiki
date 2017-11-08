@@ -279,7 +279,6 @@ public static void main() {
 
 From version 2.0, the code you need to write is reduced to this:
 [source,java]
-public static void main() {
 ----
 @Command(name = "import",
     description = "Import <redacted things>, validate and do something with their content based on the given subcommand",
@@ -316,7 +315,7 @@ public class MainApplication implements Callable<Void> {
     //
     List<Object> results = cmd.parseWithHandler(new RunAll(), System.err, args);
   }
-}
+
 
   @Override
   public Void call() throws Exception {
