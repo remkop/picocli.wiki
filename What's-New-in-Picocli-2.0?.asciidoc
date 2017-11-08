@@ -23,7 +23,7 @@ class App {
 
   public static void main(String... args) {
     try {
-      App app = CommandLine.populateCommand(new App(), args); // error handling omitted
+      App app = CommandLine.populateCommand(new App(), args);
       if (app.usageHelpRequested) {
         CommandLine.usage(app, System.out);
       } else {
