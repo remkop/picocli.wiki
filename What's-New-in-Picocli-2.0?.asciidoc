@@ -79,7 +79,7 @@ To support mixing options with positional parameters, the parsing behaviour has 
 * End users may specify multi-value options (array, list and map fields) an unlimited number of times on the command line. Previously this was erroneously limited to the number specified in `arity`.
 * A single argument that is split into parts with a `split` regex now counts as a single argument. `arity="1"` won't prevent all parts from being added to the field.
 
-To illustrate the non-greedy behaviour, consider this common use case:
+To illustrate the new non-greedy behaviour, consider this common use case:
 
 [source,java]
 ----
@@ -128,7 +128,7 @@ The `type` attribute is no longer necessary for `Collection` and `Map` fields: p
 
 image:http://picocli.info/images/binoculars.jpg[]
 
-Prior to v2.0, picocli required the type attribute to do the type conversion:
+Prior to v2.0, picocli required the `type` attribute to be able to do the type conversion:
 
 [source,java]
 ----
@@ -154,7 +154,7 @@ class Current {
 }
 ----
 
-In the above example, picocli will be able to automatically discover that the map key values need to be converted to `TimeUnit` and the values to `Long`.
+In the above example, picocli 2.0 is able to automatically discover that the map key values need to be converted to `TimeUnit` and the values to `Long`.
 
 
 
@@ -201,9 +201,6 @@ class AppWithHelp implements Runnable {
 }
 ----
 
-
-// image:http://picocli.info/images/Ease-of-Use.jpg[]
-
 Methods that automatically print help:
 
 * CommandLine::call
@@ -223,11 +220,16 @@ For example, for Maps that don't have a `paramLabel`, picocli now shows key type
 
 == Better Subcommand Support
 
-Finally, this release adds new methods `CommandLine::parseWithHandler`. These methods intend to offer the same ease of use as the `run` and `call` methods, but with more flexibility and better support for nested subcommands.
+This release adds new `CommandLine::parseWithHandler` methods. These methods intend to offer the same ease of use as the `run` and `call` methods, but with more flexibility and better support for nested subcommands.
 
 // image:https://www.intersoft.no/wp-content/uploads/2015/11/duplicate.png[]
 image:http://bennettjacksonsocialstudiesfinalexam.weebly.com/uploads/4/6/8/2/46820009/fig_strong_leadership.jpg[]
 
+Consider what an application with subcommands needs to do:
+
+1. Parse the command line
+2. If user input was invalid, print the error message and the usage help message for the subcommand where the parsing failed
+3. If parsing succeeded, execute the business logic. Usually this means executing the most specific subcommand.
 
 Previously, you would have to write code like this:
 [source,java]
@@ -243,6 +245,7 @@ public static void main() {
         ex.getCommandLine().usage(out); // get the offended subcommand from the exception
         return;
     }
+    // check if the user requested help
     for (CommandLine parsed : parsedCommands) {
         if (parsed.isUsageHelpRequested()) {
             parsed.usage(out);
@@ -252,43 +255,34 @@ public static void main() {
             return;
         }
     }
+    // execute the most specific subcommand
     Object last = parsedCommands.get(parsedCommands.size() - 1).getCommand();
     if (last instanceof Runnable) {
         ((Runnable) last).run();
-        return;
     } else if (last instanceof Callable) {
         Object result = ((Callable) last).call();
         // ... do something with result 
     } else {
-        // Not a Runnable or Callable. 
-        // The convenience methods will throw an exception here. 
-        // ...  
+        throw new ExecutionException("Not a Runnable or Callable");
     }
 }
 ----
-The new convenience method is `parseWithHandler`. It does the following:
+This is quite a lot of boilerplate code. Picocli 2.0 provides a convenience method that allows you to do all of the above in a single line of code.
 
-1. parse the command line
-2. if user input was invalid, print the error message and the usage help message
-   (for the subcommand where the parsing failed)
-3. if parsing succeeded, let the specified `handler` initiate your business logic
+The new convenience method is `parseWithHandler`. You pass it an `IParseResultHandler` implementation that invokes the business logic if the command line was parsed successfully, and optionally an `IExceptionHandler` to deal with invalid user input.
 
-Picocli provides some built-in handlers for common use cases:
-`RunFirst`, `RunLast` and `RunAll`. 
-All of these first check if the user requested usageHelp or versionHelp. If so,
-the requested info is printed and the handler returns.
+Picocli provides some built-in handlers for common use cases: `RunFirst`, `RunLast` and `RunAll`. 
+All of these first check if the user requested usageHelp or versionHelp. If so, the requested info is printed and the handler returns.
 
 `RunFirst` only runs the first (main command).
 
 `RunLast` only runs the most specific subcommand. For example, if the user invoked
 `java MainApplication print param1 param2`, only `Print::call` is invoked.
-This is used to implement the 
-existing `CommandLine::run` and `CommandLine::call` convenience methods. 
+This is used to implement the existing `CommandLine::run` and `CommandLine::call` convenience methods. 
     
 The below example uses the `RunAll` handler. 
-This handler invokes run (or call) on all commands and subcommands that
- appeared on the command line (if they implement Runnable or Callable).
-    
+This handler invokes run (or call) on all commands and subcommands that appeared on the command line (if they implement Runnable or Callable).
+
 From version 2.0, the code you need to write is reduced to this:
 [source,java]
 ----
@@ -300,12 +294,16 @@ From version 2.0, the code you need to write is reduced to this:
     }
 )
 public class MainApplication implements Callable<Void> {
+  @Option(name = "-h", usageHelp = true, description = "Print help and exit")
+  boolean usageHelpRequested;
+
+  @Option(name = "-V", versionHelp = true, description = "Print version and exit")
+  boolean versionHelpRequested;
 
   public static void main(String[] args) {
     CommandLine cmd = new CommandLine(new MainApplication());
     List<Object> results = cmd.parseWithHandler(new RunAll(), System.err, args);
   }
-
 
   @Override
   public Void call() throws Exception {
