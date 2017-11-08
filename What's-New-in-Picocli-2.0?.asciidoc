@@ -99,7 +99,7 @@ class GreedyDemo implements Runnable {
 }
 ----
 
-With picocli v1.0, arguments like the below would all end up in the `options` list. Running `GreedyDemo` prints out the following:
+With picocli v1.0, arguments like the below would all end up in the `options` list. Running `GreedyDemo` would print out the following:
 
 [source,bash]
 ----
