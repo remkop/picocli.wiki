@@ -239,31 +239,90 @@ that returns the command or subcommand where parsing or execution failed.
 Previously, if the user provided invalid input for applications with subcommands,
 it was difficult to pinpoint exactly which subcommand failed to parse the input.
 
+Previously, you would have to write code like this:
 [source,java]
 ----
-class App {
-  @Option(names = "--count", description = "the number of times to repeat")
-  int count;
-
-  @Option(names = {"-h", "--help"}, usageHelp = true, description = "print usage and exit")
-  boolean usageHelpRequested;
-
-  public static void main(String... args) {
+public static void main() {
+    PrintStream out = System.err;
+    CommandLine top = new CommandLine(new MainApplication());
+    List<CommandLine> parsedCommands;
     try {
-      App app = CommandLine.populateCommand(new App(), args);
-      if (app.usageHelpRequested) {
-        CommandLine.usage(app, System.out);
-      } else {
-        for (int i = 0; i < count; i++) {
-          System.out.println("Hello world");
-        }
-      }
-    } catch (ParameterException ex) {
-      System.err.println(ex.getMessage());
-      ex.getCommandLine().usage(System.err);
+        parsedCommands = top.parse(args);
+    } catch (ParameterException ex) { // incorrect user input for one of the subcommands
+        out.println(ex.getMessage());
+        ex.getCommandLine().usage(out); // get the offended subcommand from the exception
+        return;
     }
-  }
+    for (CommandLine parsed : parsedCommands) {
+        if (parsed.isUsageHelpRequested()) {
+            parsed.usage(out);
+            return;
+        } else if (parsed.isVersionHelpRequested()) {
+            parsed.printVersionHelp(out);
+            return;
+        }
+    }
+    Object last = parsedCommands.get(parsedCommands.size() - 1).getCommand();
+    if (last instanceof Runnable) {
+        ((Runnable) last).run();
+        return;
+    } else if (last instanceof Callable) {
+        Object result = ((Callable) last).call();
+        // ... do something with result 
+    } else {
+        // Not a Runnable or Callable. 
+        // The convenience methods will throw an exception here. 
+        // ...  
+    }
 }
 ----
 
+From version 2.0, the code you need to write is reduced to this:
+[source,java]
+public static void main() {
+----
+@Command(name = "import",
+    description = "Import <redacted things>, validate and do something with their content based on the given subcommand",
+    version = "1.2.3",
+    subcommands = {
+        Print.class, Import.class
+    }
+)
+public class MainApplication implements Callable<Void> {
+
+  public static void main(String[] args) {
+    CommandLine cmd = new CommandLine(new MainApplication());
+
+    // The new convenience method is `parseWithHandler`. It does the following:
+    // 1. parse the command line
+    // 2. if user input was invalid, print the error message and the usage help message
+    //    (for the subcommand where the parsing failed)
+    // 3. if parsing succeeded, let the specified `handler` initiate your business logic
+    // 
+    // Picocli provides some built-in handlers for common use cases:
+    // RunFirst, RunLast and RunAll. 
+    // All of these first check if the user requested usageHelp or versionHelp. If so,
+    // the requested info is printed and the handler returns.
+    //
+    // RunFirst only runs the first (main command) - this is used to implement the 
+    // existing CommandLine::run and CommandLine::call convenience methods.
+    //
+    // RunLast only runs the most specific subcommand. For example, if the user invoked
+    // `java MainApplication print param1 param2`, only `Print::call` is invoked.
+    //
+    // The below example uses the RunAll handler. 
+    // This handler invokes run (or call) on all commands and subcommands that
+    //  appeared on the command line (if they implement Runnable or Callable).
+    //
+    List<Object> results = cmd.parseWithHandler(new RunAll(), System.err, args);
+  }
+}
+
+  @Override
+  public Void call() throws Exception {
+    // ... your business logic
+    return null;
+  }
+}
+----
 
