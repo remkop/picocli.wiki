@@ -10,7 +10,7 @@
 
 == Introduction
 
-Picocli is a one-file command line parsing framework that allows you to create command line applications with almost no code. Fields are annotated with `@Option` (for named options) or `@Parameters` (for positional parameters), and picocli will populate these fields with values from the command line arguments. For example:
+Picocli is a one-file command line parsing framework that allows you to create command line applications with almost no code. Fields are annotated with `@Option` or `@Parameters` for named options and positional parameters respectively, and picocli will populate these fields with values from the command line arguments. For example:
 
 [code,java]
 ----
@@ -22,13 +22,18 @@ class App {
   boolean usageHelpRequested;
 
   public static void main(String... args) {
-    App app = CommandLine.populateCommand(new App(), args); // error handling omitted
-    if (app.usageHelpRequested) {
-      CommandLine.usage(app, System.out);
-    } else {
-      for (int i = 0; i < count; i++) {
-        System.out.println("Hello world");
+    try {
+      App app = CommandLine.populateCommand(new App(), args); // error handling omitted
+      if (app.usageHelpRequested) {
+        CommandLine.usage(app, System.out);
+      } else {
+        for (int i = 0; i < count; i++) {
+          System.out.println("Hello world");
+        }
       }
+    } catch (ParameterException ex) {
+      System.err.println(ex.getMessage());
+      ex.getCommandLine().usage(System.err);
     }
   }
 }
