@@ -12,7 +12,7 @@
 
 Picocli is a one-file command line parsing framework that allows you to create command line applications with almost no code. Fields are annotated with `@Option` or `@Parameters` for named options and positional parameters respectively, and picocli will populate these fields with values from the command line arguments. For example:
 
-[code,java]
+[source,java]
 ----
 class App {
   @Option(names = "--count", description = "the number of times to repeat")
