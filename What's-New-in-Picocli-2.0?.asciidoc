@@ -186,10 +186,6 @@ class AppWithHelp implements Runnable {
     }
 
     public void run() {
-        // -- From picocli 2.0, usage help or version help is printed automatically
-        // -- if picocli detects that an option with attribute
-        // -- `usageHelp = true` or `versionHelp = true` was specified.
-        // -- In that case, the Runnable or Callable will not be invoked.
         // -- Code like below is no longer required:
         //
         // if (usageHelpRequested) {
@@ -270,7 +266,29 @@ public static void main() {
     }
 }
 ----
+The new convenience method is `parseWithHandler`. It does the following:
 
+1. parse the command line
+2. if user input was invalid, print the error message and the usage help message
+   (for the subcommand where the parsing failed)
+3. if parsing succeeded, let the specified `handler` initiate your business logic
+
+Picocli provides some built-in handlers for common use cases:
+`RunFirst`, `RunLast` and `RunAll`. 
+All of these first check if the user requested usageHelp or versionHelp. If so,
+the requested info is printed and the handler returns.
+
+`RunFirst` only runs the first (main command).
+
+`RunLast` only runs the most specific subcommand. For example, if the user invoked
+`java MainApplication print param1 param2`, only `Print::call` is invoked.
+This is used to implement the 
+existing `CommandLine::run` and `CommandLine::call` convenience methods. 
+    
+The below example uses the `RunAll` handler. 
+This handler invokes run (or call) on all commands and subcommands that
+ appeared on the command line (if they implement Runnable or Callable).
+    
 From version 2.0, the code you need to write is reduced to this:
 [source,java]
 ----
@@ -285,28 +303,6 @@ public class MainApplication implements Callable<Void> {
 
   public static void main(String[] args) {
     CommandLine cmd = new CommandLine(new MainApplication());
-
-    // The new convenience method is `parseWithHandler`. It does the following:
-    // 1. parse the command line
-    // 2. if user input was invalid, print the error message and the usage help message
-    //    (for the subcommand where the parsing failed)
-    // 3. if parsing succeeded, let the specified `handler` initiate your business logic
-    // 
-    // Picocli provides some built-in handlers for common use cases:
-    // RunFirst, RunLast and RunAll. 
-    // All of these first check if the user requested usageHelp or versionHelp. If so,
-    // the requested info is printed and the handler returns.
-    //
-    // RunFirst only runs the first (main command) - this is used to implement the 
-    // existing CommandLine::run and CommandLine::call convenience methods.
-    //
-    // RunLast only runs the most specific subcommand. For example, if the user invoked
-    // `java MainApplication print param1 param2`, only `Print::call` is invoked.
-    //
-    // The below example uses the RunAll handler. 
-    // This handler invokes run (or call) on all commands and subcommands that
-    //  appeared on the command line (if they implement Runnable or Callable).
-    //
     List<Object> results = cmd.parseWithHandler(new RunAll(), System.err, args);
   }
 
