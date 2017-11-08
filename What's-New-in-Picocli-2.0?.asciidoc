@@ -18,9 +18,6 @@ class App implements Runnable {
   @Option(names = "--count", description = "the number of times to repeat")
   int count;
 
-  @Option(names = {"-h", "--help"}, usageHelp = true, description = "print usage and exit")
-  boolean usageHelpRequested;
-
   public static void main(String... args) {
     CommandLine.run(new App(), System.err, args);
   }
@@ -39,32 +36,32 @@ The http://picocli.info[user manual] describes picocli's functionality in detail
 
 == Mixing Options With Positional Parameters
 The parser has been improved and positional parameters can now be mixed with options on the command line. 
-Any command line argument that is not an option or subcommand is interpreted as a positional parameter. 
-Previously, positional parameters had to follow the options.
-
 
 image:http://picocli.info/images/whisk.png[]
+
+Any command line argument that is not an option or subcommand is interpreted as a positional parameter. 
+Previously, positional parameters had to follow the options.
 
 For example:
 
 [source,java]
 ----
 class Mixed implements Runnable {
-    @Parameters
-    List<String> positional;
+  @Parameters
+  List<String> positional;
 
-    @Option(names = "-o")
-    List<String> options;
-  
-    public void run() {
-        System.out.println("positional: " + positional);
-        System.out.println("options   : " + options);
-    }
+  @Option(names = "-o")
+  List<String> options;
 
-    public static void main(String[] ignored) {
-        String[] demo = { "param0", "-o", "AAA", "param1", "param2", "-o", "BBB", "param3" };
-        CommandLine.run(new Mixed(), System.err, demo);
-    }
+  public static void main(String[] ignored) {
+    String[] demo = { "param0", "-o", "AAA", "param1", "param2", "-o", "BBB", "param3" };
+    CommandLine.run(new Mixed(), System.err, demo);
+  }
+
+  public void run() {
+    System.out.println("positional: " + positional);
+    System.out.println("options   : " + options);
+  }
 }
 ----
 
@@ -102,7 +99,7 @@ class GreedyDemo implements Runnable {
 }
 ----
 
-Running `GreedyDemo` with picocli v1.0, arguments like the below would all end up in the `options` list:
+With picocli v1.0, arguments like the below would all end up in the `options` list. Running `GreedyDemo` prints out the following:
 
 [source,bash]
 ----
@@ -111,7 +108,7 @@ positional: null
 options   : [1, 2, 3]
 ----
 
-From picocli v2.0, only the first argument following `-o` is added to the `options` list, the remainder is parsed as positional parameters:
+From picocli v2.0, only the first argument following `-o` is added to the `options` list, the remainder is parsed as positional parameters. Running `GreedyDemo` now gives different results:
 
 [source,bash]
 ----
@@ -122,10 +119,10 @@ options   : [1]
 
 To put multiple values in the options list in picocli v2.0, users need to specify the `-o` option multiple times:
 ----
-<command> -o 1 -o 2 -o 3
+java GreedyDemo -o 1 -o 2 -o 3
 ----
 
-== Discovering Collection Element Types
+== Discovering Collection Types
 
 The `type` attribute is no longer necessary for `Collection` and `Map` fields: picocli will infer the collection element type from the generic type. The `type` attribute still works as before, it is just optional in most cases.
 
@@ -136,12 +133,12 @@ For example, from v2.0, the following is possible:
 
 [source,java]
 ----
-class Current {
-    @Option(names = {"-u", "--timeUnit"});
+class TypeInferred {
+    @Option(names = "-u");
     Map<TimeUnit, Long> timeout;
 
-    @Parameters(description = "the files to convert")
-    List<File> files; // picocli infers type from the generic type
+    @Parameters()
+    List<File> files;
 }
 ----
 
@@ -151,11 +148,11 @@ Prior to v2.0, picocli required the type attribute to do the type conversion:
 
 [source,java]
 ----
-class Previously {
-    @Option(names = {"-u", "--timeUnit"}, type = {TimeUnit.class, Long.class});
+class TypeSpecified {
+    @Option(names = "-u", type = {TimeUnit.class, Long.class});
     Map<TimeUnit, Long> timeout;
 
-    @Parameters(type = File.class, description = "the files to convert")
+    @Parameters(type = File.class)
     List<File> files;
 }
 ----
@@ -167,7 +164,44 @@ Picocli provides a number of convenience methods like `run` and `call` that pars
 From this release, the convenience methods will also automatically print usage help and version information
 when the user specifies options annotated with the `versionHelp` or `usageHelp` attributes.
 
-TODO before and after code snippets
+
+[source,java]
+----
+@Command(version = "App with help v1.2.3")
+class AppWithHelp implements Runnable {
+    @Option(names = "--count", description = "the number of times to repeat")
+    int count;
+
+    @Option(names = {"-h", "--help"}, usageHelp = true, description = "print usage and exit")
+    boolean usageHelpRequested;
+
+    @Option(names = {"-V", "--version"}, versionHelp = true, description = "print version and exit")
+    boolean versionHelpRequested;
+
+    public static void main(String... args) {
+        CommandLine.run(new AppWithHelp(), System.err, args);
+    }
+
+    public void run() {
+        // -- From picocli 2.0, usage help or version help is printed automatically
+        // -- if picocli detects that an option with attribute `usageHelp = true`
+        // -- or `versionHelp = true` was specified.
+        // -- In that case, the Runnable or Callable will not be invoked.
+        // -- Code like below is no longer required:
+        //
+        // if (usageHelpRequested) {
+        //   new CommandLine(this).usage(System.err);
+        //   return;
+        // } else if (versionHelpRequested) {
+        //   new CommandLine(this).printVersionHelp(System.err);
+        // }
+        for (int i = 0; i < count; i++) {
+            System.out.println("Hello world");
+        }
+    }
+}
+----
+
 
 // image:http://picocli.info/images/Ease-of-Use.jpg[]
 
