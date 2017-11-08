@@ -65,7 +65,7 @@ class Mixed implements Runnable {
 }
 ----
 
-Runing the above class prints out:
+Running the above class prints out:
 
 [source,bash]
 ----
@@ -133,7 +133,7 @@ For example, from v2.0, the following is possible:
 
 [source,java]
 ----
-class TypeInferred {
+class Current {
     @Option(names = "-u");
     Map<TimeUnit, Long> timeout;
 
@@ -148,7 +148,7 @@ Prior to v2.0, picocli required the type attribute to do the type conversion:
 
 [source,java]
 ----
-class TypeSpecified {
+class Before {
     @Option(names = "-u", type = {TimeUnit.class, Long.class});
     Map<TimeUnit, Long> timeout;
 
@@ -169,13 +169,15 @@ when the user specifies options annotated with the `versionHelp` or `usageHelp` 
 ----
 @Command(version = "App with help v1.2.3")
 class AppWithHelp implements Runnable {
-    @Option(names = "--count", description = "the number of times to repeat")
+    @Option(names = "--count", description = "The number of times to repeat.")
     int count;
 
-    @Option(names = {"-h", "--help"}, usageHelp = true, description = "print usage and exit")
+    @Option(names = {"-h", "--help"}, usageHelp = true,
+            description = "Print usage help and exit.")
     boolean usageHelpRequested;
 
-    @Option(names = {"-V", "--version"}, versionHelp = true, description = "print version and exit")
+    @Option(names = {"-V", "--version"}, versionHelp = true,
+            description = "Print version information and exit.")
     boolean versionHelpRequested;
 
     public static void main(String... args) {
@@ -184,8 +186,8 @@ class AppWithHelp implements Runnable {
 
     public void run() {
         // -- From picocli 2.0, usage help or version help is printed automatically
-        // -- if picocli detects that an option with attribute `usageHelp = true`
-        // -- or `versionHelp = true` was specified.
+        // -- if picocli detects that an option with attribute
+        // -- `usageHelp = true` or `versionHelp = true` was specified.
         // -- In that case, the Runnable or Callable will not be invoked.
         // -- Code like below is no longer required:
         //
