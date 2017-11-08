@@ -40,7 +40,7 @@ The parser has been improved and positional parameters can now be mixed with opt
 image:http://picocli.info/images/whisk.png[]
 
 Previously, positional parameters had to follow the options.
-From this release, any command line argument that is not an option or subcommand is interpreted as a positional parameter. 
+From this release, any command line argument that is not an option or subcommand is interpreted as a positional parameter.  
 
 For example:
 
