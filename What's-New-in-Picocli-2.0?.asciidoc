@@ -229,7 +229,8 @@ For example, for Maps that don't have a `paramLabel`, picocli now shows key type
 
 Finally, this release adds new methods `CommandLine::parseWithHandler`. These methods intend to offer the same ease of use as the `run` and `call` methods, but with more flexibility and better support for nested subcommands.
 
-image:https://www.intersoft.no/wp-content/uploads/2015/11/duplicate.png[]
+// image:https://www.intersoft.no/wp-content/uploads/2015/11/duplicate.png[]
+image:http://bennettjacksonsocialstudiesfinalexam.weebly.com/uploads/4/6/8/2/46820009/fig_strong_leadership.jpg[]
 
 The `CommandLine::call` and `CommandLine::run` now support subcommands and will execute the **last** subcommand
 specified by the user. Previously subcommands were ignored and only the top-level command was executed.
@@ -324,4 +325,3 @@ public class MainApplication implements Callable<Void> {
   }
 }
 ----
-
