@@ -154,7 +154,7 @@ class Current {
 }
 ----
 
-In the above example, picocli 2.0 is able to automatically discover that the map key values need to be converted to `TimeUnit` and the values to `Long`.
+In the above example, picocli 2.0 is able to automatically discover that the list elements need to be converted to `File`, and the map keys need to be converted to `TimeUnit` and the map values to `Long`.
 
 
 
