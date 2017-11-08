@@ -76,7 +76,7 @@ options   : [AAA, BBB]
 To support mixing options with positional parameters, the parsing behaviour has changed in picocli 2.0.
 
 * Multi-value options (array, list and map fields) are **not greedy by default** any more.
-* End users may specify multi-value options (array, list and map fields) an unlimited number of times. Previously this was erroneously limited to the number specified in `arity`.
+* End users may specify multi-value options (array, list and map fields) an unlimited number of times on the command line. Previously this was erroneously limited to the number specified in `arity`.
 * A single argument that is split into parts with a `split` regex now counts as a single argument. `arity="1"` won't prevent all parts from being added to the field.
 
 To illustrate the non-greedy behaviour, consider this common use case:
