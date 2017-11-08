@@ -108,7 +108,7 @@ positional: null
 options   : [1, 2, 3]
 ----
 
-From picocli v2.0, only the first argument following `-o` is added to the `options` list, the remainder is parsed as positional parameters. Running `GreedyDemo` with picocli v2.0 gives different results:
+From picocli v2.0, only the first argument following `-o` is added to the `options` list, the remainder is parsed as positional parameters. Running `GreedyDemo` with picocli v2.0 gives different, non-greedy, results:
 
 [source,bash]
 ----
