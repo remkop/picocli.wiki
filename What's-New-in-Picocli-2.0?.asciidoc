@@ -233,7 +233,7 @@ Consider what an application with subcommands needs to do:
 3. If parsing succeeded, check if the user requested usage help or version information. If so, print the requested information and exit.
 4. Otherwise, execute the business logic. Usually this means executing the most specific subcommand.
 
-Previously, you would have to write code like this:
+Picocli provides some building blocks, but it was up to the application to wire these together. This wiring is very similar between applications, and is essentially boilerplate code. For example, previously, an application with subcommands would typically contain code like this:
 [source,java]
 ----
 public static void main() {
@@ -273,8 +273,7 @@ This is quite a lot of boilerplate code. Picocli 2.0 provides a convenience meth
 
 The new convenience method is `parseWithHandler`. You pass it an `IParseResultHandler` implementation that invokes the business logic if the command line was parsed successfully. Optionally, you may also pass it an `IExceptionHandler` to deal with invalid user input.
 
-Picocli provides some built-in handlers for common use cases: `RunFirst`, `RunLast` and `RunAll`. 
-All of these first check if the user requested usageHelp or versionHelp. If so, the requested info is printed and the handler returns.
+Picocli provides some built-in `IParseResultHandler` implementations for common use cases: `RunFirst`, `RunLast` and `RunAll`. All of these first check if the user requested usageHelp or versionHelp. If so, the requested info is printed and the handler returns.
 
 * `RunFirst` only runs the first (main command).
 * `RunLast` only runs the most specific subcommand. For example, if the user invoked `java MainApplication print param1 param2`, only `Print::call` is invoked. This is used to implement the existing `CommandLine::run` and `CommandLine::call` convenience methods. 
