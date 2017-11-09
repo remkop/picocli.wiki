@@ -14,16 +14,16 @@ Picocli is a one-file command line parsing framework that allows you to create c
 
 [source,java]
 ----
-class App implements Runnable {
+class Hello implements Runnable {
   @Option(names = "--name", description = "the user name")
   String name;
 
   public static void main(String... args) {
-    CommandLine.run(new App(), System.err, args);
+    CommandLine.run(new Hello(), System.err, args);
   }
   
   public void run() {
-    System.out.println("Hello world " + name);
+    System.out.println("Hello, " + name);
   }
 }
 ----
