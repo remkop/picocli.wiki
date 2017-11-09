@@ -323,4 +323,6 @@ it was difficult to pinpoint exactly which subcommand failed to parse the input.
 If you are already using picocli, v2.0 is an essential upgrade.
 If you haven't used picocli before, I hope the above made you interested to give it a try.
 
+Many of these improvements originated in user feedback and subsequent discussions. Please don't hesitate to ask questions, request features or give other feedback on the picocli https://github.com/remkop/picocli/issues[issue tracker].
+
 Please star the https://github.com/remkop/picocli[project on GitHub] if you like it and tell your friends!
