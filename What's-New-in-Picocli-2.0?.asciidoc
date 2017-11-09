@@ -233,31 +233,32 @@ Consider what an application with subcommands needs to do:
 3. If parsing succeeded, check if the user requested usage help or version information. If so, print the requested information and exit.
 4. Otherwise, execute the business logic. Usually this means executing the most specific subcommand.
 
-Picocli provides some building blocks, but it was up to the application to wire these together. This wiring is very similar between applications, and is essentially boilerplate code. For example, previously, an application with subcommands would typically contain code like this:
+Picocli provides some building blocks to accomplish this, but it was up to the application to wire them together. This wiring is essentially boilerplate and is very similar between applications. For example, previously, an application with subcommands would typically contain code like this:
 [source,java]
 ----
 public static void main() {
-    PrintStream out = System.err;
+    // 1. parse the command line
     CommandLine top = new CommandLine(new MainApplication());
     List<CommandLine> parsedCommands;
     try {
         parsedCommands = top.parse(args);
-    } catch (ParameterException ex) { // incorrect user input for one of the subcommands
-        out.println(ex.getMessage());
-        ex.getCommandLine().usage(out); // get the offended subcommand from the exception
+    } catch (ParameterException ex) {
+        // 2. handle incorrect user input for one of the subcommands
+        System.err.println(ex.getMessage());
+        ex.getCommandLine().usage(System.err);
         return;
     }
-    // check if the user requested help
+    // 3. check if the user requested help
     for (CommandLine parsed : parsedCommands) {
         if (parsed.isUsageHelpRequested()) {
-            parsed.usage(out);
+            parsed.usage(System.err);
             return;
         } else if (parsed.isVersionHelpRequested()) {
-            parsed.printVersionHelp(out);
+            parsed.printVersionHelp(System.err);
             return;
         }
     }
-    // execute the most specific subcommand
+    // 4. execute the most specific subcommand
     Object last = parsedCommands.get(parsedCommands.size() - 1).getCommand();
     if (last instanceof Runnable) {
         ((Runnable) last).run();
@@ -304,7 +305,6 @@ public class Git implements Callable<Void> {
   @Override
   public Void call() throws Exception {
     // ... your business logic
-    return null;
   }
 }
 ----
