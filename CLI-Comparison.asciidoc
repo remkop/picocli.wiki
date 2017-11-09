@@ -34,7 +34,7 @@
 |Rob Vesse |2015-06-22 |2.2.0 |2016-09-20 |7 |Apache 2.0
 
 | https://github.com/tatsuhiro-t/argparse4j[**argparse4j**]
-|Tatsuhiro Tsujikawa |2011-11-30 |0.7.0 |2015-12-28 |8 |MIT
+|Tatsuhiro Tsujikawa |2011-11-30 |0.8.1 |2017-09-18 |6 |MIT
 
 | http://www.cs.ubc.ca/spider/lloyd/java/argparser.html[**argparser**]
 |John Lloyd |Fall 2004 |1 |Fall 2004 |4 | - 
