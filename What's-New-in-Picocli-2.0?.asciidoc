@@ -99,7 +99,7 @@ class GreedyDemo implements Runnable {
 }
 ----
 
-With picocli v1.0, arguments like the below would all end up in the `options` list. Running `GreedyDemo` would print out the following:
+With picocli 1.0, arguments like the below would all end up in the `options` list. Running `GreedyDemo` would print out the following:
 
 [source,bash]
 ----
@@ -108,7 +108,7 @@ positional: null
 options   : [1, 2, 3]
 ----
 
-From picocli v2.0, only the first argument following `-o` is added to the `options` list, the remainder is parsed as positional parameters. Running `GreedyDemo` with picocli v2.0 gives different, non-greedy, results:
+From picocli 2.0, only the first argument following `-o` is added to the `options` list, the remainder is parsed as positional parameters. Running `GreedyDemo` with picocli 2.0 gives different, non-greedy, results:
 
 [source,bash]
 ----
@@ -117,7 +117,7 @@ positional: [2, 3]
 options   : [1]
 ----
 
-To put multiple values in the options list in picocli v2.0, users need to specify the `-o` option multiple times:
+To put multiple values in the options list in picocli 2.0, users need to specify the `-o` option multiple times:
 ----
 java GreedyDemo -o 1 -o 2 -o 3
 ----
