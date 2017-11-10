@@ -112,7 +112,7 @@ From picocli 2.0, only the first argument following `-o` is added to the `option
 
 [source,bash]
 ----
-picocli-2.0.2
+picocli-2.0.3
 positional: [2, 3]
 options   : [1]
 ----
