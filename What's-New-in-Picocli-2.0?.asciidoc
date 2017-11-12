@@ -118,7 +118,7 @@ To put multiple values in the options list in picocli 2.0, users need to specify
 java GreedyDemo -o 1 -o 2 -o 3
 ----
 
-The 2.0 release notes mention a few more potential breaking changes. 
+The 2.0 release notes mention a few more https://github.com/remkop/picocli/releases/tag/v2.0.0#2.0-breaking-changes[potential breaking changes]. 
 
 == Discovering Collection Types
 
