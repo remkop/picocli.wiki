@@ -268,14 +268,6 @@ public static void main() {
 ----
 This is quite a lot of boilerplate code. Picocli 2.0 provides a convenience method that allows you to do all of the above in a single line of code.
 
-The new convenience method is `parseWithHandler`. You pass it an `IParseResultHandler` implementation that invokes the business logic if the command line was parsed successfully. Optionally, you may also pass it an `IExceptionHandler` to deal with invalid user input.
-
-Picocli provides some built-in `IParseResultHandler` implementations for common use cases: `RunFirst`, `RunLast` and `RunAll`. All of these first check if the user requested usageHelp or versionHelp. If so, the requested info is printed and the handler returns.
-
-* `RunFirst` only runs the first (main command).
-* `RunLast` only runs the most specific subcommand. For example, if the user invoked `java MainApplication print param1 param2`, only `Print::call` is invoked. `RunLast` is used to implement the existing `CommandLine::run` and `CommandLine::call` convenience methods. 
-* `RunAll` invokes `run` (or `call`) on all commands and subcommands that appeared on the command line (if they implement Runnable or Callable).
-
 From version 2.0, the boilerplate code you need to write is reduced to a single line and you can focus on the business logic of your application:
 [source,java]
 ----
@@ -283,6 +275,14 @@ public static void main() {
     new CommandLine(new YourApp()).parseWithHandler(new RunAll(), System.err, args);
 }
 ----
+
+The new convenience method is `parseWithHandler`. You pass it an `IParseResultHandler` implementation that invokes the business logic if the command line was parsed successfully. Optionally, you may also pass it an `IExceptionHandler` to deal with invalid user input.
+
+Picocli provides some built-in `IParseResultHandler` implementations for common use cases: `RunFirst`, `RunLast` and `RunAll`. All of these first check if the user requested usageHelp or versionHelp. If so, the requested info is printed and the handler returns.
+
+* `RunFirst` only runs the first (main command).
+* `RunLast` only runs the most specific subcommand. For example, if the user invoked `java MainApplication print param1 param2`, only `Print::call` is invoked. `RunLast` is used to implement the existing `CommandLine::run` and `CommandLine::call` convenience methods. 
+* `RunAll` invokes `run` (or `call`) on all commands and subcommands that appeared on the command line (if they implement Runnable or Callable).
 
 
 === Improved `run` and `call` Methods
