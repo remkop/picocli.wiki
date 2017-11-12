@@ -46,7 +46,7 @@ For example:
 
 [source,java]
 ----
-class Mixed implements Runnable {
+class MixDemo implements Runnable {
   @Option(names = "-o")
   List<String> options;
 
@@ -58,9 +58,8 @@ class Mixed implements Runnable {
     System.out.println("options   : " + options);
   }
 
-  public static void main(String[] ignored) {
-    String[] demo = { "param0", "-o", "AAA", "param1", "param2", "-o", "BBB", "param3" };
-    CommandLine.run(new Mixed(), System.err, demo);
+  public static void main(String[] args) {
+    CommandLine.run(new MixDemo(), System.err, args);
   }
 }
 ----
@@ -69,6 +68,8 @@ Running the above class prints out:
 
 [source,bash]
 ----
+java MixDemo param0 -o AAA param1 param2 -o BBB param3
+
 positional: [param0, param1, param2, param3]
 options   : [AAA, BBB]
 ----
@@ -77,45 +78,37 @@ To support mixing options with positional parameters, the parser has changed. Fr
 
 To illustrate the new non-greedy behavior, consider this common use case:
 
-[source,java]
+[source,bash]
 ----
-class GreedyDemo implements Runnable {
-    @Option(names = "-o") List<String> options;
-    @Parameters           List<String> positionalParams;
-  
-    public void run() {
-        System.out.println("picocli-" + CommandLine.VERSION);
-        System.out.println("positional: " + positionalParams);
-        System.out.println("options   : " + options);
-    }
-
-    public static void main(String[] ignored) {
-        CommandLine.run(new GreedyDemo(), System.err, "-o", "1", "2", "3");
-    }
-}
+java MixDemo -o 1 2 3
 ----
 
-Previously, arguments like the below would all end up in the `options` list. Running `GreedyDemo` with picocli 1.0 would print out the following:
+Previously, arguments like the above would all end up in the `options` list. Running the above command with picocli 1.0 would print out the following:
 
 [source,bash]
 ----
-picocli-1.0.1
+# picocli-1.0.1
+java MixDemo -o 1 2 3
+
 positional: null
 options   : [1, 2, 3]
 ----
 
-From picocli 2.0, only the first argument following `-o` is added to the `options` list, the remainder is parsed as positional parameters. Running `GreedyDemo` with picocli 2.0 gives different, non-greedy, results:
+From picocli 2.0, only the first argument following `-o` is added to the `options` list, the remainder is parsed as positional parameters. Running the same command with picocli 2.0 gives different, non-greedy, results:
 
 [source,bash]
 ----
-picocli-2.0.3
+# picocli-2.0.3
+java MixDemo -o 1 2 3
+
 positional: [2, 3]
 options   : [1]
 ----
 
 To put multiple values in the options list in picocli 2.0, users can specify the `-o` option multiple times:
+[source,bash]
 ----
-java GreedyDemo -o 1 -o 2 -o 3
+java MixDemo -o 1 -o 2 -o 3
 ----
 
 The 2.0 release notes mention a few other https://github.com/remkop/picocli/releases/tag/v2.0.0#2.0-breaking-changes[potential breaking changes]. 
@@ -277,7 +270,7 @@ The new convenience method is `parseWithHandler`. You pass it an `IParseResultHa
 Picocli provides some built-in `IParseResultHandler` implementations for common use cases: `RunFirst`, `RunLast` and `RunAll`. All of these first check if the user requested usageHelp or versionHelp. If so, the requested info is printed and the handler returns.
 
 * `RunFirst` only runs the first (main command).
-* `RunLast` only runs the most specific subcommand. For example, if the user invoked `java MainApplication print param1 param2`, only `Print::call` is invoked. This is used to implement the existing `CommandLine::run` and `CommandLine::call` convenience methods. 
+* `RunLast` only runs the most specific subcommand. For example, if the user invoked `java MainApplication print param1 param2`, only `Print::call` is invoked. `RunLast` is used to implement the existing `CommandLine::run` and `CommandLine::call` convenience methods. 
 * `RunAll` invokes `run` (or `call`) on all commands and subcommands that appeared on the command line (if they implement Runnable or Callable).
 
 From version 2.0, the boilerplate code you need to write is reduced to a single line and you can focus on the business logic of your application:
