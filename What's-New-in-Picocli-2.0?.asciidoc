@@ -122,11 +122,11 @@ The 2.0 release notes mention a few more https://github.com/remkop/picocli/relea
 
 == Discovering Collection Types
 
-Picocli performs http://picocli.info/#_strongly_typed_everything[automatic type conversion] of command line arguments to the type of annotated field.  Both named options and positional parameters can be strongly typed.  
+Picocli performs http://picocli.info/#_strongly_typed_everything[automatic type conversion] of command line arguments to the type of the annotated field.  Both named options and positional parameters can be strongly typed.  
 
 image:http://picocli.info/images/binoculars.jpg[]
 
-Prior to v2.0, type conversion worked automatically for single-value types like `int` or `java.io.File` and for arrays, but for `Collection` and `Map` fields picocli required the `type` attribute to be able to do the type conversion:
+Prior to v2.0, type conversion worked automatically for arrays and for single-value types like `int` or `java.io.File`, but for `Collection` and `Map` fields picocli required the `type` attribute to be able to do the type conversion:
 
 
 [source,java]
@@ -284,7 +284,7 @@ Picocli provides some built-in `IParseResultHandler` implementations for common 
 From version 2.0, the boilerplate code you need to write is reduced to a single line and you can focus on the business logic of your application:
 [source,java]
 ----
-new CommandLine(new App()).parseWithHandler(new RunAll(), System.err, args);
+new CommandLine(new YourApp()).parseWithHandler(new RunAll(), System.err, args);
 ----
 
 Putting this in context, here is an example application with subcommands:
