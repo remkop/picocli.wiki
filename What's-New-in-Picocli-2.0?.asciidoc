@@ -279,7 +279,9 @@ Picocli provides some built-in `IParseResultHandler` implementations for common 
 From version 2.0, the boilerplate code you need to write is reduced to a single line and you can focus on the business logic of your application:
 [source,java]
 ----
-new CommandLine(new YourApp()).parseWithHandler(new RunAll(), System.err, args);
+public static void main() {
+    new CommandLine(new YourApp()).parseWithHandler(new RunAll(), System.err, args);
+}
 ----
 
 
