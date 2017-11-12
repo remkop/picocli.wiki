@@ -17,13 +17,13 @@ Picocli is a one-file command line parsing framework that allows you to create c
 class Greet implements Runnable {
   @Option(names = "--name", required = true, description = "the user name")
   String name;
-
-  public static void main(String... args) {
-    CommandLine.run(new Greet(), System.err, args);
-  }
   
   public void run() {
     System.out.println("Hello, " + name);
+  }
+
+  public static void main(String... args) {
+    CommandLine.run(new Greet(), System.err, args);
   }
 }
 ----
@@ -47,20 +47,20 @@ For example:
 [source,java]
 ----
 class Mixed implements Runnable {
-  @Parameters
-  List<String> positional;
-
   @Option(names = "-o")
   List<String> options;
 
-  public static void main(String[] ignored) {
-    String[] demo = { "param0", "-o", "AAA", "param1", "param2", "-o", "BBB", "param3" };
-    CommandLine.run(new Mixed(), System.err, demo);
-  }
+  @Parameters
+  List<String> positional;
 
   public void run() {
     System.out.println("positional: " + positional);
     System.out.println("options   : " + options);
+  }
+
+  public static void main(String[] ignored) {
+    String[] demo = { "param0", "-o", "AAA", "param1", "param2", "-o", "BBB", "param3" };
+    CommandLine.run(new Mixed(), System.err, demo);
   }
 }
 ----
@@ -80,8 +80,8 @@ To illustrate the new non-greedy behavior, consider this common use case:
 [source,java]
 ----
 class GreedyDemo implements Runnable {
-    @Option(names="-o") List<String> options;
-    @Parameters         List<String> positionalParams;
+    @Option(names = "-o") List<String> options;
+    @Parameters           List<String> positionalParams;
   
     public void run() {
         System.out.println("picocli-" + CommandLine.VERSION);
