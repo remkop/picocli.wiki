@@ -129,7 +129,7 @@ Prior to v2.0, type conversion worked automatically for arrays and for single-va
 [source,java]
 ----
 class Before {
-    @Option(names = "-u", type = {TimeUnit.class, Long.class});
+    @Option(names = "-u", type = {TimeUnit.class, Long.class})
     Map<TimeUnit, Long> timeout;
 
     @Parameters(type = File.class)
@@ -144,10 +144,10 @@ From v2.0, the `type` attribute can be omitted and the following is possible:
 [source,java]
 ----
 class Current {
-    @Option(names = "-u");
+    @Option(names = "-u")
     Map<TimeUnit, Long> timeout;
 
-    @Parameters()
+    @Parameters
     List<File> files;
 }
 ----
