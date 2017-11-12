@@ -68,7 +68,7 @@ Running the above class with a mixture of options and positional parameters show
 
 [source,bash]
 ----
-java MixDemo param0 -o AAA param1 param2 -o BBB param3
+$ java MixDemo param0 -o AAA param1 param2 -o BBB param3
 
 positional: [param0, param1, param2, param3]
 options   : [AAA, BBB]
@@ -80,14 +80,14 @@ To illustrate the new non-greedy behavior, consider this example:
 
 [source,bash]
 ----
-java MixDemo -o 1 2 3
+$ java MixDemo -o 1 2 3
 ----
 
 Previously, the arguments following `-o` would all end up in the `options` list. Running the above command with picocli 1.0 would print out the following:
 
 [source,bash]
 ----
-java MixDemo -o 1 2 3
+$ java MixDemo -o 1 2 3
 
 # picocli-1.0.1
 positional: null
@@ -98,7 +98,7 @@ From picocli 2.0, only the first argument following `-o` is added to the `option
 
 [source,bash]
 ----
-java MixDemo -o 1 2 3
+$ java MixDemo -o 1 2 3
 
 # picocli-2.0.3
 positional: [2, 3]
@@ -108,7 +108,7 @@ options   : [1]
 To put multiple values in the options list in picocli 2.0, users can specify the `-o` option multiple times:
 [source,bash]
 ----
-java MixDemo -o 1 -o 2 -o 3
+$ java MixDemo -o 1 -o 2 -o 3
 
 # picocli-2.0.3
 positional: null
