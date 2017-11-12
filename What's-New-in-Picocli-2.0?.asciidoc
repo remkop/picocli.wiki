@@ -1,4 +1,4 @@
-= What's New in Picocli 2.0?
+= Picocli 2.0: Do More With Less
 //:author: Remko Popma
 //:email: rpopma@apache.org
 //:revnumber: 2.1.0-SNAPSHOT
