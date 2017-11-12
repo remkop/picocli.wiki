@@ -124,6 +124,8 @@ java GreedyDemo -o 1 -o 2 -o 3
 
 == Discovering Collection Types
 
+Picocli performs http://picocli.info/#_strongly_typed_everything[automatic type conversion] of command line argument Strings to the type of annotated field. This works for both named options and positional parameters. 
+
 The `type` attribute is no longer necessary for `Collection` and `Map` fields: picocli will infer the collection element type from the generic type. The `type` attribute still works as before, it is just optional in most cases.
 
 image:http://picocli.info/images/binoculars.jpg[]
