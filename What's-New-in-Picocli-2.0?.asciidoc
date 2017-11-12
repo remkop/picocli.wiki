@@ -17,7 +17,7 @@ Picocli is a one-file command line parsing framework that allows you to create c
 class Greet implements Runnable {
   @Option(names = "--name", required = true, description = "the user name")
   String name;
-  
+
   public void run() {
     System.out.println("Hello, " + name);
   }
@@ -28,19 +28,19 @@ class Greet implements Runnable {
 }
 ----
 
-Picocli generates usage help messages with http://picocli.info/#_ansi_colors_and_styles[Ansi colors and styles]. 
-It can generate an http://picocli.info/autocomplete.html[autocompletion] script that allows end users to use `<TAB>` command line completion to discover which options and subcommands are available. 
+Picocli generates usage help messages with http://picocli.info/#_ansi_colors_and_styles[Ansi colors and styles].
+It can generate an http://picocli.info/autocomplete.html[autocompletion] script that allows end users to use `<TAB>` command line completion to discover which options and subcommands are available.
 Picocli supports http://picocli.info/#_subcommands[subcommands] and http://picocli.info/#_nested_sub_subcommands[nested sub-subcommands] to any level of depth.
 
 The http://picocli.info[user manual] describes picocli's functionality in detail. This article highlights new and noteworthy features introduced with the picocli 2.0 release.
 
 == Mixing Options With Positional Parameters
-The parser has been improved and positional parameters can now be mixed with options on the command line. 
+The parser has been improved and positional parameters can now be mixed with options on the command line.
 
 image:http://picocli.info/images/whisk.png[]
 
 Previously, positional parameters had to follow the options.
-From this release, any command line argument that is not an option or subcommand is interpreted as a positional parameter.  
+From this release, any command line argument that is not an option or subcommand is interpreted as a positional parameter.
 
 For example:
 
@@ -114,11 +114,11 @@ positional: null
 options   : [1, 2, 3]
 ----
 
-The 2.0 release notes mention a few other https://github.com/remkop/picocli/releases/tag/v2.0.0#2.0-breaking-changes[potential breaking changes]. 
+The 2.0 release notes mention a few other https://github.com/remkop/picocli/releases/tag/v2.0.0#2.0-breaking-changes[potential breaking changes].
 
 == Discovering Collection Types
 
-Picocli performs http://picocli.info/#_strongly_typed_everything[automatic type conversion] of command line arguments to the type of the annotated field.  Both named options and positional parameters can be strongly typed.  
+Picocli performs http://picocli.info/#_strongly_typed_everything[automatic type conversion] of command line arguments to the type of the annotated field.  Both named options and positional parameters can be strongly typed.
 
 image:http://picocli.info/images/binoculars.jpg[]
 
@@ -161,7 +161,7 @@ Picocli provides a number of convenience methods like `run` and `call` that pars
 From this release, the convenience methods will also automatically print usage help and version information
 when the user specifies options annotated with the `versionHelp` or `usageHelp` attributes.
 
-image:http://cceffect.org/wp-content/uploads/2016/01/AskingForHelp.jpg[]
+image:http://picocli.info/images/AskingForHelp.jpg[]
 
 [source,java]
 ----
@@ -260,7 +260,7 @@ public static void main() {
         ((Runnable) last).run();
     } else if (last instanceof Callable) {
         Object result = ((Callable) last).call();
-        // ... do something with result 
+        // ... do something with result
     } else {
         throw new ExecutionException("Not a Runnable or Callable");
     }
@@ -279,7 +279,7 @@ The new convenience method is `parseWithHandler`. You pass it an `IParseResultHa
 Picocli provides some built-in `IParseResultHandler` implementations for common use cases: `RunFirst`, `RunLast` and `RunAll`. All of these first check if the user requested usageHelp or versionHelp. If so, the requested info is printed and the handler returns.
 
 * `RunFirst` only runs the first (main command).
-* `RunLast` only runs the most specific subcommand. For example, if the user invoked `java MainApplication print param1 param2`, only `Print::call` is invoked. `RunLast` is now used to implement the existing `CommandLine::run` and `CommandLine::call` convenience methods. 
+* `RunLast` only runs the most specific subcommand. For example, if the user invoked `java MainApplication print param1 param2`, only `Print::call` is invoked. `RunLast` is now used to implement the existing `CommandLine::run` and `CommandLine::call` convenience methods.
 * `RunAll` invokes `run` (or `call`) on all commands and subcommands that appeared on the command line (if they implement Runnable or Callable).
 
 
