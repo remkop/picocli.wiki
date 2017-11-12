@@ -64,7 +64,7 @@ class MixDemo implements Runnable {
 }
 ----
 
-Running the above class prints out:
+Running the above class with a mixture of options and positional parameters shows that non-options are recognized as positional parameters. For example:
 
 [source,bash]
 ----
@@ -108,7 +108,11 @@ options   : [1]
 To put multiple values in the options list in picocli 2.0, users can specify the `-o` option multiple times:
 [source,bash]
 ----
+# picocli-2.0.3
 java MixDemo -o 1 -o 2 -o 3
+
+positional: null
+options   : [1, 2, 3]
 ----
 
 The 2.0 release notes mention a few other https://github.com/remkop/picocli/releases/tag/v2.0.0#2.0-breaking-changes[potential breaking changes]. 
