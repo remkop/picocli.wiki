@@ -306,6 +306,7 @@ public class Git extends HelpBase implements Runnable {
   }
 }
 
+
 @Command(name = "commit",
         version = "1.9.6",
         header = "Record changes to the repository.",
@@ -314,7 +315,7 @@ public class Git extends HelpBase implements Runnable {
 )
 public class GitCommit extends HelpBase implements Runnable {
   @Option(names = {"-m", "--message"},
-    description = "Use the given <msg> as the commit message.")
+          description = "Use the given <msg> as the commit message.")
   String msg;
 
   @Override
@@ -322,6 +323,7 @@ public class GitCommit extends HelpBase implements Runnable {
     // ... your business logic
   }
 }
+
 
 public class HelpBase {
   @Option(names = "-h", usageHelp = true, description = "Print help and exit")
