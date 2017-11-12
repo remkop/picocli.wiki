@@ -87,9 +87,9 @@ Previously, the arguments following `-o` would all end up in the `options` list.
 
 [source,bash]
 ----
-# picocli-1.0.1
 java MixDemo -o 1 2 3
 
+# picocli-1.0.1
 positional: null
 options   : [1, 2, 3]
 ----
@@ -98,9 +98,9 @@ From picocli 2.0, only the first argument following `-o` is added to the `option
 
 [source,bash]
 ----
-# picocli-2.0.3
 java MixDemo -o 1 2 3
 
+# picocli-2.0.3
 positional: [2, 3]
 options   : [1]
 ----
@@ -108,9 +108,9 @@ options   : [1]
 To put multiple values in the options list in picocli 2.0, users can specify the `-o` option multiple times:
 [source,bash]
 ----
-# picocli-2.0.3
 java MixDemo -o 1 -o 2 -o 3
 
+# picocli-2.0.3
 positional: null
 options   : [1, 2, 3]
 ----
