@@ -314,7 +314,7 @@ public class Git implements Callable<Void> {
 ----
 
 === Improved `run` and `call` Methods
-The `CommandLine::call` and `CommandLine::run` now support subcommands and will execute the **last** subcommand
+The `CommandLine::call` and `CommandLine::run` methods now support subcommands and will execute the **last** subcommand
 specified by the user. Previously subcommands were ignored and only the top-level command was executed.
 
 === Improved Exceptions
