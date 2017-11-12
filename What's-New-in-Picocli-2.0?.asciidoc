@@ -113,12 +113,12 @@ positional: [2, 3]
 options   : [1]
 ----
 
-To put multiple values in the options list in picocli 2.0, users need to specify the `-o` option multiple times:
+To put multiple values in the options list in picocli 2.0, users can specify the `-o` option multiple times:
 ----
 java GreedyDemo -o 1 -o 2 -o 3
 ----
 
-The 2.0 release notes mention a few more https://github.com/remkop/picocli/releases/tag/v2.0.0#2.0-breaking-changes[potential breaking changes]. 
+The 2.0 release notes mention a few other https://github.com/remkop/picocli/releases/tag/v2.0.0#2.0-breaking-changes[potential breaking changes]. 
 
 == Discovering Collection Types
 
