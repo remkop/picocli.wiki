@@ -122,7 +122,7 @@ The 2.0 release notes mention a few more https://github.com/remkop/picocli/relea
 
 == Discovering Collection Types
 
-Picocli performs http://picocli.info/#_strongly_typed_everything[automatic type conversion] of command line argument Strings to the type of annotated field.  Both named options and positional parameters can be strongly typed.  
+Picocli performs http://picocli.info/#_strongly_typed_everything[automatic type conversion] of command line arguments to the type of annotated field.  Both named options and positional parameters can be strongly typed.  
 
 image:http://picocli.info/images/binoculars.jpg[]
 
