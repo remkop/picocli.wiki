@@ -73,11 +73,7 @@ positional: [param0, param1, param2, param3]
 options   : [AAA, BBB]
 ----
 
-To support mixing options with positional parameters, the parsing behaviour has changed in picocli 2.0.
-
-* Multi-value options (array, list and map fields) are **not greedy by default** any more.
-* End users may specify multi-value options (array, list and map fields) an unlimited number of times on the command line. Previously this was erroneously limited to the number specified in `arity`.
-* A single argument that is split into parts with a `split` regex now counts as a single argument. `arity="1"` won't prevent all parts from being added to the field.
+To support mixing options with positional parameters, the parser has changed. From picocli 2.0, multi-value options (array, list and map fields) are **not greedy by default** any more.
 
 To illustrate the new non-greedy behaviour, consider this common use case:
 
@@ -122,15 +118,16 @@ To put multiple values in the options list in picocli 2.0, users need to specify
 java GreedyDemo -o 1 -o 2 -o 3
 ----
 
+The 2.0 release notes mention a few more potential breaking changes. 
+
 == Discovering Collection Types
 
-Picocli performs http://picocli.info/#_strongly_typed_everything[automatic type conversion] of command line argument Strings to the type of annotated field. This works for both named options and positional parameters. 
-
-The `type` attribute is no longer necessary for `Collection` and `Map` fields: picocli will infer the collection element type from the generic type. The `type` attribute still works as before, it is just optional in most cases.
+Picocli performs http://picocli.info/#_strongly_typed_everything[automatic type conversion] of command line argument Strings to the type of annotated field.  Both named options and positional parameters can be strongly typed.  
 
 image:http://picocli.info/images/binoculars.jpg[]
 
-Prior to v2.0, picocli required the `type` attribute to be able to do the type conversion:
+Prior to v2.0, type conversion worked automatically for single-value types like `int` or `java.io.File` and for arrays, but for `Collection` and `Map` fields picocli required the `type` attribute to be able to do the type conversion:
+
 
 [source,java]
 ----
@@ -142,6 +139,8 @@ class Before {
     List<File> files;
 }
 ----
+
+The `type` attribute is no longer necessary for `Collection` and `Map` fields: picocli will infer the collection element type from the generic type. The `type` attribute still works as before, it is just optional in most cases.
 
 From v2.0, the `type` attribute can be omitted and the following is possible:
 
@@ -283,6 +282,13 @@ Picocli provides some built-in `IParseResultHandler` implementations for common 
 * `RunAll` invokes `run` (or `call`) on all commands and subcommands that appeared on the command line (if they implement Runnable or Callable).
 
 From version 2.0, the boilerplate code you need to write is reduced to a single line and you can focus on the business logic of your application:
+[source,java]
+----
+new CommandLine(new App()).parseWithHandler(new RunAll(), System.err, args);
+----
+
+Putting this in context, here is an example application with subcommands:
+
 [source,java]
 ----
 @Command(name = "git",
