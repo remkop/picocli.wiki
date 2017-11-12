@@ -266,9 +266,7 @@ public static void main() {
     }
 }
 ----
-This is quite a lot of boilerplate code. Picocli 2.0 provides a convenience method that allows you to do all of the above in a single line of code.
-
-From version 2.0, the boilerplate code you need to write is reduced to a single line and you can focus on the business logic of your application:
+This is quite a lot of boilerplate code. Picocli 2.0 provides a convenience method that allows you to reduce all of the above to a single line of code so you can focus on the business logic of your application:
 [source,java]
 ----
 public static void main() {
