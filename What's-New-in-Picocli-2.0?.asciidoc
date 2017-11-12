@@ -191,10 +191,9 @@ class AppWithHelp implements Runnable {
         //
         // if (usageHelpRequested) {
         //     new CommandLine(this).usage(System.err);
-        //     return;
         // } else if (versionHelpRequested) {
         //     new CommandLine(this).printVersionHelp(System.err);
-        // }
+        // } else { ... the business logic
 
         for (int i = 0; i < count; i++) {
             System.out.println("Hello world");
@@ -317,10 +316,11 @@ public class Git implements Callable<Void> {
 }
 ----
 
-=== Improved
+=== Improved `run` and `call` Methods
 The `CommandLine::call` and `CommandLine::run` now support subcommands and will execute the **last** subcommand
 specified by the user. Previously subcommands were ignored and only the top-level command was executed.
 
+=== Improved Exceptions
 Finally, from this release, all picocli exceptions provide a `getCommandLine` method
 that returns the command or subcommand where parsing or execution failed.
 Previously, if the user provided invalid input for applications with subcommands,
