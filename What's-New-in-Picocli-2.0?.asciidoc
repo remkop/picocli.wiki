@@ -234,7 +234,7 @@ Picocli provides some building blocks to accomplish this, but it was up to the a
 ----
 public static void main() {
     // 1. parse the command line
-    CommandLine top = new CommandLine(new MainApplication());
+    CommandLine top = new CommandLine(new YourApp());
     List<CommandLine> parsedCommands;
     try {
         parsedCommands = top.parse(args);
