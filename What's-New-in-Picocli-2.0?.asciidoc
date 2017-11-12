@@ -83,7 +83,7 @@ To illustrate the new non-greedy behavior, consider this example:
 java MixDemo -o 1 2 3
 ----
 
-Previously, arguments like the above would all end up in the `options` list. Running the above command with picocli 1.0 would print out the following:
+Previously, the arguments following `-o` would all end up in the `options` list. Running the above command with picocli 1.0 would print out the following:
 
 [source,bash]
 ----
