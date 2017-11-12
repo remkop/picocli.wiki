@@ -287,6 +287,14 @@ Putting this in context, here is an example application with subcommands:
 
 [source,java]
 ----
+public class HelpBase {
+  @Option(names = "-h", usageHelp = true, description = "Print help and exit")
+  protected boolean usageHelpRequested;
+
+  @Option(names = "-V", versionHelp = true, description = "Print version and exit")
+  protected boolean versionHelpRequested;
+}
+
 @Command(name = "git",
     description = "version control",
     version = "1.2.3",
@@ -294,20 +302,28 @@ Putting this in context, here is an example application with subcommands:
         GitAdd.class, GitCommit.class, GitBranch.class, GitTag.class, GitPush.class
     }
 )
-public class Git implements Callable<Void> {
-  @Option(name = "-h", usageHelp = true, description = "Print help and exit")
-  boolean usageHelpRequested;
-
-  @Option(name = "-V", versionHelp = true, description = "Print version and exit")
-  boolean versionHelpRequested;
-
+public class Git extends HelpBase implements Runnable {
   public static void main(String[] args) {
     CommandLine cmd = new CommandLine(new Git());
     List<Object> results = cmd.parseWithHandler(new RunAll(), System.err, args);
   }
 
   @Override
-  public Void call() throws Exception {
+  public void run() {
+    // ... your business logic
+  }
+}
+
+@Command(name = "commit", version = "1.9.6",
+        header = "Record changes to the repository.",
+        description = "Stores the current contents of the index in a new commit " +
+                "along with a log message from the user describing the changes.")
+public class GitCommit implements Runnable {
+  @Option(names = {"-m", "--message"}, description = "Use the given <msg> as the commit message.")
+  String msg;
+
+  @Override
+  public void run() {
     // ... your business logic
   }
 }
