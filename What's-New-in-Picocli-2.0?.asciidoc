@@ -218,7 +218,7 @@ For example, for Maps that don't have a `paramLabel`, picocli now shows key type
 
 == Better Subcommand Support
 
-This release adds new `CommandLine::parseWithHandler` methods. These methods intend to offer the same ease of use as the `run` and `call` methods, but with more flexibility and better support for nested subcommands.
+This release adds new `CommandLine::parseWithHandler` methods. These methods offer the same ease of use as the `run` and `call` methods, but with more flexibility and better support for nested subcommands.
 
 // image:https://www.intersoft.no/wp-content/uploads/2015/11/duplicate.png[]
 image:http://picocli.info/images/strong_leadership.jpg[]
