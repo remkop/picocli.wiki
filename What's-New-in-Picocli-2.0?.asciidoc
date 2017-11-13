@@ -226,6 +226,14 @@ Prints usage help and version help when requested.
   -V, --version               Print version information and exit.
 ----
 
+Similarly, when executed with `--version`, the program prints version information:
+
+[code,shell]
+----
+$ java AppWithHelp --version
+
+App with help v1.2.3
+----
 
 Methods that automatically print help:
 
