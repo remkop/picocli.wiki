@@ -270,6 +270,11 @@ This is quite a lot of boilerplate code. Picocli 2.0 provides a convenience meth
 [source,java]
 ----
 public static void main() {
+    // This handles all of the above in one line:
+    // 1. parse the command line
+    // 2. handle incorrect user input for one of the subcommands
+    // 3. automatically print help if requested
+    // 4. execute one or more subcommands
     new CommandLine(new YourApp()).parseWithHandler(new RunAll(), System.err, args);
 }
 ----
