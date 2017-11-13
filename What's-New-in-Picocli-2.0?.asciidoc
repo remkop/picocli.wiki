@@ -14,6 +14,7 @@ Picocli is a one-file command line parsing framework that allows you to create c
 
 [source,java]
 ----
+@Command(name = "Greet", header = "Hello world demo")
 class Greet implements Runnable {
   @Option(names = "--name", required = true, description = "the user name")
   String name;
@@ -28,7 +29,17 @@ class Greet implements Runnable {
 }
 ----
 
-Picocli generates usage help messages with http://picocli.info/#_ansi_colors_and_styles[Ansi colors and styles].
+Picocli generates usage help messages with http://picocli.info/#_ansi_colors_and_styles[Ansi colors and styles]. When the above program is run without any command line arguments, it shows the following output:
+
+[source,shell]
+----
+Missing required option '--name=<name>'
+Hello world demo
+Usage: Greet --name=<name>
+      --name=<name>           the user name
+----
+
+
 It can generate an http://picocli.info/autocomplete.html[autocompletion] script that allows end users to use `<TAB>` command line completion to discover which options and subcommands are available.
 Picocli supports http://picocli.info/#_subcommands[subcommands] and http://picocli.info/#_nested_sub_subcommands[nested sub-subcommands] to any level of depth.
 
