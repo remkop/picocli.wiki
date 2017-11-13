@@ -176,7 +176,8 @@ image:http://picocli.info/images/AskingForHelp.jpg[]
 
 [source,java]
 ----
-@Command(version = "App with help v1.2.3")
+@Command(version = "App with help v1.2.3", header = "Automatic Help Demo%n",
+         description = "Prints usage help and version help when requested.%n")
 class AppWithHelp implements Runnable {
     @Option(names = "--count", description = "The number of times to repeat.")
     int count;
@@ -208,6 +209,23 @@ class AppWithHelp implements Runnable {
     }
 }
 ----
+
+When executed with `--help`, the program prints usage help:
+
+[code,shell]
+----
+$ java AppWithHelp --help
+
+Automatic Help Demo
+
+Usage: <main class> [-hV] [--count=<count>]
+Prints usage help and version help when requested.
+
+      --count=<count>         The number of times to repeat.
+  -h, --help                  Print usage help and exit.
+  -V, --version               Print version information and exit.
+----
+
 
 Methods that automatically print help:
 
