@@ -176,7 +176,7 @@ image:http://picocli.info/images/AskingForHelp.jpg[]
 
 [source,java]
 ----
-@Command(version = "App with help v1.2.3", header = "Automatic Help Demo%n",
+@Command(version = "App with help v1.2.3", header = "%nAutomatic Help Demo%n",
          description = "Prints usage help and version help when requested.%n")
 class AppWithHelp implements Runnable {
     @Option(names = "--count", description = "The number of times to repeat.")
@@ -190,10 +190,6 @@ class AppWithHelp implements Runnable {
             description = "Print version information and exit.")
     boolean versionHelpRequested;
 
-    public static void main(String... args) {
-        CommandLine.run(new AppWithHelp(), System.err, args);
-    }
-
     public void run() {
         // -- Code like below is no longer required:
         //
@@ -206,6 +202,10 @@ class AppWithHelp implements Runnable {
         for (int i = 0; i < count; i++) {
             System.out.println("Hello world");
         }
+    }
+
+    public static void main(String... args) {
+        CommandLine.run(new AppWithHelp(), System.err, args);
     }
 }
 ----
