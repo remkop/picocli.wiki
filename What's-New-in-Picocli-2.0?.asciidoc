@@ -14,7 +14,7 @@ Picocli is a one-file command line parsing framework that allows you to create c
 
 [source,java]
 ----
-@Command(name = "Greet", header = "Hello world demo")
+@Command(name = "Greet", header = "@|green Hello world demo|@")
 class Greet implements Runnable {
   @Option(names = {"-u", "--name"}, required = true, description = "the user name")
   String name;
