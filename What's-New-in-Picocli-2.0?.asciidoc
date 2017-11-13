@@ -226,16 +226,17 @@ When executed with `--help`, the program prints usage help:
 //  -h, --help                  Print usage help and exit.
 //  -V, --version               Print version information and exit.
 //----
-image:http://picocli.info/images/AppWithHelp-screenshot.png[Usage help message for AppWithHelp]
+image:http://picocli.info/images/AppWithHelp-usage-screenshot.png[Usage help message for AppWithHelp]
 
 Similarly, when executed with `--version`, the program prints version information:
 
-[code,shell]
-----
-$ java AppWithHelp --version
-
-App with help v1.2.3
-----
+//[code,shell]
+//----
+//$ java AppWithHelp --version
+//
+//App with help v1.2.3
+//----
+image:http://picocli.info/images/AppWithHelp-version-screenshot.png[Version information for AppWithHelp]
 
 Methods that automatically print help:
 
