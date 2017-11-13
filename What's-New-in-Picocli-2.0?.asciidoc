@@ -16,7 +16,7 @@ Picocli is a one-file command line parsing framework that allows you to create c
 ----
 @Command(name = "Greet", header = "@|green Hello world demo|@")
 class Greet implements Runnable {
-  @Option(names = {"-u", "--name"}, required = true, description = "the user name")
+  @Option(names = {"-u", "--name"}, required = true, description = "The user name.")
   String name;
 
   public void run() {
@@ -31,13 +31,14 @@ class Greet implements Runnable {
 
 Picocli generates usage help messages with http://picocli.info/#_ansi_colors_and_styles[Ansi colors and styles]. When the above program is run without any command line arguments, it shows the following output:
 
-[source,shell]
-----
-Missing required option '-u=<name>'
-Hello world demo
-Usage: Greet -u=<name>
-  -u, --name=<name>           the user name
-----
+//[source,shell]
+//----
+//Missing required option '-u=<name>'
+//Hello world demo
+//Usage: Greet -u=<name>
+//  -u, --name=<name>           the user name
+//----
+image:http://picocli.info/images/Greet-screenshot.png[Screenshot of error message and usage help for Greet application]
 
 
 It can generate an http://picocli.info/autocomplete.html[autocompletion] script that allows end users to use `<TAB>` command line completion to discover which options and subcommands are available.
@@ -212,19 +213,20 @@ class AppWithHelp implements Runnable {
 
 When executed with `--help`, the program prints usage help:
 
-[code,shell]
-----
-$ java AppWithHelp --help
-
-Automatic Help Demo
-
-Usage: <main class> [-hV] [--count=<count>]
-Prints usage help and version help when requested.
-
-      --count=<count>         The number of times to repeat.
-  -h, --help                  Print usage help and exit.
-  -V, --version               Print version information and exit.
-----
+//[code,shell]
+//----
+//$ java AppWithHelp --help
+//
+//Automatic Help Demo
+//
+//Usage: <main class> [-hV] [--count=<count>]
+//Prints usage help and version help when requested.
+//
+//      --count=<count>         The number of times to repeat.
+//  -h, --help                  Print usage help and exit.
+//  -V, --version               Print version information and exit.
+//----
+image:http://picocli.info/images/AppWithHelp-screenshot.png[Usage help message for AppWithHelp]
 
 Similarly, when executed with `--version`, the program prints version information:
 
