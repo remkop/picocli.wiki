@@ -316,7 +316,7 @@ public static void main() {
 }
 ----
 
-The new convenience method is `parseWithHandler`. You pass it an `IParseResultHandler` implementation that invokes the business logic if the command line was parsed successfully. Optionally, you may also pass it an `IExceptionHandler` to deal with invalid user input.
+The new convenience method is `parseWithHandler`. You pass it an `IParseResultHandler` implementation that is invoked if the command line was parsed successfully. A default exception handler prints an error message and usage help if the user input was invalid. There is a similar method that additionally accepts an `IExceptionHandler` if you want to customize how invalid user input is processed.
 
 Picocli provides some built-in `IParseResultHandler` implementations for common use cases: `RunFirst`, `RunLast` and `RunAll`. All of these first check if the user requested usageHelp or versionHelp. If so, the requested info is printed and the handler returns.
 
