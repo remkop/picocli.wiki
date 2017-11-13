@@ -29,7 +29,7 @@ class Greet implements Runnable {
 }
 ----
 
-Picocli generates usage help messages with http://picocli.info/#_ansi_colors_and_styles[Ansi colors and styles]. When the above program is run without any command line arguments, it shows the following output:
+Picocli generates usage help messages with http://picocli.info/#_ansi_colors_and_styles[Ansi colors and styles]. When the above program is run with invalid input (missing the mandatory user name option), it prints an error and the usage help message:
 
 //[source,shell]
 //----
