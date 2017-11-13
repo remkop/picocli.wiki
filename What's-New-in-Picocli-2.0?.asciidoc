@@ -16,7 +16,7 @@ Picocli is a one-file command line parsing framework that allows you to create c
 ----
 @Command(name = "Greet", header = "Hello world demo")
 class Greet implements Runnable {
-  @Option(names = {"-n", "--name"}, required = true, description = "the user name")
+  @Option(names = {"-u", "--name"}, required = true, description = "the user name")
   String name;
 
   public void run() {
@@ -33,10 +33,10 @@ Picocli generates usage help messages with http://picocli.info/#_ansi_colors_and
 
 [source,shell]
 ----
-Missing required option '-n=<name>'
+Missing required option '-u=<name>'
 Hello world demo
-Usage: Greet -n=<name>
-  -n, --name=<name>           the user name
+Usage: Greet -u=<name>
+  -u, --name=<name>           the user name
 ----
 
 
