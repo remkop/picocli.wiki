@@ -30,7 +30,7 @@ class Greet implements Runnable {
 }
 ----
 
-When we run this program, it prints the value taken from the command line option:
+When we execute this program, picocli parses the command line and populates the `name` field before invoking the `run` method:
 
 [code,bash]
 ----
@@ -51,7 +51,7 @@ Picocli generates usage help messages with http://picocli.info/#_ansi_colors_and
 image:http://picocli.info/images/Greet-screenshot.png[Screenshot of error message and usage help for Greet application]
 
 
-Picocli can generate an http://picocli.info/autocomplete.html[autocompletion] script that allows end users to use `<TAB>` command line completion to discover which options and subcommands are available. Picocli makes it easy to create CLI applications with http://picocli.info/#_subcommands[subcommands] and http://picocli.info/#_nested_sub_subcommands[nested sub-subcommands] to any level of depth.
+Picocli can generate an http://picocli.info/autocomplete.html[autocompletion] script that allows end users to use `<TAB>` command line completion to discover which options and subcommands are available. You may also like picocli's support for http://picocli.info/#_subcommands[subcommands] and http://picocli.info/#_nested_sub_subcommands[nested sub-subcommands] to any level of depth.
 
 The http://picocli.info[user manual] describes picocli's functionality in detail. This article highlights new and noteworthy features introduced with the picocli 2.0 release.
 
@@ -95,47 +95,7 @@ positional: [param0, param1, param2, param3]
 options   : [AAA, BBB]
 ----
 
-To support mixing options with positional parameters, the parser has changed. From picocli 2.0, multi-value options (array, list and map fields) are **not greedy by default** any more.
-
-To illustrate the new non-greedy behavior, consider this example, where the option is followed by multiple values:
-
-[source,bash]
-----
-$ java MixDemo -o 1 2 3
-----
-
-Previously, the arguments following `-o` would all end up in the `options` list. Running the above command with picocli 1.0 would print out the following:
-
-[source,bash]
-----
-# (Previously, in picocli-1.0.1)
-$ java MixDemo -o 1 2 3
-
-positional: null
-options   : [1, 2, 3]
-----
-
-From picocli 2.0, only the first argument following `-o` is added to the `options` list, the remainder is parsed as positional parameters:
-
-[source,bash]
-----
-# (Currently, in picocli-2.0.3)
-$ java MixDemo -o 1 2 3
-
-positional: [2, 3]
-options   : [1]
-----
-
-To put multiple values in the options list in picocli 2.0, users can specify the `-o` option multiple times:
-[source,bash]
-----
-$ java MixDemo -o 1 -o 2 -o 3
-
-positional: null
-options   : [1, 2, 3]
-----
-
-The 2.0 release notes mention a few other https://github.com/remkop/picocli/releases/tag/v2.0.0#2.0-breaking-changes[potential breaking changes].
+To support mixing options with positional parameters, the parser has changed. From picocli 2.0, multi-value options (array, list and map fields) are **not greedy by default** any more. The 2.0 release notes describe this change and other https://github.com/remkop/picocli/releases/tag/v2.0.0#2.0-breaking-changes[potential breaking changes] in detail.
 
 == Discovering Collection Types
 
@@ -262,10 +222,6 @@ Methods that do not automatically print help:
 * CommandLine::parse
 * CommandLine::populateCommand
 
-
-== Usage Help Format Improvements
-This release contains various bugfixes that improve the usage help format for multi-value options and collections.
-For example, for Maps that don't have a `paramLabel`, picocli now shows key type and value type instead of the internal Java field name.
 
 == Better Subcommand Support
 
