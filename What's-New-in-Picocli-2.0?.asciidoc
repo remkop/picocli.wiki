@@ -30,7 +30,7 @@ class Greet implements Runnable {
 }
 ----
 
-Running this program with a command line option prints that value:
+When we run this program, it prints the value taken from the command line option:
 
 [code,bash]
 ----
@@ -51,8 +51,7 @@ Picocli generates usage help messages with http://picocli.info/#_ansi_colors_and
 image:http://picocli.info/images/Greet-screenshot.png[Screenshot of error message and usage help for Greet application]
 
 
-Picocli can generate an http://picocli.info/autocomplete.html[autocompletion] script that allows end users to use `<TAB>` command line completion to discover which options and subcommands are available.
-Creating CLI applications with http://picocli.info/#_subcommands[subcommands] and http://picocli.info/#_nested_sub_subcommands[nested sub-subcommands] to any level of depth is easy with picocli.
+Picocli can generate an http://picocli.info/autocomplete.html[autocompletion] script that allows end users to use `<TAB>` command line completion to discover which options and subcommands are available. Picocli makes it easy to create CLI applications with http://picocli.info/#_subcommands[subcommands] and http://picocli.info/#_nested_sub_subcommands[nested sub-subcommands] to any level of depth.
 
 The http://picocli.info[user manual] describes picocli's functionality in detail. This article highlights new and noteworthy features introduced with the picocli 2.0 release.
 
@@ -61,7 +60,7 @@ The parser has been improved and positional parameters can now be mixed with opt
 
 image:http://picocli.info/images/whisk.png[]
 
-Previously, positional parameters had to follow the options.
+Previously, positional parameters had to follow options.
 From this release, any command line argument that is not an option or subcommand is interpreted as a positional parameter.
 
 For example:
@@ -144,7 +143,7 @@ Picocli performs http://picocli.info/#_strongly_typed_everything[automatic type 
 
 image:http://picocli.info/images/binoculars.jpg[]
 
-Prior to v2.0, type conversion worked automatically for arrays and for single-value types like `int` or `java.io.File`, but for `Collection` and `Map` fields picocli required the `type` attribute to be able to do the type conversion:
+Prior to v2.0, type conversion worked automatically for arrays and for single-value types like `int` or `java.io.File`, but for `Collection` and `Map` fields, picocli required the `type` attribute to be able to do the type conversion:
 
 
 [source,java]
@@ -181,15 +180,18 @@ In the above example, picocli 2.0 is able to automatically discover that command
 Picocli provides a number of convenience methods like `run` and `call` that parse the command line arguments, take care of error handling, and invoke an interface method to execute the application.
 
 From this release, the convenience methods will also automatically print usage help and version information
-when the user specifies options annotated with the `versionHelp` or `usageHelp` attributes.
+when the user specifies an option annotated with the `versionHelp` or `usageHelp` attribute on the command line.
 
 image:http://picocli.info/images/AskingForHelp.jpg[]
+
+Below is an example program demonstrating automatic help:
 
 [source,java]
 ----
 @Command(version = "App with help v1.2.3", header = "%nAutomatic Help Demo%n",
          description = "Prints usage help and version help when requested.%n")
-class AppWithHelp implements Runnable {
+class AutomaticHelpDemo implements Runnable {
+
     @Option(names = "--count", description = "The number of times to repeat.")
     int count;
 
@@ -216,7 +218,7 @@ class AppWithHelp implements Runnable {
     }
 
     public static void main(String... args) {
-        CommandLine.run(new AppWithHelp(), System.err, args);
+        CommandLine.run(new AutomaticHelpDemo(), System.err, args);
     }
 }
 ----
@@ -329,13 +331,13 @@ public static void main() {
 }
 ----
 
-The new convenience method is `parseWithHandler`. You pass it an `IParseResultHandler` implementation that is invoked if the command line was parsed successfully. A default exception handler prints an error message and usage help if the user input was invalid. There is a similar method that additionally accepts an `IExceptionHandler` if you want to customize how invalid user input is processed.
+The new convenience method is `parseWithHandler`. You can create your own custom handler or use one of the built-in handlers. Picocli provides some handler implementations for common use cases: `RunFirst`, `RunLast` and `RunAll`. All of these first check if the user requested usageHelp or versionHelp. If so, the requested information is printed and the handler returns.
 
-Picocli provides some built-in `IParseResultHandler` implementations for common use cases: `RunFirst`, `RunLast` and `RunAll`. All of these first check if the user requested usageHelp or versionHelp. If so, the requested info is printed and the handler returns.
+* `RunFirst` only runs the *first* (top level) command.
+* `RunLast` only runs the *most specific* subcommand. For example, if the user invoked `java Git commit -m "commit message"`, and `commit` is a `Callable` subcommand, only `Commit::call` is invoked. `RunLast` is now used to implement the existing `CommandLine::run` and `CommandLine::call` convenience methods.
+* `RunAll` invokes `run` (or `call`) on *all* commands and subcommands that appeared on the command line (if they implement Runnable or Callable).
 
-* `RunFirst` only runs the first (main command).
-* `RunLast` only runs the most specific subcommand. For example, if the user invoked `java YourApp print param1 param2`, and `print` is a `Callable` subcommand, only `Print::call` is invoked. `RunLast` is now used to implement the existing `CommandLine::run` and `CommandLine::call` convenience methods.
-* `RunAll` invokes `run` (or `call`) on all commands and subcommands that appeared on the command line (if they implement Runnable or Callable).
+There is also a `parseWithHandlers` method, which is similar but additionally lets you specify a custom handler for incorrect user input.
 
 
 === Improved `run` and `call` Methods
