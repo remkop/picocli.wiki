@@ -16,6 +16,7 @@ Picocli is a one-file command line parsing framework that allows you to create c
 ----
 @Command(name = "Greet", header = "%n@|green Hello world demo|@")
 class Greet implements Runnable {
+
   @Option(names = {"-u", "--name"}, required = true, description = "The user name.")
   String name;
 
@@ -38,7 +39,7 @@ $ java Greet -u picocli
 Hello, picocli
 ----
 
-Picocli generates usage help messages with http://picocli.info/#_ansi_colors_and_styles[Ansi colors and styles]. For example, when the above program is run with invalid input (missing the required user name option), it prints an error and the usage help message:
+Picocli generates usage help messages with http://picocli.info/#_ansi_colors_and_styles[Ansi colors and styles]. If we run the above program with invalid input (missing the required user name option), picocli prints an error and the usage help message:
 
 //[source,shell]
 //----
@@ -51,7 +52,7 @@ image:http://picocli.info/images/Greet-screenshot.png[Screenshot of error messag
 
 
 Picocli can generate an http://picocli.info/autocomplete.html[autocompletion] script that allows end users to use `<TAB>` command line completion to discover which options and subcommands are available.
-For more involved use cases, it supports http://picocli.info/#_subcommands[subcommands] and http://picocli.info/#_nested_sub_subcommands[nested sub-subcommands] to any level of depth.
+Creating CLI applications with http://picocli.info/#_subcommands[subcommands] and http://picocli.info/#_nested_sub_subcommands[nested sub-subcommands] to any level of depth is easy with picocli.
 
 The http://picocli.info[user manual] describes picocli's functionality in detail. This article highlights new and noteworthy features introduced with the picocli 2.0 release.
 
