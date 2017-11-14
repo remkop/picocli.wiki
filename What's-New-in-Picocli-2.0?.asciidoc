@@ -283,7 +283,7 @@ public static void main() {
     // 2. handle incorrect user input for one of the subcommands
     // 3. automatically print help if requested
     // 4. execute one or more subcommands
-    new CommandLine(new YourApp()).parseWithHandler(new RunAll(), System.err, args);
+    new CommandLine(new YourApp()).parseWithHandler(new RunLast(), System.err, args);
 }
 ----
 
