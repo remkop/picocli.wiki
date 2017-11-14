@@ -10,7 +10,7 @@
 
 == Introduction
 
-Picocli is a one-file command line parsing framework that allows you to create command line applications with almost no code. Fields are annotated with `@Option` or `@Parameters`, and picocli will populate these fields with command line options and positional parameters respectively. For example:
+Picocli is a one-file command line parsing framework that allows you to create command line applications with almost no code. Annotate fields in your application with `@Option` or `@Parameters`, and picocli will populate these fields with command line options and positional parameters respectively. For example:
 
 [source,java]
 ----
@@ -29,7 +29,7 @@ class Greet implements Runnable {
 }
 ----
 
-Running this program shows that the annotated field has been populated with the command line option value:
+Running this program with a command line option prints that value:
 
 [code,bash]
 ----
