@@ -97,7 +97,7 @@ options   : [AAA, BBB]
 
 To support mixing options with positional parameters, the parser has changed. From picocli 2.0, multi-value options (array, list and map fields) are **not greedy by default** any more.
 
-To illustrate the new non-greedy behavior, consider this example:
+To illustrate the new non-greedy behavior, consider this example, where the option is followed by multiple values:
 
 [source,bash]
 ----
