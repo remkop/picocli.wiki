@@ -32,7 +32,7 @@ class Greet implements Runnable {
 
 When we execute this program, picocli parses the command line and populates the `name` field before invoking the `run` method:
 
-[code,bash]
+[source,bash]
 ----
 $ java Greet -u picocli 
 
@@ -185,7 +185,7 @@ class AutomaticHelpDemo implements Runnable {
 
 When executed with `--help`, the program prints usage help:
 
-//[code,shell]
+//[source,shell]
 //----
 //$ java AppWithHelp --help
 //
@@ -202,7 +202,7 @@ image:http://picocli.info/images/AppWithHelp-usage-screenshot.png[Usage help mes
 
 Similarly, when executed with `--version`, the program prints version information:
 
-//[code,shell]
+//[source,shell]
 //----
 //$ java AppWithHelp --version
 //
