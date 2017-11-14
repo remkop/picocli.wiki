@@ -2,7 +2,7 @@
 //:author: Remko Popma
 //:email: rpopma@apache.org
 //:revnumber: 2.1.0-SNAPSHOT
-//:revdate: 2017-11-05
+//:revdate: 2017-11-15
 :prewrap!:
 :source-highlighter: coderay
 :icons: font
@@ -144,7 +144,7 @@ when the user specifies an option annotated with the `versionHelp` or `usageHelp
 
 image:http://picocli.info/images/AskingForHelp.jpg[]
 
-Below is an example program demonstrating automatic help:
+The example program below demonstrates automatic help:
 
 [source,java]
 ----
@@ -183,7 +183,7 @@ class AutomaticHelpDemo implements Runnable {
 }
 ----
 
-When executed with `--help`, the program prints usage help:
+When executed with `-h` or `--help`, the program prints usage help:
 
 //[source,shell]
 //----
@@ -200,7 +200,7 @@ When executed with `--help`, the program prints usage help:
 //----
 image:http://picocli.info/images/AppWithHelp-usage-screenshot.png[Usage help message for AppWithHelp]
 
-Similarly, when executed with `--version`, the program prints version information:
+Similarly, when executed with `-V` or `--version`, the program prints version information:
 
 //[source,shell]
 //----
@@ -234,7 +234,7 @@ Consider what an application with subcommands needs to do:
 
 1. Parse the command line.
 2. If user input was invalid, print the error message and the usage help message for the subcommand where the parsing failed.
-3. If parsing succeeded, check if the user requested usage help or version information. If so, print the requested information and exit.
+3. If parsing succeeded, check if the user requested usage help or version information for the top-level command or a subcommand. If so, print the requested information and exit.
 4. Otherwise, execute the business logic. Usually this means executing the most specific subcommand.
 
 Picocli provides some building blocks to accomplish this, but it was up to the application to wire them together. This wiring is essentially boilerplate and is very similar between applications. For example, previously, an application with subcommands would typically contain code like this:
@@ -287,11 +287,13 @@ public static void main() {
 }
 ----
 
-The new convenience method is `parseWithHandler`. You can create your own custom handler or use one of the built-in handlers. Picocli provides some handler implementations for common use cases: `RunFirst`, `RunLast` and `RunAll`. All of these first check if the user requested usageHelp or versionHelp. If so, the requested information is printed and the handler returns.
+The new convenience method is `parseWithHandler`. You can create your own custom handler or use one of the built-in handlers. Picocli provides handler implementations for some common use cases described below.  All of these implement automatic help: if the user requests usageHelp or versionHelp, the requested information is printed and the handler returns without further processing.
 
-* `RunFirst` only runs the *first* (top level) command.
-* `RunLast` only runs the *most specific* subcommand. For example, if the user invoked `java Git commit -m "commit message"`, and `commit` is a `Callable` subcommand, only `Commit::call` is invoked. `RunLast` is now used to implement the existing `CommandLine::run` and `CommandLine::call` convenience methods.
-* `RunAll` invokes `run` (or `call`) on *all* commands and subcommands that appeared on the command line (if they implement Runnable or Callable).
+The built-in handlers are `RunFirst`, `RunLast` and `RunAll`:
+
+* `RunFirst` only runs the *first*, top-level, command (if it implements Runnable or Callable) and ignores subcommands.
+* `RunLast` only runs the *most specific* subcommand. For example, if the user invoked `java Git commit -m "commit message"`, and `commit` is a `Callable` subcommand, only `Commit::call` is invoked. `RunLast` is now used internally by picocli to implement the existing `CommandLine::run` and `CommandLine::call` convenience methods.
+* `RunAll` invokes `run` (or `call`) on the *top-level command and all subcommands* that appeared on the command line (if they implement Runnable or Callable).
 
 There is also a `parseWithHandlers` method, which is similar but additionally lets you specify a custom handler for incorrect user input.
 
