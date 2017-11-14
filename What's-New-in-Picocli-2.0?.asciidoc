@@ -29,6 +29,15 @@ class Greet implements Runnable {
 }
 ----
 
+Running this program shows that the annotated field has been populated with the command line option value:
+
+[code,bash]
+----
+$ java Greet -u picocli 
+
+Hello, picocli
+----
+
 Picocli generates usage help messages with http://picocli.info/#_ansi_colors_and_styles[Ansi colors and styles]. For example, when the above program is run with invalid input (missing the required user name option), it prints an error and the usage help message:
 
 //[source,shell]
