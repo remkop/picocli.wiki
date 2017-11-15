@@ -34,20 +34,13 @@ When we execute this program, picocli parses the command line and populates the 
 
 [source,bash]
 ----
-$ java Greet -u picocli 
+$ java Greet -u picocli
 
 Hello, picocli
 ----
 
 Picocli generates usage help messages with http://picocli.info/#_ansi_colors_and_styles[Ansi colors and styles]. If we run the above program with invalid input (missing the required user name option), picocli prints an error and the usage help message:
 
-//[source,shell]
-//----
-//Missing required option '-u=<userName>'
-//Hello world demo
-//Usage: Greet -u=<userName>
-//  -u, --user=<userName>       the user name
-//----
 image:Greet-screenshot.png[Screenshot of error message and usage help for Greet application]
 
 
@@ -103,7 +96,7 @@ Picocli performs http://picocli.info/#_strongly_typed_everything[automatic type 
 
 image:binoculars.jpg[]
 
-Prior to v2.0, picocli needed `Collection` and `Map` fields to be annotated with the `type` attribute to be able to do type conversion. For fields with other types, like array fields and single-value fields like `int` or `java.io.File` fields, picocli automatically detects the target type from the field type, but collections and maps needed more verbose annotation. For example: 
+Prior to v2.0, picocli needed `Collection` and `Map` fields to be annotated with the `type` attribute to be able to do type conversion. For fields with other types, like array fields and single-value fields like `int` or `java.io.File` fields, picocli automatically detects the target type from the field type, but collections and maps needed more verbose annotation. For example:
 
 [source,java]
 ----
@@ -184,30 +177,11 @@ class AutomaticHelpDemo implements Runnable {
 
 When executed with `-h` or `--help`, the program prints usage help:
 
-//[source,shell]
-//----
-//$ java AppWithHelp --help
-//
-//Automatic Help Demo
-//
-//Usage: <main class> [-hV] [--count=<count>]
-//Prints usage help and version help when requested.
-//
-//      --count=<count>         The number of times to repeat.
-//  -h, --help                  Print usage help and exit.
-//  -V, --version               Print version information and exit.
-//----
-image:AppWithHelp-usage-screenshot.png[Usage help message for AppWithHelp]
+image:AutoHelpDemo-usage-screenshot.png[Usage help message for AutomaticHelpDemo]
 
 Similarly, when executed with `-V` or `--version`, the program prints version information:
 
-//[source,shell]
-//----
-//$ java AppWithHelp --version
-//
-//App with help v1.2.3
-//----
-image:AppWithHelp-version-screenshot.png[Version information for AppWithHelp]
+image:AutoHelpDemo-version-screenshot.png[Version information for AutomaticHelpDemo]
 
 Methods that automatically print help:
 
