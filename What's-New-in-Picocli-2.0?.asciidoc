@@ -289,11 +289,11 @@ public static void main() {
 
 The new convenience method is `parseWithHandler`. You can create your own custom handler or use one of the built-in handlers. Picocli provides handler implementations for some common use cases.
 
-The built-in handlers are `RunFirst`, `RunLast` and `RunAll`. All of these implement automatic help: if the user requests usageHelp or versionHelp, the requested information is printed and the handler returns without further processing. Otherwise, they call `run` or `call` on the selected command(s) if they implement Runnable or Callable.
+The built-in handlers are `RunFirst`, `RunLast` and `RunAll`. All of these provide automatic help: if the user requests usageHelp or versionHelp, the requested information is printed and the handler returns without further processing. The handlers expect all commands to implement either `java.lang.Runnable` or `java.util.concurrent.Callable`.
 
-* `RunLast` only runs the *most specific* subcommand. For example, if the user invoked `java Git commit -m "commit message"`, picocli considers `Git` the top-level command and `commit` a subcommand. In this example, `RunLast` will only execute the `commit` subcommand. `RunLast` is now used internally by picocli to implement the existing `CommandLine::run` and `CommandLine::call` convenience methods.
-* `RunFirst` only runs the *first*, top-level, command (if it implements Runnable or Callable) and ignores subcommands.
-* `RunAll` invokes `run` (or `call`) on the *top-level command and all subcommands* that appeared on the command line (if they implement Runnable or Callable).
+* `RunLast` only executes the *most specific* subcommand. For example, if the user invoked `java Git commit -m "commit message"`, picocli considers `Git` the top-level command and `commit` a subcommand. In this example, the `commit` subcommand is most specific, so `RunLast` will only execute that subcommand. `RunLast` is now used internally by picocli to implement the existing `CommandLine::run` and `CommandLine::call` convenience methods.
+* `RunFirst` only executes the *first*, top-level, command and ignores subcommands.
+* `RunAll` executes the *top-level command and all subcommands* that appeared on the command line.
 
 There is also a `parseWithHandlers` method, which is similar but additionally lets you specify a custom handler for incorrect user input.
 
