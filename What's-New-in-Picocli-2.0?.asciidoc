@@ -103,7 +103,7 @@ Picocli performs http://picocli.info/#_strongly_typed_everything[automatic type 
 
 image:http://picocli.info/images/binoculars.jpg[]
 
-Prior to v2.0, type conversion worked automatically for single-value types like `int` or `java.io.File`, but for multi-value fields the situation was a bit onerous. Picocli automatically detected the target type for array fields, but for `Collection` and `Map` fields, it required the `type` attribute to be able to do the type conversion:
+Prior to v2.0, automatic type conversion was available for single-value types like `int` or `java.io.File`, but for multi-value fields the situation was a bit onerous. Picocli automatically detected the target type for array fields, but for `Collection` and `Map` fields, it required the `type` attribute to be able to do the type conversion:
 
 
 [source,java]
@@ -291,7 +291,7 @@ The new convenience method is `parseWithHandler`. You can create your own custom
 
 The built-in handlers are `RunFirst`, `RunLast` and `RunAll`. All of these provide automatic help: if the user requests usageHelp or versionHelp, the requested information is printed and the handler returns without further processing. The handlers expect all commands to implement either `java.lang.Runnable` or `java.util.concurrent.Callable`.
 
-* `RunLast` executes the *most specific* command or subcommand. For example, if the user invoked `java Git commit -m "commit message"`, picocli considers `Git` the top-level command and `commit` a subcommand. In this example, the `commit` subcommand is most specific, so `RunLast` will only execute that subcommand. If there are no subcommands, the top-level command is executed. `RunLast` is now used internally by picocli to implement the existing `CommandLine::run` and `CommandLine::call` convenience methods.
+* `RunLast` executes the *most specific* command or subcommand. For example, if the user invoked `java Git commit -m "commit message"`, picocli considers `Git` the top-level command and `commit` a subcommand. In this example, the `commit` subcommand is the most specific command, so `RunLast` would only execute that subcommand. If there are no subcommands, the top-level command is executed. `RunLast` is now used internally by picocli to implement the existing `CommandLine::run` and `CommandLine::call` convenience methods.
 * `RunFirst` only executes the *first*, top-level, command and ignores subcommands.
 * `RunAll` executes the *top-level command and all subcommands* that appeared on the command line.
 
