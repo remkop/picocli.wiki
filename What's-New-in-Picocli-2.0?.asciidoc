@@ -17,11 +17,11 @@ Picocli is a one-file command line parsing framework that allows you to create c
 @Command(name = "Greet", header = "%n@|green Hello world demo|@")
 class Greet implements Runnable {
 
-  @Option(names = {"-u", "--name"}, required = true, description = "The user name.")
-  String name;
+  @Option(names = {"-u", "--user"}, required = true, description = "The user name.")
+  String userName;
 
   public void run() {
-    System.out.println("Hello, " + name);
+    System.out.println("Hello, " + userName);
   }
 
   public static void main(String... args) {
@@ -30,7 +30,7 @@ class Greet implements Runnable {
 }
 ----
 
-When we execute this program, picocli parses the command line and populates the `name` field before invoking the `run` method:
+When we execute this program, picocli parses the command line and populates the `userName` field before invoking the `run` method:
 
 [source,bash]
 ----
@@ -43,10 +43,10 @@ Picocli generates usage help messages with http://picocli.info/#_ansi_colors_and
 
 //[source,shell]
 //----
-//Missing required option '-u=<name>'
+//Missing required option '-u=<userName>'
 //Hello world demo
-//Usage: Greet -u=<name>
-//  -u, --name=<name>           the user name
+//Usage: Greet -u=<userName>
+//  -u, --user=<userName>       the user name
 //----
 image:Greet-screenshot.png[Screenshot of error message and usage help for Greet application]
 
@@ -103,7 +103,7 @@ Picocli performs http://picocli.info/#_strongly_typed_everything[automatic type 
 
 image:binoculars.jpg[]
 
-Prior to v2.0, automatic type conversion was available for single-value types like `int` or `java.io.File`, but for multi-value fields the situation was a bit onerous. Picocli 1.0 automatically detected the target type for array fields, but for `Collection` and `Map` fields, it required the `type` attribute to be able to do the type conversion. For example: 
+In picocli 1.0 and earlier, automatic type conversion was available for arrays and for single-value types like `int` or `java.io.File`, but for `Collection` and `Map` fields, the `type` attribute was required to be able to do type conversion. For example: 
 
 
 [source,java]
