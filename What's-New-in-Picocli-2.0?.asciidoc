@@ -103,7 +103,7 @@ Picocli performs http://picocli.info/#_strongly_typed_everything[automatic type 
 
 image:binoculars.jpg[]
 
-Prior to v2.0, picocli was already able to automatically detect the target type from the field type for array fields and single-value fields like `int` or `java.io.File` fields, but for `Collection` and `Map` fields, the option or parameter annotation needed to have a `type` attribute to be able to do type conversion. For example: 
+Prior to v2.0, picocli needed the option or parameter annotation to have a `type` attribute to be able to do type conversion for `Collection` and `Map` fields. For fields with other types, like array fields and single-value fields like `int` or `java.io.File` fields, picocli automatically detects the target type from the field type, but collections and maps were a bit onerous. For example: 
 
 [source,java]
 ----
