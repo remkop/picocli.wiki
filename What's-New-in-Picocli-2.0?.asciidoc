@@ -6,7 +6,7 @@
 :prewrap!:
 :source-highlighter: coderay
 :icons: font
-:imagesdir: images
+:imagesdir: http://picocli.info/images/
 
 == Introduction
 
@@ -48,7 +48,7 @@ Picocli generates usage help messages with http://picocli.info/#_ansi_colors_and
 //Usage: Greet -u=<name>
 //  -u, --name=<name>           the user name
 //----
-image:http://picocli.info/images/Greet-screenshot.png[Screenshot of error message and usage help for Greet application]
+image:Greet-screenshot.png[Screenshot of error message and usage help for Greet application]
 
 
 Picocli can generate an http://picocli.info/autocomplete.html[autocompletion] script that allows end users to use `<TAB>` command line completion to discover which options and subcommands are available. You may also like picocli's support for http://picocli.info/#_subcommands[subcommands] and http://picocli.info/#_nested_sub_subcommands[nested sub-subcommands] to any level of depth.
@@ -58,7 +58,7 @@ The http://picocli.info[user manual] describes picocli's functionality in detail
 == Mixing Options With Positional Parameters
 The parser has been improved and positional parameters can now be mixed with options on the command line.
 
-image:http://picocli.info/images/whisk.png[]
+image:whisk.png[]
 
 Previously, positional parameters had to follow options.
 From this release, any command line argument that is not an option or subcommand is interpreted as a positional parameter.
@@ -101,7 +101,7 @@ To support mixing options with positional parameters, the parser has changed. Fr
 
 Picocli performs http://picocli.info/#_strongly_typed_everything[automatic type conversion] of command line arguments to the type of the annotated field.  Both named options and positional parameters can be strongly typed.
 
-image:http://picocli.info/images/binoculars.jpg[]
+image:binoculars.jpg[]
 
 Prior to v2.0, automatic type conversion was available for single-value types like `int` or `java.io.File`, but for multi-value fields the situation was a bit onerous. Picocli 1.0 automatically detected the target type for array fields, but for `Collection` and `Map` fields, it required the `type` attribute to be able to do the type conversion. For example: 
 
@@ -142,7 +142,7 @@ Picocli provides a number of convenience methods like `run` and `call` that pars
 From this release, the convenience methods will also automatically print usage help and version information
 when the user specifies an option annotated with the `versionHelp` or `usageHelp` attribute on the command line.
 
-image:http://picocli.info/images/AskingForHelp.jpg[]
+image:AskingForHelp.jpg[]
 
 The example program below demonstrates automatic help:
 
@@ -198,7 +198,7 @@ When executed with `-h` or `--help`, the program prints usage help:
 //  -h, --help                  Print usage help and exit.
 //  -V, --version               Print version information and exit.
 //----
-image:http://picocli.info/images/AppWithHelp-usage-screenshot.png[Usage help message for AppWithHelp]
+image:AppWithHelp-usage-screenshot.png[Usage help message for AppWithHelp]
 
 Similarly, when executed with `-V` or `--version`, the program prints version information:
 
@@ -208,7 +208,7 @@ Similarly, when executed with `-V` or `--version`, the program prints version in
 //
 //App with help v1.2.3
 //----
-image:http://picocli.info/images/AppWithHelp-version-screenshot.png[Version information for AppWithHelp]
+image:AppWithHelp-version-screenshot.png[Version information for AppWithHelp]
 
 Methods that automatically print help:
 
@@ -228,7 +228,7 @@ Methods that do not automatically print help:
 This release adds new `CommandLine::parseWithHandler` methods. These methods offer the same ease of use as the `run` and `call` methods, but with more flexibility and better support for nested subcommands.
 
 // image:https://www.intersoft.no/wp-content/uploads/2015/11/duplicate.png[]
-image:http://picocli.info/images/strong_leadership.jpg[]
+image:strong_leadership.jpg[]
 
 Consider what an application with subcommands needs to do:
 
