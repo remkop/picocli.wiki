@@ -103,7 +103,7 @@ Picocli performs http://picocli.info/#_strongly_typed_everything[automatic type 
 
 image:binoculars.jpg[]
 
-Prior to v2.0, picocli needed the option or parameter annotation to have a `type` attribute to be able to do type conversion for `Collection` and `Map` fields. For fields with other types, like array fields and single-value fields like `int` or `java.io.File` fields, picocli automatically detects the target type from the field type, but collections and maps were a bit onerous. For example: 
+Prior to v2.0, picocli needed `Collection` and `Map` fields to be annotated with the `type` attribute to be able to do type conversion. For fields with other types, like array fields and single-value fields like `int` or `java.io.File` fields, picocli automatically detects the target type from the field type, but collections and maps needed more verbose annotation. For example: 
 
 [source,java]
 ----
@@ -118,7 +118,7 @@ class Before {
 
 From v2.0, the `type` attribute is no longer necessary for `Collection` and `Map` fields: picocli will infer the collection element type from the generic type. The `type` attribute still works as before, it is just optional in most cases.
 
-Omitting the `type` attribute removes some duplication and results in smaller and cleaner code:
+Omitting the `type` attribute removes some duplication and results in simpler and cleaner code:
 
 [source,java]
 ----
@@ -147,7 +147,7 @@ The example program below demonstrates automatic help:
 
 [source,java]
 ----
-@Command(version = "App with help v1.2.3", header = "%nAutomatic Help Demo%n",
+@Command(version = "Help demo v1.2.3", header = "%nAutomatic Help Demo%n",
          description = "Prints usage help and version help when requested.%n")
 class AutomaticHelpDemo implements Runnable {
 
@@ -163,7 +163,7 @@ class AutomaticHelpDemo implements Runnable {
     boolean versionHelpRequested;
 
     public void run() {
-        // -- Code like below is no longer required:
+        // NOTE: code like below is no longer required:
         //
         // if (usageHelpRequested) {
         //     new CommandLine(this).usage(System.err);
