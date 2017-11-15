@@ -18,8 +18,8 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 === Picocli is simpler than JCommander
 * Converters can be registered on the `CommandLine` object; no need to implement a `IStringConverterFactory` interface
 * Arguments can be broken up by specifying a `split` regular expression; no need to implement a `IParameterSplitter` interface
-* Strongly typed collections (not only Lists) are easy: simply specify the `type`; no need to provide a special `IStringConverters` implementation for lists
-* Strongly typed Maps (not only Map<String, String>) are easy, simply specify key and value `types`; no need for a `@DynamicParameter` annotation
+* Strongly typed collections (not only Lists) just work; no need to implement a `IStringConverter<List>` interface
+* Strongly typed Maps (not only Map<String, String>) just work; no need for a `@DynamicParameter` annotation
 * No `IDefaultProvider`, no `IParameterValidator` (I'm open to be convinced otherwise, but I just didn't see how picocli interfaces would add more value than applications implementing a custom solution.)
 
 === Picocli Conveniences
@@ -31,7 +31,7 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 
 
 == Some JCommander features not yet implemented in picocli (but on the todo list)
-* read command line arguments from a file
+* [line-through]#read command line arguments from a file# (done in v2.1)
 * support for suppressing password echo to the console 
 * case-insensitive option name matching 
 * support for abbreviated options 
