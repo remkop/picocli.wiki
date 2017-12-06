@@ -52,3 +52,14 @@ assert app.helpOptions.isVersionHelpRequested;
 ---- 
 
 This means that the parser needs to track not just the annotated fields, but also what object these fields belong to. A single command line invocation may result in fields of multiple different objects being populated. 
+
+== Annotated Methods
+Currently picocli only looks for `@Option` and `@Parameters` annotations on fields of a class. 
+With this change, methods can also have `@Option` and `@Parameters` annotations.
+
+TBD Annotating the setter method may be the most common case. Picocli can get the default value (sometimes used in usage help) by inferring the name of the corresponding getter method. For collections, arrays and maps, the setter method may not be the most useful for picocli: the getter method returns the collection and picocli can add values to this collection. However, if the collection has not been initialized yet and the getter returns `null`, picocli may call the setter with a new instance.
+
+== Explicit Model
+Both of the above changes require changes to the picocli internal model. Until version 2.x, picocli assumed that fields carried annotations, and the internal API and internal data structures heavily used `java.lang.Field` and annotations directly. Now that methods can also be annotated, and picocli needs to track which objects these fields/methods belong to, changes to the model are necessary.
+
+Another consideration is that for some JVM languages, Java annotations are not the most convenient way to express a command line configuration. In some cases, a builder-like API may be more useful. It would be good if the new picocli model is flexible and powerful enough to also cover this use case (or use cases).
