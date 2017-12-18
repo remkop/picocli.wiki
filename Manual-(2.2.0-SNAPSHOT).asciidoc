@@ -324,16 +324,21 @@ Out of the box, picocli can convert command line argument strings to:
 
 * any Java primitive type or their wrapper
 * any `enum`
-* `BigDecimal`, `BigInteger`
-* `Charset`
-* `File`
-* `InetAddress`
-* regex `Pattern`
 * `String`, `StringBuilder`, `CharSequence`
+* `java.math.BigDecimal`, `java.math.BigInteger`
+* `java.nio.Charset`
+* `java.io.File`
+* `java.net.InetAddress`
+* `java.util.regex.Pattern`
 * `java.sql.Time` (for values in any of the `"HH:mm"`, `"HH:mm:ss"`, `"HH:mm:ss.SSS"`, or `"HH:mm:ss,SSS"` formats)
 * `java.util.Date` (for values in `"yyyy-MM-dd"` format)
-* `URL`, `URI`
-* `UUID`
+* `java.net.URL`, `java.net.URI`
+* `java.util.UUID`
+* `java.util.Currency` (from picocli 2.2)
+* `java.nio.file.Path` (from picocli 2.2, requires Java 7 or higher)
+* `java.time` value objects: `Duration`, `Instant`, `LocalDate`, `LocalDateTime`, `LocalTime`, `MonthDay`, `OffsetDateTime`, `OffsetTime`, `Period`, `Year`, `YearMonth`, `ZonedDateTime`, `ZoneId`, `ZoneOffset`  (from picocli 2.2, requires Java 8 or higher)
+
+
 
 === Custom Type Converters
 Register a custom type converter to handle data types other than the above built-in ones.
@@ -353,17 +358,15 @@ public interface ITypeConverter<K> {
 }
 ----
 
-Custom type converters can be registered with the `CommandLine.registerConverter(Class<K> cls, ITypeConverter<K> converter)`
-method.
+Custom type converters can be registered with the `CommandLine.registerConverter(Class<K> cls, ITypeConverter<K> converter)` method.
 
 
-NOTE: Picocli works with Java 5 and higher, so it does not have default converters for Java 8 types like `Path` or
-`Duration`. Lambdas make it easy to register custom converters for these types:
+NOTE: Picocli works with Java 5 and higher, but it does have some default converters for Java 7 types like `Path` and Java 8 types like `Duration`, etc. These converters are only available if the platform supports them. See the above list for details. In addition, Java 8 lambdas make it easy to register custom converters for additional types:
 
 [source,java]
 ----
-commandLine.registerConverter(java.nio.file.Path.class, s -> java.nio.file.Paths.get(s));
-commandLine.registerConverter(java.time.Duration.class, s -> java.time.Duration.parse(s));
+commandLine.registerConverter(java.util.Locale.class, s -> new java.util.Locale.Builder().setLanguageTag(s).build());
+commandLine.registerConverter(javax.crypto.Cipher.class, s -> javax.crypto.Cipher.getInstance(s));
 ----
 
 After registering custom converters, call the `parse(String...)` method on the `CommandLine` instance where the converters are registered. (The static `populateCommand` method cannot be used.) For example:
@@ -371,8 +374,8 @@ After registering custom converters, call the `parse(String...)` method on the `
 [source,java]
 ----
 class App {
-    @Parameters Path path;
-    @Option(names = "-d") Duration duration;
+    @Parameters Locale locale;
+    @Option(names = "-a") Cipher cipher;
 }
 ----
 
@@ -380,12 +383,12 @@ class App {
 ----
 App app = new App();
 CommandLine commandLine = new CommandLine(app)
-        .registerConverter(Path.class,     s -> Paths.get(s))
-        .registerConverter(Duration.class, s -> Duration.parse(s));
+        .registerConverter(Locale.class, s -> Locale.Builder().setLanguageTag(s).build())
+        .registerConverter(Cipher.class, s -> Cipher.getInstance(s));
 
-commandLine.parse("-d", "PT15M", "file1.txt");
-assert app.path.equals(Paths.get("file1.txt"));
-assert app.duration.equals(Duration.parse("PT15M"));
+commandLine.parse("-a", "AES/CBC/NoPadding", "en-GB");
+assert app.locale.toLanguageTag().equals("en-GB");
+assert app.cipher.getAlgorithm().equals("AES/CBC/NoPadding"));
 ----
 
 CAUTION: _Note on subcommands:_ the specified converter will be registered with the `CommandLine` object
