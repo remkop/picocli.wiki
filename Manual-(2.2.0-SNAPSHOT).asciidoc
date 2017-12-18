@@ -320,7 +320,9 @@ When command line options and positional parameters are mapped to the annotated 
 the text value is converted to the type of the annotated field.
 
 === Built-in Types
-Out of the box, picocli can convert command line argument strings to:
+Out of the box, picocli can convert command line argument strings to a number of common data types. 
+
+Most of the built-in types work with Java 5, but picocli also has some default converters for Java 7 types like `Path` and Java 8 types like `Duration`, etc. These converters are only available when running on a Java version that supports them. See the below list for details.
 
 * any Java primitive type or their wrapper
 * any `enum`
@@ -368,7 +370,7 @@ public interface ITypeConverter<K> {
 Custom type converters can be registered with the `CommandLine.registerConverter(Class<K> cls, ITypeConverter<K> converter)` method.
 
 
-NOTE: Picocli works with Java 5 and higher, but it does have some default converters for Java 7 types like `Path` and Java 8 types like `Duration`, etc. These converters are only available if the platform supports them. See the above list for details. In addition, Java 8 lambdas make it easy to register custom converters for additional types:
+NOTE: Java 8 lambdas make it easy to register custom converters for additional types:
 
 [source,java]
 ----
@@ -1508,7 +1510,7 @@ public static void main(String... args) {
     CommandLine commandLine = new CommandLine(new Git());
     
     // add subcommands programmatically (not necessary if the parent command
-    // declaratively registered the subcommands via annotation)
+    // declaratively registers the subcommands via annotation)
     commandLine.addSubcommand("status",   new GitStatus())
                .addSubcommand("commit",   new GitCommit())
                 ...
@@ -1599,7 +1601,7 @@ After registering subcommands, calling the `commandLine.usage` method will show 
 CommandLine commandLine = new CommandLine(new Git());
 
 // add subcommands programmatically (not necessary if the parent command
-// declaratively registered the subcommands via annotation)
+// declaratively registers the subcommands via annotation)
 commandLine.addSubcommand("status",   new GitStatus());
 ...
 commandLine.usage(System.out);
