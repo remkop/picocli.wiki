@@ -1475,9 +1475,7 @@ Custom type converters registered on a `CommandLine` instance will apply to all 
 
 
 === Parsing Subcommands
-The `CommandLine.parse` method returns a List with the recognized commands. The main command (`git` in this example) is always the first element in the returned list.
-
-For this example, we assume we created an alias `git` that invokes our java program with the Git command:
+For this example, we assume we created an alias `git` that invokes our Java application. This could also be a script or a function that calls our Java program:
 [source,bash]
 ----
 alias git='java picocli.Demo$Git'
@@ -1487,10 +1485,10 @@ Next, we call our command with some arguments like this:
 
 [source,bash]
 ----
-git --git-dir=/home/rpopma/picocli status -sbuno
+git --git-dir=/home/rpopma/picocli status -sb -uno
 ----
 
-Where `git` (actually `java picocli.Demo.Git`) is the top-level command, followed by a global option and a subcommand `status` with its own option. 
+Where `git` (actually `java picocli.Demo.Git`) is the top-level command, followed by a global option and a subcommand `status` with its own options. 
 
 Setting up the parser and parsing the command line could look like this:
 [source,java]
@@ -1511,7 +1509,9 @@ public static void main(String... args) {
 }
 ----
 
-The `parse` method returns a List with matched commands. Your application needs to inspect this list to see what subcommand was invoked and take appropriate action. For example:
+The `CommandLine.parse` method returns a List with the recognized commands. The top-level command (the Java class invoked by `git` in this example) is always the first element in the returned list.
+
+The returned List also contains all matched subcommands. Your application needs to inspect this list to see what subcommand was invoked and take appropriate action. For example:
 
 [source,java]
 ----
