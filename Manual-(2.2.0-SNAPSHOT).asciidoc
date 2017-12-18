@@ -334,6 +334,8 @@ Out of the box, picocli can convert command line argument strings to:
 * `java.util.Date` (for values in `"yyyy-MM-dd"` format)
 * `java.net.URL`, `java.net.URI`
 * `java.util.UUID`
+* `java.lang.Class` (from picocli 2.2)
+* `java.nio.ByteOrder` (from picocli 2.2)
 * `java.util.Currency` (from picocli 2.2)
 * `java.util.TimeZoneConverter` (from picocli 2.2)
 * `java.nio.file.Path` (from picocli 2.2, requires Java 7 or higher)
