@@ -1477,22 +1477,35 @@ Custom type converters registered on a `CommandLine` instance will apply to all 
 === Parsing Subcommands
 The `CommandLine.parse` method returns a List with the recognized commands. The main command (`git` in this example) is always the first element in the returned list.
 
+Assume we want to parse a command line like this:
+
+[source,bash]
+----
+java picocli.Demo.Git --git-dir=/home/rpopma/picocli status -sbuno
+----
+
+Where `java picocli.Demo.Git` is the top-level command, followed by a global option and a subcommand `status` with its own option.
+
+Setting up the parser and inspecting the parse result could look like this:
 [source,java]
 ----
-CommandLine commandLine = new CommandLine(new Git());
-
-// add subcommands (either programmatically or declaratively)
-commandLine.addSubcommand("status",   new GitStatus())
-           .addSubcommand("commit",   new GitCommit())
-            ...
-
-// use the parse method to get a List with matched commands
-String[] args = { "--git-dir=/home/rpopma/picocli", "status", "-sbuno"};
-List<CommandLine> parsed = commandLine.parse(args);
-assert parsed.size() == 2 : "1 command and 1 subcommand found"
-
-assert parsed.get(0).getCommand().getClass() == Git.class       : "main command"
-assert parsed.get(1).getCommand().getClass() == GitStatus.class : "subcommand"
+public static void main(String... args) {
+    // Set up the parser
+    CommandLine commandLine = new CommandLine(new Git());
+    
+    // add subcommands (either programmatically or declaratively)
+    commandLine.addSubcommand("status",   new GitStatus())
+               .addSubcommand("commit",   new GitCommit())
+                ...
+    
+    // Inspect the parse result:
+    // the parse method to get a List with matched commands
+    List<CommandLine> parsed = commandLine.parse(args);
+    assert parsed.size() == 2 : "1 command and 1 subcommand found"
+    
+    assert parsed.get(0).getCommand().getClass() == Git.class       : "main command"
+    assert parsed.get(1).getCommand().getClass() == GitStatus.class : "subcommand"
+}
 ----
 
 Your application needs to inspect this list to see what subcommand was invoked and take appropriate action. For example:
