@@ -335,6 +335,7 @@ Out of the box, picocli can convert command line argument strings to:
 * `java.net.URL`, `java.net.URI`
 * `java.util.UUID`
 * `java.util.Currency` (from picocli 2.2)
+* `java.util.TimeZoneConverter` (from picocli 2.2)
 * `java.nio.file.Path` (from picocli 2.2, requires Java 7 or higher)
 * `java.time` value objects: `Duration`, `Instant`, `LocalDate`, `LocalDateTime`, `LocalTime`, `MonthDay`, `OffsetDateTime`, `OffsetTime`, `Period`, `Year`, `YearMonth`, `ZonedDateTime`, `ZoneId`, `ZoneOffset`  (from picocli 2.2, requires Java 8 or higher)
 
@@ -365,8 +366,8 @@ NOTE: Picocli works with Java 5 and higher, but it does have some default conver
 
 [source,java]
 ----
-commandLine.registerConverter(java.util.Locale.class, s -> new java.util.Locale.Builder().setLanguageTag(s).build());
-commandLine.registerConverter(javax.crypto.Cipher.class, s -> javax.crypto.Cipher.getInstance(s));
+commandLine.registerConverter(Locale.class, s -> new Locale.Builder().setLanguageTag(s).build());
+commandLine.registerConverter(Cipher.class, s -> Cipher.getInstance(s));
 ----
 
 After registering custom converters, call the `parse(String...)` method on the `CommandLine` instance where the converters are registered. (The static `populateCommand` method cannot be used.) For example:
@@ -374,8 +375,8 @@ After registering custom converters, call the `parse(String...)` method on the `
 [source,java]
 ----
 class App {
-    @Parameters Locale locale;
-    @Option(names = "-a") Cipher cipher;
+    @Parameters java.util.Locale locale;
+    @Option(names = "-a") javax.crypto.Cipher cipher;
 }
 ----
 
