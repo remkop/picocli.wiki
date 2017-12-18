@@ -1477,48 +1477,59 @@ Custom type converters registered on a `CommandLine` instance will apply to all 
 === Parsing Subcommands
 The `CommandLine.parse` method returns a List with the recognized commands. The main command (`git` in this example) is always the first element in the returned list.
 
-Assume we want to parse a command line like this:
+For this example, we assume we created an alias `git` that invokes our java program with the Git command:
+[source,bash]
+----
+alias git='java picocli.Demo$Git'
+----
+
+Next, we call our command with some arguments like this:
 
 [source,bash]
 ----
-java picocli.Demo.Git --git-dir=/home/rpopma/picocli status -sbuno
+git --git-dir=/home/rpopma/picocli status -sbuno
 ----
 
-Where `java picocli.Demo.Git` is the top-level command, followed by a global option and a subcommand `status` with its own option.
+Where `java picocli.Demo.Git` is the top-level command, followed by a global option and a subcommand `status` with its own option. 
 
-Setting up the parser and inspecting the parse result could look like this:
+Setting up the parser and parsing the command line could look like this:
 [source,java]
 ----
 public static void main(String... args) {
     // Set up the parser
     CommandLine commandLine = new CommandLine(new Git());
     
-    // add subcommands (either programmatically or declaratively)
+    // add subcommands programmatically (not necessary if the parent
+    // command declaratively registered the subcommands via annotation)
     commandLine.addSubcommand("status",   new GitStatus())
                .addSubcommand("commit",   new GitCommit())
                 ...
-    
-    // Inspect the parse result:
-    // the parse method to get a List with matched commands
+
+    // Invoke the parse method to parse the arguments
     List<CommandLine> parsed = commandLine.parse(args);
+    handleParseResult(parsed);
+}
+----
+
+The `parse` method returns a List with matched commands. Your application needs to inspect this list to see what subcommand was invoked and take appropriate action. For example:
+
+[source,java]
+----
+private void handleParseResult(List<CommandLine> parsed) {
     assert parsed.size() == 2 : "1 command and 1 subcommand found"
     
     assert parsed.get(0).getCommand().getClass() == Git.class       : "main command"
     assert parsed.get(1).getCommand().getClass() == GitStatus.class : "subcommand"
+
+    Git git = (Git) parsed.get(0).getCommand();
+    assert git.gitDir.equals(new File("/home/rpopma/picocli"));
+    
+    GitStatus gitstatus = (GitStatus) parsed.get(1).getCommand();
+    assert  gitstatus.shortFormat              : "git status -s"
+    assert  gitstatus.branchInfo               : "git status -b"
+    assert !gitstatus.showIgnored              : "git status --showIgnored not specified"
+    assert  gitstatus.mode == GitStatusMode.no : "git status -u=no"
 }
-----
-
-Your application needs to inspect this list to see what subcommand was invoked and take appropriate action. For example:
-[source,java]
-----
-Git git = (Git) parsed.get(0).getCommand();
-assert git.gitDir.equals(new File("/home/rpopma/picocli"));
-
-GitStatus gitstatus = (GitStatus) parsed.get(1).getCommand();
-assert  gitstatus.shortFormat              : "git status -s"
-assert  gitstatus.branchInfo               : "git status -b"
-assert !gitstatus.showIgnored              : "git status --showIgnored not specified"
-assert  gitstatus.mode == GitStatusMode.no : "git status -u=no"
 ----
 
 You may be interested in the <<Convenience Methods for Subcommands,convenience methods for subcommands>> to reduce error handling and other boilerplate code in your application.
