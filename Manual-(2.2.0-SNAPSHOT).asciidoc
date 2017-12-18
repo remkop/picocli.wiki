@@ -328,17 +328,19 @@ Out of the box, picocli can convert command line argument strings to:
 * `java.math.BigDecimal`, `java.math.BigInteger`
 * `java.nio.Charset`
 * `java.io.File`
+* `java.nio.file.Path` (from picocli 2.2, requires Java 7 or higher)
 * `java.net.InetAddress`
 * `java.util.regex.Pattern`
-* `java.sql.Time` (for values in any of the `"HH:mm"`, `"HH:mm:ss"`, `"HH:mm:ss.SSS"`, or `"HH:mm:ss,SSS"` formats)
 * `java.util.Date` (for values in `"yyyy-MM-dd"` format)
+* `java.sql.Time` (for values in any of the `"HH:mm"`, `"HH:mm:ss"`, `"HH:mm:ss.SSS"`, or `"HH:mm:ss,SSS"` formats)
+* `java.sql.Timestamp` (from picocli 2.2, for values in the `"yyyy-MM-dd HH:mm:ss"` or `"yyyy-MM-dd HH:mm:ss.fffffffff"` formats)
 * `java.net.URL`, `java.net.URI`
 * `java.util.UUID`
 * `java.lang.Class` (from picocli 2.2)
 * `java.nio.ByteOrder` (from picocli 2.2)
 * `java.util.Currency` (from picocli 2.2)
+* `java.net.NetworkInterface` (from picocli 2.2)
 * `java.util.TimeZoneConverter` (from picocli 2.2)
-* `java.nio.file.Path` (from picocli 2.2, requires Java 7 or higher)
 * `java.time` value objects: `Duration`, `Instant`, `LocalDate`, `LocalDateTime`, `LocalTime`, `MonthDay`, `OffsetDateTime`, `OffsetTime`, `Period`, `Year`, `YearMonth`, `ZonedDateTime`, `ZoneId`, `ZoneOffset`  (from picocli 2.2, requires Java 8 or higher)
 
 
