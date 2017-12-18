@@ -1488,7 +1488,7 @@ Next, we call our command with some arguments like this:
 git --git-dir=/home/rpopma/picocli status -sb -uno
 ----
 
-Where `git` (actually `java picocli.Demo.Git`) is the top-level command, followed by a global option and a subcommand `status` with its own options. 
+Where `git` (actually `java picocli.Demo$Git`) is the top-level command, followed by a global option and a subcommand `status` with its own options. 
 
 Setting up the parser and parsing the command line could look like this:
 [source,java]
