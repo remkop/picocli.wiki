@@ -1497,8 +1497,8 @@ public static void main(String... args) {
     // Set up the parser
     CommandLine commandLine = new CommandLine(new Git());
     
-    // add subcommands programmatically (not necessary if the parent
-    // command declaratively registered the subcommands via annotation)
+    // add subcommands programmatically (not necessary if the parent command
+    // declaratively registered the subcommands via annotation)
     commandLine.addSubcommand("status",   new GitStatus())
                .addSubcommand("commit",   new GitCommit())
                 ...
@@ -1588,7 +1588,8 @@ After registering subcommands, calling the `commandLine.usage` method will show 
 ----
 CommandLine commandLine = new CommandLine(new Git());
 
-// add subcommands (either programmatically or declaratively)
+// add subcommands programmatically (not necessary if the parent command
+// declaratively registered the subcommands via annotation)
 commandLine.addSubcommand("status",   new GitStatus());
 ...
 commandLine.usage(System.out);
