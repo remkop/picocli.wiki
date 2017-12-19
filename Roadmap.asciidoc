@@ -11,6 +11,16 @@
 :icons: font
 :imagesdir: images
 
+= 2.2
+A “Project Coin”-like release: small but impactful changes. 
+
+* `@ParentCommand` annotation to inject a reference to the parent command into a subcommand 
+* More built-in types, including Java 7 and Java 8 types (not available when running on Java 5)
+* Configurable factory for instantiating subcommands, type converters and other classes specified in annotation attributes 
+* Option and positional parameter-specific type converters
+* Configurable `IVersionProvider` to allow dynamic lookups when providing version information 
+
+= 3.0
 == Mix-ins
 Reusing configurations without subclassing. 
 You should be able to bundle some frequently used options (and positional parameters) as a separate class which can be referenced in each custom command. 
