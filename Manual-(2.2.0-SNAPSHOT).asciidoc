@@ -374,8 +374,9 @@ NOTE: Java 8 lambdas make it easy to register custom converters:
 
 [source,java]
 ----
-commandLine.registerConverter(Locale.class, s -> new Locale.Builder().setLanguageTag(s).build());
-commandLine.registerConverter(Cipher.class, s -> Cipher.getInstance(s));
+CommandLine cl = new CommandLine(app)
+cl.registerConverter(Locale.class, s -> new Locale.Builder().setLanguageTag(s).build());
+cl.registerConverter(Cipher.class, s -> Cipher.getInstance(s));
 ----
 
 After registering custom converters, call the `parse(String...)` method on the `CommandLine` instance where the converters are registered. (The static `populateCommand` method cannot be used.) For example:
@@ -392,8 +393,8 @@ class App {
 ----
 App app = new App();
 CommandLine commandLine = new CommandLine(app)
-        .registerConverter(Locale.class, s -> Locale.Builder().setLanguageTag(s).build())
-        .registerConverter(Cipher.class, s -> Cipher.getInstance(s));
+    .registerConverter(Locale.class, s -> new Locale.Builder().setLanguageTag(s).build())
+    .registerConverter(Cipher.class, s -> Cipher.getInstance(s));
 
 commandLine.parse("-a", "AES/CBC/NoPadding", "en-GB");
 assert app.locale.toLanguageTag().equals("en-GB");
@@ -406,9 +407,9 @@ Subcommands added later will not have the converter added automatically.
 To ensure a custom type converter is available to all subcommands, register the type converter last, after adding subcommands.
 
 === Option-specific Type Converters
-Picocli 2.2 added a `converter` attribute to the `@Option` and `@Parameter` annotations. This allow a specific option or positional parameter to use a different converter than would be used by default based on the type of the field.
+Picocli 2.2 added a `converter` attribute to the `@Option` and `@Parameter` annotations. This allows a specific option or positional parameter to use a different converter than would be used by default based on the type of the field.
 
-For example, you may want to convert the constant names defined in https://docs.oracle.com/javase/9/docs/api/java/sql/Types.html[`java.sql.Types`] to their `int` value for a specific field, but this should not impact the other `int` fields: other `int` fields should continue to simply parse numeric values. 
+For example, you may want to convert the constant names defined in https://docs.oracle.com/javase/9/docs/api/java/sql/Types.html[`java.sql.Types`] to their `int` value for a specific field, but this should not impact any other `int` fields: other `int` fields should continue to simply parse numeric values. 
 
 Example usage:
 
