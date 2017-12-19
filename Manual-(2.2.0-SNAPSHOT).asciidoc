@@ -320,7 +320,7 @@ When command line options and positional parameters are mapped to the annotated 
 the text value is converted to the type of the annotated field.
 
 === Built-in Types
-Out of the box, picocli can convert command line argument strings to a number of common data types. 
+Out of the box, picocli can convert command line argument strings to a number of common data types.
 
 Most of the built-in types work with Java 5, but picocli also has some default converters for Java 7 types like `Path` and Java 8 types like `Duration`, etc. These converters are only available when running on a Java version that supports them. See the below list for details.
 
@@ -1500,7 +1500,7 @@ Next, we call our command with some arguments like this:
 git --git-dir=/home/rpopma/picocli status -sb -uno
 ----
 
-Where `git` (actually `java picocli.Demo$Git`) is the top-level command, followed by a global option and a subcommand `status` with its own options. 
+Where `git` (actually `java picocli.Demo$Git`) is the top-level command, followed by a global option and a subcommand `status` with its own options.
 
 Setting up the parser and parsing the command line could look like this:
 [source,java]
@@ -1508,7 +1508,7 @@ Setting up the parser and parsing the command line could look like this:
 public static void main(String... args) {
     // Set up the parser
     CommandLine commandLine = new CommandLine(new Git());
-    
+
     // add subcommands programmatically (not necessary if the parent command
     // declaratively registers the subcommands via annotation)
     commandLine.addSubcommand("status",   new GitStatus())
@@ -1529,13 +1529,13 @@ The returned List also contains all matched subcommands. Your application needs 
 ----
 private void handleParseResult(List<CommandLine> parsed) {
     assert parsed.size() == 2 : "1 command and 1 subcommand found"
-    
+
     assert parsed.get(0).getCommand().getClass() == Git.class       : "main command"
     assert parsed.get(1).getCommand().getClass() == GitStatus.class : "subcommand"
 
     Git git = (Git) parsed.get(0).getCommand();
     assert git.gitDir.equals(new File("/home/rpopma/picocli"));
-    
+
     GitStatus gitstatus = (GitStatus) parsed.get(1).getCommand();
     assert  gitstatus.shortFormat              : "git status -s"
     assert  gitstatus.branchInfo               : "git status -b"
