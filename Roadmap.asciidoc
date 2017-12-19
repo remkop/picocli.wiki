@@ -73,3 +73,10 @@ TBD Annotating the setter method may be the most common case. Picocli can get th
 Both of the above changes require changes to the picocli internal model. Until version 2.x, picocli assumed that fields carried annotations, and the internal API and internal data structures heavily used `java.lang.Field` and annotations directly. Now that methods can also be annotated, and picocli needs to track which objects these fields/methods belong to, changes to the model are necessary.
 
 Another consideration is that for some JVM languages, Java annotations are not the most convenient way to express a command line configuration. In some cases, a builder-like API may be more useful. It would be good if the new picocli model is flexible and powerful enough to also cover this use case (or use cases).
+
+== Fully Automatic Help
+Imagine an `autoHelp` attribute on the `@Command` annotation that installs a Help subcommand as well as a mixin with standard `usageHelp` and `versionHelp` options. 
+
+The `help` subcommand would show the usage help of the subcommand that follows or (if the help subcommand is the last argument) of the preceding command. 
+
+Having a standard mixin with help/version options automatically added is convenient and reduces the annoying IDE warnings that these fields are unused.
