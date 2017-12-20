@@ -409,7 +409,7 @@ To ensure a custom type converter is available to all subcommands, register the 
 === Option-specific Type Converters
 Picocli 2.2 added a `converter` attribute to the `@Option` and `@Parameter` annotations. This allows a specific option or positional parameter to use a different converter than would be used by default based on the type of the field.
 
-For example, you may want to convert the constant names defined in https://docs.oracle.com/javase/9/docs/api/java/sql/Types.html[`java.sql.Types`] to their `int` value for a specific field, but this should not impact any other `int` fields: other `int` fields should continue to simply parse numeric values. 
+For example, you may want to convert the constant names defined in https://docs.oracle.com/javase/9/docs/api/java/sql/Types.html[`java.sql.Types`] to their `int` value for a specific field, but this should not impact any other `int` fields: other `int` fields should continue to simply parse numeric values.
 
 Example usage:
 
@@ -1837,11 +1837,12 @@ Custom factories need to implement the `picocli.CommandLine.IFactory` interface:
 public interface IFactory {
     /**
      * Creates and returns an instance of the specified class.
-     * @param clazz the class to instantiate
+     * @param cls the class to instantiate
+     * @param <K> the type to instantiate
      * @return the new instance
      * @throws Exception an exception detailing what went wrong when creating the instance
      */
-    Object create(Class<?> clazz) throws Exception;
+    <K> K create(Class<K> clazz) throws Exception;
 }
 ----
 
