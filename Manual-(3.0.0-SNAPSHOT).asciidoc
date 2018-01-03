@@ -1,8 +1,8 @@
 = picocli - a mighty tiny command line interface
 //:author: Remko Popma
 //:email: rpopma@apache.org
-:revnumber: 2.2.1-SNAPSHOT
-:revdate: 2017-12-21
+:revnumber: 3.0.0-alpha1-SNAPSHOT
+:revdate: 2018-01-03
 :toc: left
 :numbered:
 :toclevels: 2
@@ -843,7 +843,7 @@ Use these attributes for options that request the usage help message or version 
 ----
 App app = CommandLine.populateCommand(new App(), args);
 if (app.usageHelpRequested) {
-   CommandLine.usage(new App(), System.err);
+   CommandLine.usage(new App(), System.out);
    return;
 }
 ----
@@ -859,10 +859,10 @@ usage help or version information was requested (without inspecting the annotate
 CommandLine commandLine = new CommandLine(new App());
 commandLine.parse(args);
 if (commandLine.isUsageHelpRequested()) {
-   commandLine.usage(System.err);
+   commandLine.usage(System.out);
    return;
 } else if (commandLine.isVersionHelpRequested()) {
-   commandLine.printVersionHelp(System.err);
+   commandLine.printVersionHelp(System.out);
    return;
 }
 ----
@@ -902,7 +902,7 @@ annotation and prints it to the specified `PrintStream`.
 CommandLine commandLine = new CommandLine(new VersionedCommand());
 commandLine.parse(args);
 if (commandLine.isVersionHelpRequested()) {
-    commandLine.printVersionHelp(System.err);
+    commandLine.printVersionHelp(System.out);
     return;
 }
 ----
@@ -952,13 +952,19 @@ Format argument values can be passed to the `printVersionHelp` method:
 ----
 String[] args = {"1234", System.getProperty("user.name")};
 new CommandLine(new VersionedCommand())
-    .printVersionHelp(System.err, Help.Ansi.AUTO, args);
+    .printVersionHelp(System.out, Help.Ansi.AUTO, args);
 ----
 
 === Dynamic Version Information
 From picocli 2.2, the `@Command` annotation supports a `versionProvider` attribute.
 Applications may specify a `IVersionProvider` implementation in this attribute, and picocli will instantiate this class
 and invoke it to collect version information.
+
+[source,java]
+----
+@Command(versionProvider = com.my.custom.ManifestVersionProvider.class)
+class App { ... }
+----
 
 This is useful when the version of an application should be detected dynamically at runtime.
 For example, an implementation may return version information obtained from the JAR manifest, a properties file or some other source.
@@ -1785,10 +1791,10 @@ CommandLine cmd = new CommandLine(callable);
 try {
     cmd.parse(args);
     if (cmd.isUsageHelpRequested()) {
-        cmd.usage(System.err);
+        cmd.usage(System.out);
         return null;
     } else if (cmd.isVersionHelpRequested()) {
-        cmd.printVersionHelp(System.err);
+        cmd.printVersionHelp(System.out);
         return null;
     }
     return callable.call();
@@ -2120,7 +2126,7 @@ The script body is executed if the user input was valid and did not request usag
 
 [source,groovy]
 ----
-@Grab('info.picocli:picocli:2.2.1-SNAPSHOT')
+@Grab('info.picocli:picocli:3.0.0-alpha1-SNAPSHOT')
 @Command(name = "myCommand",
   description = "@|bold Groovy script|@ @|underline picocli|@ example")
 @picocli.groovy.PicocliScript
@@ -2135,7 +2141,7 @@ import static picocli.CommandLine.*
 @Field boolean helpRequested;
 
 //if (helpRequested) { // not necessary: PicocliBaseScript takes care of this
-//    CommandLine.usage(this, System.err); return 0;
+//    CommandLine.usage(this, System.out); return 0;
 //}
 count.times {
    println "hi"
@@ -2149,21 +2155,51 @@ CAUTION: When using a Groovy version older than 2.4.7, use this workaround for t
 
 [source,groovy]
 ----
-@Grab('info.picocli:picocli:2.2.1-SNAPSHOT')
+@Grab('info.picocli:picocli:3.0.0-alpha1-SNAPSHOT')
 @GrabExclude('org.codehaus.groovy:groovy-all') // work around GROOVY-7613
 ...
 ----
 
 === Kotlin
-Kotlin does not allow specifying an array https://kotlinlang.org/docs/reference/annotations.html[annotation]
- attribute as a single value,
-so be aware that you will have to write `arrayOf(...)` for the `names`, `description` and `type` attributes.
 
-(Kotlin https://blog.jetbrains.com/kotlin/2017/06/early-access-program-for-kotlin-1-2-has-been-started/[1.2 may support] array literals like `names = ["-h", "--help"]` in annotations.)
+Kotlin 1.2 (released Nov 28, 2017) officially supports http://kotlinlang.org/docs/reference/whatsnew12.html#array-literals-in-annotations[array literals in annotations], allowing a more compact notation:
 
 [source,kotlin]
 ----
-@Command(name = "MyApp", version = arrayOf("Kotlin picocli demo v1.0"),
+@Command(name = "MyApp", version = ["Kotlin picocli demo v1.0"],
+        description = ["@|bold Kotlin|@ @|underline picocli|@ example"])
+class MyApp : Runnable {
+
+    @Option(names = ["-c", "--count"], paramLabel = "COUNT",
+            description = ["the count"])
+    private val count: Int = 0
+
+    @Option(names = ["-h", "--help"], usageHelp = true,
+            description = ["print this help and exit"])
+    private val helpRequested: Boolean = false
+
+    @Option(names = ["-V", "--version"], versionHelp = true,
+            description = ["print version info and exit"])
+    private val versionRequested: Boolean = false
+
+    override fun run() {
+        for (i in 0 until count) {
+            println("hello world $i...")
+        }
+    }
+    companion object {
+        @JvmStatic fun main(args: Array<String>) {
+            CommandLine.run(MyApp(), System.err, *args)
+        }
+    }
+}
+----
+
+Kotlin versions prior to 1.2 did not allow the https://kotlinlang.org/docs/reference/annotations.html[array literal syntax in annotations], so with older versions of Kotlin you will have to write `arrayOf(...)` for the `names`, `description` and `type` attributes.
+
+[source,kotlin]
+----
+@Command(name = "MyApp", version = arrayOf("picocli demo for Kotlin v1.0 and Kotlin v1.1"),
         description = arrayOf("@|bold Kotlin|@ @|underline picocli|@ example"))
 class MyApp : Runnable {
 
@@ -2251,7 +2287,7 @@ See the <<Source,source code>> below. Copy and paste it into a file called `Comm
 
 === Gradle
 ----
-compile 'info.picocli:picocli:2.2.1-SNAPSHOT'
+compile 'info.picocli:picocli:3.0.0-alpha1-SNAPSHOT'
 ----
 
 === Maven
@@ -2259,19 +2295,19 @@ compile 'info.picocli:picocli:2.2.1-SNAPSHOT'
 <dependency>
   <groupId>info.picocli</groupId>
   <artifactId>picocli</artifactId>
-  <version>2.2.1-SNAPSHOT</version>
+  <version>3.0.0-alpha1-SNAPSHOT</version>
 </dependency>
 ----
 
 === Scala SBT
 ----
-libraryDependencies += "info.picocli" % "picocli" % "2.2.1-SNAPSHOT"
+libraryDependencies += "info.picocli" % "picocli" % "3.0.0-alpha1-SNAPSHOT"
 ----
 
 === Ivy
 
 ----
-<dependency org="info.picocli" name="picocli" rev="2.2.1-SNAPSHOT" />
+<dependency org="info.picocli" name="picocli" rev="3.0.0-alpha1-SNAPSHOT" />
 ----
 
 === Source
