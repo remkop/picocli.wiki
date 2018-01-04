@@ -1826,7 +1826,7 @@ public class ZipCommand extends CommonOptionsAndAttributes {
 ----
 
 === Programmatic Mixin
-Picocli 3.0 introduces the concept of "mixins". A mixin is a command whose options, positional parameters and usage help attributes are added to (mixed in with) a command.
+Picocli 3.0 introduces the concept of "mixins". A mixin defines options, positional parameters and usage help attributes that can be added to (mixed in with) a command.
 
 Mixins are a convenient alternative to subclassing. Common options, common positional parameters or common usage help attributes can be defined in a separate class. This class can be reused in many other commands, either programmatically with the `CommandLine.addMixin` method, or declaratively with the `@Mixin` annotation. 
 
@@ -1835,7 +1835,7 @@ A mixin can be added programmatically with the `CommandLine.addMixin` method. Fo
 [source,java]
 ----
 CommandLine commandLine = new CommandLine(new ZipCommand());
-commandline.addMixin(("mixin", new CommonOptionsAndAttributes());
+commandline.addMixin("mixin", new CommonOptionsAndAttributes());
 
 // the options defined in CommonOptionsAndAttributes have been added to the zip command
 commandLine.parse("--help");
@@ -1867,12 +1867,15 @@ public class ZipCommand {
     @Parameters(paramLabel = "FILE", description = "FILEs to compress")
     private File[] files;
 
-    // the "zip" command now has the "--help" and "--version" options from CommonOptionsAndAttributes
+    // this adds the options defined in CommonOptionsAndAttributes to the zip command
     @Mixin
     private CommonOptionsAndAttributes myMixin;
 }
 ----
-When using the `@Mixin` annotation, the command can reference the mixed in object directly (for example, the `ZipCommand` can reference its `myMixin` field to access the `CommonOptionsAndAttributes` object.
+When using the `@Mixin` annotation, the command can reference the mixed-in object directly (for example, the `ZipCommand` can reference its `myMixin` field to access the `CommonOptionsAndAttributes` object.
+
+Mixins added with the `@Mixin` annotation can also be accessed via the map returned by `CommandLine.getMixins`.
+
 
 === Reuse Combinations
 
