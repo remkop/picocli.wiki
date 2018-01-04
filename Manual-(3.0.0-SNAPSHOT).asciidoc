@@ -1814,15 +1814,8 @@ All commands that extend `CommonOptionsAndAttributes` support the `--help` and `
 
 [source,java]
 ----
-@Command(name = "zip", description = "Compresses the specified FILE(s).",
-         version = "Zip 1.3 (January 1st 2018), by ZIPPY.")
-public class ZipCommand extends CommonOptionsAndAttributes {
-    @Option(names = { "-o", "--output" }, description = "output file to write to")
-    private File output;
-
-    @Parameters(paramLabel = "FILE", description = "FILEs to compress")
-    private File[] files;
-}
+@Command(name = "zip", description = "Example reuse by subclassing")
+public class ZipCommand extends CommonOptionsAndAttributes { ... }
 ----
 
 === Programmatic Mixin
@@ -1830,18 +1823,7 @@ Picocli 3.0 introduces the concept of "mixins". A mixin defines options, positio
 
 Mixins are a convenient alternative to subclassing. Common options, common positional parameters or common usage help attributes can be defined in a separate class. This class can be reused in many other commands, either programmatically with the `CommandLine.addMixin` method, or declaratively with the `@Mixin` annotation. 
 
-A mixin can be added programmatically with the `CommandLine.addMixin` method. For example:
-
-[source,java]
-----
-CommandLine commandLine = new CommandLine(new ZipCommand());
-commandline.addMixin("mixin", new CommonOptionsAndAttributes());
-
-// the options defined in CommonOptionsAndAttributes have been added to the zip command
-commandLine.parse("--help");
-assert commandLine.isUsageHelpRequested();
-----
-
+A mixin can be added programmatically with the `CommandLine.addMixin` method.
 Programmatically added mixins can be accessed via the map returned by `CommandLine.getMixins`. For example:
 
 [source,java]
@@ -1851,6 +1833,11 @@ CommonOptionsAndAttributes mixin = new CommonOptionsAndAttributes();
 commandline.addMixin("myMixin", mixin);
 
 assert mixin == commandLine.getMixins().get("myMixin");
+
+// the options defined in CommonOptionsAndAttributes have been added to the zip command
+commandLine.parse("--help");
+assert commandLine.isUsageHelpRequested();
+assert mixin.helpRequested;
 ----
 
 === `@Mixin` Annotation
@@ -1858,18 +1845,14 @@ A command can include a mixin by annotating a field with `@Mixin`. All picocli a
 
 [source,java]
 ----
-@Command(name = "zip", description = "Compresses the specified FILE(s).",
-         version = "Zip 1.3 (January 1st 2018), by ZIPPY.")
+@Command(name = "zip", description = "Example reuse with @Mixin annotation.")
 public class ZipCommand {
-    @Option(names = { "-o", "--output" }, description = "output file to write to")
-    private File output;
-
-    @Parameters(paramLabel = "FILE", description = "FILEs to compress")
-    private File[] files;
 
     // this adds the options defined in CommonOptionsAndAttributes to the zip command
     @Mixin
     private CommonOptionsAndAttributes myMixin;
+
+    ...
 }
 ----
 When using the `@Mixin` annotation, the command can reference the mixed-in object directly (for example, the `ZipCommand` can reference its `myMixin` field to access the `CommonOptionsAndAttributes` object.
