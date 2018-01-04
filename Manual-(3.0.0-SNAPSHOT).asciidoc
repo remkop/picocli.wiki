@@ -1808,7 +1808,7 @@ public class CommonOptionsAndAttributes {
 ----
 
 === Subclassing
-Picocli will walk the class hierarchy to check for annotations, so @Options and @Command attributes declared on a superclass are available in all subclasses.
+Picocli will walk the class hierarchy to check for annotations, so @Options, @Parameters and @Command attributes declared on a superclass are available in all subclasses.
 
 All commands that extend `CommonOptionsAndAttributes` support the `--help` and `--version` options, and generate a usage help message in the same spacious style. For example:
 
@@ -1819,11 +1819,9 @@ public class ZipCommand extends CommonOptionsAndAttributes { ... }
 ----
 
 === Programmatic Mixin
-Picocli 3.0 introduces the concept of "mixins". A mixin defines options, positional parameters and usage help attributes that can be added to (mixed in with) a command.
+Picocli 3.0 introduces the concept of "mixins". Mixins are a convenient alternative to subclassing. Common options, common positional parameters or common usage help attributes can be defined in a separate class. This class can be reused in many other commands, either programmatically with the `CommandLine.addMixin` method, or declaratively with the `@Mixin` annotation. 
 
-Mixins are a convenient alternative to subclassing. Common options, common positional parameters or common usage help attributes can be defined in a separate class. This class can be reused in many other commands, either programmatically with the `CommandLine.addMixin` method, or declaratively with the `@Mixin` annotation. 
-
-A mixin can be added programmatically with the `CommandLine.addMixin` method.
+The below example shows how a mixin can be added programmatically with the `CommandLine.addMixin` method:
 
 [source,java]
 ----
