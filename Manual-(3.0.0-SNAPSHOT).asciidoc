@@ -1888,23 +1888,21 @@ commandLine.parse("--help");
 assert commandLine.isUsageHelpRequested();
 ----
 
-==== Mixins and Subclassing
+==== Reuse Combinations
 
-Mixins can be nested. A mixin may also inherit options, positional parameters and command attributes from a super class.
+Mixins can be nested. There is no limitation to how deeply mixins are nested. A mixin may also inherit options, positional parameters and command attributes from a super class.
 
-An option with the same name should not be defined multiple times or a `DuplicateOptionAnnotationsException` is thrown during initialization.
-
-Positional parameters for the same position may be defined multiple times, they can co-exist.
+An option with the same name should not be defined multiple times or a `DuplicateOptionAnnotationsException` is thrown during initialization. Positional parameters for the same position may be defined multiple times, they can co-exist.
 
 Command attributes may be defined multiple times, but only one value is preserved. In order of priority:
 
-# @Command attributes of the command itself
-# Attributes on the @Mixin commands
-# Attributes on nested @Mixin of another @Mixin
-# Attributes on superclass of nested @Mixin
-# Attributes on superclass of @Mixin
-# Attributes on superclass of the command
-# Attributes on programmatically added mixins
+. @Command attributes of the command itself
+. Attributes on the @Mixin commands
+. Attributes on nested @Mixin of another @Mixin
+. Attributes on superclass of nested @Mixin
+. Attributes on superclass of @Mixin
+. Attributes on superclass of the command
+. Attributes on programmatically added mixins
 
 
 == Tips & Tricks
