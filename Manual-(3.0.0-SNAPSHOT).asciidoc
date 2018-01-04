@@ -1782,6 +1782,130 @@ class GrandChild3Command3 { }
 ...
 ----
 
+== Reuse
+=== Subclassing
+Picocli will walk the class hierarchy to check for annotations, so you can declare common @Options and @Command attributes on a superclass and override these fields or attributes on a subclass.
+
+The below example shows how common options like `--help` and `--version` can be declared as fields in a superclass so they are available in all subclasses. Similarly, annotating the superclass with default `@Command` attributes means subclasses won't need to set these attributes.
+
+[source,java]
+----
+@Command(synopsisHeading      = "%nUsage:%n%n",
+         descriptionHeading   = "%nDescription:%n%n",
+         parameterListHeading = "%nParameters:%n%n",
+         optionListHeading    = "%nOptions:%n%n",
+         commandListHeading   = "%nCommands:%n%n")
+public abstract class AbstractCommand {
+
+    @Option(names = { "-h", "-?", "--help" }, usageHelp = true,
+            description = "give this help list")
+    protected boolean helpRequested;
+
+    @Option(names = { "-V", "--version" }, versionHelp = true,
+            description = "print program version")
+    protected boolean versionRequested;
+}
+----
+
+All commands that extend `AbstractCommand` support the `--help` and `--version` options, and generate a usage help message in the same spacious style. For example:
+
+[source,java]
+----
+@Command(name        = "zip",
+         header      = "Compresses the specified FILE(s).",
+         description = "The default action is to add or replace zipfile entries from list, " +
+                       "which can include the special name - to compress standard input.",
+         footer      = "Copyright (c) 1990-2008 Info-ZIP - Type 'zip \"-L\"' for software license.")
+public class ZipCommand extends AbstractCommand {
+    @Option(names = { "-o", "--output" }, description = "output file to write to")
+    private File output;
+
+    @Parameters(paramLabel = "FILE", description = "FILEs to compress")
+    private File[] files;
+}
+----
+
+
+=== Mixins
+Picocli 3.0 introduces the concept of "mixins". A mixin is a command whose options, positional parameters and usage help attributes are added to (mixed in with) a command.
+
+Mixins are a convenient alternative to subclassing. Applications can reuse common options, common positional parameters or common usage help attributes; they can be defined in a separate class that can be mixed in either programmatically with the `CommandLine.addMixin` method or declaratively with the `@Mixin` annotation. 
+
+The below example shows how common options like `--help` and `--version` can be declared as fields in a mixin command so they can be added to other commands. Similarly, the `@Command` attributes on a mixin are added to the attributes of the receiving command.
+
+[source,java]
+----
+@Command(synopsisHeading      = "%nUsage:%n%n",
+         descriptionHeading   = "%nDescription:%n%n",
+         parameterListHeading = "%nParameters:%n%n",
+         optionListHeading    = "%nOptions:%n%n",
+         commandListHeading   = "%nCommands:%n%n")
+public class MyMixin {
+
+    @Option(names = { "-h", "-?", "--help" }, usageHelp = true,
+            description = "give this help list")
+    protected boolean helpRequested;
+
+    @Option(names = { "-V", "--version" }, versionHelp = true,
+            description = "print program version")
+    protected boolean versionRequested;
+}
+----
+
+==== `@Mixin` Annotation
+
+A command can include a mixin by annotating a field with `@Mixin`. All picocli annotations of the mixin are added to the command. For example:
+
+[source,java]
+----
+@Command(name        = "zip",
+         header      = "Compresses the specified FILE(s).",
+         description = "The default action is to add or replace zipfile entries from list, " +
+                       "which can include the special name - to compress standard input.",
+         footer      = "Copyright (c) 1990-2008 Info-ZIP - Type 'zip \"-L\"' for software license.")
+public class ZipCommand {
+    @Option(names = { "-o", "--output" }, description = "output file to write to")
+    private File output;
+
+    @Parameters(paramLabel = "FILE", description = "FILEs to compress")
+    private File[] files;
+
+    @Mixin
+    private MyMixin myMixin; // the "zip" command now has the "--help" and "--version" options from MyMixin
+}
+----
+
+==== Programmatically
+Alternatively, a mixin can be added programmatically with the `CommandLine.addMixin` method. For example:
+
+[source,java]
+----
+CommandLine commandLine = new CommandLine(new ZipCommand());
+commandline.addMixin(new MyMixin());
+
+// the options defined in MyMixin have been added to the zip command
+commandLine.parse("--help");
+assert commandLine.isUsageHelpRequested();
+----
+
+==== Mixins and Subclassing
+
+Mixins can be nested. A mixin may also inherit options, positional parameters and command attributes from a super class.
+
+An option with the same name should not be defined multiple times or a `DuplicateOptionAnnotationsException` is thrown during initialization.
+
+Positional parameters for the same position may be defined multiple times, they can co-exist.
+
+Command attributes may be defined multiple times, but only one value is preserved. In order of priority:
+
+# @Command attributes of the command itself
+# Attributes on the @Mixin commands
+# Attributes on nested @Mixin of another @Mixin
+# Attributes on superclass of nested @Mixin
+# Attributes on superclass of @Mixin
+# Attributes on superclass of the command
+# Attributes on programmatically added mixins
+
 
 == Tips & Tricks
 
@@ -1860,98 +1984,6 @@ Picocli provides some default `IParseResultHandler` implementations for common t
 * the `RunLast` handler prints help if requested, and otherwise gets the last specified command or subcommand and tries to execute it as a `Runnable` or `Callable`
 * the `RunFirst` handler prints help if requested, and otherwise executes the top-level command as a `Runnable` or `Callable`
 * the `RunAll` handler prints help if requested, and otherwise executes all commands and subcommands that the user specified on the command line as `Runnable` or `Callable` tasks
-
-
-=== Subclassing for Reuse
-Picocli will walk the class hierarchy to check for annotations, so you can declare common @Options and @Command attributes on a superclass and override these fields or attributes on a subclass.
-
-The below example shows how common options like `--help` and `--version` can be declared as fields in a superclass so they are available in all subclasses. Similarly, annotating the superclass with default `@Command` attributes means subclasses won't need to set these attributes.
-
-[source,java]
-----
-@Command(synopsisHeading      = "%nUsage:%n%n",
-         descriptionHeading   = "%nDescription:%n%n",
-         parameterListHeading = "%nParameters:%n%n",
-         optionListHeading    = "%nOptions:%n%n",
-         commandListHeading   = "%nCommands:%n%n")
-public abstract class AbstractCommand {
-
-    @Option(names = { "-h", "-?", "--help" }, usageHelp = true,
-            description = "give this help list")
-    protected boolean helpRequested;
-
-    @Option(names = { "-V", "--version" }, versionHelp = true,
-            description = "print program version")
-    protected boolean versionRequested;
-}
-----
-
-All commands that extend `AbstractCommand` support the `--help` and `--version` options, and generate a usage help message in the same spacious style. For example:
-
-[source,java]
-----
-@Command(name        = "zip",
-         header      = "Compresses the specified FILE(s).",
-         description = "The default action is to add or replace zipfile entries from list, " +
-                       "which can include the special name - to compress standard input.",
-         footer      = "Copyright (c) 1990-2008 Info-ZIP - Type 'zip \"-L\"' for software license.")
-public class ZipCommand extends AbstractCommand {
-    @Option(names = { "-o", "--output" }, description = "output file to write to")
-    private File output;
-
-    @Parameters(paramLabel = "FILE", description = "FILEs to compress")
-    private File[] files;
-}
-----
-
-
-=== Mixins for Reuse
-Picocli 3.0 introduces the concept of "mixins". A mixin is a command whose options, positional parameters and usage help attributes are added to (mixed in with) a command.
-
-This is a convenient alternative to subclassing. Applications can reuse common options, common positional parameters or common usage help attributes; they can be defined in a separate class that can be mixed in either programmatically with the `CommandLine.addMixin` method or declaratively with the `@Mixin` annotation. 
-
-The below example shows how common options like `--help` and `--version` can be declared as fields in a mixin command so they can be added to other commands. Similarly, the `@Command` attributes on a mixin are added to the attributes of the receiving command.
-
-[source,java]
-----
-@Command(synopsisHeading      = "%nUsage:%n%n",
-         descriptionHeading   = "%nDescription:%n%n",
-         parameterListHeading = "%nParameters:%n%n",
-         optionListHeading    = "%nOptions:%n%n",
-         commandListHeading   = "%nCommands:%n%n")
-public class MyMixin {
-
-    @Option(names = { "-h", "-?", "--help" }, usageHelp = true,
-            description = "give this help list")
-    protected boolean helpRequested;
-
-    @Option(names = { "-V", "--version" }, versionHelp = true,
-            description = "print program version")
-    protected boolean versionRequested;
-}
-----
-
-A command can include a mixin by annotating a field with `@Mixin`. All picocli annotations of the mixin are added to the command. For example:
-
-[source,java]
-----
-@Command(name        = "zip",
-         header      = "Compresses the specified FILE(s).",
-         description = "The default action is to add or replace zipfile entries from list, " +
-                       "which can include the special name - to compress standard input.",
-         footer      = "Copyright (c) 1990-2008 Info-ZIP - Type 'zip \"-L\"' for software license.")
-public class ZipCommand {
-    @Option(names = { "-o", "--output" }, description = "output file to write to")
-    private File output;
-
-    @Parameters(paramLabel = "FILE", description = "FILEs to compress")
-    private File[] files;
-
-    @Mixin
-    private MyMixin myMixin; // the "zip" command now has the "--help" and "--version" options from the mixin
-}
-----
-
 
 
 === Custom Factory
