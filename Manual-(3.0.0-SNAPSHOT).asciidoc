@@ -66,14 +66,14 @@ assert  app.inputFiles != null && app.inputFiles.length == 2;
 ----
 
 Here is a small example application that uses the `CommandLine.call` <<Less Boilerplate,convenience method>>
-to do parsing and error handling in one line of code. The <<Fully Automatic Help,autoHelp>> attribute is all
+to do parsing and error handling in one line of code. The <<Fully Automatic Help,mixinStandardHelpOptions>> attribute is all
 that is needed to give your application usage help and version help.
 
 [[CheckSum-application]]
 [source,java]
 ----
 @Command(description = "Prints the checksum (MD5 by default) of a file to STDOUT.",
-         name = "checksum", autoHelp = true, version = "checksum 3.0")
+         name = "checksum", mixinStandardHelpOptions = true, version = "checksum 3.0")
 class CheckSum implements Callable<Void> {
 
     @Parameters(index = "0", description = "The file whose checksum to calculate.")
@@ -477,9 +477,9 @@ Convert convert = CommandLine.populateCommand(new Convert(), args);
 
 NOTE: If a collection is returned from a type converter, the _contents_ of the collection are added to the field, not the collection itself.
 
-If the field is `null`, picocli will instantiate it. If the `Collection` type is not a concrete class, picocli will
-make a best effort to instantiate it based on the field type: `List -> ArrayList`, `OrderedSet -> TreeSet`,
-`Set -> LinkedHashSet`, `Queue -> LinkedList`, otherwise, `ArrayList`.
+If the field is `null`, picocli will instantiate it when the option or positional parameter is matched.
+If the `Collection` type is not a concrete class, picocli will make a best effort to instantiate it based on the field type:
+`List -> ArrayList`, `OrderedSet -> TreeSet`, `Set -> LinkedHashSet`, `Queue -> LinkedList`, otherwise, `ArrayList`.
 
 ==== Maps
 Picocli v1.0 introduced support for `Map` fields similar to Java's system properties `-Dkey=value` or Gradle's project properties `-Pmyprop=myvalue`.
@@ -510,8 +510,8 @@ Map options may be specified multiple times with different key-value pairs. (See
 <command> -p HTTP=123.123.123.123 --proxyHost SOCKS=212.212.212.212
 <command> -uDAYS=3 -u HOURS=23 -u=MINUTES=59 --timeUnit=SECONDS=13
 ----
-If the field is `null`, picocli will instantiate it. If the type is not a concrete class, picocli will
-instantiate a `LinkedHashMap` to preserve the input ordering.
+If the field is `null`, picocli will instantiate it when the option or positional parameter is matched.
+If the type is not a concrete class, picocli will instantiate a `LinkedHashMap` to preserve the input ordering.
 
 NOTE: On the command line, the key and the value must be separated by a `=` character.
 
@@ -692,6 +692,37 @@ A `@Parameters` field with `index = "*"` is applied multiple times: once for eac
 
 When a `@Parameters` field is applied (because its index matches the index of the positional parameter), the field may consume zero, one or more arguments, depending on its arity.
 
+=== Optional Values
+If an option is defined with `arity = "0..1"`, it may or not have a parameter value.
+If such an option is specified without a value on the command line, it is assigned an empty String (starting from picocli 2.3).
+If the option is not specified, it keeps its default value. For example:
+
+[source, java]
+----
+class OptionalValueDemo implements Runnable {
+    @Option(names = "-x", arity = "0..1", description = "optional parameter")
+    String x;
+
+    public void run() { System.out.printf("x = '%s'%n", x); }
+
+    public static void main(String... args) {
+       CommandLine.run(new OptionalValueDemo(), System.out, args);
+    }
+}
+----
+Gives the following results:
+[source, bash]
+----
+java OptionalValueDemo -x value
+x = 'value'
+
+java OptionalValueDemo -x
+x = ''
+
+java OptionalValueDemo
+x = 'null'
+----
+
 
 
 == Required Arguments
@@ -760,6 +791,13 @@ Applications can change this by calling `CommandLine.setOverwrittenOptionsAllowe
 When overwritten options are allowed, the last specified value takes effect (the above input will set the `port` field to `8080`)
 and a WARN level message is printed to the console. (See <<Tracing>> for how to switch off the warnings.)
 
+=== Stop At Positional
+By default, positional parameters can be mixed with options on the command line, but this is not always desirable.
+From picocli 2.3, applications can call `CommandLine.setStopAtPositional(true)`
+to force the parser to treat all values following the first positional parameter as positional parameters.
+
+When this flag is set, the first positional parameter effectively serves as an "<<Double dash (`--`),end of options>>" marker.
+
 === Unmatched Input
 By default, an `UnmatchedArgumentException` is thrown when a command line argument cannot be assigned to
 an option or positional parameter. For example:
@@ -824,6 +862,14 @@ Use the <<Double dash (`--`),end-of-options delimiter>> (`--`) to ensure that ar
 Everything following the `--` end-of-options delimiter is treated as positional parameters by the parser, so
 the above input is treated as three positional parameters.
 
+=== Stop At Unmatched
+From picocli 2.3, applications can call `CommandLine.setStopAtUnmatched(true)` to force the parser to stop interpreting
+options and positional parameters as soon as it encounters an unmatched argument.
+
+When this flag is set, the first unmatched argument and all subsequent command line arguments are added to the
+unmatched arguments list returned by `CommandLine.getUnmatchedArguments()`.
+
+
 == Help
 === Help Options
 Options with the attribute `versionHelp = true`, `usageHelp = true` or `help = true` are special:
@@ -887,12 +933,12 @@ Methods that *do not* automatically print help:
 * `CommandLine::populateCommand`
 
 === Fully Automatic Help
-Picocli 3.0 introduced the `autoHelp` command attribute. When this attribute is set to `true`, picocli adds a <<Mixins,mixin>> to the
+Picocli 3.0 introduced the `mixinStandardHelpOptions` command attribute. When this attribute is set to `true`, picocli adds a <<Mixins,mixin>> to the
 command that adds <<Help Options,`usageHelp`>> and <<Help Options,`versionHelp`>> options to the command. For example:
 
 [source,java]
 ----
-@Command(autoHelp = true, version = "auto help demo - picocli 3.0")
+@Command(mixinStandardHelpOptions = true, version = "auto help demo - picocli 3.0")
 class AutoHelpDemo implements Runnable {
 
     @Option(names = "--option", description = "Some option.")
@@ -902,7 +948,7 @@ class AutoHelpDemo implements Runnable {
 }
 ----
 
-Commands with `autoHelp` do not need to explicitly declare `usageHelp` or `versionHelp` options any more.
+Commands with `mixinStandardHelpOptions` do not need to explicitly declare `usageHelp` or `versionHelp` options any more.
 The usage help message for the above example looks like this:
 ----
 Usage: <main class> [-hV] [--option=<option>]
@@ -913,7 +959,7 @@ Commands:
   help  Displays help information about the specified command
 ----
 
-Auto-help also registers a `help` <<Usage Help for Subcommands,subcommand>> that will print help for the subcommand following it, or for this command in case no subcommand is specified. For example:
+From 3.0, picocli provides a `help` subcommand (`picocli.CommandLine.HelpCommand`) that will print help for the subcommand following it, or for the top-level command in case no subcommand is specified. For example:
 
 [source,bash]
 ----
@@ -926,7 +972,7 @@ maincommand help
 maincommand --help
 ----
 
-The `autoHelp` attribute is useful in combination with the <<Less Boilerplate,convenience methods>> that automatically print help:
+The `mixinStandardHelpOptions` attribute is useful in combination with the <<Less Boilerplate,convenience methods>> that automatically print help:
 
 * `CommandLine::call`
 * `CommandLine::run`
@@ -1817,7 +1863,8 @@ The most commonly used git commands are:
 The above usage help message is produced from the annotations on the class below:
 [source,java]
 ----
-@Command(name = "git", autoHelp = true, version = "subcommand demo - picocli 3.0",
+@Command(name = "git", mixinStandardHelpOptions = true, version = "subcommand demo - picocli 3.0",
+        subcommands = HelpCommand.class,
         description = "Git is a fast, scalable, distributed revision control " +
                       "system with an unusually rich command set that provides both " +
                       "high-level operations and full access to internals.",
@@ -1829,8 +1876,8 @@ class Git {
 }
 ----
 
-The above example uses the <<Fully Automatic Help,autoHelp>> attribute to mix in
-<<Help Options,`usageHelp`>> and <<Help Options,`versionHelp`>> options and register a `help` subcommand.
+The above example uses the <<Fully Automatic Help,mixinStandardHelpOptions>> attribute to mix in
+<<Help Options,`usageHelp`>> and <<Help Options,`versionHelp`>> options and registers the `help` subcommand.
 
 The usage help message for each subcommand is produced by calling `CommandLine.usage(new SubCommand(), out)`.
 For example, see <<Section Headings>> for an example subcommand (`git-commit`), which produces the help message shown
@@ -1951,7 +1998,7 @@ public class MyCommand extends ReusableOptions { ... }
 Picocli 3.0 introduces the concept of "mixins". Mixins are a convenient alternative to subclassing:
 picocli annotations from _any_ class can be added to ("mixed in" with) another command.
 This includes options, positional parameters, subcommands and command attributes.
-Picocli <<Fully Automatic Help,autoHelp>> internally uses a mixin.
+Picocli <<Fully Automatic Help,mixinStandardHelpOptions>> internally uses a mixin.
 
 A mixin is a separate class with options, positional parameters, subcommands and command attributes
 that you want to reuse in other commands.
