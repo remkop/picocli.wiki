@@ -12,7 +12,7 @@ module com.yourorg.yourapp {
     // Open this package for reflection to external frameworks.
     opens your.package.using.picocli;
 
-// or: limit access to picocli only
+    // or: limit access to picocli only
     opens other.package.using.picocli to info.picocli;
 
     // Note that neither package is exported, so other modules
