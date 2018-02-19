@@ -1,6 +1,6 @@
 # Using picocli with Java 9 modules
 
-Applications that use Java 9's modules need to configure their module to allow picocli access to the annotated classes and fields using reflection. 
+Applications that use Java 9's modules need to configure their module to allow picocli reflective access to the annotated classes and fields. 
 
 Often applications want the annotated classes and fields to be **private**; there should be no need to make them part of the exported API of your module just to allow picocli to access them. The below settings make this possible. 
 
