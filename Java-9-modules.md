@@ -14,11 +14,10 @@ module com.yourorg.yourapp {
 
     // or: limit access to picocli only
     opens other.package.using.picocli to info.picocli;
-
-    // Note that neither package is exported, so other modules
-    // cannot accidentally compile against types in these packages.
 }
 ```
+Note that neither package is `exported`, so other modules cannot accidentally compile against types in these packages.
+
 Alternatively:
 ```
 // open all packages in the module to reflective access
