@@ -820,6 +820,13 @@ When unmatched arguments are allowed, the above input will be accepted and a WAR
 
 The unmatched argument values can be obtained with the `CommandLine.getUnmatchedArguments()` method.
 
+=== `@Unmatched` annotation
+From picocli 3.0, fields annotated with `@Unmatched` will be populated with the unmatched arguments.
+The field must be of type `String[]` or `List<String>`.
+
+If picocli finds a field annotated with `@Unmatched`, it automatically sets `unmatchedArgumentsAllowed` to `true`
+so no `UnmatchedArgumentException` is thrown when a command line argument cannot be assigned to an option or positional parameter.
+
 === Unknown Options
 A special case of unmatched input are arguments that look like options but don't match any of the defined options.
 For example:
@@ -1410,6 +1417,11 @@ Usage: <main class> [OPTIONS]
   -a, --alpha=<alpha>         optional alpha
 * -b, --beta=<beta>           mandatory beta
 ----
+
+=== Usage Width
+The default width of the usage help message is 80 characters.
+System property `picocli.usage.width` can be used to specify a custom width.
+The minimum width that can be configured is 55 characters.
 
 
 == ANSI Colors and Styles
@@ -2153,6 +2165,27 @@ Picocli provides some default `IParseResultHandler` implementations for common t
 * the `RunFirst` handler prints help if requested, and otherwise executes the top-level command as a `Runnable` or `Callable`
 * the `RunAll` handler prints help if requested, and otherwise executes all commands and subcommands that the user specified on the command line as `Runnable` or `Callable` tasks
 
+
+=== `@Inject` annotation
+Picocli 3.0 introduces an `@Inject` annotation for injecting picocli API objects into command fields.
+Currently only `CommandLine` and `CommandSpec` objects can be injected.
+
+This is useful when a command needs to use the picocli API, for example to walk the command hierarchy and iterate over its sibling commands.
+This complements the `@ParentCommand` annotation;  the `@ParentCommand` annotation injects a user-defined command object, whereas this annotation injects a picocli class.
+
+[source,java]
+----
+class InjectExample implements Runnable {
+   @Inject CommandLine commandLine; // usually you inject either the CommandLine
+   @Inject CommandSpec commandSpec; // or the CommandSpec
+   
+   //...
+   
+   public void run() {
+       // do something with the injected objects
+   }
+}
+----
 
 === Custom Factory
 
