@@ -37,5 +37,5 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 * support for abbreviated options 
 * internationalization 
 * initializing custom objects from multiple command line arguments (equivalent to `@SubParameter` annotation)
-* reuse without subclassing (equivalent to `@ParametersDelegate` annotation)
+* [line-through]#reuse without subclassing (equivalent to `@ParametersDelegate` annotation)# - picocli 3.0's `@Mixin` annotation
 
