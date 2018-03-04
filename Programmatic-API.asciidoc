@@ -7,8 +7,10 @@ Example:
 [source,java]
 ----
 CommandSpec spec = CommandSpec.create();
-spec.add(OptionSpec.builder("-h", "--help").usageHelp(true).description("show help and exit").build());
-spec.add(OptionSpec.builder("-V", "--version").versionHelp(true).description("print version and exit").build());
+spec.add(OptionSpec.builder("-h", "--help").usageHelp(true)
+                   .description("show help and exit").build());
+spec.add(OptionSpec.builder("-V", "--version").versionHelp(true)
+                   .description("print version and exit").build());
 spec.add(OptionSpec.builder("-c", "--count").paramLabel("COUNT").type(int.class)
                    .description("number of times to execute").build());
 CommandLine commandLine = new CommandLine(spec);
