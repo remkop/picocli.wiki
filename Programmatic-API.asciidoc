@@ -1,0 +1,15 @@
+(This page is work in progress)
+
+Picocli 3.0 offers a programmatic API for creating command line applications, as an alternative to annotations. A programmatic API allows applications to dynamically create command line options on the fly, and also makes it possible to create idiomatic domain-specific languages for processing command line arguments, using picocli, in other JVM languages.
+
+Example:
+
+[source,java]
+----
+CommandSpec spec = CommandSpec.create();
+spec.add(OptionSpec.builder("-h", "--help").usageHelp(true).description("show help and exit").build());
+spec.add(OptionSpec.builder("-V", "--version").versionHelp(true).description("print version and exit").build());
+spec.add(OptionSpec.builder("-c", "--count").paramLabel("COUNT").type(int.class)
+                   .description("number of times to execute").build());
+CommandLine commandLine = new CommandLine(spec);
+----
