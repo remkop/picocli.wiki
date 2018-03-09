@@ -71,3 +71,9 @@ Imagine an `autoHelp` attribute on the `@Command` annotation that installs a Hel
 The `help` subcommand would show the usage help of the subcommand that follows or (if the help subcommand is the last argument) of the preceding command. 
 
 Having a standard mixin with help/version options automatically added is convenient and reduces the annoying IDE warnings that these fields are unused.
+
+== Stderr/Stdout
+Improve the `parseWithHandlers` API to make it easy to follow the unix convention to print usage help to stdout when requested (the user specified `--help` on the command line), and to stderr when the user provided invalid input.
+
+== Exit Code
+Improve the `parseWithHandlers` API to make it easy to specify exit codes for success and failure.
