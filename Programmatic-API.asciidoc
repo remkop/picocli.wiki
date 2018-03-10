@@ -1,8 +1,10 @@
 (This page is work in progress)
 
+= Programmatic API
+
 Picocli 3.0 offers a programmatic API for creating command line applications, as an alternative to annotations. A programmatic API allows applications to dynamically create command line options on the fly, and also makes it possible to create idiomatic domain-specific languages for processing command line arguments, using picocli, in other JVM languages.
 
-Example:
+== Example
 
 [source,java]
 ----
@@ -15,3 +17,18 @@ spec.add(OptionSpec.builder("-c", "--count").paramLabel("COUNT").type(int.class)
                    .description("number of times to execute").build());
 CommandLine commandLine = new CommandLine(spec);
 ----
+
+== Main classes
+The following classes are the main classes in the object model:
+* `CommandSpec`
+* `OptionSpec`
+* `PositionalParamSpec`
+* `ParseResult`
+
+== `CommandSpec`
+`CommandSpec` models a command. It has a name and a version, both of which may be empty. It also has a `UsageMessageSpec` to configure aspects of the usage help message, and a `ParserSpec` where the behaviour of the parser can be controlled to some extent.
+
+`CommandSpec` has methods to add options (`OptionSpec` objects) and positional parameters (`PositionalParamSpec` objects). A `CommandSpec` can be mixed in with another `CommandSpec`, so its options, positional parameters and usage help attributes are merged into the other `CommandSpec`. 
+
+Finally, `CommandSpec` objects can be subcommands of other `CommandSpecs`. There is no limit to the depth of a  hierarchy of command and subcommands. `CommandSpec` also allows registration of type converters that are used while parsing the command line arguments to convert a command line argument string to the strongly typed value of a `OptionSpec` or `PositionalParamSpec`  
+
