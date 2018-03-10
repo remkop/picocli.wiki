@@ -36,4 +36,7 @@ Finally, `CommandSpec` objects can be subcommands of other `CommandSpecs`. There
 == `OptionSpec`
 `OptionSpec` models a command option. An `OptionSpec` must have at least one name, other attributes can be left empty and picocli will give them a reasonable default value. This is why `OptionSpec` objects are created with a builder: this allows you to specify only some attributes and let picocli initialise the other attributes. For example, if only the option’s name is specified, picocli assumes the option takes no parameters (arity = 0), and is of type `boolean`. If arity is larger than `1`, picocli sets the type to `List` and the `auxiliary type` to `String`. 
 
-Once an `OptionSpec` is constructed, its configuration becomes immutable, but its `value` can still be modified. Usually the value is set during command line parsing when t
+Once an `OptionSpec` is constructed, its configuration becomes immutable, but its `value` can still be modified. Usually the value is set during command line parsing when a command line argument matches one of the option names. 
+
+The value is set via a “binding”. We’ll come back to bindings later in this document. 
+
