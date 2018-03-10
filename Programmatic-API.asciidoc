@@ -20,6 +20,7 @@ CommandLine commandLine = new CommandLine(spec);
 
 == Main classes
 The following classes are the main classes in the object model:
+
 * `CommandSpec`
 * `OptionSpec`
 * `PositionalParamSpec`
@@ -32,3 +33,5 @@ The following classes are the main classes in the object model:
 
 Finally, `CommandSpec` objects can be subcommands of other `CommandSpecs`. There is no limit to the depth of a  hierarchy of command and subcommands. `CommandSpec` also allows registration of type converters that are used while parsing the command line arguments to convert a command line argument string to the strongly typed value of a `OptionSpec` or `PositionalParamSpec`  
 
+== `OptionSpec`
+`OptionSpec` models a command option. An `OptionSpec` must have at least one name, other attributes can be left empty and picocli will give them a reasonable default value. For example, if only the option’s name is specified, picocli assumes the option takes no parameters (arity = 0), and is of type `boolean`. I
