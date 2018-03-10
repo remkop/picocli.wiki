@@ -34,4 +34,6 @@ The following classes are the main classes in the object model:
 Finally, `CommandSpec` objects can be subcommands of other `CommandSpecs`. There is no limit to the depth of a  hierarchy of command and subcommands. `CommandSpec` also allows registration of type converters that are used while parsing the command line arguments to convert a command line argument string to the strongly typed value of a `OptionSpec` or `PositionalParamSpec`  
 
 == `OptionSpec`
-`OptionSpec` models a command option. An `OptionSpec` must have at least one name, other attributes can be left empty and picocli will give them a reasonable default value. For example, if only the option’s name is specified, picocli assumes the option takes no parameters (arity = 0), and is of type `boolean`. I
+`OptionSpec` models a command option. An `OptionSpec` must have at least one name, other attributes can be left empty and picocli will give them a reasonable default value. This is why `OptionSpec` objects are created with a builder: this allows you to specify only some attributes and let picocli initialise the other attributes. For example, if only the option’s name is specified, picocli assumes the option takes no parameters (arity = 0), and is of type `boolean`. If arity is larger than `1`, picocli sets the type to `List` and the `auxiliary type` to `String`. 
+
+Once an `OptionSpec` is constructed, its configuration becomes immutable, but its `value` can still be modified. Usually the value is set during command line parsing when t
