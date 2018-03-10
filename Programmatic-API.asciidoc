@@ -38,5 +38,8 @@ Finally, `CommandSpec` objects can be subcommands of other `CommandSpecs`. There
 
 Once an `OptionSpec` is constructed, its configuration becomes immutable, but its `value` can still be modified. Usually the value is set during command line parsing when a command line argument matches one of the option names. 
 
-The value is set via a “binding”. We’ll come back to bindings later in this document. 
+The value is set via a **binding**. We’ll come back to bindings later in this document. 
+
+== `PositionalParamSpec`
+
 
