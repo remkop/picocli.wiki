@@ -28,7 +28,7 @@ commandLine.parseWithHandler(new BaseParseResultHandler() {
     public List<Object> execute(ParseResult pr) {
         int count = pr.typedOptionValue(‘c’, 1);
         List<File> files = pr.typedPositionalValues(Collection.emptyList());
-        for (File f : FileAppender) {
+        for (File f : files) {
             for (int i = 0; i < count; i++) {
               System.out.printf(“%d: %s%n”, i, f);
             }
