@@ -17,12 +17,12 @@ spec.add(OptionSpec.builder("-c", "--count")
 spec.add(PositionalParamSpec.builder()
         .paramLabel("FILES")
         .type(List.class)
-        .auxiliaryTypes(File.class)
+        .auxiliaryTypes(File.class) // List<File>
         .description("The files to process").build());
 CommandLine commandLine = new CommandLine(spec);
 
-// BaseParseResultHandler prints help
-// if requested, otherwise calls execute
+// BaseParseResultHandler prints help if requested,
+// otherwise calls execute
 commandLine.parseWithHandler(new BaseParseResultHandler() {
 
     public List<Object> execute(ParseResult pr) {
