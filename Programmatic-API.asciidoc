@@ -9,12 +9,32 @@ Picocli 3.0 offers a programmatic API for creating command line applications, in
 [source,java]
 ----
 CommandSpec spec = CommandSpec.create();
-spec.mixinStandardHelpOptions(true); // install --help and --version options
-spec.add(OptionSpec.builder("-c", "--count").paramLabel("COUNT").type(int.class)
+spec.mixinStandardHelpOptions(true); // usageHelp and versionHelp options
+spec.add(OptionSpec.builder("-c", "--count")
+        .paramLabel("COUNT")
+        .type(int.class)
         .description("number of times to execute").build());
-spec.add(PositionalParamSpec.builder().paramLabel("FILES")
-        .type(List.class).auxiliaryTypes(File.class).description("The files to process").build());
+spec.add(PositionalParamSpec.builder()
+        .paramLabel("FILES")
+        .type(List.class)
+        .auxiliaryTypes(File.class)
+        .description("The files to process").build());
 CommandLine commandLine = new CommandLine(spec);
+
+// BaseParseResultHandler prints help
+// if requested, otherwise calls execute
+commandLine.parseWithHandler(new BaseParseResultHandler() {
+
+    public List<Object> execute(ParseResult pr) {
+        int count = pr.typedOptionValue(‘c’, 1);
+        List<File> files = pr.typedPositionalValues(Collection.emptyList());
+        for (File f : FileAppender) {
+            for (int i = 0; i < count; i++) {
+              System.out.printf(“%d: %s%n”, i, f);
+            }
+        }
+    }
+}, args);
 ----
 
 == Main classes
@@ -33,12 +53,14 @@ The following classes are the main classes in the object model:
 Finally, `CommandSpec` objects can be subcommands of other `CommandSpecs`. There is no limit to the depth of a  hierarchy of command and subcommands. `CommandSpec` also allows registration of type converters that are used while parsing the command line arguments to convert a command line argument string to the strongly typed value of a `OptionSpec` or `PositionalParamSpec`  
 
 == `OptionSpec`
-`OptionSpec` models a command option. An `OptionSpec` must have at least one name, other attributes can be left empty and picocli will give them a reasonable default value. This is why `OptionSpec` objects are created with a builder: this allows you to specify only some attributes and let picocli initialise the other attributes. For example, if only the option’s name is specified, picocli assumes the option takes no parameters (arity = 0), and is of type `boolean`. If arity is larger than `1`, picocli sets the type to `List` and the `auxiliary type` to `String`. 
+`OptionSpec` models a command option. An `OptionSpec` must have at least one name, which is used during parsing to match command line arguments. Other attributes can be left empty and picocli will give them a reasonable default value. This defaulting is why `OptionSpec` objects are created with a builder: this allows you to specify only some attributes and let picocli initialise the other attributes. For example, if only the option’s name is specified, picocli assumes the option takes no parameters (arity = 0), and is of type `boolean`. Another example, if arity is larger than `1`, picocli sets the type to `List` and the `auxiliary type` to `String`. 
 
 Once an `OptionSpec` is constructed, its configuration becomes immutable, but its `value` can still be modified. Usually the value is set during command line parsing when a command line argument matches one of the option names. 
 
-The value is set via a **binding**. We’ll come back to bindings later in this document. 
+The value is set via a _binding_. We’ll come back to bindings later in this document. 
+
+Similar to the annotation API, `OptionSpec` objects have `help`, `usageHelp` and `versionHelp` attributes. When the parser matches an option that was marked with any of these attributes, it will no longer validate that all required arguments exist. (TODO: which APIs automatically print help.)
 
 == `PositionalParamSpec`
 
-
+`PositionalParamSpec` objects don’t have names, but have an index instead. 
