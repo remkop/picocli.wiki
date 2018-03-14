@@ -76,23 +76,13 @@ For example:
 [source,java]
 ----
 CommandSpec spec = CommandSpec.create();
-spec.mixinStandardHelpOptions(true); // usageHelp and versionHelp options
-spec.add(OptionSpec.builder("-c", "--count")
-        .paramLabel("COUNT")
-        .type(int.class)
-        .description("number of times to execute").build());
-spec.add(PositionalParamSpec.builder()
-        .paramLabel("FILES")
-        .type(List.class)
-        .auxiliaryTypes(File.class) // List<File>
-        .description("The files to process").build());
+// add options and positional parameters 
+
 CommandLine commandLine = new CommandLine(spec);
 
-// AbstractSimpleParseResultHandler prints help if requested,
-// otherwise calls process
+ParseResult pr = commandLine.parseArgs(args);
 
-commandLine.parseWithSimpleHandlers(new AbstractSimpleParseResultHandler() {
-    public void process(ParseResult pr) {
+
         int count = pr.typedOptionValue('c', 1);
         List<File> files = pr.typedPositionalValue(0, Collections.<File>emptyList());
         for (int i = 0; i < count; i++) {
@@ -100,8 +90,8 @@ commandLine.parseWithSimpleHandlers(new AbstractSimpleParseResultHandler() {
                 System.out.printf("%d: %s%n", i, f);
             }
         }
-    }
-}.useOut(System.out).andExit(123), new DefaultExceptionHandler<Void>().andExit(567), args);
+    
+
 ----
 
 == Convenience Methods
