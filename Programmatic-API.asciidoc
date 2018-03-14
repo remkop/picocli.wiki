@@ -111,7 +111,7 @@ There are a number of `parseWithHandler` convenience methods to reduce some boil
 
 
 === Handlers Without Return Value
-The "simple" handlers below processes the parse result. Note the absence of error handling and checking of whether the user requested help.  The `process` method contains only your business logic.
+Call the `parseWithSimpleHandler` method with a `AbstractSimpleParseResultHandler` subclass to process the parse result without returning a result value.  Note the absence of error handling and checking of whether the user requested help.  The `process` method contains only your business logic.
 
 Example:
 
@@ -153,7 +153,7 @@ commandLine.parseWithSimpleHandlers(new AbstractSimpleParseResultHandler() {
 
 === Handlers with Return Value
 
-It is possible for the parse result processing logic to return a result. To do this, call the `CommandLine::parseWithHandler` method with a  `AbstractParseResultHandler` and a prototype return value.
+It is possible for the parse result processing logic to return a result. To do this, call the `CommandLine::parseWithHandler` method with a class that extends  `AbstractParseResultHandler` and a prototype return value.
 
 Example:
 
