@@ -23,9 +23,6 @@ spec.add(PositionalParamSpec.builder()
         .description("The files to process").build());
 CommandLine commandLine = new CommandLine(spec);
 
-// AbstractSimpleParseResultHandler prints help if requested,
-// otherwise calls process
-
 commandLine.parseWithSimpleHandlers(new AbstractSimpleParseResultHandler() {
     public void process(ParseResult pr) {
         int count = pr.typedOptionValue('c', 1);
@@ -36,7 +33,7 @@ commandLine.parseWithSimpleHandlers(new AbstractSimpleParseResultHandler() {
             }
         }
     }
-}.useOut(System.out).andExit(123), new DefaultExceptionHandler<Void>().andExit(567), args);
+}, args);
 ----
 
 = Configuration
