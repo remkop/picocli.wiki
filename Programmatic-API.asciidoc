@@ -39,7 +39,7 @@ commandLine.parseWithSimpleHandlers(new AbstractSimpleParseResultHandler() {
 }.useOut(System.out).andExit(123), new DefaultExceptionHandler<Void>().andExit(567), args);
 ----
 
-== Main classes
+= Configuration
 The following classes are the main classes in the object model:
 
 * `CommandSpec`
@@ -66,6 +66,10 @@ Similar to the annotation API, `OptionSpec` objects have `help`, `usageHelp` and
 == `PositionalParamSpec`
 
 `PositionalParamSpec` objects don’t have names, but have an index instead. 
+
+= Parse Result
+
+The `ParseResult` class...
 
 = Parsing and Result Processing 
 
@@ -102,37 +106,8 @@ try {
 
 == Convenience Methods
 
-There are a number of convenience methods to reduce some boilerplate when processing the `ParseResult` programmatically. 
+There are a number of `parseWithHandler` convenience methods to reduce some boilerplate when processing the `ParseResult` programmatically. 
 
- `parseWithHandler`
-
-=== Handlers with Return Value
-
-Example:
-
-[source,java]
-----
-CommandSpec spec = CommandSpec.create();
-spec.mixinStandardHelpOptions(true); // usageHelp and versionHelp options
-// add options
-
-CommandLine commandLine = new CommandLine(spec);
-
-// AbstractSimpleParseResultHandler prints help if requested,
-// otherwise calls process
-
-commandLine.parseWithHandler(new AbstractParseResultHandler() {
-    public void process(ParseResult pr) {
-        int count = pr.typedOptionValue('c', 1);
-        List<File> files = pr.typedPositionalValue(0, Collections.<File>emptyList());
-        for (int i = 0; i < count; i++) {
-            for (File f : files) {
-                System.out.printf("%d: %s%n", i, f);
-            }
-        }
-    }
-}, args);
-----
 
 === Handlers Without Return Value
 
@@ -175,4 +150,58 @@ CommandLine commandLine = new CommandLine(spec);
 commandLine.parseWithSimpleHandlers(new AbstractSimpleParseResultHandler() {
     public void process(ParseResult pr) {...}
 }.useOut(System.out).andExit(123), new DefaultExceptionHandler<Void>().andExit(567), args);
+----
+
+=== Handlers with Return Value
+
+It is possible for the parse result processing logic to return a result. To do this, call the `CommandLine::parseWithHandler` method with a  `AbstractParseResultHandler` and a prototype return value.
+
+Example:
+
+[source,java]
+----
+CommandSpec spec = CommandSpec.create();
+// add options and positional parameters
+
+CommandLine commandLine = new CommandLine(spec);
+
+class MyResult {
+    List<File> files = new ArrayList<File>();
+}
+
+class Handler extends AbstractParseResultHandler<MyResult> {
+    public MyResult process(ParseResult pr, MyResult returnValue) {
+        int count = pr.typedOptionValue('c', 1);
+        List<File> files = pr.typedPositionalValue(pr.positionalParams().get(0), Collections.<File>emptyList());
+        for (File f : files) {
+            for (int i = 0; i < count; i++) {
+                returnValue.files.add(f);
+            }
+        }
+        return returnValue;
+    }
+    protected Handler self() { return this; }
+}
+
+MyResult result = commandLine.parseWithHandler(new Handler(), new MyResult(), args);
+// do something with result...
+----
+
+
+This method also has a variation, `parseWithHandlers`, which additionally takes an `IExceptionHandler2<MyResult>` to customize how invalid input should be handled and optionally set an exit code. 
+
+Example:
+
+[source,java]
+----
+CommandSpec spec = CommandSpec.create();
+// add options and positional parameters 
+
+CommandLine commandLine = new CommandLine(spec);
+MyResult result = commandLine.parseWithHandler(
+        new Handler().useOut(System.out).andExit(123), 
+        new MyResult(), 
+        new DefaultExceptionHandler<Void>().andExit(567),
+        args);
+// do something with result...
 ----
