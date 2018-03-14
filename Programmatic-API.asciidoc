@@ -80,18 +80,24 @@ CommandSpec spec = CommandSpec.create();
 
 CommandLine commandLine = new CommandLine(spec);
 
-ParseResult pr = commandLine.parseArgs(args);
 
-
-        int count = pr.typedOptionValue('c', 1);
-        List<File> files = pr.typedPositionalValue(0, Collections.<File>emptyList());
-        for (int i = 0; i < count; i++) {
-            for (File f : files) {
-                System.out.printf("%d: %s%n", i, f);
-            }
+ParseResult pr = null;
+try {
+    pr = commandLine.parseArgs(args);
+    if (CommandLine.printHelpIfRequested(pr)) {
+        return;
+    }
+    int count = pr.typedOptionValue('c', 1);
+    List<File> files = pr.typedPositionalValue(0, Collections.<File>emptyList());
+    for (int i = 0; i < count; i++) {
+        for (File f : files) {
+            System.out.printf("%d: %s%n", i, f);
         }
-    
-
+    }
+} catch (ParseException invalidInput) {
+    System.err.println(invalidInput.getMessage());
+    invalidInput.getCommandLine().usage(System.err);
+}
 ----
 
 == Convenience Methods
@@ -108,15 +114,8 @@ Example:
 ----
 CommandSpec spec = CommandSpec.create();
 spec.mixinStandardHelpOptions(true); // usageHelp and versionHelp options
-spec.add(OptionSpec.builder("-c", "--count")
-        .paramLabel("COUNT")
-        .type(int.class)
-        .description("number of times to execute").build());
-spec.add(PositionalParamSpec.builder()
-        .paramLabel("FILES")
-        .type(List.class)
-        .auxiliaryTypes(File.class) // List<File>
-        .description("The files to process").build());
+// add options
+
 CommandLine commandLine = new CommandLine(spec);
 
 // AbstractSimpleParseResultHandler prints help if requested,
