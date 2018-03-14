@@ -4,7 +4,7 @@
 
 TIP: For most applications the annotations API is a better fit than the programmatic API: the annotation syntax is more compact, easier to read, and easier to maintain. See this https://github.com/remkop/picocli/wiki/Picocli-2.0:-Do-More-With-Less[introductory article] and for more details, the http://picocli.info[user manual]. 
 
-Picocli 3.0 offers a programmatic API for creating command line applications, in addition to annotations. A programmatic API allows applications to dynamically create command line options on the fly, and also makes it possible to create idiomatic domain-specific languages for processing command line arguments, using picocli, in other JVM languages.
+Picocli 3.0 offers a programmatic API for creating command line applications, in addition to annotations. The programmatic API allows applications to dynamically create command line options on the fly, and also makes it possible to create idiomatic domain-specific languages for processing command line arguments, using picocli, in other JVM languages.
 
 == Example
 
@@ -37,12 +37,12 @@ commandLine.parseWithSimpleHandlers(new AbstractSimpleParseResultHandler() {
 ----
 
 = Configuration
-The following classes are the main classes in the object model:
+The following classes are the main model classes used to configure the parser:
 
 * `CommandSpec`
 * `OptionSpec`
 * `PositionalParamSpec`
-* `ParseResult`
+
 
 == `CommandSpec`
 `CommandSpec` models a command. It has a name and a version, both of which may be empty. It also has a `UsageMessageSpec` to configure aspects of the usage help message, and a `ParserSpec` where the behaviour of the parser can be controlled to some extent.
@@ -107,7 +107,7 @@ try {
 
 == Convenience Methods
 
-There are a number of `parseWithHandler` convenience methods to reduce some boilerplate when processing the `ParseResult` programmatically. The convenience methods take care of printing help when requested by the user, and exception handling of invalid input.
+There are a number of `parseWithHandler` convenience methods to reduce some boilerplate when processing the `ParseResult` programmatically. The convenience methods take care of printing help when requested by the user, and handle invalid input.
 
 
 === Handlers Without Return Value
@@ -153,7 +153,7 @@ commandLine.parseWithSimpleHandlers(new AbstractSimpleParseResultHandler() {
 
 === Handlers with Return Value
 
-It is possible for the parse result processing logic to return a result. To do this, call the `CommandLine::parseWithHandler` method with a class that extends  `AbstractParseResultHandler` and a prototype return value.
+It is possible for the parse result processing logic to return a result. To accomplish this, call the `CommandLine::parseWithHandler` method with a class that extends `AbstractParseResultHandler` and a prototype return value. The `process` method may return a completely different return value object (as long as it has the correct type) or it can modify the return value object that was passed in to the `parseWithHandler` method.
 
 Example:
 
