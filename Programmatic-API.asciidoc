@@ -62,7 +62,7 @@ Similar to the annotation API, `OptionSpec` objects have `help`, `usageHelp` and
 
 == `PositionalParamSpec`
 
-`PositionalParamSpec` objects don’t have names, but have an index instead. A single `PositionalParamSpec` object can capture multiple positional parameters, and the default index range is set to `0..*` (all indices). It is possible to specify multiple `PositionalParamSpec` objects that capture positional parameters at different index ranges. This can be useful if positional parameters at different index ranges have different data types.
+`PositionalParamSpec` objects don’t have names, but have an index range instead. A single `PositionalParamSpec` object can capture multiple positional parameters. The default index range is set to `0..*` (all indices). A command may have multiple `PositionalParamSpec` objects to capture positional parameters at different index ranges. This can be useful if positional parameters at different index ranges have different data types.
 
 Similar to `OptionSpec` objects, Once a `PositionalParamSpec` is constructed, its configuration becomes immutable, but its `value` can still be modified. Usually the value is set during command line parsing when a non-option command line argument is encountered at a position in its index range.
 
