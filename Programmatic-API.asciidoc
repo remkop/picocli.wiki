@@ -61,7 +61,7 @@ Once an `OptionSpec` is constructed, its configuration becomes immutable, but it
 
 The value is set via a _binding_. We’ll come back to bindings later in this document. 
 
-Similar to the annotation API, `OptionSpec` objects have `help`, `usageHelp` and `versionHelp` attributes. When the parser matches an option that was marked with any of these attributes, it will no longer validate that all required arguments exist. (TODO: which APIs automatically print help.)
+Similar to the annotation API, `OptionSpec` objects have `help`, `usageHelp` and `versionHelp` attributes. When the parser matches an option that was marked with any of these attributes, it will no longer validate that all required arguments exist. See the section below on the `parseWithHandler(s)` and `parseWithSimpleHandler(s)` methods that automatically print help when requested.
 
 == `PositionalParamSpec`
 
@@ -83,11 +83,8 @@ CommandSpec spec = CommandSpec.create();
 // add options and positional parameters 
 
 CommandLine commandLine = new CommandLine(spec);
-
-
-ParseResult pr = null;
 try {
-    pr = commandLine.parseArgs(args);
+    ParseResult pr = commandLine.parseArgs(args);
     if (CommandLine.printHelpIfRequested(pr)) {
         return;
     }
@@ -106,24 +103,20 @@ try {
 
 == Convenience Methods
 
-There are a number of `parseWithHandler` convenience methods to reduce some boilerplate when processing the `ParseResult` programmatically. 
+There are a number of `parseWithHandler` convenience methods to reduce some boilerplate when processing the `ParseResult` programmatically. The convenience methods take care of printing help when requested by the user, and exception handling of invalid input.
 
 
 === Handlers Without Return Value
+The "simple" handlers below processes the parse result. Note the absence of error handling and checking of whether the user requested help.  The `process` method contains only your business logic.
 
 Example:
 
 [source,java]
 ----
 CommandSpec spec = CommandSpec.create();
-
 // add options and positional parameters 
 
 CommandLine commandLine = new CommandLine(spec);
-
-// AbstractSimpleParseResultHandler prints help if requested,
-// otherwise calls process
-
 commandLine.parseWithSimpleHandler(new AbstractSimpleParseResultHandler() {
     public void process(ParseResult pr) {
         int count = pr.typedOptionValue('c', 1);
@@ -137,7 +130,7 @@ commandLine.parseWithSimpleHandler(new AbstractSimpleParseResultHandler() {
 }, args);
 ----
 
-A variation of this method, `parseWithSimpleHandlers`, additionally takes an `IExceptionHandler2<Void >` to customize how invalid input should be handled and optionally set an exit code. 
+A variation of this method, `parseWithSimpleHandlers`, additionally takes an `IExceptionHandler2<Void >` to customize how invalid input should be handled and optionally set an exit code for when the input was invalid. 
 
 Example:
 
