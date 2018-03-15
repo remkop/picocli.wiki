@@ -49,10 +49,11 @@ The following classes are the main model classes used to configure the parser:
 
 [source,java]
 ----
-CommandSpec cmd = CommandSpec.create();
-cmd.name("mycommand")
-    .version("My Command v1.0")
-    .usageMessage()
+CommandSpec cmd = CommandSpec.create()
+    .name("mycommand")
+    .version("My Command v1.0");
+
+cmd.usageMessage()
         .headerHeading("Header heading%n")
         .header("header line 1", "header line 2")
         .descriptionHeading("Description heading%n")
@@ -60,7 +61,7 @@ cmd.name("mycommand")
         .optionListHeading("Options%n")
         .parameterListHeading("Positional Parameters%n");
         .footerHeading("Footer heading%n")
-        .footer("footer line 1", "footer line 2")
+        .footer("footer line 1", "footer line 2");
 cmd.parser()
         .unmatchedArgumentsAllowed(true)
         .overwrittenOptionsAllowed(true);
@@ -113,9 +114,9 @@ The value is set via a _binding_. We’ll look at bindings next.
 == Bindings
 Bindings decouple the option and positional parameter specification from the place where their value is held.
 
-Option specifications and positional parameter specifications created from annotated objects have a `FieldBinding` (and in the near future `MethodBinding`), so when the value is set on an option specification, the field's value is set or the setter method is invoked.
+Option specifications and positional parameter specifications created from annotated objects have a `FieldBinding` (and in the near future they can have a `MethodBinding`), so when the value is set on an option specification, the field's value is set (or the setter method is invoked).
 
-Option specifications and positional parameter specifications created programmatically without annotated object each have an `ObjectBinding` that simply has a field to store the value.
+Option specifications and positional parameter specifications created programmatically without annotated object by default have an `ObjectBinding` that simply stores the value in a field of the `ObjectBinding`.
 
 You may create a custom binding that delegates to some other data structure to retrieve and store the value.
 
@@ -124,9 +125,8 @@ Below is the `IBinding` interface definition:
 ----
 public static interface IBinding {
 
-    /** Returns the current value of the binding. 
-     * For multi-value options and positional parameters, this method returns an
-     * array, collection or map to add values to.
+    /** Returns the current value of the binding. For multi-value options and positional
+     * parameters, this method returns an array, collection or map to add values to.
      * @throws PicocliException if a problem occurred while obtaining the current value
      */
     <T> T get() throws PicocliException;
@@ -147,8 +147,25 @@ public static interface IBinding {
 ----
 
 = Parse Result
+The `CommandLine::parseArgs` method returns a `ParseResult` object that allows client code to query which options and positional parameters were matched for a given command. 
+[source,java]
+----
+CommandSpec spec = CommandSpec.create();
+spec.add(OptionSpec.builder("-V", "--verbose").build());
+spec.add(OptionSpec.builder("-f", "--file")
+        .paramLabel("FILES")
+        .type(List.class)
+        .auxiliaryTypes(File.class) // List<File>
+        .description("The files to process").build());
+CommandLine commandLine = new CommandLine(spec);
 
-The `ParseResult` class...
+ParseResult pr = CommandLine.parseArgs("--verbose", "-f", "file1", "--file=file2");
+
+assert pr.hasOption("--verbose");
+----
+
+Use the `hasSubcommand` method to determine whether the command line contained subcommands. The `subcommand` method returns a different `ParseResult` object that can be used to query which options and positional parameters were matched for the subcommand. 
+
 
 = Parsing and Result Processing 
 
