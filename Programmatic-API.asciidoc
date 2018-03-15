@@ -44,7 +44,7 @@ commandLine.parseWithSimpleHandlers(new AbstractSimpleParseResultHandler() {
 }, args);
 ----
 
-= Configuration
+== Configuration
 The following classes are the main model classes used to configure the parser:
 
 * `CommandSpec`
@@ -52,9 +52,9 @@ The following classes are the main model classes used to configure the parser:
 * `PositionalParamSpec`
 
 
-== `CommandSpec`
+=== `CommandSpec`
 
-=== Command Name and Version
+==== Command Name and Version
 `CommandSpec` models a command. It has a name and a version, both of which may be empty.  For example:
 
 [source,java]
@@ -66,7 +66,7 @@ CommandSpec cmd = CommandSpec.create()
 
 It also has a `UsageMessageSpec` to configure aspects of the usage help message.
 
-=== Usage Help
+==== Usage Help
 [source,java]
 ----
 cmd.usageMessage()
@@ -81,7 +81,7 @@ cmd.usageMessage()
 ----
 The `ParserSpec` can be used to control the behaviour of the parser to some extent.
 
-=== Parser Options
+==== Parser Options
 [source,java]
 ----
 cmd.parser()
@@ -89,7 +89,7 @@ cmd.parser()
         .overwrittenOptionsAllowed(true);
 ----
 
-=== Mixins
+==== Mixins
 `CommandSpec` has methods to add options (`OptionSpec` objects) and positional parameters (`PositionalParamSpec` objects). A `CommandSpec` can be mixed in with another `CommandSpec`, so its options, positional parameters and usage help attributes are merged into the other `CommandSpec`. 
 [source,java]
 ----
@@ -112,7 +112,7 @@ CommandSpec spec = CommandSpec.create();
 spec.mixinStandardHelpOptions(true); // usageHelp and versionHelp options
 ----
 
-=== Subcommands
+==== Subcommands
 Finally, `CommandSpec` objects can be subcommands of other `CommandSpecs`. There is no limit to the depth of a hierarchy of command and subcommands. `CommandSpec` also allows registration of type converters that are used while parsing the command line arguments to convert a command line argument string to the strongly typed value of a `OptionSpec` or `PositionalParamSpec`  
 [source,java]
 ----
@@ -124,7 +124,7 @@ CommandSpec cmd = CommandSpec.create()
     .addSubcommand("help", helpSubcommand);
 ----
 
-== `OptionSpec`
+=== `OptionSpec`
 `OptionSpec` models a command option. An `OptionSpec` must have at least one name, which is used during parsing to match command line arguments. Other attributes can be left empty and picocli will give them a reasonable default value. This defaulting is why `OptionSpec` objects are created with a builder: this allows you to specify only some attributes and let picocli initialise the other attributes. For example, if only the option’s name is specified, picocli assumes the option takes no parameters (arity = 0), and is of type `boolean`. Another example, if arity is larger than `1`, picocli sets the type to `List` and the `auxiliary type` to `String`. 
 
 Once an `OptionSpec` is constructed, its configuration becomes immutable, but its `value` can still be modified. Usually the value is set during command line parsing when a command line argument matches one of the option names. 
@@ -133,7 +133,7 @@ The value is set via a _binding_. We’ll come back to bindings later in this do
 
 Similar to the annotation API, `OptionSpec` objects have `help`, `usageHelp` and `versionHelp` attributes. When the parser matches an option that was marked with any of these attributes, it will no longer validate that all required arguments exist. See the section below on the `parseWithHandler(s)` and `parseWithSimpleHandler(s)` methods that automatically print help when requested.
 
-== `PositionalParamSpec`
+=== `PositionalParamSpec`
 
 `PositionalParamSpec` objects don’t have names, but have an index range instead. A single `PositionalParamSpec` object can capture multiple positional parameters. The default index range is set to `0..*` (all indices). A command may have multiple `PositionalParamSpec` objects to capture positional parameters at different index ranges. This can be useful if positional parameters at different index ranges have different data types.
 
@@ -141,7 +141,7 @@ Similar to `OptionSpec` objects, Once a `PositionalParamSpec` is constructed, it
 
 The value is set via a _binding_. We’ll look at bindings next. 
 
-== Bindings
+=== Bindings
 Bindings decouple the option and positional parameter specification from the place where their value is held.
 
 Option specifications and positional parameter specifications created from annotated objects have a `FieldBinding` (and in the near future they can have a `MethodBinding`), so when the value is set on an option specification, the field's value is set (or the setter method is invoked).
@@ -176,7 +176,7 @@ public static interface IBinding {
 }
 ----
 
-= Parse Result
+== Parse Result
 For the below examples, we use the following parser configuration:
 [source,java]
 ----
@@ -269,9 +269,9 @@ assert "3".equals(subResult.rawPositionalValue(2));
 ----
 
 
-= Parsing and Result Processing 
+== Parsing and Result Processing 
 
-== Basic Processing
+=== Basic Processing
 The most basic way to parse the command line is to call the `CommandLine::parseArgs` method and inspect the resulting `ParseResult` object. 
 
 For example:
@@ -299,12 +299,12 @@ try {
 }
 ----
 
-== Convenience Methods
+=== Convenience Methods
 
 There are a number of `parseWithHandler` convenience methods to reduce some boilerplate when processing the `ParseResult` programmatically. The convenience methods take care of printing help when requested by the user, and handle invalid input.
 
 
-=== Handlers Without Return Value
+==== Handlers Without Return Value
 Call the `parseWithSimpleHandler` method with a `AbstractSimpleParseResultHandler` subclass to process the parse result without returning a result value.  Note the absence of error handling and checking of whether the user requested help.  The `handle` method contains only your business logic.
 
 Example:
@@ -345,7 +345,7 @@ commandLine.parseWithSimpleHandlers(new AbstractSimpleParseResultHandler() {
         args);
 ----
 
-=== Handlers with Return Value
+==== Handlers with Return Value
 
 It is possible for the parse result processing logic to return a result. To accomplish this, call the `CommandLine::parseWithHandler` method with a class that extends `AbstractParseResultHandler` and a prototype return value. The `process` method may return a completely different return value object (as long as it has the correct type) or it can modify the return value object that was passed in to the `parseWithHandler` method.
 
