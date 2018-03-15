@@ -90,7 +90,7 @@ CommandSpec helpSubcommand = CommandSpec.forAnnotatedObject(
 
 CommandSpec cmd = CommandSpec.create()
     .name("mycommand")
-    .addSubcommand("help", helpCommand);
+    .addSubcommand("help", helpSubcommand);
 ----
 
 == `OptionSpec`
@@ -111,7 +111,40 @@ Similar to `OptionSpec` objects, Once a `PositionalParamSpec` is constructed, it
 The value is set via a _binding_. We’ll look at bindings next. 
 
 == Bindings
-TODO
+Bindings decouple the option and positional parameter specification from the place where their value is held.
+
+Option specifications and positional parameter specifications created from annotated objects have a `FieldBinding` (and in the near future `MethodBinding`), so when the value is set on an option specification, the field's value is set or the setter method is invoked.
+
+Option specifications and positional parameter specifications created programmatically without annotated object each have an `ObjectBinding` that simply has a field to store the value.
+
+You may create a custom binding that delegates to some other data structure to retrieve and store the value.
+
+Below is the `IBinding` interface definition:
+[source,java]
+----
+public static interface IBinding {
+
+    /** Returns the current value of the binding. 
+     * For multi-value options and positional parameters, this method returns an
+     * array, collection or map to add values to.
+     * @throws PicocliException if a problem occurred while obtaining the current value
+     */
+    <T> T get() throws PicocliException;
+
+    /** Sets the new value of the binding. For multi-value options and positional parameters,
+     * this method is used to set a new array instance that is one element larger than
+     * the previous instance, or to initialize the collection or map when the {@link #get() getter}
+     * returned {@code null}. For single-value options and positional parameters,
+     * this method simply sets the value.
+     *
+     * @param value the new value of the binding
+     * @param <T> type of the value
+     * @return the previous value of the binding (if supported by this binding)
+     * @throws PicocliException if a problem occurred while setting the new value
+     */
+    <T> T set(T value) throws PicocliException;
+}
+----
 
 = Parse Result
 
