@@ -47,7 +47,7 @@ The following classes are the main model classes used to configure the parser:
 == `CommandSpec`
 
 === Command Name and Version
-`CommandSpec` models a command. It has a name and a version, both of which may be empty. It also has a `UsageMessageSpec` to configure aspects of the usage help message, and a `ParserSpec` where the behaviour of the parser can be controlled to some extent. For example:
+`CommandSpec` models a command. It has a name and a version, both of which may be empty.  For example:
 
 [source,java]
 ----
@@ -55,6 +55,8 @@ CommandSpec cmd = CommandSpec.create()
     .name("mycommand")
     .version("My Command v1.0");
 ----
+
+It also has a `UsageMessageSpec` to configure aspects of the usage help message.
 
 === Usage Help
 [source,java]
@@ -69,6 +71,7 @@ cmd.usageMessage()
         .footerHeading("Footer heading%n")
         .footer("footer line 1", "footer line 2");
 ----
+The `ParserSpec` can be used to control the behaviour of the parser to some extent.
 === Parser Options
 [source,java]
 ----
@@ -178,7 +181,7 @@ spec.add(OptionSpec.builder("-f", "--file")
 CommandLine commandLine = new CommandLine(spec);
 ----
 
-=== `hasOption`
+=== Query for Options
 
 The `CommandLine::parseArgs` method returns a `ParseResult` object that allows client code to query which options and positional parameters were matched for a given command. 
 
@@ -196,7 +199,7 @@ assert pr.hasOption('V');         // single-character alias works too
 assert pr.hasOption("verbose");   // and, command name without hyphens
 ----
 
-=== `optionValue`
+=== Typed Option Value
 
 The `optionValue` method returns the command line value or values, converted to the option's type. This method requires a default value, which will be returned in case the option was not specified on the command line. In the above example, we defined the `--file` option to be of type `List<File>`, so we pass in an empty list as the default value: 
 
@@ -211,7 +214,7 @@ assert expected.equals(pr.optionValue('f', defaultValue));
 assert expected.equals(pr.optionValue("--file", defaultValue));
 ----
 
-=== `rawOptionValue`
+=== Untyped Option Value
 
 The `rawOptionValue` method returns the String argument specified on the command line. If the command line contains multiple arguments for this option, the first value is returned. Use the `rawOptionValues` method to get a list of all values specified on the command line for an option.
 
@@ -229,6 +232,32 @@ assert expected.equals(pr.rawOptionValues("file"));  // long name without hyphen
 === Subcommands
 
 Use the `hasSubcommand` method to determine whether the command line contained subcommands. The `subcommand` method returns a different `ParseResult` object that can be used to query which options and positional parameters were matched for the subcommand. 
+[source,java]
+----
+class App {
+    @Option(names = "-x") String x;
+}
+class Sub {
+    @Parameters String[] all;
+}
+CommandLine cmd = new CommandLine(new App());
+cmd.addSubcommand("sub", new Sub());
+ParseResult parseResult = cmd.parseArgs("-x", "xval", "sub", "1", "2", "3");
+
+assert parseResult.hasOption("-x");
+assert "xval".equals(parseResult.optionValue("-x", "default"));
+
+assert parseResult.hasSubcommand();
+ParseResult subResult = parseResult.subcommand();
+
+assert  subResult.hasPositional(0);
+assert  subResult.hasPositional(1);
+assert  subResult.hasPositional(2);
+assert !subResult.hasPositional(3);
+assert "1".equals(subResult.rawPositionalValue(0));
+assert "2".equals(subResult.rawPositionalValue(1));
+assert "3".equals(subResult.rawPositionalValue(2));
+----
 
 
 = Parsing and Result Processing 
