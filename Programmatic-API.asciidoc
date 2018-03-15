@@ -155,7 +155,7 @@ spec.add(OptionSpec.builder("-V", "--verbose").build());
 spec.add(OptionSpec.builder("-f", "--file")
         .paramLabel("FILES")
         .type(List.class)
-        .auxiliaryTypes(File.class) // List<File>
+        .auxiliaryTypes(File.class) // so, this option is of type List<File>
         .description("The files to process").build());
 CommandLine commandLine = new CommandLine(spec);
 ----
@@ -166,7 +166,8 @@ The `CommandLine::parseArgs` method returns a `ParseResult` object that allows c
 String[] args = { "--verbose", "-f", "file1", "--file=file2" };
 ParseResult pr = commandLine.parseArgs(args);
 
-assert Arrays.asList(args).equals(pr.originalArgs());
+List<String> originalArgs = pr.originalArgs(); // lists all command line args
+assert Arrays.asList(args).equals(originalArgs);
 
 assert pr.hasOption("--verbose"); // as specified on command line
 assert pr.hasOption("-V");        // other aliases work also
@@ -174,13 +175,17 @@ assert pr.hasOption('V');         // single-character alias works too
 assert pr.hasOption("verbose");   // and, command name without hyphens
 ----
 
-The `optionValue` method returns the command line value or values, converted to the option's type. This method requires a default value to return in case the option was not specified on the command line. In the above example, we defined the `--file` option to be of type `List<File>`, so we pass in an empty list as the default value.
+The `optionValue` method returns the command line value or values, converted to the option's type. This method requires a default value, which will be returned in case the option was not specified on the command line. In the above example, we defined the `--file` option to be of type `List<File>`, so we pass in an empty list as the default value: 
 
 [source,java]
 ----
-List<File> expected = Arrays.asList(new File("file1"), new File("file2"));
-assert expected.equals(pr.optionValue('f', Collections.<File>emptyList()));
-assert expected.equals(pr.optionValue("--file", Collections.<File>emptyList()));
+ParseResult pr = commandLine.parseArgs("-f", "file1", "--file=file2");
+
+List<File> defaultValue = Collections.emptyList();
+List<File> expected     = Arrays.asList(new File("file1"), new File("file2"));
+
+assert expected.equals(pr.optionValue('f', defaultValue));
+assert expected.equals(pr.optionValue("--file", defaultValue));
 ----
 
 
@@ -236,7 +241,7 @@ There are a number of `parseWithHandler` convenience methods to reduce some boil
 
 
 === Handlers Without Return Value
-Call the `parseWithSimpleHandler` method with a `AbstractSimpleParseResultHandler` subclass to process the parse result without returning a result value.  Note the absence of error handling and checking of whether the user requested help.  The `process` method contains only your business logic.
+Call the `parseWithSimpleHandler` method with a `AbstractSimpleParseResultHandler` subclass to process the parse result without returning a result value.  Note the absence of error handling and checking of whether the user requested help.  The `handle` method contains only your business logic.
 
 Example:
 
@@ -247,7 +252,7 @@ CommandSpec spec = CommandSpec.create();
 
 CommandLine commandLine = new CommandLine(spec);
 commandLine.parseWithSimpleHandler(new AbstractSimpleParseResultHandler() {
-    public void process(ParseResult pr) {
+    public void handle(ParseResult pr) {
         int count = pr.optionValue('c', 1);
         List<File> files = pr.positionalValue(0, Collections.<File>emptyList());
         for (int i = 0; i < count; i++) {
@@ -270,7 +275,7 @@ CommandSpec spec = CommandSpec.create();
 
 CommandLine commandLine = new CommandLine(spec);
 commandLine.parseWithSimpleHandlers(new AbstractSimpleParseResultHandler() {
-    public void process(ParseResult pr) {...}
+    public void handle(ParseResult pr) {...}
 }.useOut(System.out).andExit(123),
         new DefaultExceptionHandler<Void>().andExit(567),
         args);
@@ -294,9 +299,9 @@ class MyResult {
 }
 
 class MyHandler extends AbstractParseResultHandler<MyResult> {
-    public MyResult process(ParseResult pr, MyResult returnValue) {
+    public MyResult handle(ParseResult pr, MyResult returnValue) {
         int count = pr.optionValue('c', 1);
-        List<File> files = pr.positionalValue(pr.positionalParams().get(0), Collections.<File>emptyList());
+        List<File> files = pr.positionalValue(0, Collections.<File>emptyList());
         for (File f : files) {
             for (int i = 0; i < count; i++) {
                 returnValue.files.add(f);
