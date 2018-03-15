@@ -1,6 +1,14 @@
-(This page is work in progress)
-
 = Programmatic API
+//:author: Remko Popma
+//:email: rpopma@apache.org
+:revnumber: 3.0.0-alpha-1-SNAPSHOT
+:revdate: 2018-03-15
+:toc: left
+:numbered:
+:toclevels: 2
+:source-highlighter: coderay
+:icons: font
+:imagesdir: images
 
 TIP: For most applications the annotations API is a better fit than the programmatic API: the annotation syntax is more compact, easier to read, and easier to maintain. See this https://github.com/remkop/picocli/wiki/Picocli-2.0:-Do-More-With-Less[introductory article] and for more details, the http://picocli.info[user manual]. 
 
