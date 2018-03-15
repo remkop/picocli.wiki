@@ -24,7 +24,7 @@ spec.add(PositionalParamSpec.builder()
 CommandLine commandLine = new CommandLine(spec);
 
 commandLine.parseWithSimpleHandlers(new AbstractSimpleParseResultHandler() {
-    public void process(ParseResult pr) {
+    public void handle(ParseResult pr) {
         int count = pr.optionValue('c', 1);
         List<File> files = pr.positionalValue(0, Collections.<File>emptyList());
         for (int i = 0; i < count; i++) {
@@ -45,6 +45,8 @@ The following classes are the main model classes used to configure the parser:
 
 
 == `CommandSpec`
+
+=== Command Name and Version
 `CommandSpec` models a command. It has a name and a version, both of which may be empty. It also has a `UsageMessageSpec` to configure aspects of the usage help message, and a `ParserSpec` where the behaviour of the parser can be controlled to some extent. For example:
 
 [source,java]
@@ -52,7 +54,11 @@ The following classes are the main model classes used to configure the parser:
 CommandSpec cmd = CommandSpec.create()
     .name("mycommand")
     .version("My Command v1.0");
+----
 
+=== Usage Help
+[source,java]
+----
 cmd.usageMessage()
         .headerHeading("Header heading%n")
         .header("header line 1", "header line 2")
@@ -62,11 +68,16 @@ cmd.usageMessage()
         .parameterListHeading("Positional Parameters%n");
         .footerHeading("Footer heading%n")
         .footer("footer line 1", "footer line 2");
+----
+=== Parser Options
+[source,java]
+----
 cmd.parser()
         .unmatchedArgumentsAllowed(true)
         .overwrittenOptionsAllowed(true);
 ----
 
+=== Mixins
 `CommandSpec` has methods to add options (`OptionSpec` objects) and positional parameters (`PositionalParamSpec` objects). A `CommandSpec` can be mixed in with another `CommandSpec`, so its options, positional parameters and usage help attributes are merged into the other `CommandSpec`. 
 [source,java]
 ----
@@ -82,7 +93,14 @@ CommandSpec cmd = CommandSpec.create()
     .name("mycommand")
     .addMixin("standardHelpOptions", standardHelpOptions);
 ----
+Actually, since these options are extremely common, `CommandSpec` provides a convenience method to quickly add these standard help options:
+[source,java]
+----
+CommandSpec spec = CommandSpec.create();
+spec.mixinStandardHelpOptions(true); // usageHelp and versionHelp options
+----
 
+=== Subcommands
 Finally, `CommandSpec` objects can be subcommands of other `CommandSpecs`. There is no limit to the depth of a hierarchy of command and subcommands. `CommandSpec` also allows registration of type converters that are used while parsing the command line arguments to convert a command line argument string to the strongly typed value of a `OptionSpec` or `PositionalParamSpec`  
 [source,java]
 ----
@@ -159,6 +177,9 @@ spec.add(OptionSpec.builder("-f", "--file")
         .description("The files to process").build());
 CommandLine commandLine = new CommandLine(spec);
 ----
+
+=== `hasOption`
+
 The `CommandLine::parseArgs` method returns a `ParseResult` object that allows client code to query which options and positional parameters were matched for a given command. 
 
 [source,java]
@@ -175,6 +196,8 @@ assert pr.hasOption('V');         // single-character alias works too
 assert pr.hasOption("verbose");   // and, command name without hyphens
 ----
 
+=== `optionValue`
+
 The `optionValue` method returns the command line value or values, converted to the option's type. This method requires a default value, which will be returned in case the option was not specified on the command line. In the above example, we defined the `--file` option to be of type `List<File>`, so we pass in an empty list as the default value: 
 
 [source,java]
@@ -188,6 +211,7 @@ assert expected.equals(pr.optionValue('f', defaultValue));
 assert expected.equals(pr.optionValue("--file", defaultValue));
 ----
 
+=== `rawOptionValue`
 
 The `rawOptionValue` method returns the String argument specified on the command line. If the command line contains multiple arguments for this option, the first value is returned. Use the `rawOptionValues` method to get a list of all values specified on the command line for an option.
 
@@ -201,6 +225,8 @@ List<String> expected = Arrays.asList("file1", "file2");
 assert expected.equals(pr.rawOptionValues("f"));     // short name without hyphens
 assert expected.equals(pr.rawOptionValues("file"));  // long name without hyphens
 ----
+
+=== Subcommands
 
 Use the `hasSubcommand` method to determine whether the command line contained subcommands. The `subcommand` method returns a different `ParseResult` object that can be used to query which options and positional parameters were matched for the subcommand. 
 
