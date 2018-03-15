@@ -131,11 +131,11 @@ public static interface IBinding {
      */
     <T> T get() throws PicocliException;
 
-    /** Sets the new value of the binding. For multi-value options and positional parameters,
-     * this method is used to set a new array instance that is one element larger than
-     * the previous instance, or to initialize the collection or map when the {@link #get() getter}
-     * returned {@code null}. For single-value options and positional parameters,
-     * this method simply sets the value.
+    /** Sets the new value of the binding. For multi-value options and positional
+     * parameters, this method is used to set a new array instance that is one element
+     * larger than the previous instance, or to initialize the collection or map when
+     * the {@link #get() getter} returned {@code null}. For single-value options and
+     * positional parameters, this method simply sets the value.
      *
      * @param value the new value of the binding
      * @param <T> type of the value
