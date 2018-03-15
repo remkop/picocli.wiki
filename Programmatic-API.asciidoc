@@ -72,6 +72,7 @@ cmd.usageMessage()
         .footer("footer line 1", "footer line 2");
 ----
 The `ParserSpec` can be used to control the behaviour of the parser to some extent.
+
 === Parser Options
 [source,java]
 ----
