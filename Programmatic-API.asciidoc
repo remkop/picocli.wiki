@@ -45,11 +45,52 @@ The following classes are the main model classes used to configure the parser:
 
 
 == `CommandSpec`
-`CommandSpec` models a command. It has a name and a version, both of which may be empty. It also has a `UsageMessageSpec` to configure aspects of the usage help message, and a `ParserSpec` where the behaviour of the parser can be controlled to some extent.
+`CommandSpec` models a command. It has a name and a version, both of which may be empty. It also has a `UsageMessageSpec` to configure aspects of the usage help message, and a `ParserSpec` where the behaviour of the parser can be controlled to some extent. For example:
+
+[source,java]
+----
+CommandSpec cmd = CommandSpec.create();
+cmd.name("mycommand")
+    .version("My Command v1.0")
+    .usageMessage()
+        .descriptionHeading("Description heading%n")
+        .description("description line 1", "description line 2")
+        .footerHeading("Footer heading%n")
+        .footer("footer line 1", "footer line 2")
+        .headerHeading("Header heading%n")
+        .header("header line 1", "header line 2")
+        .optionListHeading("Options%n")
+        .parameterListHeading("Positional Parameters%n");
+cmd.parser()
+        .unmatchedArgumentsAllowed(true)
+        .overwrittenOptionsAllowed(true);
+----
 
 `CommandSpec` has methods to add options (`OptionSpec` objects) and positional parameters (`PositionalParamSpec` objects). A `CommandSpec` can be mixed in with another `CommandSpec`, so its options, positional parameters and usage help attributes are merged into the other `CommandSpec`. 
+[source,java]
+----
+CommandSpec standardHelpOptions = CommandSpec.create()
+    .add(OptionSpec.builder("-h", "--help")
+        .usageHelp(true)
+        .description("Show this help message and exit.").build())
+    .add(OptionSpec.builder("-V", "--version")
+        .versionHelp(true)
+        .description("Print version information and exit.").build());
 
-Finally, `CommandSpec` objects can be subcommands of other `CommandSpecs`. There is no limit to the depth of a  hierarchy of command and subcommands. `CommandSpec` also allows registration of type converters that are used while parsing the command line arguments to convert a command line argument string to the strongly typed value of a `OptionSpec` or `PositionalParamSpec`  
+CommandSpec cmd = CommandSpec.create()
+    .name("mycommand")
+    .addMixin("standardHelpOptions", standardHelpOptions);
+----
+
+Finally, `CommandSpec` objects can be subcommands of other `CommandSpecs`. There is no limit to the depth of a hierarchy of command and subcommands. `CommandSpec` also allows registration of type converters that are used while parsing the command line arguments to convert a command line argument string to the strongly typed value of a `OptionSpec` or `PositionalParamSpec`  
+[source,java]
+----
+CommandSpec helpSubcommand = CommandSpec.forAnnotatedObject(new picocli.CommandLine.HelpCommand());
+
+CommandSpec cmd = CommandSpec.create()
+    .name("mycommand")
+    .addSubcommand("help", helpCommand);
+----
 
 == `OptionSpec`
 `OptionSpec` models a command option. An `OptionSpec` must have at least one name, which is used during parsing to match command line arguments. Other attributes can be left empty and picocli will give them a reasonable default value. This defaulting is why `OptionSpec` objects are created with a builder: this allows you to specify only some attributes and let picocli initialise the other attributes. For example, if only the option’s name is specified, picocli assumes the option takes no parameters (arity = 0), and is of type `boolean`. Another example, if arity is larger than `1`, picocli sets the type to `List` and the `auxiliary type` to `String`. 
