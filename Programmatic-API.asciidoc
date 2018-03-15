@@ -147,7 +147,7 @@ public static interface IBinding {
 ----
 
 = Parse Result
-The `CommandLine::parseArgs` method returns a `ParseResult` object that allows client code to query which options and positional parameters were matched for a given command. 
+For the below examples, we use the following parser configuration:
 [source,java]
 ----
 CommandSpec spec = CommandSpec.create();
@@ -158,15 +158,43 @@ spec.add(OptionSpec.builder("-f", "--file")
         .auxiliaryTypes(File.class) // List<File>
         .description("The files to process").build());
 CommandLine commandLine = new CommandLine(spec);
+----
+The `CommandLine::parseArgs` method returns a `ParseResult` object that allows client code to query which options and positional parameters were matched for a given command. 
 
-ParseResult pr = commandLine.parseArgs("--verbose", "-f", "file1", "--file=file2");
+[source,java]
+----
+String[] args = { "--verbose", "-f", "file1", "--file=file2" };
+ParseResult pr = commandLine.parseArgs(args);
+
+assert Arrays.asList(args).equals(pr.originalArgs());
 
 assert pr.hasOption("--verbose"); // as specified on command line
+assert pr.hasOption("-V");        // other aliases work also
 assert pr.hasOption('V');         // single-character alias works too
-assert pr.hasOption("verbose");   // command name without hyphens
+assert pr.hasOption("verbose");   // and, command name without hyphens
+----
 
-assert pr.hasOption("--file");
+The `optionValue` method returns the command line value or values, converted to the option's type. This method requires a default value to return in case the option was not specified on the command line. In the above example, we defined the `--file` option to be of type `List<File>`, so we pass in an empty list as the default value.
 
+[source,java]
+----
+List<File> expected = Arrays.asList(new File("file1"), new File("file2"));
+assert expected.equals(pr.optionValue('f', Collections.<File>emptyList()));
+assert expected.equals(pr.optionValue("--file", Collections.<File>emptyList()));
+----
+
+
+The `rawOptionValue` method returns the String argument specified on the command line. If the command line contains multiple arguments for this option, the first value is returned. Use the `rawOptionValues` method to get a list of all values specified on the command line for an option.
+
+[source,java]
+----
+assert "file1".equals(pr.rawOptionValue('f'));       // single-character alias
+assert "file1".equals(pr.rawOptionValue("-f"));      // short name
+assert "file1".equals(pr.rawOptionValue("--file"));  // long name
+
+List<String> expected = Arrays.asList("file1", "file2");
+assert expected.equals(pr.rawOptionValues("f"));     // short name without hyphens
+assert expected.equals(pr.rawOptionValues("file"));  // long name without hyphens
 ----
 
 Use the `hasSubcommand` method to determine whether the command line contained subcommands. The `subcommand` method returns a different `ParseResult` object that can be used to query which options and positional parameters were matched for the subcommand. 
