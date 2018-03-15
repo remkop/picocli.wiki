@@ -53,14 +53,14 @@ CommandSpec cmd = CommandSpec.create();
 cmd.name("mycommand")
     .version("My Command v1.0")
     .usageMessage()
-        .descriptionHeading("Description heading%n")
-        .description("description line 1", "description line 2")
-        .footerHeading("Footer heading%n")
-        .footer("footer line 1", "footer line 2")
         .headerHeading("Header heading%n")
         .header("header line 1", "header line 2")
+        .descriptionHeading("Description heading%n")
+        .description("description line 1", "description line 2")
         .optionListHeading("Options%n")
         .parameterListHeading("Positional Parameters%n");
+        .footerHeading("Footer heading%n")
+        .footer("footer line 1", "footer line 2")
 cmd.parser()
         .unmatchedArgumentsAllowed(true)
         .overwrittenOptionsAllowed(true);
