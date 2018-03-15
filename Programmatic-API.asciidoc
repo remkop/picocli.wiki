@@ -159,9 +159,14 @@ spec.add(OptionSpec.builder("-f", "--file")
         .description("The files to process").build());
 CommandLine commandLine = new CommandLine(spec);
 
-ParseResult pr = CommandLine.parseArgs("--verbose", "-f", "file1", "--file=file2");
+ParseResult pr = commandLine.parseArgs("--verbose", "-f", "file1", "--file=file2");
 
-assert pr.hasOption("--verbose");
+assert pr.hasOption("--verbose"); // as specified on command line
+assert pr.hasOption('V');         // single-character alias works too
+assert pr.hasOption("verbose");   // command name without hyphens
+
+assert pr.hasOption("--file");
+
 ----
 
 Use the `hasSubcommand` method to determine whether the command line contained subcommands. The `subcommand` method returns a different `ParseResult` object that can be used to query which options and positional parameters were matched for the subcommand. 
