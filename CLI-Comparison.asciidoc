@@ -142,7 +142,7 @@
  dencies
 
 | http://picocli.info[**picocli**]
-|annotations & reflection|yes|yes|yes|yes|-
+|annotations & reflection, and builder API (use either or both together)|yes|yes|yes|yes|-
 
 |https://github.com/airlift/airline[**Airline**]
 |annotations & reflection|yes| |readme|no|Google Guava
