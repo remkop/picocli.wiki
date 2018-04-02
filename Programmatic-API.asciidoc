@@ -42,6 +42,23 @@ commandLine.parseWithSimpleHandlers(new AbstractSimpleParseResultHandler() {
         }
     }
 }, args);
+
+        class Handler extends AbstractParseResultHandler<Integer> {
+            public Integer handle(ParseResult pr) {
+                int count = pr.optionValue('c', 1);
+                List<File> files = pr.positionalValue(0, Collections.<File>emptyList());
+                for (File f : files) {
+                    for (int i = 0; i < count; i++) {
+                        System.out.println(i + " " + f.getName());
+                    }
+                }
+                return files.size();
+            }
+            protected Handler self() { return this; }
+        }
+
+        int processed = commandLine.parseWithHandler(new Handler(), args);
+
 ----
 
 == Configuration
