@@ -1,8 +1,8 @@
 = Programmatic API
 //:author: Remko Popma
 //:email: rpopma@apache.org
-:revnumber: 3.0.0-beta-3-SNAPSHOT
-:revdate: 2018-04-21
+:revnumber: 3.0.1-SNAPSHOT
+:revdate: 2018-05-01
 :toc: left
 :numbered:
 :toclevels: 2
@@ -31,6 +31,8 @@ spec.addPositional(PositionalParamSpec.builder()
         .description("The files to process").build());
 CommandLine commandLine = new CommandLine(spec);
 
+// processing parse results can be done manually
+// or delegated to a handler
 class Handler extends AbstractParseResultHandler<Integer> {
     protected Handler self() { return this; }
 
@@ -46,7 +48,12 @@ class Handler extends AbstractParseResultHandler<Integer> {
     }
 }
 
-int processed = commandLine.parseWithHandler(new Handler(), args);
+// using a handler gives fine-grained control
+// over which streams to use and exit codes
+Integer processed = commandLine.parseWithHandlers(
+        new Handler().useOut(System.out).andExit(123),
+        new DefaultExceptionHandler<Integer>().andExit(567),
+        args);
 ----
 
 == Configuration
@@ -311,8 +318,8 @@ try {
     }
     int count = pr.matchedOptionValue('c', 1);
     List<File> files = pr.matchedPositionalValue(0, Collections.<File>emptyList());
-    for (int i = 0; i < count; i++) {
-        for (File f : files) {
+    for (File f : files) {
+        for (int i = 0; i < count; i++) {
             System.out.printf("%d: %s%n", i, f);
         }
     }
