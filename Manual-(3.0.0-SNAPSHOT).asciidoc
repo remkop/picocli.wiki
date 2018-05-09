@@ -1,8 +1,8 @@
 = picocli - a mighty tiny command line interface
 //:author: Remko Popma
 //:email: rpopma@apache.org
-:revnumber: 3.0.0-alpha-1-SNAPSHOT
-:revdate: 2018-01-03
+:revnumber: 3.0.1-SNAPSHOT
+:revdate: 2018-05-01
 :toc: left
 :numbered:
 :toclevels: 2
@@ -85,7 +85,7 @@ class CheckSum implements Callable<Void> {
     public static void main(String[] args) throws Exception {
         // CheckSum implements Callable, so parsing, error handling and handling user
         // requests for usage help or version help can be done with one line of code.
-        CommandLine.call(new CheckSum(), System.err, args);
+        CommandLine.call(new CheckSum(), args);
     }
 
     @Override
@@ -655,6 +655,7 @@ ArityDemo -s A B C -f 1.0 2.0 /file1 /file2
 Option `-s` has arity `"1..*"` but instead of consuming all parameters,
 the `-f` argument is recognized as a separate option.
 
+TIP: It is also possible to <<Limiting Cumulative Size,configure the parser>> to use `arity` to limit the total number of values accumulated in an option or positional parameter.
 
 === Default Arity
 If no `arity` is specified, the number of parameters depends on the field's type.
@@ -664,7 +665,7 @@ If no `arity` is specified, the number of parameters depends on the field's type
 [grid=cols,cols="30,5,65",options="header"]
 |===
 | @Option Field Type | Default Arity | Notes
-| boolean      | 0 |Boolean options by default don't require an option parameter. The field is toggled to its logical negative when the option name is recognized.
+| boolean      | 0 |Boolean options by default don't require an option parameter. The field is toggled to its logical negative when the option name is recognized. (This can be <<Toggle Boolean Flags,switched off>>.)
 | Single-valued type (e.g., `int`, `String`, `File`) | 1 | The option name must be followed by a value.
 | Multi-valued type (arrays, collections or maps) | 1 | The option name must be followed by a value.
 |===
@@ -706,7 +707,7 @@ class OptionalValueDemo implements Runnable {
     public void run() { System.out.printf("x = '%s'%n", x); }
 
     public static void main(String... args) {
-       CommandLine.run(new OptionalValueDemo(), System.out, args);
+       CommandLine.run(new OptionalValueDemo(), args);
     }
 }
 ----
@@ -722,7 +723,7 @@ x = ''
 java OptionalValueDemo
 x = 'null'
 ----
-
+From picocli 3.0, options with non-String types can specify a <<Custom Type Converters,type converter>> to convert the empty String to a strongly typed value when the option is specified without a value.
 
 
 == Required Arguments
@@ -773,9 +774,9 @@ The following command line arguments would be accepted:
 ----
 
 
-== Strict or Lenient Parsing
+== Parser Configuration
 
-=== Too Many Values
+=== Overwriting Single Options
 
 When a single-value option is specified multiple times on the command line, the default parser behaviour is
 to throw an `OverwrittenOptionException`. For example:
@@ -828,7 +829,7 @@ If picocli finds a field annotated with `@Unmatched`, it automatically sets `unm
 so no `UnmatchedArgumentException` is thrown when a command line argument cannot be assigned to an option or positional parameter.
 
 === Unknown Options
-A special case of unmatched input are arguments that look like options but don't match any of the defined options.
+A special case of unmatched input are arguments that resemble options but don't match any of the defined options.
 For example:
 
 [source,java]
@@ -845,7 +846,7 @@ The above defines options `-a` and `-b`, but what should the parser do with inpu
 The `-x` argument "looks like" an option but there is no `-x` option defined...
 
 One possibility is to silently accept such values as positional parameters but this is often not desirable.
-From version 1.0, picocli determines if the unmatched argument "looks like an option"
+From version 1.0, picocli determines if the unmatched argument "resembles an option"
 by comparing its leading characters to the prefix characters of the known options.
 
 When the unmatched value is similar to the known options, picocli throws an `UnmatchedArgumentException`
@@ -861,13 +862,14 @@ Arguments that are not considered similar to the known options are interpreted a
 ----
 The above input is treated by the parser as one positional parameter (`x`) followed by the `-a` option and its value.
 
-Use the <<Double dash (`--`),end-of-options delimiter>> (`--`) to ensure that arguments resembling an option are treated as positional parameters without `UnmatchedArgumentException`:
+Picocli 3.0 introduced a `CommandLine.setUnmatchedOptionsArePositionalParams(boolean)` method that can be used to
+force the parser to treat arguments resembling an option as positional parameters. For example:
 
 ----
-<command> -- -x -a AAA
+<command> -x -a AAA
 ----
-Everything following the `--` end-of-options delimiter is treated as positional parameters by the parser, so
-the above input is treated as three positional parameters.
+When `unmatchedOptionsArePositionalParams` is set to `true`, the unknown option `-x` is treated as a positional parameter.
+The next argument `-a` is recognized and processed as a known option like you would expect.
 
 === Stop At Unmatched
 From picocli 2.3, applications can call `CommandLine.setStopAtUnmatched(true)` to force the parser to stop interpreting
@@ -875,6 +877,18 @@ options and positional parameters as soon as it encounters an unmatched argument
 
 When this flag is set, the first unmatched argument and all subsequent command line arguments are added to the
 unmatched arguments list returned by `CommandLine.getUnmatchedArguments()`.
+
+=== Toggle Boolean Flags
+By default, boolean flag options without a parameter are "toggled" when the option is matched on the command line:
+if the previous value was `true` it is set to `false`, and when the value was `false` it is set to `true`.
+From picocli 3.0, applications can call `CommandLine.setToggleBooleanFlags(false)` to switch this behaviour off.
+If toggling is off, flags are simply set to `true` when the option is matched on the command line.
+
+
+=== POSIX Clustered Short Options
+By default, the picocli parser allows POSIX clustered short options, so short options like `-x -v -f SomeFile` can be clustered together like `-xvfSomeFile`.
+From picocli 3.0, applications can call `CommandLine.setPosixClusteredShortOptionsAllowed(false)` to enforce that options must be separated with whitespace on the command line.
+
 
 
 == Help
@@ -945,11 +959,9 @@ Commands with `mixinStandardHelpOptions` do not need to explicitly declare field
 The usage help message for the above example looks like this:
 ----
 Usage: <main class> [-hV] [--option=<option>]
-      --option=<option>       Some option.
-  -h, --help                  Show this help message and exit.
-  -V, --version               Print version information and exit.
-Commands:
-  help  Displays help information about the specified command
+      --option=<option>   Some option.
+  -h, --help              Show this help message and exit.
+  -V, --version           Print version information and exit.
 ----
 
 === Built-in Help Subcommand
@@ -1143,19 +1155,19 @@ A default picocli usage help message looks like this:
 ----
 Usage: cat [-AbeEnstTuv] [--help] [--version] [FILE...]
 Concatenate FILE(s), or standard input, to standard output.
-      FILE                    Files whose contents to display
-  -A, --show-all              equivalent to -vET
-  -b, --number-nonblank       number nonempty output lines, overrides -n
-  -e                          equivalent to -vET
-  -E, --show-ends             display $ at end of each line
-  -n, --number                number all output lines
-  -s, --squeeze-blank         suppress repeated empty output lines
-  -t                          equivalent to -vT
-  -T, --show-tabs             display TAB characters as ^I
-  -u                          (ignored)
-  -v, --show-nonprinting      use ^ and M- notation, except for LDF and TAB
-      --help                  display this help and exit
-      --version               output version information and exit
+      FILE                 Files whose contents to display
+  -A, --show-all           equivalent to -vET
+  -b, --number-nonblank    number nonempty output lines, overrides -n
+  -e                       equivalent to -vET
+  -E, --show-ends          display $ at end of each line
+  -n, --number             number all output lines
+  -s, --squeeze-blank      suppress repeated empty output lines
+  -t                       equivalent to -vT
+  -T, --show-tabs          display TAB characters as ^I
+  -u                       (ignored)
+  -v, --show-nonprinting   use ^ and M- notation, except for LDF and TAB
+      --help               display this help and exit
+      --version            output version information and exit
 Copyright(c) 2017
 ----
 
@@ -1196,10 +1208,10 @@ in the synopsis and in the option list. By default, the field name is shown in `
 Use the `paramLabel` attribute to display a different name. For example:
 ----
 Usage: <main class> [-f=FILE] [-n=<number>] NUM <host>
-      NUM                     number param
-      host                    the host parameter
-  -f= FILE                    a file
-  -n= <number>                a number option
+      NUM        number param
+      host       the host parameter
+  -f= FILE       a file
+  -n= <number>   a number option
 ----
 Some annotated fields in the below example class have a `paramLabel` attribute and others don't:
 [source,java]
@@ -1371,9 +1383,9 @@ class App {
 The above will generate the following usage help message, where the `all` field is not shown:
 ----
 Usage: <main class> <host> <port> [<files>...]
-      host                    destination host
-      port                    destination port
-      files                   files to transfer
+      host    destination host
+      port    destination port
+      files   files to transfer
 ----
 
 === Show Default Values
@@ -1392,8 +1404,8 @@ CommandLine.usage(new DefaultValues(), System.out);
 This produces the following usage help:
 ----
 Usage: <main class> -f=<file>
-  -f, --file=<file>           the file to use
-                                Default: config.xml
+  -f, --file=<file>   the file to use
+                        Default: config.xml
 ----
 
 Picocli 3.0 gives more fine-grained control and adds a `showDefaultValue` attribute to the `@Option` and `@Parameters` annotation.
@@ -1428,12 +1440,12 @@ CommandLine.usage(new FineGrainedDefaults(), System.out);
 This produces the following usage help:
 ----
 Usage: <main class> [-a=<optionA>] [-b=<optionB>] [-c=<optionC>] [-d=<optionD>]
-  -a= <optionA>               ALWAYS shown even if null
-                                Default: null
-  -b= <optionB>               NEVER shown
-  -c= <optionC>               ON_DEMAND hides null
-  -d= <optionD>               ON_DEMAND shows non-null
-                                Default: abc
+  -a= <optionA>   ALWAYS shown even if null
+                    Default: null
+  -b= <optionB>   NEVER shown
+  -c= <optionC>   ON_DEMAND hides null
+  -d= <optionD>   ON_DEMAND shows non-null
+                    Default: abc
 ----
 
 === Required-Option Marker
@@ -1450,8 +1462,8 @@ class Example {
 Produces the following usage help message:
 ----
 Usage: <main class> [OPTIONS]
-  -a, --alpha=<alpha>         optional alpha
-* -b, --beta=<beta>           mandatory beta
+  -a, --alpha=<alpha>   optional alpha
+* -b, --beta=<beta>     mandatory beta
 ----
 
 === Usage Width
@@ -1459,6 +1471,7 @@ The default width of the usage help message is 80 characters.
 System property `picocli.usage.width` can be used to specify a custom width.
 The minimum width that can be configured is 55 characters.
 
+Picocli 3.0 also introduced programmatic API for this via the `CommandLine::setUsageHelpWidth` and `UsageMessageSpec::width` methods.
 
 == ANSI Colors and Styles
 === Colorized Example
@@ -1887,9 +1900,9 @@ Usage: git [-hV] [--git-dir=<gitDir>]
 Git is a fast, scalable, distributed revision control system with an unusually
 rich command set that provides both high-level operations and full access to
 internals.
-      --git-dir=<gitDir>      Set the path to the repository.
-  -h, --help                  Show this help message and exit.
-  -V, --version               Print version information and exit.
+      --git-dir=<gitDir>   Set the path to the repository.
+  -h, --help               Show this help message and exit.
+  -V, --version            Print version information and exit.
 
 Commands:
 
@@ -2225,7 +2238,7 @@ and `useAnsi` to customize the Ansi style to use:
 
         cmd.parseWithHandlers(
                 new RunLast().useOut(myOut).useAnsi(Help.Ansi.ON),
-                new DefaultExceptionHandler().useErr(myErr).useAnsi(Help.Ansi.OFF),
+                CommandLine.defaultExceptionHandler().useErr(myErr).useAnsi(Help.Ansi.OFF),
                 args);
     }
 }
@@ -2245,7 +2258,7 @@ If an exit code was specified, the handler terminates the JVM with the specified
         CommandLine cmd = new CommandLine(new ExitCodeDemo());
         cmd.parseWithHandlers(
                 new RunLast().andExit(123),
-                new DefaultExceptionHandler().andExit(456),
+                CommandLine.defaultExceptionHandler().andExit(456),
                 args);
     }
 }
@@ -2469,14 +2482,26 @@ In Groovy, use `[` and `]` to surround array values, instead of the `{` and `}` 
 
 [source,groovy]
 ----
-class Args {
-    @Option(names = ["-h", "--help"], usageHelp=true,
-      description = "Print this help and exit")
-    boolean helpRequested = false;
+@Command(name = "MyApp", version = "Groovy picocli v3.0 demo",
+         mixinStandardHelpOptions = true, // add --help and --version options
+         description = "@|bold Groovy|@ @|underline picocli|@ example")
+class MyApp implements Runnable {
+
+    @Option(names = ["-c", "--count"], description = "number of repetitions")
+    int count = 1
+
+    void run() {
+        count.times {
+            println("hello world $it...")
+        }
+    }
+    static void main(String[] args) {
+        CommandLine.run(new MayApp(), args)
+    }
 }
 ----
 
-Picocli 2.0 introduces special support for Groovy scripts.
+Picocli 2.0 introduced special support for Groovy scripts.
 
 Scripts annotated with `@picocli.groovy.PicocliScript` are automatically transformed to use
 `picocli.groovy.PicocliBaseScript` as their base class and can also use the `@Command` annotation to
@@ -2488,28 +2513,24 @@ The script body is executed if the user input was valid and did not request usag
 
 [source,groovy]
 ----
-@Grab('info.picocli:picocli:3.0.0-alpha-1-SNAPSHOT')
-@Command(name = "myCommand",
-  description = "@|bold Groovy script|@ @|underline picocli|@ example")
+@Grab('info.picocli:picocli:3.0.1-SNAPSHOT')
+@Command(name = "myScript",
+        mixinStandardHelpOptions = true, // add --help and --version options
+        description = "@|bold Groovy script|@ @|underline picocli|@ example")
 @picocli.groovy.PicocliScript
 import groovy.transform.Field
 import static picocli.CommandLine.*
 
-@Option(names = "-x", description = "number of repetitions")
-@Field int count;
+@Option(names = ["-c", "--count"], description = "number of repetitions")
+@Field int count = 1;
 
-@Option(names = ["-h", "--help"], usageHelp = true,
-  description = "print this help message and exit")
-@Field boolean helpRequested;
+// PicocliBaseScript prints usage help or version if requested by the user
 
-//if (helpRequested) { // not necessary: PicocliBaseScript takes care of this
-//    CommandLine.usage(this, System.out); return 0;
-//}
 count.times {
    println "hi"
 }
 // the CommandLine that parsed the args is available as a property
-assert this.commandLine.commandName == "myCommand"
+assert this.commandLine.commandName == "myScript"
 ----
 
 CAUTION: When using a Groovy version older than 2.4.7, use this workaround for the https://issues.apache.org/jira/browse/GROOVY-7613[Grape bug] that causes this error:
@@ -2517,7 +2538,7 @@ CAUTION: When using a Groovy version older than 2.4.7, use this workaround for t
 
 [source,groovy]
 ----
-@Grab('info.picocli:picocli:3.0.0-alpha-1-SNAPSHOT')
+@Grab('info.picocli:picocli:3.0.1-SNAPSHOT')
 @GrabExclude('org.codehaus.groovy:groovy-all') // work around GROOVY-7613
 ...
 ----
@@ -2528,33 +2549,21 @@ Kotlin 1.2 (released Nov 28, 2017) officially supports http://kotlinlang.org/doc
 
 [source,kotlin]
 ----
-@Command(name = "MyApp", version = ["Kotlin picocli demo v1.0"],
+@Command(name = "MyApp", version = ["Kotlin picocli v3.0 demo"],
+        mixinStandardHelpOptions = true, // add --help and --version options
         description = ["@|bold Kotlin|@ @|underline picocli|@ example"])
 class MyApp : Runnable {
 
-    @Option(names = ["-c", "--count"], paramLabel = "COUNT",
-            description = ["the count"])
-    private var count: Int = 0
-
-    @Option(names = ["-h", "--help"], usageHelp = true,
-            description = ["print this help and exit"])
-    private var helpRequested: Boolean = false
-
-    @Option(names = ["-V", "--version"], versionHelp = true,
-            description = ["print version info and exit"])
-    private var versionRequested: Boolean = false
+    @Option(names = ["-c", "--count"], description = ["number of repetitions"])
+    private var count: Int = 1
 
     override fun run() {
         for (i in 0 until count) {
             println("hello world $i...")
         }
     }
-    companion object {
-        @JvmStatic fun main(args: Array<String>) {
-            CommandLine.run(MyApp(), System.err, *args)
-        }
-    }
 }
+fun main(args: Array<String>) = CommandLine.run(MyApp(), *args)
 ----
 
 Kotlin versions prior to 1.2 did not allow the https://kotlinlang.org/docs/reference/annotations.html[array literal syntax in annotations], so with older versions of Kotlin you will have to write `arrayOf(...)` for the `names`, `description` and `type` attributes.
@@ -2562,32 +2571,21 @@ Kotlin versions prior to 1.2 did not allow the https://kotlinlang.org/docs/refer
 [source,kotlin]
 ----
 @Command(name = "MyApp", version = arrayOf("picocli demo for Kotlin v1.0 and Kotlin v1.1"),
+        mixinStandardHelpOptions = true, // add --help and --version options
         description = arrayOf("@|bold Kotlin|@ @|underline picocli|@ example"))
 class MyApp : Runnable {
 
-    @Option(names = arrayOf("-c", "--count"), paramLabel = "COUNT",
-            description = arrayOf("the count"))
-    private var count: Int = 0
-
-    @Option(names = arrayOf("-h", "--help"), usageHelp = true,
-            description = arrayOf("print this help and exit"))
-    private var helpRequested: Boolean = false
-
-    @Option(names = arrayOf("-V", "--version"), versionHelp = true,
-            description = arrayOf("print version info and exit"))
-    private var versionRequested: Boolean = false
+    @Option(names = arrayOf("-c", "--count"),
+            description = arrayOf("number of repetitions"))
+    private var count: Int = 1
 
     override fun run() {
         for (i in 0 until count) {
             println("hello world $i...")
         }
     }
-    companion object {
-        @JvmStatic fun main(args: Array<String>) {
-            CommandLine.run(MyApp(), System.err, *args)
-        }
-    }
 }
+fun main(args: Array<String>) = CommandLine.run(MyApp(), *args)
 ----
 
 === Scala
@@ -2596,32 +2594,25 @@ so be aware that you will have to write `Array(...)` for the `names`, `descripti
 
 [source,scala]
 ----
-@Command(name = "MyApp", version = Array("Scala picocli demo v1.0"),
-  description = Array("@|bold Scala|@ @|underline picocli|@ example"))
+@Command(name = "MyApp", version = Array("Scala picocli v3.0 demo"),
+    mixinStandardHelpOptions = true, // add --help and --version options
+    description = Array("@|bold Scala|@ @|underline picocli|@ example"))
 class MyApp extends Runnable {
 
-  @Option(names = Array("-c", "--count"), paramLabel = "COUNT",
-    description = Array("the count"))
-  private val count: Int = 0
+    @Option(names = Array("-c", "--count"),
+            description = Array("number of repetitions"))
+    private var count: Int = 1
 
-  @Option(names = Array("-h", "--help"), usageHelp = true,
-    description = Array("print this help and exit"))
-  private val helpRequested: Boolean = false
-
-  @Option(names = Array("-V", "--version"), versionHelp = true,
-    description = Array("print version info and exit"))
-  private val versionRequested: Boolean = false
-
-  def run() : Unit = {
-    for (i <- 0 until count) {
-      println(s"hello world $i...")
+    def run() : Unit = {
+        for (i <- 0 until count) {
+            println(s"hello world $i...")
+        }
     }
-  }
 }
 object MyApp {
-  def main(args: Array[String]) {
-    CommandLine.run(new MyApp(), System.err, args: _*)
-  }
+    def main(args: Array[String]) {
+        CommandLine.run(new MyApp(), args: _*)
+    }
 }
 ----
 
@@ -2649,7 +2640,7 @@ See the <<Source,source code>> below. Copy and paste it into a file called `Comm
 
 === Gradle
 ----
-compile 'info.picocli:picocli:3.0.0-alpha-1-SNAPSHOT'
+compile 'info.picocli:picocli:3.0.1-SNAPSHOT'
 ----
 
 === Maven
@@ -2657,19 +2648,19 @@ compile 'info.picocli:picocli:3.0.0-alpha-1-SNAPSHOT'
 <dependency>
   <groupId>info.picocli</groupId>
   <artifactId>picocli</artifactId>
-  <version>3.0.0-alpha-1-SNAPSHOT</version>
+  <version>3.0.1-SNAPSHOT</version>
 </dependency>
 ----
 
 === Scala SBT
 ----
-libraryDependencies += "info.picocli" % "picocli" % "3.0.0-alpha-1-SNAPSHOT"
+libraryDependencies += "info.picocli" % "picocli" % "3.0.1-SNAPSHOT"
 ----
 
 === Ivy
 
 ----
-<dependency org="info.picocli" name="picocli" rev="3.0.0-alpha-1-SNAPSHOT" />
+<dependency org="info.picocli" name="picocli" rev="3.0.1-SNAPSHOT" />
 ----
 
 === Source
