@@ -196,6 +196,7 @@ void testTypedUnparsedFromInterface() {
 * ANSI colors in the usage help message
 
 == Gotchas/Incompatibilities
+* `options`
 * `parser`
 * `formatter`
 * single hyphen for longOption
