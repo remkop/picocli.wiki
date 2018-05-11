@@ -30,6 +30,8 @@ Significant effort went into making the picocli version backwards compatible, bu
 the internals of the Commons CLI implementation of CliBuilder can import `groovy.cli.commons.CliBuilder` to
 ensure their application continues to work on future versions of Groovy.
 
+Next, let's look at some new features in Groovy 2.5 CliBuilder.
+
 == Typed Options
 Options can be boolean flags or they can take one or more option parameters.
 In previous versions of CliBuilder, you would have to specify `args: 1` for options that need a parameter, or
@@ -80,10 +82,13 @@ Specify a `convert` Closure to convert the String argument to any other type. Fo
 
 [source,groovy]
 ----
+import java.nio.file.Paths
+import java.time.LocalTime
+
 def cli = new CliBuilder()
 cli.a(convert: { it.toUpperCase() }, 'a-arg')
-cli.p(convert: { java.nio.file.Paths.get(it) }, 'p-arg')
-cli.t(convert: { java.time.LocalTime.parse(it) }, 't-arg')
+cli.p(convert: { Paths.get(it) }, 'p-arg')
+cli.t(convert: { LocalTime.parse(it) }, 't-arg')
 
 def options = cli.parse('-a abc -p /usr/home -t 15:31:59'.split())
 assert options.a == 'ABC'
@@ -223,6 +228,7 @@ The below code shows how to achieve this using the Apache Commons CLI `OptionGro
 
 [source,groovy]
 ----
+import groovy.cli.commons.CliBuilder
 import org.apache.commons.cli.*
 
 def cli = new CliBuilder()
@@ -235,13 +241,50 @@ cli.options.addOptionGroup optionGroup
 
 assert !cli.parse('--silent --verbose'.split()) <1>
 ----
-<1> Parsing this input will fail because two mutually exclusive options were specified. 
+<1> Parsing this input will fail because two mutually exclusive options were specified.
 
 == Picocli Features
-* Map support, with strong typing for keys and values
-* Support for Lists with strongly typed values
-* Control the usage help message with the `usageMessage` property
-* ANSI colors in the usage help message
+=== Strongly Typed Maps
+[source,groovy]
+----
+import groovy.cli.picocli.CliBuilder
+
+def cli = new CliBuilder()
+cli.D(args: 2,   valueSeparator: '=', 'commons-cli style map')                 // <1>
+cli.X(type: Map, 'picocli style map support')                                  // <2>
+cli.Z(type: Map, auxiliaryTypes: [TimeUnit, Integer].toArray(), 'typed map')    // <3>
+
+def options = cli.parse('-Da=b -Dc=d -Xx=y -Xi=j -ZDAYS=2 -ZHOURS=23'.split()) // <4>
+assert options.Ds == ['a', 'b', 'c', 'd']                                      // <5>
+assert options.Xs == [ 'x':'y', 'i':'j' ]                                      // <6>
+assert options.Zs == [ (DAYS as TimeUnit):2, (HOURS as TimeUnit):23 ]           // <7>
+----
+<1> Commons-cli has map-like options by specifying that each option must have two parameters, with some separator
+<2> The picocli version of CliBuilder has native support for Map options
+<3> The key type and value type can be specified for strongly-typed maps
+<4> An example command line
+<5> The commons-cli style option gives a list of [key, value, key, value, ...] objects
+<6> The picocli style option gives the result as a `Map<String, String>`
+<7> When `auxiliaryTypes` are specified, the keys and values of the map are converted to the specified types
+
+=== Strongly Typed Lists
+[source,groovy]
+----
+import groovy.cli.picocli.CliBuilder
+
+def cli = new CliBuilder()
+cli.T(type: List, auxiliaryTypes: Integer, 'typed list')  // <1>
+
+def options = cli.parse('-T 1 -T 2 -T 3'.split())         // <2>
+assert options.Ts == [ 1, 2, 3]                           // <3>
+----
+<1> Define an option that can have multiple integer values
+<2> An example command line
+<3> The option values as a `List<Integer>`
+
+=== Usage Help Message Formatting
+
+=== Help with ANSI Colors
 
 == Gotchas/Incompatibilities
 * `options`
