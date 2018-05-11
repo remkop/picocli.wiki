@@ -11,21 +11,27 @@
 ### autocomplete for your command line application
 ...so users of your application can just press `<TAB>` to see the available options and subcommands.
 
-### 15 more reasons to use picocli
+### 20+ more reasons to use picocli
 
 * runs on Java 5 or higher
-* annotation-based - almost no code
+* annotation API - almost no code
+* programmatic API - for dynamic configuration
 * git-style subcommands
 * nested sub-subcommands 
 * strongly typed option parameters
 * strongly typed positional parameters
 * customizable type conversion
+* many, many built-in types
 * supports multi-value options
 * supports Maps for options and positional parameters (like `-Dkey=value` Java system properties)
 * intuitive model for how many arguments a field consumes
 * allows any option prefix
 * fluent API 
 * convenience methods for Runnable and Callable commands
+* supports both mixins and subclassing for reuse
+* built-in support for standard `--help` and `--version` options
+* built-in `help` subcommand
+* uses `STDERR` for error messages, `STDOUT` for requested help by default
 * parser tracing to facilitate troubleshooting
 * POSIX-style clustered short options
 
