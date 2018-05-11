@@ -252,12 +252,12 @@ import groovy.cli.picocli.CliBuilder
 def cli = new CliBuilder()
 cli.D(args: 2,   valueSeparator: '=', 'commons-cli style map')                 // <1>
 cli.X(type: Map, 'picocli style map support')                                  // <2>
-cli.Z(type: Map, auxiliaryTypes: [TimeUnit, Integer].toArray(), 'typed map')    // <3>
+cli.Z(type: Map, auxiliaryTypes: [TimeUnit, Integer].toArray(), 'typed map')   // <3>
 
 def options = cli.parse('-Da=b -Dc=d -Xx=y -Xi=j -ZDAYS=2 -ZHOURS=23'.split()) // <4>
 assert options.Ds == ['a', 'b', 'c', 'd']                                      // <5>
 assert options.Xs == [ 'x':'y', 'i':'j' ]                                      // <6>
-assert options.Zs == [ (DAYS as TimeUnit):2, (HOURS as TimeUnit):23 ]           // <7>
+assert options.Zs == [ (DAYS as TimeUnit):2, (HOURS as TimeUnit):23 ]          // <7>
 ----
 <1> Commons-cli has map-like options by specifying that each option must have two parameters, with some separator
 <2> The picocli version of CliBuilder has native support for Map options
