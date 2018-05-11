@@ -244,6 +244,22 @@ assert !cli.parse('--silent --verbose'.split()) <1>
 <1> Parsing this input will fail because two mutually exclusive options were specified.
 
 == Picocli Features
+
+=== Strongly Typed Lists
+[source,groovy]
+----
+import groovy.cli.picocli.CliBuilder
+
+def cli = new CliBuilder()
+cli.T(type: List, auxiliaryTypes: Long, 'typed list')  // <1>
+
+def options = cli.parse('-T 1 -T 2 -T 3'.split())      // <2>
+assert options.Ts == [ 1L, 2L, 3L ]                    // <3>
+----
+<1> Define an option that can have multiple integer values
+<2> An example command line
+<3> The option values as a `List<Integer>`
+
 === Strongly Typed Maps
 [source,groovy]
 ----
@@ -266,21 +282,6 @@ assert options.Zs == [ (DAYS as TimeUnit):2, (HOURS as TimeUnit):23 ]          /
 <5> The commons-cli style option gives a list of [key, value, key, value, ...] objects
 <6> The picocli style option gives the result as a `Map<String, String>`
 <7> When `auxiliaryTypes` are specified, the keys and values of the map are converted to the specified types
-
-=== Strongly Typed Lists
-[source,groovy]
-----
-import groovy.cli.picocli.CliBuilder
-
-def cli = new CliBuilder()
-cli.T(type: List, auxiliaryTypes: Integer, 'typed list')  // <1>
-
-def options = cli.parse('-T 1 -T 2 -T 3'.split())         // <2>
-assert options.Ts == [ 1, 2, 3]                           // <3>
-----
-<1> Define an option that can have multiple integer values
-<2> An example command line
-<3> The option values as a `List<Integer>`
 
 === Usage Help Message Formatting
 
