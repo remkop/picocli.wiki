@@ -21,7 +21,7 @@
 * strongly typed option parameters
 * strongly typed positional parameters
 * many, many built-in types
-* customizable type conversion
+* easily add custom type converters
 * supports multi-value options
 * supports Maps for options and positional parameters (like `-Dkey=value` Java system properties)
 * intuitive model for how many arguments an option consumes
