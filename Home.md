@@ -24,7 +24,7 @@
 * customizable type conversion
 * supports multi-value options
 * supports Maps for options and positional parameters (like `-Dkey=value` Java system properties)
-* intuitive model for how many arguments a field consumes
+* intuitive model for how many arguments an option consumes
 * allows any option prefix
 * fluent API 
 * convenience methods for Runnable and Callable commands
