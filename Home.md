@@ -20,8 +20,8 @@
 * nested sub-subcommands 
 * strongly typed option parameters
 * strongly typed positional parameters
-* customizable type conversion
 * many, many built-in types
+* customizable type conversion
 * supports multi-value options
 * supports Maps for options and positional parameters (like `-Dkey=value` Java system properties)
 * intuitive model for how many arguments a field consumes
@@ -34,5 +34,6 @@
 * uses `STDERR` for error messages, `STDOUT` for requested help by default
 * parser tracing to facilitate troubleshooting
 * POSIX-style clustered short options
-
+* quality documentation
+* built-in Groovy script support
 
