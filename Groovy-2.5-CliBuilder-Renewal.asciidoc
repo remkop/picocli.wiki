@@ -249,7 +249,7 @@ assert !cli.parse('--silent --verbose'.split()) <1>
 Options with multiple values often use an array or a List to capture the values. 
 Arrays can be strongly typed, that is, contain elements other than String.
 The picocli version of CliBuilder lets you do the same with Lists.
-The `auxiliaryType`specifies the type that the elements should be converted to. 
+The `auxiliaryType` specifies the type that the elements should be converted to. 
 For example:
 
 [source,groovy]
@@ -267,6 +267,11 @@ assert options.Ts == [ 1L, 2L, 3L ]                    // <3>
 <3> The option values as a `List<Integer>`
 
 === Strongly Typed Maps
+The picocli version of CliBuilder offers native support for Map options. 
+This is as simple as specifying Map as the option type. 
+By default, both keys and values are stored as Strings in the Map,
+but it’s possible to use `auxiliaryType` to specify the types that the keys and values should be converted to.
+
 [source,groovy]
 ----
 import groovy.cli.picocli.CliBuilder
