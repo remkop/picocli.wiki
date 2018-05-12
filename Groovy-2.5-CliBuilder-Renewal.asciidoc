@@ -194,6 +194,14 @@ If the option is not matched, the field or setter remains unchanged, with one ex
 options are set to `false` when not matched.
 
 
+=== Script Annotations 
+Groovy 2.5 also offers new annotations for Groovy scripts. 
+
+`@OptionField` is equivalent to combining `@Field` and `@Option`. 
+It can be used on a script variable to ...
+
+
+
 == Typed Positional Parameters
 This version of CliBuilder offers some limited support for strongly typed positional parameters.
 
