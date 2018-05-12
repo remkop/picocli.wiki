@@ -295,6 +295,38 @@ assert options.Zs == [ (DAYS as TimeUnit):2, (HOURS as TimeUnit):23 ]          /
 <7> When `auxiliaryTypes` are specified, the keys and values of the map are converted to the specified types
 
 === Usage Help Message Formatting
+Picocli offers fine-grained control over the usage help message format and this functionality is exposed via the `usageMessage` CliBuilder property. 
+
+The usage message has a number of sections: header, synopsis, description, parameters, options and finally the footer. Each section has a heading, that precedes the first line of its section. For example:
+
+[source,groovy]
+----
+import groovy.cli.picocli.CliBuilder
+
+def cli = new CliBuilder()
+cli.a(longOpt: 'aaa', 'a-arg') <1>
+cli.b(longOpt: 'bbb', 'b-arg')
+
+cli.usageMessage.with {        <2>
+    headerHeading(“aaa:%n”)    <3>
+    header(“bbb1”, “bbb2”).    <4>
+    synopsisHeading(“USAGE: “)
+    descriptionHeading(“ccc:%n”)
+    description(“ddd1”, “ddd2”)
+    optionListHeading(“OPTIONS:”)
+    footerHeading(“eee:%n”)
+    footer(“fff1”, “fff2”)
+}
+cli.usage()
+----
+<1> Define some options 
+<2> Use the `usageMessage` CliBuilder property to customize the usage help message 
+<3> Headings can contain string format specifiers like the `%n` newline 
+<4> Sections are multi-line: each string will be rendered on a separate line 
+
+Prints:
+
+
 
 === Help with ANSI Colors
 
