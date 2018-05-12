@@ -118,7 +118,7 @@ interface IHello {
 }
 ----
 <1> Specify a Boolean option set using `-h` or `--help`
-<2> Specify a String option set using `-u` or `--userName`
+<2> Specify a String option set using `-u` or `--user`
 <3> Specify where any remaining parameters will be stored
 
 How to use this interface (using the picocli version to demonstrate the usage help):
@@ -246,6 +246,12 @@ assert !cli.parse('--silent --verbose'.split()) <1>
 == Picocli Features
 
 === Strongly Typed Lists
+Options with multiple values often use an array or a List to capture the values. 
+Arrays can be strongly typed, that is, contain elements other than String.
+The picocli version of CliBuilder lets you do the same with Lists.
+The `auxiliaryType`specifies the type that the elements should be converted to. 
+For example:
+
 [source,groovy]
 ----
 import groovy.cli.picocli.CliBuilder
