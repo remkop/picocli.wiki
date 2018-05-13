@@ -359,7 +359,7 @@ cli.usage()
 ----
 Gives the following output:
 
-image:http://docs.groovy-lang.org/docs/groovy-2.5.0-rc-2/html/documentation/assets/img/xusageMessageSpec.png.pagespeed.ic.5MN-2VPBgY.png
+image::http://docs.groovy-lang.org/docs/groovy-2.5.0-rc-2/html/documentation/assets/img/xusageMessageSpec.png.pagespeed.ic.5MN-2VPBgY.png[]
 
 == Gotchas/Incompatibilities
 * `options`
