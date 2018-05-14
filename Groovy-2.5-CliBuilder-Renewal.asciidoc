@@ -312,18 +312,19 @@ The usage message has a number of sections: header, synopsis, description, param
 import groovy.cli.picocli.CliBuilder
 
 def cli = new CliBuilder()
-cli.a(longOpt: 'aaa', 'a-arg') <1>
+cli.name = "groovy clidemo"
+cli.a(longOpt: 'aaa', 'a-arg')                      //(1)
 cli.b(longOpt: 'bbb', 'b-arg')
 
-cli.usageMessage.with {        <2>
-    headerHeading(“aaa:%n”)    <3>
-    header(“bbb1”, “bbb2”).    <4>
-    synopsisHeading(“USAGE: “)
-    descriptionHeading(“ccc:%n”)
-    description(“ddd1”, “ddd2”)
-    optionListHeading(“OPTIONS:”)
-    footerHeading(“eee:%n”)
-    footer(“fff1”, “fff2”)
+cli.usageMessage.with {                             //(2)
+    headerHeading("headerHeading:%n") //(3)
+    header("header 1", "header 2")         //(4)
+    synopsisHeading("USAGE: ")
+    descriptionHeading("descriptionHeading:%n")
+    description("description 1", "description 2")
+    optionListHeading("OPTIONS:%n")
+    footerHeading("footerHeading:%n")
+    footer("footer 1", "footer 2")
 }
 cli.usage()
 ----
@@ -332,8 +333,22 @@ cli.usage()
 <3> Headings can contain string format specifiers like the `%n` newline 
 <4> Sections are multi-line: each string will be rendered on a separate line 
 
-Prints:
-
+This prints the following output:
+----
+headerHeading:
+header 1
+header 2
+USAGE: groovy clidemo [-ab]
+descriptionHeading:
+description 1
+description 2
+OPTIONS:
+  -a, --aaa    a-arg
+  -b, --bbb    b-arg
+footerHeading:
+footer 1
+footer 2
+----
 
 
 === Help with ANSI Colors
