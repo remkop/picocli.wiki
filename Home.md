@@ -29,7 +29,7 @@
 * fluent API 
 * convenience methods for Runnable and Callable commands
 * supports both mixins and subclassing for reuse
-* built-in support for standard `--help` and `--version` options
+* built-in support for standard `--help` and `--version` options (zero code)
 * built-in `help` subcommand
 * uses `STDERR` for error messages, `STDOUT` for requested help by default
 * parser tracing to facilitate troubleshooting
