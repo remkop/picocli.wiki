@@ -78,7 +78,7 @@ The Commons CLI-based CliBuilder supports primitives, numeric types, files, enum
 The picocli-based CliBuilder supports those http://picocli.info/#_built_in_types[and more].
 
 === Adding More Types
-Specify a `convert` Closure to convert the String argument to any other type. For example:
+If the built-in types don't meet your needs, it is easy to register a custom converter. Specify a `convert` Closure to convert the String argument to any other type. For example:
 
 [source,groovy]
 ----
@@ -197,10 +197,25 @@ options are set to `false` when not matched.
 === Script Annotations 
 Groovy 2.5 also offers new annotations for Groovy scripts. 
 
-`@OptionField` is equivalent to combining `@Field` and `@Option`. 
-It can be used on a script variable to ...
+`@OptionField` is equivalent to combining `@groovy.transform.Field` and `@Option`, whereas `@UnparsedField` is equivalent to combining `@Field` and `@Unparsed`.
 
+Use these annotations turn script variables into fields so that the variables can be populated by CliBuilder. For example:
 
+[source,groovy]
+----
+import groovy.cli.OptionField
+import groovy.cli.UnparsedField
+
+@OptionField String user 
+@OptionField Boolean help
+@UnparsedField List remaining
+
+String[] argz = ['--user', 'abc', 'foo']
+
+new CliBuilder().parseFromInstance(this, argz)
+assert user == 'abc'
+assert remaining == ['foo']
+----
 
 == Typed Positional Parameters
 This version of CliBuilder offers some limited support for strongly typed positional parameters.
