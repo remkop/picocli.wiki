@@ -199,7 +199,7 @@ Groovy 2.5 also offers new annotations for Groovy scripts.
 
 `@OptionField` is equivalent to combining `@groovy.transform.Field` and `@Option`, whereas `@UnparsedField` is equivalent to combining `@Field` and `@Unparsed`.
 
-Use these annotations turn script variables into fields so that the variables can be populated by CliBuilder. For example:
+Use these annotations to turn script variables into fields so that the variables can be populated by CliBuilder. For example:
 
 [source,groovy]
 ----
