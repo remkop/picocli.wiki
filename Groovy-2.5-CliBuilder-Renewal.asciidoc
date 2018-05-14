@@ -313,17 +313,17 @@ import groovy.cli.picocli.CliBuilder
 
 def cli = new CliBuilder()
 cli.name = "groovy clidemo"
-cli.a(longOpt: 'aaa', 'a-arg')                      //(1)
+cli.a(longOpt: 'aaa', 'a-arg')         //(1)
 cli.b(longOpt: 'bbb', 'b-arg')
 
-cli.usageMessage.with {                             //(2)
+cli.usageMessage.with {                //(2)
     headerHeading("Header heading:%n") //(3)
-    header("header 1", "header 2")         //(4)
-    synopsisHeading("USAGE: ")
-    descriptionHeading("Description heading:%n")
+    header("header 1", "header 2")     //(4)
+    synopsisHeading("%nUSAGE: ")
+    descriptionHeading("%nDescription heading:%n")
     description("description 1", "description 2")
-    optionListHeading("OPTIONS:%n")
-    footerHeading("Footer heading:%n")
+    optionListHeading("%nOPTIONS:%n")
+    footerHeading("%nFooter heading:%n")
     footer("footer 1", "footer 2")
 }
 cli.usage()
@@ -338,13 +338,17 @@ This prints the following output:
 Header heading:
 header 1
 header 2
+
 USAGE: groovy clidemo [-ab]
+
 Description heading:
 description 1
 description 2
+
 OPTIONS:
   -a, --aaa    a-arg
   -b, --bbb    b-arg
+
 Footer heading:
 footer 1
 footer 2
