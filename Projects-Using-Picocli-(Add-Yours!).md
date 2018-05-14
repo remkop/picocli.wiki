@@ -1,6 +1,24 @@
-Please add your project to the list below:
+Please add your project to the list below.
 
-* Apache Log4j uses picocli [from Log4j 2.9](https://blogs.apache.org/logging/entry/log4j-2-9-released) to let users run Log4j2 utility applications without requiring an external dependency.
-* Major Japanese investment bank (name withheld)
+_In alphabetic order:_
+
+* [Apache Groovy](http://groovy-lang.org/) from 2.5 uses picocli for all its command line utilities.
+* [Apache Groovy CliBuilder](http://docs.groovy-lang.org/docs/groovy-2.5.0-beta-2/html/documentation/core-domain-specific-languages.html#_clibuilder) DSL to quickly create command line applications in Groovy has both a picocli and a commons-cli version from 2.5.
+* [Apache Log4j](http://logging.apache.org/log4j/2.x/) uses picocli [from Log4j 2.9](https://blogs.apache.org/logging/entry/log4j-2-9-released) to let users run Log4j2 utility applications without requiring an external dependency.
+* [AuthZForce CE Core PDP CLI](https://github.com/authzforce/core) Authorization PDP (Policy Decision Point) engine 
 * [cormorant](https://github.com/webfolderio/cormorant) uses picocli to start and stop the server.
+* [Ethereum Tool](https://www.e-contract.be/products/ethereum-tool) by e-contract.be
+* [Hadoop FSImage Analyzer (HFSA) Tool](https://github.com/marcelmay/hfsa/tree/master/tool)
+* [Hltri Inquire](https://github.com/utd-hltri/inquire) Information Retrieval (IR) and Question Answering (Q&A) Project - University of Texas at Dallas
+* [Hltri Utilities](https://github.com/utd-hltri/hltri-util) Document retrieval system designed for the TREC 2017 Precision Medicine track by the University of Texas at Dallas (UTD) Human Language Technology Research Institute (HLTRI).
+* [Intuit Karate Netty](https://github.com/intuit/karate/tree/master/karate-netty) 
+* [Jarasandha Store Filesystem](https://github.com/AshwinJay/jarasandha)
+* [Java Manta CLI](https://github.com/joyent/java-manta)
 * [JSafebox](https://github.com/0rtis/jsafebox) uses picocli for CLI interaction
+* [Ktlint](https://github.com/shyiko/ktlint) 
+* [Kravemir SVG Labels](https://github.com/kravemir/svg-labels)
+* Major Japanese investment bank (name withheld)
+* [Multi CLI](https://mvnrepository.com/artifact/com.blackbuild.multicli/multi-cli)
+* [Spring Boot Picocli Starter](https://github.com/kakawait/picocli-spring-boot-starter)
+* [Syndesis App Server CLI](https://github.com/syndesisio/syndesis)
+* [Upserve Uppend](https://github.com/upserve/uppend)
