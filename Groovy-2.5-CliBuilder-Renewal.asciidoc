@@ -86,16 +86,18 @@ import java.nio.file.Paths
 import java.time.LocalTime
 
 def cli = new CliBuilder()
-cli.a(convert: { it.toUpperCase() }, 'a-arg')
-cli.p(convert: { Paths.get(it) }, 'p-arg')
-cli.t(convert: { LocalTime.parse(it) }, 't-arg')
+cli.a(convert: { it.toUpperCase() }, 'a-arg')    // <1>
+cli.p(convert: { Paths.get(it) }, 'p-arg')       // <2>
+cli.t(convert: { LocalTime.parse(it) }, 't-arg') // <3>
 
 def options = cli.parse('-a abc -p /usr/home -t 15:31:59'.split())
 assert options.a == 'ABC'
 assert options.p.absolute && options.p.parent == Paths.get('/usr')
 assert options.t.hour == 15 && options.t.minute == 31
 ----
-
+<1> Convert one String to another
+<2> Option value is converted to a `java.nio.file.Path`
+<2> Option value is converted to a `java.time.LocalTime`
 
 == Annotations
 From this release, Groovy offers an annotation API for processing command line arguments.
@@ -117,11 +119,11 @@ interface IHello {
     @Unparsed(description = 'positional parameters')    List remaining() <3>
 }
 ----
-<1> Specify a Boolean option set using `-h` or `--help`
-<2> Specify a String option set using `-u` or `--user`
-<3> Specify where any remaining parameters will be stored
+<1> Method returns `true` if `-h` or `--help` was specified on the command line.
+<2> Method returns the parameter value that was specified for the `-u` or `--user` option.
+<3> Any remaining parameters will be returned as a list from this method.
 
-How to use this interface (using the picocli version to demonstrate the usage help):
+How to use this interface (using the picocli version to demonstrate its usage help):
 [source,groovy]
 ----
 import groovy.cli.picocli.CliBuilder
@@ -154,23 +156,23 @@ Another way to use the annotations is on the fields or setter methods of a class
 [source,groovy]
 ----
 class Hello {
-    @Option(shortName='h', description='display usage')
-    Boolean help                // <1>
+    @Option(shortName='h', description='display usage') // <1>
+    Boolean help
 
     private String user
-    @Option(shortName='u', description='user name')
-    void setUser(String user) { // <2>
+    @Option(shortName='u', description='user name')     // <2>
+    void setUser(String user) {
         this.user = user
     }
     String getUser() { user }
 
-    @Unparsed(description = 'positional parameters')
-    List remaining              // <3>
+    @Unparsed(description = 'positional parameters')    // <3>
+    List remaining
 }
 ----
-<1> Indicate that the `help` Boolean property is an option
-<2> Indicate that the `user` String property (with explicit setter) is an option
-<3> Specify where any remaining args will be stored
+<1> The `help` Boolean property is set to `true` if `-h` or `--help` was specified on the command line.
+<2> The `setUser` property setter is invoked with the `-u` or `--user` option parameter value.
+<3> The `remaining` property is set to a new `List` containing the remaining args, if any.
 
 The annotated class can be used as follows:
 [source,groovy]
@@ -182,20 +184,18 @@ Hello greeter = cli.parseFromInstance(new Hello(), argz)   // <2>
 assert greeter.user == 'abc'                               // <3>
 assert greeter.remaining == ['foo']                        // <4>
 ----
-<1> Create a `CliBuilder` instance
-<2> Extract options from the annotated instance, parse arguments, and populate and return the supplied instance
-<3> Verify that the String option value has been assigned to the property
-<4> Verity the remaining arguments property
+<1> Create a `CliBuilder` instance.
+<2> Extract options from the annotated instance, parse arguments, and populate and return the supplied instance.
+<3> Verify that the String option value has been assigned to the property.
+<4> Verify the remaining arguments property.
 
 When `parseFromInstance` is called, `CliBuilder` again reads the annotations, parses the command line
-arguments and finally returns the instance.
-When an option matches an argument, the associated field is set or setter method is called.
-If the option is not matched, the field or setter remains unchanged, with one exception: boolean (and Boolean)
-options are set to `false` when not matched.
+arguments and finally returns the instance. The annotated fields and setter methods are initialized with the values
+matched for the associated option.
 
 
-=== Script Annotations 
-Groovy 2.5 also offers new annotations for Groovy scripts. 
+=== Script Annotations
+Groovy 2.5 also offers new annotations for Groovy scripts.
 
 `@OptionField` is equivalent to combining `@groovy.transform.Field` and `@Option`, whereas `@UnparsedField` is equivalent to combining `@Field` and `@Unparsed`.
 
@@ -206,7 +206,7 @@ Use these annotations to turn script variables into fields so that the variables
 import groovy.cli.OptionField
 import groovy.cli.UnparsedField
 
-@OptionField String user 
+@OptionField String user
 @OptionField Boolean help
 @UnparsedField List remaining
 
@@ -224,7 +224,8 @@ If all positional parameters have the same type, the `@Unparsed` annotation can 
 Again, the type conversion is done using http://docs.groovy-lang.org/2.5.0-SNAPSHOT/html/gapi/index.html?org/codehaus/groovy/runtime/StringGroovyMethods.html#asType[StringGroovyMethods#asType(String, Class)]
 in the commons-cli version, while the picocli version of CliBuilder supports a http://picocli.info/#_built_in_types[superset] of those types.
 
-This functionality is only available for the annotations API, not for the dynamic API. For example:
+This functionality is only available for the annotations API, not for the dynamic API.
+Here is an example of an interface that can capture strongly typed positional parameters:
 
 [source,groovy]
 ----
@@ -269,10 +270,10 @@ assert !cli.parse('--silent --verbose'.split()) <1>
 == Picocli Features
 
 === Strongly Typed Lists
-Options with multiple values often use an array or a List to capture the values. 
+Options with multiple values often use an array or a List to capture the values.
 Arrays can be strongly typed, that is, contain elements other than String.
 The picocli version of CliBuilder lets you do the same with Lists.
-The `auxiliaryType` specifies the type that the elements should be converted to. 
+The `auxiliaryType` specifies the type that the elements should be converted to.
 For example:
 
 [source,groovy]
@@ -285,13 +286,13 @@ cli.T(type: List, auxiliaryTypes: Long, 'typed list')  // <1>
 def options = cli.parse('-T 1 -T 2 -T 3'.split())      // <2>
 assert options.Ts == [ 1L, 2L, 3L ]                    // <3>
 ----
-<1> Define an option that can have multiple integer values
-<2> An example command line
-<3> The option values as a `List<Integer>`
+<1> Define an option that can have multiple integer values.
+<2> An example command line.
+<3> The option values as a `List<Integer>`.
 
 === Strongly Typed Maps
-The picocli version of CliBuilder offers native support for Map options. 
-This is as simple as specifying Map as the option type. 
+The picocli version of CliBuilder offers native support for Map options.
+This is as simple as specifying Map as the option type.
 By default, both keys and values are stored as Strings in the Map,
 but it’s possible to use `auxiliaryType` to specify the types that the keys and values should be converted to.
 
@@ -309,16 +310,16 @@ assert options.Ds == ['a', 'b', 'c', 'd']                                      /
 assert options.Xs == [ 'x':'y', 'i':'j' ]                                      // <6>
 assert options.Zs == [ (DAYS as TimeUnit):2, (HOURS as TimeUnit):23 ]          // <7>
 ----
-<1> Commons-cli has map-like options by specifying that each option must have two parameters, with some separator
-<2> The picocli version of CliBuilder has native support for Map options
-<3> The key type and value type can be specified for strongly-typed maps
-<4> An example command line
-<5> The commons-cli style option gives a list of [key, value, key, value, ...] objects
-<6> The picocli style option gives the result as a `Map<String, String>`
-<7> When `auxiliaryTypes` are specified, the keys and values of the map are converted to the specified types
+<1> Commons-cli has map-like options by specifying that each option must have two parameters, with some separator.
+<2> The picocli version of CliBuilder has native support for Map options.
+<3> The key type and value type can be specified for strongly-typed maps.
+<4> An example command line.
+<5> The commons-cli style option gives a list of [key, value, key, value, ...] objects.
+<6> The picocli style option gives the result as a `Map<String, String>`.
+<7> When `auxiliaryTypes` are specified, the keys and values of the map are converted to the specified types.
 
 === Usage Help Message Formatting
-Picocli offers fine-grained control over the usage help message format and this functionality is exposed via the `usageMessage` CliBuilder property. 
+Picocli offers fine-grained control over the usage help message format and this functionality is exposed via the `usageMessage` CliBuilder property.
 
 The usage message has a number of sections: header, synopsis, description, parameters, options and finally the footer. Each section has a heading, that precedes the first line of its section. For example:
 
@@ -328,12 +329,9 @@ import groovy.cli.picocli.CliBuilder
 
 def cli = new CliBuilder()
 cli.name = "groovy clidemo"
-cli.a(longOpt: 'aaa', 'a-arg')         //(1)
-cli.b(longOpt: 'bbb', 'b-arg')
-
-cli.usageMessage.with {                //(2)
-    headerHeading("Header heading:%n") //(3)
-    header("header 1", "header 2")     //(4)
+cli.usageMessage.with {                // <1>
+    headerHeading("Header heading:%n") // <2>
+    header("header 1", "header 2")     // <3>
     synopsisHeading("%nUSAGE: ")
     descriptionHeading("%nDescription heading:%n")
     description("description 1", "description 2")
@@ -341,12 +339,14 @@ cli.usageMessage.with {                //(2)
     footerHeading("%nFooter heading:%n")
     footer("footer 1", "footer 2")
 }
+cli.a(longOpt: 'aaa', 'a-arg')         // <4>
+cli.b(longOpt: 'bbb', 'b-arg')
 cli.usage()
 ----
-<1> Define some options 
-<2> Use the `usageMessage` CliBuilder property to customize the usage help message 
-<3> Headings can contain string format specifiers like the `%n` newline 
-<4> Sections are multi-line: each string will be rendered on a separate line 
+<1> Use the `usageMessage` CliBuilder property to customize the usage help message.
+<2> Headings can contain string format specifiers like the `%n` newline.
+<3> Sections are multi-line: each string will be rendered on a separate line.
+<4> Define some options.
 
 This prints the following output:
 ----
@@ -371,6 +371,11 @@ footer 2
 
 
 === Help with ANSI Colors
+Out of the box, the command name, option names and parameter labels in the usage help message are rendered with http://picocli.info/#_ansi_colors_and_styles[ANSI styles and colors].
+The color scheme for these elements can be http://picocli.info/#_configuring_fixed_elements[configured] with system properties.
+
+Other than that, you can use colors and styles in the descriptions and other sections of the usage help message,
+using a http://picocli.info/#_usage_help_with_styles_and_colors[simple markup notation]. The example below demonstrates:
 
 [source,groovy]
 ----
@@ -391,13 +396,64 @@ cli.b('option b description')
 cli.c(args: '*', 'option c description')
 cli.usage()
 ----
-Gives the following output:
+The code above gives the following output:
 
 image::http://docs.groovy-lang.org/docs/groovy-2.5.0-rc-2/html/documentation/assets/img/xusageMessageSpec.png.pagespeed.ic.5MN-2VPBgY.png[]
 
 == Gotchas/Incompatibilities
-* `options`
-* `parser`
-* `formatter`
-* single hyphen for longOption
-*
+There are a few areas where the new versions of `CliBuilder` are not compatible with previous versions or with each other.
+
+=== New `errorWriter` property
+The picocli version of CliBuilder writes an error message and the usage help message to the new `errorWriter` property (`System.err` by default) when the user provided invalid input.
+When the user requests help, and the application calls `CliBuilder.usage()`, the usage help message is printed to the `writer` property (`System.out` by default).
+
+Previous versions of CliBuilder used the `writer` property for both invalid input and user-requested help.
+
+Why this change? It is standard practice in command line applications to separate diagnostic output from the program output.
+If the output of a Groovy program is piped to another program,
+sending error messages to STDERR prevents the downstream program from inadvertently trying to parse error output.
+On the other hand, when users request help with `--help` or `--version`, the output should be sent to STDOUT,
+because the user may want to pipe the output to a utility like `less` or `grep`.
+
+For backwards compatibility, setting the `writer` property to another value will also set the `errorWriter` to the same value.
+(You can still set the `errorWriter` to another value afterwards if desired.)
+
+IMPORTANT: Move this section to the "new features" part of this document if https://issues.apache.org/jira/browse/GROOVY-8578[GROOVY-8578] is accepted.
+
+=== Property `options` unavailable in picocli version
+The commons-cli version of CliBuilder, and previous versions of CliBuilder, expose an `options` property of type `org.apache.commons.cli.Options`.
+This property can be used to configure the underlying commons-cli parser without going through the CliBuilder API.
+
+This property is not available in the picocli version of CliBuilder.
+Applications that read or write this property must import `groovy.cli.commons.CliBuilder`
+or modify the application.
+
+=== Property `parser` type changed in picocli version
+The picocli version of CliBuilder has a `parser` property that exposes a `picocli.CommandLine.Model.ParserSpec` object
+that can be used to configure the parser behavior.
+
+The commons-cli version of CliBuilder, and previous versions of CliBuilder, expose a `parser` property of type `org.apache.commons.cli.CommandLineParser`.
+
+For backwards compatibility, the picocli version of CliBuilder has a `parser` setter that ignores the specified value,
+so applications that write this property won't experience a runtime exception.
+
+=== Property `formatter` type changed in picocli version
+The commons-cli version of CliBuilder, and previous versions of CliBuilder, expose a `formatter` property of type `org.apache.commons.cli.HelpFormatter`.
+
+This property is not available in the picocli version of CliBuilder.
+
+For backwards compatibility, the picocli version of CliBuilder has a `formatter` setter that ignores the specified value,
+so applications that write this property won't experience a runtime exception.
+
+=== Single hyphen for `longOption` names
+The commons-cli `DefaultParser` recognizes `longOption` option names prefixed with a single hypen (e.g., `-option`)
+as well as options prefixed with a double hyphen (e.g., `--option`).
+This is not always obvious since the usage help message only shows the double hyphen prefix for `longOption` option names.
+
+For backwards compatibility, the picocli version of CliBuilder has an `acceptLongOptionsWithSingleHyphen` property:
+set this property to `true` if the parser should recognize long option names with both
+a single hyphen and a double hyphen prefix. The default is `false`,
+so only long option names with a double hypen prefix (`--option`) are recognized.
+
+== Conclusion
+Groovy 2.5 CliBuilder offers a host of exciting new features. Try it out and let us know what you think!
