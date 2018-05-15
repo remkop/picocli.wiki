@@ -25,7 +25,7 @@
  License
 
 | http://picocli.info[**picocli**]
-|Remko Popma |2017-04-15|3.0.0-alpha-1|2018-03-21|5|Apache 2.0
+|Remko Popma |2017-05-15|3.0.1|2018-03-21|5|Apache 2.0
 
 |https://github.com/airlift/airline[**Airline**]
 |Airlift|2012-01-15|0.7 |2015-02-03 |8|Apache 2.0
