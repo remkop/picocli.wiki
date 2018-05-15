@@ -404,7 +404,7 @@ image::http://docs.groovy-lang.org/docs/groovy-2.5.0-rc-2/html/documentation/ass
 There are a few areas where the new versions of `CliBuilder` are not compatible with previous versions or with each other.
 
 === New `errorWriter` property
-The picocli version of CliBuilder writes an error message and the usage help message to the new `errorWriter` property (`System.err` by default) when the user provided invalid input.
+When the user provided invalid input, the picocli version of CliBuilder writes an error message and the usage help message to the new `errorWriter` property (set to `System.err` by default).
 When the user requests help, and the application calls `CliBuilder.usage()`, the usage help message is printed to the `writer` property (`System.out` by default).
 
 Previous versions of CliBuilder used the `writer` property for both invalid input and user-requested help.
