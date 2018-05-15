@@ -267,7 +267,7 @@ assert !cli.parse('--silent --verbose'.split()) <1>
 ----
 <1> Parsing this input will fail because two mutually exclusive options were specified.
 
-== Picocli Features
+== Picocli CliBuilder Features
 
 === Strongly Typed Lists
 Options with multiple values often use an array or a List to capture the values.
