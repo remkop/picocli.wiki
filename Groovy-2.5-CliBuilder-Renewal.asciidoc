@@ -19,16 +19,13 @@ From Groovy 2.5, there is an alternative version of CliBuilder based on the http
 Picocli has both an annotations and a programmatic API, usage help with ANSI colors, and offers strongly typed options and positional parameters out of the box.
 Using this parser opens possibilities for supporting subcommands, autocompletion and other picocli features in future Groovy releases.
 
-In prior versions of Groovy, CliBuilder lived in the `groovy.util` package, so it was always available for applications
-without requiring an explicit import. In Groovy 2.5, the `groovy.util.CliBuilder` class has been deprecated. The class
-still exists, but it delegates all functionality to the (TBD) implementation.
-It is recommended that applications explicitly import the desired CliBuilder version.
-
 The picocli version lives in `groovy.cli.picocli.CliBuilder`. From Groovy 2.6 onwards, this will be the main version of CliBuilder.
 
-Significant effort went into making the picocli version backwards compatible, but Groovy applications that rely on
-the internals of the Commons CLI implementation of CliBuilder can import `groovy.cli.commons.CliBuilder` to
-ensure their application continues to work on future versions of Groovy.
+In prior versions of Groovy, CliBuilder lived in the `groovy.util` package, so it was always available for applications
+without requiring an explicit import. In Groovy 2.5, the `groovy.util.CliBuilder` class has been deprecated. The class
+still exists, and delegates all functionality to the `groovy.cli.commons.CliBuilder` implementation to preserve backwards compatibility.
+
+It is recommended that applications explicitly import either `groovy.cli.picocli.CliBuilder` or `groovy.cli.commons.CliBuilder`. Significant effort went into making the picocli version backwards compatible, but Groovy applications that rely on the internals of the Commons CLI implementation of CliBuilder can import `groovy.cli.commons.CliBuilder` to ensure their application continues to work on future versions of Groovy.
 
 Next, let's look at some new features in Groovy 2.5 CliBuilder.
 
@@ -420,30 +417,21 @@ For backwards compatibility, setting the `writer` property to another value will
 
 IMPORTANT: Move this section to the "new features" part of this document if https://issues.apache.org/jira/browse/GROOVY-8578[GROOVY-8578] is accepted.
 
-=== Property `options` unavailable in picocli version
-The commons-cli version of CliBuilder, and previous versions of CliBuilder, expose an `options` property of type `org.apache.commons.cli.Options`.
-This property can be used to configure the underlying commons-cli parser without going through the CliBuilder API.
-
-This property is not available in the picocli version of CliBuilder.
+=== Properties `options` and `formatter` unavailable in picocli version
+The commons-cli version of CliBuilder, and previous versions of CliBuilder, expose an `options` property of type `org.apache.commons.cli.Options`, that can be used to configure the underlying commons-cli parser without going through the CliBuilder API. This property is not available in the picocli version of CliBuilder.
 Applications that read or write this property must import `groovy.cli.commons.CliBuilder`
 or modify the application.
+
+Additionally, the `formatter` property of type `org.apache.commons.cli.HelpFormatter` is not available in the picocli version of CliBuilder. If your application uses this property, consider using the `usageMessage` property instead, or import `groovy.cli.commons.CliBuilder`.
+
 
 === Property `parser` type changed in picocli version
 The picocli version of CliBuilder has a `parser` property that exposes a `picocli.CommandLine.Model.ParserSpec` object
 that can be used to configure the parser behavior.
 
-The commons-cli version of CliBuilder, and previous versions of CliBuilder, expose a `parser` property of type `org.apache.commons.cli.CommandLineParser`.
+The commons-cli version of CliBuilder, and previous versions of CliBuilder, expose a `parser` property of type `org.apache.commons.cli.CommandLineParser`. This functionality is not available in the picocli version of CliBuilder.
 
-For backwards compatibility, the picocli version of CliBuilder has a `parser` setter that ignores the specified value,
-so applications that write this property won't experience a runtime exception.
-
-=== Property `formatter` type changed in picocli version
-The commons-cli version of CliBuilder, and previous versions of CliBuilder, expose a `formatter` property of type `org.apache.commons.cli.HelpFormatter`.
-
-This property is not available in the picocli version of CliBuilder.
-
-For backwards compatibility, the picocli version of CliBuilder has a `formatter` setter that ignores the specified value,
-so applications that write this property won't experience a runtime exception.
+If your application uses the `parser` property to set a different commons-cli parser, consider using the `posix` property instead, or import `groovy.cli.commons.CliBuilder`.
 
 === Single hyphen for `longOption` names
 The commons-cli `DefaultParser` recognizes `longOption` option names prefixed with a single hypen (e.g., `-option`)
