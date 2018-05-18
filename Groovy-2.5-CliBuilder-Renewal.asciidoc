@@ -21,10 +21,10 @@ Using this parser opens possibilities for supporting subcommands, autocompletion
 
 The picocli version of CliBuilder lives in `groovy.cli.picocli.CliBuilder`. From Groovy 2.6 onwards, this will be the main version.
 
-In prior versions of Groovy, CliBuilder lived in the `groovy.util` package, so it was always available for applications
-without requiring an explicit import. In Groovy 2.5, the `groovy.util.CliBuilder` class has been deprecated. It has been replaced with delegate that forwards all calls to the `groovy.cli.commons.CliBuilder` implementation to preserve backwards compatibility.
+The Commons CLI-based version has been moved to `groovy.cli.commons.CliBuilder`. As of Groovy 2.5, the `groovy.util.CliBuilder` class is deprecated and delegates to the Commons CLI version for backwards compatibility.
+It is recommended that applications explicitly import either `groovy.cli.picocli.CliBuilder` or `groovy.cli.commons.CliBuilder`. 
 
-It is recommended that applications explicitly import either `groovy.cli.picocli.CliBuilder` or `groovy.cli.commons.CliBuilder`. Significant effort went into making the picocli version backwards compatible, but Groovy applications that rely on the internals of the Commons CLI implementation of CliBuilder can import `groovy.cli.commons.CliBuilder` to ensure their application continues to work on future versions of Groovy.
+Significant effort went into making the picocli version backwards compatible, but Groovy applications that rely on the internals of the Commons CLI implementation of CliBuilder can import `groovy.cli.commons.CliBuilder` to ensure their application continues to work on future versions of Groovy.
 
 Next, let's look at some new features in Groovy 2.5 CliBuilder.
 
