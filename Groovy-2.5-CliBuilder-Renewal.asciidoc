@@ -16,7 +16,8 @@ This article highlights what is new.
 == `groovy.util.CliBuilder` is deprecated
 Previous versions of CliBuilder used Apache https://commons.apache.org/proper/commons-cli/index.html[Commons CLI] as the underlying parser library.
 From Groovy 2.5, there is an alternative version of CliBuilder based on the https://github.com/remkop/picocli[picocli] parser.
-Picocli has both an annotations and a programmatic API, usage help with ANSI colors, and offers strongly typed options and positional parameters out of the box.
+Picocli offers usage help with ANSI colors, strongly typed options and positional parameters
+and has an annotations-based and a programmatic API.
 Using this parser opens possibilities for supporting subcommands, autocompletion and other picocli features in future Groovy releases.
 
 The picocli version of CliBuilder lives in `groovy.cli.picocli.CliBuilder`. From Groovy 2.6 onwards, this will be the main version.
