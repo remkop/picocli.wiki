@@ -12,6 +12,7 @@ Apart from the Groovy script support, there have been many changes to support mi
 Programmatic API makes it possible to apply picocli in a wide range of applications. One example is that it’s easy to build DSLs (Domain Specific Languages) like Groovy CliBuilder, or use picocli in applications where command line options are defined dynamically. 3.0 also adds support for reuse via Mixins, gives fine-grained control over STDOUT vs STDERR and exit codes. 
 
 == Groovy 2.5 CliBuilder Renewal 
+https://github.com/remkop/picocli/wiki/Groovy-2.5-CliBuilder-Renewal
 
 == Migrating from Commons CLI to Picocli 
 
