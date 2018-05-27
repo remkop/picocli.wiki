@@ -316,6 +316,14 @@ assert options.Zs == [ (DAYS as TimeUnit):2, (HOURS as TimeUnit):23 ]          /
 <7> When `auxiliaryTypes` are specified, the keys and values of the map are converted to the specified types.
 
 === Usage Help Message Formatting
+
+==== Auto-generated Synopsis 
+ Use `name` instead of the `usage` property. 
+
+==== Option Names
+
+
+==== Sections
 Picocli offers fine-grained control over the usage help message format and this functionality is exposed via the `usageMessage` CliBuilder property.
 
 The usage message has a number of sections: header, synopsis, description, parameters, options and finally the footer. Each section has a heading, that precedes the first line of its section. For example:
