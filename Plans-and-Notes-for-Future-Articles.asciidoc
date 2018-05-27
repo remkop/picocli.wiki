@@ -9,7 +9,11 @@ How the `@PicocliScript` annotation gives your Groovy script magical powers. Use
 Apart from the Groovy script support, there have been many changes to support mixing options with positional parameters on the command line. The `type` attribute is rarely needed anymore. Usage help and version information is now printed automatically with the convenience methods. The `help` option attribute is deprecated. The `run` and `call` convenience methods now work with subcommands. The `parseWithHandler` methods is great for subcommands but also decouples business logic from the infrastructure code. 
 
 == Picocli v3: Not Your Father’s Command Line Parser
-Programmatic API makes it possible to apply picocli in a wide range of applications. One example is that it’s easy to build DSLs (Domain Specific Languages) like Groovy CliBuilder, or use picocli in applications where command line options are defined dynamically. 3.0 also adds support for reuse via Mixins. 
+Programmatic API makes it possible to apply picocli in a wide range of applications. One example is that it’s easy to build DSLs (Domain Specific Languages) like Groovy CliBuilder, or use picocli in applications where command line options are defined dynamically. 3.0 also adds support for reuse via Mixins, gives fine-grained control over STDOUT vs STDERR and exit codes. 
+
+== Groovy 2.5 CliBuilder Renewal 
+
+== Migrating from Commons CLI to Picocli 
 
 == Command Line TAB Autocompletion for Java with Picocli
 Java command line applications can now have TAB autocompletion when running on Bash. Now that Windows 10 natively supports Bash, that means pretty much anywhere! This is how you do it...
