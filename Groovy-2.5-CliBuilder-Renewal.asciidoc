@@ -318,9 +318,25 @@ assert options.Zs == [ (DAYS as TimeUnit):2, (HOURS as TimeUnit):23 ]          /
 === Usage Help Message Formatting
 
 ==== Auto-generated Synopsis 
- Use `name` instead of the `usage` property. 
+Use `name` instead of the `usage` property. 
 
 ==== Option Names
+Before, if an option had multiple names with a single hyphen, you had no choice but to declare the option multiple times:
+[source,groovy]
+----
+CliBuilder cli = new CliBuilder(usage: 'groovyConsole [options] [filename]', stopAtNonOption: false,
+        header: messages['cli.option.header'])
+cli.classpath(messages['cli.option.classpath.description'])
+cli.cp(longOpt: 'classpath', messages['cli.option.cp.description'])
+----
+
+After:
+[source,groovy]
+----
+CliBuilder cli = new CliBuilder(usage: 'groovyConsole [options] [filename]', stopAtNonOption: false,
+        header: messages['cli.option.header'])
+cli._(names: ['-cp', '-classpath', '--classpath'], messages['cli.option.classpath.description'])
+----
 
 
 ==== Sections
