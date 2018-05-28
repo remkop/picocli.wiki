@@ -248,6 +248,8 @@ assert options.nums() == [12, 34, 56]
 
 == Apache Commons CLI Features
 
+image:http://www.screenconnect.com/Images/FeatureIconAdvancedOptions.png[]
+
 Sometimes you may want to use advanced features of the underlying parsing library.
 For example, you may have a command line application with mutually exclusive options.
 The below code shows how to achieve this using the Apache Commons CLI `OptionGroup` API:
@@ -270,6 +272,8 @@ assert !cli.parse('--silent --verbose'.split()) <1>
 <1> Parsing this input will fail because two mutually exclusive options were specified.
 
 == Picocli CliBuilder Features
+
+image:http://www.screenconnect.com/Images/FeatureIconAdvancedOptions.png[]
 
 === Strongly Typed Lists
 Options with multiple values often use an array or a List to capture the values.
