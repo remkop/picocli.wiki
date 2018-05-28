@@ -13,6 +13,8 @@
 The `CliBuilder` class for quickly and concisely building command line applications has been renewed in Apache Groovy 2.5.
 This article highlights what is new.
 
+image::http://picocli.info/images/CliBuilder2.5-cygwin.png[]
+
 == The `groovy.util.CliBuilder` Class is Deprecated
 Previous versions of CliBuilder used Apache https://commons.apache.org/proper/commons-cli/index.html[Commons CLI] as the underlying parser library.
 From Groovy 2.5, there is an alternative version of CliBuilder based on the https://github.com/remkop/picocli[picocli] parser.
