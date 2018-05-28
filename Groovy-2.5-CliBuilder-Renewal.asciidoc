@@ -346,6 +346,7 @@ the new way
 Before, if an option had multiple names with a single hyphen, you had no choice but to declare the option multiple times:
 [source,groovy]
 ----
+// before: split -cp, -classpath into two options
 def cli = new CliBuilder(usage: 'groovyConsole [options] [filename]')
 cli.classpath('Where to find the class files')
 cli.cp(longOpt: 'classpath', 'Aliases for '-classpath')
@@ -354,6 +355,7 @@ cli.cp(longOpt: 'classpath', 'Aliases for '-classpath')
 The picocli version of CliBuilder supports a `names` property that can have any number of option names that can take any prefix. For example:
 [source,groovy]
 ----
+// after: an option can have many names with any prefix
 def cli = new CliBuilder(usage: 'groovyConsole [options] [filename]')
 cli._(names: ['-cp', '-classpath', '--classpath'], 'Where to find the class files')
 ----
@@ -448,7 +450,7 @@ cli.usage()
 ----
 The code above gives the following output:
 
-image::http://docs.groovy-lang.org/docs/groovy-2.5.0-rc-2/html/documentation/assets/img/xusageMessageSpec.png.pagespeed.ic.5MN-2VPBgY.png[]
+image::http://picocli.info/images/CliBuilder2.5-cygwin.png[]
 
 (Credit to http://patorjk.com/software/taag/[http://patorjk.com/software/taag/] for the ASCII art.)
 
