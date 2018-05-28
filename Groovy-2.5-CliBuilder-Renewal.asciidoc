@@ -31,7 +31,7 @@ In previous versions of CliBuilder, you would have to specify `args: 1` for opti
 
 This version of CliBuilder adds support for typed options. This is convenient when processing parse results,
 but additionally, the number of arguments is inferred from the type,
-so if the type is specified, `args` can be omitted.
+so if the `type` is specified, `args` can be omitted.
 
 For example:
 
