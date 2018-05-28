@@ -27,6 +27,9 @@ The Commons CLI version is intended for applications that rely on the internals 
 Next, let's look at some new features in Groovy 2.5 CliBuilder.
 
 == Typed Options
+
+image:https://i1.wp.com/margmowczko.com/wp-content/uploads/Type.jpg[Type,400,278]
+
 Options can be boolean flags or they can take one or more option parameters.
 In previous versions of CliBuilder, you would have to specify `args: 1` for options that need a parameter, or
 `args: '+'` for options that accept multiple parameters.
@@ -94,6 +97,9 @@ assert options.t.hour == 15 && options.t.minute == 31
 <2> Option value is converted to a `java.time.LocalTime`
 
 == Annotations
+
+image:http://edeleastar.github.io/agile-software-dev/topic05/talk-1/a-annotations.png[Annotations,200,200]
+
 From this release, Groovy offers an annotation API for processing command line arguments.
 
 Applications can annotate fields or methods with `@groovy.cli.Option` for named options
@@ -189,6 +195,8 @@ matched for the associated option.
 
 
 === Script Annotations
+image:http://picocli.info/images/GroovyScript.png[]
+
 Groovy 2.5 also offers new annotations for Groovy scripts.
 
 `@OptionField` is equivalent to combining `@groovy.transform.Field` and `@Option`, whereas `@UnparsedField` is equivalent to combining `@Field` and `@Unparsed`.
@@ -472,6 +480,9 @@ For backwards compatibility, setting the `writer` property to another value will
 
 
 == Gotchas/Incompatibilities
+
+image:http://thedvdguy.typepad.com/guitarrockbandhero/images/2008/03/25/incompatible.jpg[]
+
 There are a few areas where the new versions of `CliBuilder` are not compatible with previous versions or with each other.
 
 === Properties `options` and `formatter` Unavailable in Picocli Version
