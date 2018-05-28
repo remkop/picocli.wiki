@@ -422,26 +422,37 @@ using a http://picocli.info/#_usage_help_with_styles_and_colors[simple markup no
 
 [source,groovy]
 ----
-def cli = new CliBuilder()
-cli.name = "myapp"
+def cli = new groovy.cli.picocli.CliBuilder(name: 'myapp')
 cli.usageMessage.with {
-    headerHeading("@|bold,underline Header heading:|@%n")
-    header("Header 1", "Header 2")                     // before the synopsis
-    synopsisHeading("%n@|bold,underline Usage:|@ ")
-    descriptionHeading("%n@|bold,underline Description heading:|@%n")
+    headerHeading("@|bold,red,underline Header heading|@:%n")
+    header($/@|bold,green \
+  ___ _ _ ___      _ _    _         
+ / __| (_) _ )_  _(_) |__| |___ _ _ 
+| (__| | | _ \ || | | / _` / -_) '_|
+ \___|_|_|___/\_,_|_|_\__,_\___|_|  
+|@/$)
+    synopsisHeading("@|bold,underline Usage|@: ")
+    descriptionHeading("%n@|bold,underline Description heading|@:%n")
     description("Description 1", "Description 2")      // after the synopsis
-    optionListHeading("%n@|bold,underline Options heading:|@%n")
-    footerHeading("%n@|bold,underline Footer heading:|@%n")
-    footer("Footer 1", "Footer 2")
+    optionListHeading("%n@|bold,underline Options heading|@:%n")
+    footerHeading("%n@|bold,underline Footer heading|@:%n")
+    footer($/@|bold,blue \
+   ___                         ___   ___ 
+  / __|_ _ ___  _____ ___  _  |_  ) | __| 
+ | (_ | '_/ _ \/ _ \ V / || |  / / _|__ \ 
+  \___|_| \___/\___/\_/ \_, | /___(_)___/ 
+                        |__/             |@/$)
 }
 cli.a('option a description')
 cli.b('option b description')
-cli.c(args: '*', 'option c description')
+cli.c(type: List, 'option c description')
 cli.usage()
 ----
 The code above gives the following output:
 
 image::http://docs.groovy-lang.org/docs/groovy-2.5.0-rc-2/html/documentation/assets/img/xusageMessageSpec.png.pagespeed.ic.5MN-2VPBgY.png[]
+
+(Credit to http://patorjk.com/software/taag/[http://patorjk.com/software/taag/] for the ASCII art.)
 
 == Gotchas/Incompatibilities
 There are a few areas where the new versions of `CliBuilder` are not compatible with previous versions or with each other.
