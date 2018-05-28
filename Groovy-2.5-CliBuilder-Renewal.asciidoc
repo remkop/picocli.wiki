@@ -312,31 +312,56 @@ assert options.Zs == [ (DAYS as TimeUnit):2, (HOURS as TimeUnit):23 ]          /
 <6> The picocli style option gives the result as a `Map<String, String>`.
 <7> When `auxiliaryTypes` are specified, the keys and values of the map are converted to the specified types.
 
-=== Usage Help Message Formatting
+=== Usage Help with Detailed Synopsis
+CliBuilder has always supported a `usage` property to display the usage help synopsis of a command:
+[source,groovy]
+----
+// the old way
+new CliBuilder(usage: 'myapp [options]').usage()
+----
+The above program prints:
+----
+Usage: myapp [options]
+----
 
-==== Auto-generated Synopsis 
-Use `name` instead of the `usage` property. 
+This still works, but the picocli version has a better alternative with the `name` property.
+If you specify `name` instead of `usage`, picocli will show all options in a succinct synopsis with square brackets for optional elements and ellipsis "..." for elements that can be repeated one or more times. For example:
+[source,groovy]
+----
+def cli = new CliBuilder(name: 'myapp')
+cli.a('option a description')
+cli.b('option b description')
+cli.c(type: List, 'option c description')
+cli.usage()
+----
+The above program prints:
+----
+Usage: myapp [-ab] [-c=PARAM]...
+the new way
+  -a           option a description
+  -b           option b description
+  -c= PARAM    option c description
+----
 
-==== Option Names
+
+=== Use Any Option Names
 Before, if an option had multiple names with a single hyphen, you had no choice but to declare the option multiple times:
 [source,groovy]
 ----
-CliBuilder cli = new CliBuilder(usage: 'groovyConsole [options] [filename]', stopAtNonOption: false,
-        header: messages['cli.option.header'])
-cli.classpath(messages['cli.option.classpath.description'])
-cli.cp(longOpt: 'classpath', messages['cli.option.cp.description'])
+def cli = new CliBuilder(usage: 'groovyConsole [options] [filename]')
+cli.classpath('Where to find the class files')
+cli.cp(longOpt: 'classpath', 'Aliases for '-classpath')
 ----
 
-After:
+The picocli version of CliBuilder supports a `names` property that can have any number of option names that can take any prefix. For example:
 [source,groovy]
 ----
-CliBuilder cli = new CliBuilder(usage: 'groovyConsole [options] [filename]', stopAtNonOption: false,
-        header: messages['cli.option.header'])
-cli._(names: ['-cp', '-classpath', '--classpath'], messages['cli.option.classpath.description'])
+def cli = new CliBuilder(usage: 'groovyConsole [options] [filename]')
+cli._(names: ['-cp', '-classpath', '--classpath'], 'Where to find the class files')
 ----
 
 
-==== Sections
+=== Fine-grained Usage Help Message
 Picocli offers fine-grained control over the usage help message format and this functionality is exposed via the `usageMessage` CliBuilder property.
 
 The usage message has a number of sections: header, synopsis, description, parameters, options and finally the footer. Each section has a heading, that precedes the first line of its section. For example:
@@ -388,7 +413,7 @@ footer 2
 ----
 
 
-=== Help with ANSI Colors
+=== Usage Help with ANSI Colors
 Out of the box, the command name, option names and parameter labels in the usage help message are rendered with http://picocli.info/#_ansi_colors_and_styles[ANSI styles and colors].
 The color scheme for these elements can be http://picocli.info/#_configuring_fixed_elements[configured] with system properties.
 
