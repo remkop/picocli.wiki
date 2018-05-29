@@ -195,7 +195,7 @@ matched for the associated option.
 
 
 === Script Annotations
-image:http://picocli.info/images/GroovyScriptAnnotations.png[Script]
+image:http://picocli.info/images/GroovyScriptAnnotations.png[Script,557,110]
 
 Groovy 2.5 also offers new annotations for Groovy scripts.
 
