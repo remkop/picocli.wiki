@@ -170,9 +170,9 @@ class Hello {
     List remaining
 }
 ----
-<1> The `help` Boolean property is set to `true` if `-h` or `--help` was specified on the command line.
+<1> The `help` Boolean field is set to `true` if `-h` or `--help` was specified on the command line.
 <2> The `setUser` property setter is invoked with the `-u` or `--user` option parameter value.
-<3> The `remaining` property is set to a new `List` containing the remaining args, if any.
+<3> The `remaining` field is set to a new `List` containing the remaining args, if any.
 
 The annotated class can be used as follows:
 [source,groovy]
