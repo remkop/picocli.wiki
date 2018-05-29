@@ -108,7 +108,7 @@ When the parser matches a command line argument with an option name or positiona
 to the correct type and injected into the field or method.
 
 === Annotating Getter Methods of an Interface
-One way to use the annotations is on the getter methods of an interface. For example:
+One way to use the annotations is on the "getter" methods (methods that return a value) of an interface. For example:
 [source,groovy]
 ----
 import groovy.cli.*
@@ -152,7 +152,7 @@ The interface methods return the option values matched on the command line.
 
 
 === Annotating Fields or Setter Methods of a Class
-Another way to use the annotations is on the fields or setter methods of a class. For example:
+Another way to use the annotations is on the fields or "setter" methods (`void` methods with a single parameter) of a class. For example:
 [source,groovy]
 ----
 class Hello {
