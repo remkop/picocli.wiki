@@ -107,8 +107,8 @@ or `@groovy.cli.Unparsed` for positional parameters.
 When the parser matches a command line argument with an option name or positional parameter, the value is converted
 to the correct type and injected into the field or method.
 
-=== Annotating Getter Methods of an Interface
-One way to use the annotations is on the "getter" methods (methods that return a value) of an interface. For example:
+=== Annotating Methods of an Interface
+One way to use the annotations is on "getter-like" methods (methods that return a value) of an interface. For example:
 [source,groovy]
 ----
 import groovy.cli.*
@@ -151,8 +151,8 @@ and returns an instance of the interface.
 The interface methods return the option values matched on the command line.
 
 
-=== Annotating Fields or Setter Methods of a Class
-Another way to use the annotations is on the fields or "setter" methods (`void` methods with a single parameter) of a class. For example:
+=== Annotating Properties or Setter Methods of a Class
+Another way to use the annotations is on the properties or "setter-like" methods (`void` methods with a single parameter) of a class. For example:
 [source,groovy]
 ----
 class Hello {
@@ -170,9 +170,9 @@ class Hello {
     List remaining
 }
 ----
-<1> The `help` Boolean field is set to `true` if `-h` or `--help` was specified on the command line.
-<2> The `setUser` property setter is invoked with the `-u` or `--user` option parameter value.
-<3> The `remaining` field is set to a new `List` containing the remaining args, if any.
+<1> The `help` Boolean property is set to `true` if `-h` or `--help` was specified on the command line.
+<2> The `setUser` property setter method is invoked with the `-u` or `--user` option parameter value.
+<3> The `remaining` property is set to a new `List` containing the remaining args, if any.
 
 The annotated class can be used as follows:
 [source,groovy]
