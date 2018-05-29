@@ -1,8 +1,8 @@
 = Groovy 2.5 CliBuilder Renewal
 //:author: Remko Popma
 //:email: rpopma@apache.org
-:revnumber: Groovy 2.5
-:revdate: 2018-05-01
+//:revnumber: Groovy 2.5
+:revdate: 2018-05-30
 //:toc: left
 //:numbered:
 //:toclevels: 2
@@ -22,13 +22,13 @@ From Groovy 2.5, there is an alternative version of CliBuilder based on the http
 It is recommended that applications explicitly import either `groovy.cli.picocli.CliBuilder` or `groovy.cli.commons.CliBuilder`. The `groovy.util.CliBuilder` class is deprecated and delegates to the Commons CLI version for backwards compatibility.
 
 New features will likely only be added to the picocli version, and `groovy.util.CliBuilder` may be removed in a future version of Groovy.
-The Commons CLI version is intended for applications that rely on the internals of the Commons CLI implementation of CliBuilder and cannot easily migrate to the picocli version. 
+The Commons CLI version is intended for applications that rely on the internals of the Commons CLI implementation of CliBuilder and cannot easily migrate to the picocli version.
 
 Next, let's look at some new features in Groovy 2.5 CliBuilder.
 
 == Typed Options
 
-image:https://i1.wp.com/margmowczko.com/wp-content/uploads/Type.jpg[Type,400,278]
+image::http://picocli.info/images/Type.jpg[Type]
 
 Options can be boolean flags or they can take one or more option parameters.
 In previous versions of CliBuilder, you would have to specify `args: 1` for options that need a parameter, or
@@ -94,11 +94,11 @@ assert options.t.hour == 15 && options.t.minute == 31
 ----
 <1> Convert one String to another
 <2> Option value is converted to a `java.nio.file.Path`
-<2> Option value is converted to a `java.time.LocalTime`
+<3> Option value is converted to a `java.time.LocalTime`
 
 == Annotations
 
-image:http://edeleastar.github.io/agile-software-dev/topic05/talk-1/a-annotations.png[Annotations,200,200]
+image::http://picocli.info/images/a-annotations.png[Annotations]
 
 From this release, Groovy offers an annotation API for processing command line arguments.
 
@@ -195,7 +195,7 @@ matched for the associated option.
 
 
 === Script Annotations
-image:http://picocli.info/images/GroovyScriptAnnotations.png[Script,557,110]
+image::http://picocli.info/images/GroovyScriptAnnotations.png[Script]
 
 Groovy 2.5 also offers new annotations for Groovy scripts.
 
@@ -248,7 +248,7 @@ assert options.nums() == [12, 34, 56]
 
 == Apache Commons CLI Features
 
-image:http://www.screenconnect.com/Images/FeatureIconAdvancedOptions.png[]
+image::http://picocli.info/images/FeatureIconAdvancedOptions.png[]
 
 Sometimes you may want to use advanced features of the underlying parsing library.
 For example, you may have a command line application with mutually exclusive options.
@@ -273,7 +273,7 @@ assert !cli.parse('--silent --verbose'.split()) <1>
 
 == Picocli CliBuilder Features
 
-image:http://www.screenconnect.com/Images/FeatureIconAdvancedOptions.png[]
+image::http://picocli.info/images/FeatureIconAdvancedOptions.png[]
 
 === Strongly Typed Lists
 Options with multiple values often use an array or a List to capture the values.
@@ -440,10 +440,10 @@ def cli = new groovy.cli.picocli.CliBuilder(name: 'myapp')
 cli.usageMessage.with {
     headerHeading("@|bold,red,underline Header heading|@:%n")
     header($/@|bold,green \
-  ___ _ _ ___      _ _    _         
- / __| (_) _ )_  _(_) |__| |___ _ _ 
+  ___ _ _ ___      _ _    _
+ / __| (_) _ )_  _(_) |__| |___ _ _
 | (__| | | _ \ || | | / _` / -_) '_|
- \___|_|_|___/\_,_|_|_\__,_\___|_|  
+ \___|_|_|___/\_,_|_|_\__,_\___|_|
 |@/$)
     synopsisHeading("@|bold,underline Usage|@: ")
     descriptionHeading("%n@|bold,underline Description heading|@:%n")
@@ -451,10 +451,10 @@ cli.usageMessage.with {
     optionListHeading("%n@|bold,underline Options heading|@:%n")
     footerHeading("%n@|bold,underline Footer heading|@:%n")
     footer($/@|bold,blue \
-   ___                         ___   ___ 
-  / __|_ _ ___  _____ ___  _  |_  ) | __| 
- | (_ | '_/ _ \/ _ \ V / || |  / / _|__ \ 
-  \___|_| \___/\___/\_/ \_, | /___(_)___/ 
+   ___                         ___   ___
+  / __|_ _ ___  _____ ___  _  |_  ) | __|
+ | (_ | '_/ _ \/ _ \ V / || |  / / _|__ \
+  \___|_| \___/\___/\_/ \_, | /___(_)___/
                         |__/             |@/$)
 }
 cli.a('option a description')
@@ -485,7 +485,7 @@ For backwards compatibility, setting the `writer` property to another value will
 
 == Gotchas/Incompatibilities
 
-image:http://thedvdguy.typepad.com/guitarrockbandhero/images/2008/03/25/incompatible.jpg[]
+image::http://picocli.info/images/incompatible.jpg[]
 
 There are a few areas where the new versions of `CliBuilder` are not compatible with previous versions or with each other.
 
@@ -517,3 +517,6 @@ so only long option names with a double hypen prefix (`--option`) are recognized
 
 == Conclusion
 Groovy 2.5 CliBuilder offers a host of exciting new features. Try it out and let us know what you think!
+
+For reference: Groovy http://groovy-lang.org/[site] and GitHub https://github.com/apache/groovy/[project],
+picocli http://picocli.info/[site] and GitHub https://github.com/remkop/picocli[project].
