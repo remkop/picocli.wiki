@@ -1,0 +1,335 @@
+= Picocli 3.0: The Polyglot Command Line Parser
+
+Picocli 3.0 offers a http://picocli.info/picocli-3.0-programmatic-api.html[programmatic API] for creating command line applications, in addition to the annotations API. The programmatic API allows applications to dynamically create command line options on the fly, and also makes it possible to create idiomatic domain-specific languages for processing command line arguments, using picocli, in other JVM languages. The picocli community is proud to announce that http://groovy-lang.org/[Apache Groovy]'s http://docs.groovy-lang.org/docs/next/html/gapi/groovy/cli/picocli/CliBuilder.html[CliBuilder] DSL for command line applications has been rewritten to use the picocli programmatic API, starting from Groovy 2.5.
+
+Another new feature in this release are Mixins. Mixins allow reusing common options, parameters and command attributes in multiple applications without copy-and-paste duplication.
+
+This release aims to reduce boilerplate code in user applications even further with the new `mixinStandardHelpOptions` command attribute. Picocli adds standard `usageHelp` and `versionHelp` options to commands with this attribute. Additionally picocli now offers a `HelpCommand` that can be installed as a subcommand on any application command to provide usage help for the parent command or sibling subcommands.
+
+From this release, picocli is better at following unix conventions: by default it now prints to stdout when the user requested help, and prints to stderr when the input was invalid or an unexpected error occurred. This release also gives better control over the process exit code.
+
+A new `@Unmatched` annotation allows applications to easily capture unmatched arguments (arguments that could not be matched with any of the registered options or positional parameters).
+
+Usage help message improvements: the usage help message width is now configurable, and the message layout is improved to reduce horizontal padding. Furthermore, you can now specify for individual options or positional parameters whether their default value should be shown in the description or hidden.
+
+Finally, this release adds several options to configure parser behaviour. Picocli can now be configured to function like Apache Commons CLI, to facilitate migration from Apache Commons CLI to picocli.
+
+
+== Programmatic API
+This release offers a programmatic API for creating command line applications, in addition to the annotations API. The programmatic API allows applications to dynamically create command line options on the fly, and also makes it possible to create idiomatic domain-specific languages for processing command line arguments, using picocli, in other JVM languages. (Example: Groovy http://docs.groovy-lang.org/docs/next/html/gapi/groovy/cli/picocli/CliBuilder.html[CliBuilder].)
+
+_If you have suggestions for improving the programmatic API, please raise a ticket on GitHub!_
+
+=== Example
+[source,java]
+----
+CommandSpec spec = CommandSpec.create();
+spec.mixinStandardHelpOptions(true); // --help and --version options
+spec.addOption(OptionSpec.builder("-c", "--count")
+        .paramLabel("COUNT")
+        .type(int.class)
+        .description("number of times to execute").build());
+spec.addPositional(PositionalParamSpec.builder()
+        .paramLabel("FILES")
+        .type(List.class).auxiliaryTypes(File.class) // List<File>
+        .description("The files to process").build());
+
+CommandLine commandLine = new CommandLine(spec);
+try {
+    // see also the CommandLine.parseWithHandler(s) convenience methods
+    ParseResult pr = commandLine.parseArgs(args);
+    
+    if (CommandLine.printHelpIfRequested(pr)) {
+        return;
+    }
+    int count = pr.matchedOptionValue('c', 1);
+    List<File> files = pr.matchedPositionalValue(0, Collections.<File>emptyList());
+    for (File f : files) {
+        for (int i = 0; i < count; i++) {
+            System.out.printf("%d: %s%n", i, f);
+        }
+    }
+} catch (ParseException invalidInput) {
+    System.err.println(invalidInput.getMessage());
+    invalidInput.getCommandLine().usage(System.err);
+}
+----
+
+=== CommandSpec
+`CommandSpec` models a command. It is the programmatic variant of the `@Command` annotation. It has a name and a version, both of which may be empty.  It also has a `UsageMessageSpec` to configure aspects of the usage help message and a `ParserSpec` that can be used to control the behaviour of the parser.
+
+=== OptionSpec and PositionalParamSpec
+`OptionSpec` models a named option, and `PositionalParamSpec` models one or more positional parameters. They are the programmatic variant of the `@Option` and `@Parameters` annotations, respectively.
+
+An `OptionSpec` must have at least one name, which is used during parsing to match command line arguments. Other attributes can be left empty and picocli will give them a reasonable default value. This defaulting is why `OptionSpec` objects are created with a builder: this allows you to specify only some attributes and let picocli initialise the other attributes. For example, if only the option’s name is specified, picocli assumes the option takes no parameters (arity = 0), and is of type `boolean`. Another example, if arity is larger than `1`, picocli sets the type to `List` and the `auxiliary type` to `String`.
+
+`PositionalParamSpec` objects don’t have names, but have an index range instead. A single `PositionalParamSpec` object can capture multiple positional parameters. The default index range is set to `0..*` (all indices). A command may have multiple `PositionalParamSpec` objects to capture positional parameters at different index ranges. This can be useful if positional parameters at different index ranges have different data types.
+
+Similar to `OptionSpec` objects, Once a `PositionalParamSpec` is constructed, its configuration becomes immutable, but its `value` can still be modified. Usually the value is set during command line parsing when a non-option command line argument is encountered at a position in its index range.
+
+=== ParseResult
+A `ParseResult` class is now available that allows applications to inspect the result of parsing a sequence of command line arguments.
+
+This class provides methods to query whether the command line arguments included certain options or position parameters, and what the value or values of these options and positional parameters was. Both the original command line argument String value as well as a strongly typed value can be obtained.
+
+
+== Mixins for Reuse
+Mixins are a convenient alternative to subclassing: picocli annotations from _any_ class can be added to ("mixed in" with) another command. This includes options, positional parameters, subcommands and command attributes. Picocli [autoHelp](#3.0.0-alpha-1-autohelp) internally uses a mixin.
+
+A mixin is a separate class with options, positional parameters, subcommands and command attributes that can be reused in other commands. Mixins can be installed by calling the `CommandLine.addMixin` method with an object of this class, or annotating a field in your command with `@Mixin`. Here is an example mixin class:
+
+[source,java]
+----
+public class ReusableOptions {
+
+    @Option(names = { "-v", "--verbose" }, description = {
+        "Specify multiple -v options to increase verbosity.", "For example, `-v -v -v` or `-vvv`" })
+    protected boolean[] verbosity = new boolean[0];
+}
+----
+
+=== Adding Mixins Programmatically
+The below example shows how a mixin can be added programmatically with the `CommandLine.addMixin` method.
+
+[source,java]
+----
+CommandLine commandLine = new CommandLine(new MyCommand());
+commandline.addMixin("myMixin", new ReusableOptions());
+----
+
+=== `@Mixin` Annotation
+A command can also include mixins by annotating fields with `@Mixin`. All picocli annotations found in the mixin class are added to the command that has a field annotated with `@Mixin`. For example:
+
+[source,java]
+----
+@Command(name = "zip", description = "Example reuse with @Mixin annotation.")
+public class MyCommand {
+
+    // adds the options defined in ReusableOptions to this command
+    @Mixin
+    private ReusableOptions myMixin;
+}
+----
+
+
+== Standard Help Options
+This release introduces the `mixinStandardHelpOptions` command attribute. When this attribute is set to `true`, picocli adds a mixin to the command that adds `usageHelp` and `versionHelp` options to the command. For example:
+
+[source,java]
+----
+@Command(mixinStandardHelpOptions = true, version = "auto help demo - picocli 3.0")
+class AutoHelpDemo implements Runnable {
+
+    @Option(names = "--option", description = "Some option.")
+    String option;
+
+    @Override public void run() { }
+}
+----
+
+Commands with `mixinStandardHelpOptions` do not need to explicitly declare fields annotated with `@Option(usageHelp = true)` and `@Option(versionHelp = true)` any more. The usage help message for the above example looks like this:
+
+----
+Usage: <main class> [-hV] [--option=<option>]
+      --option=<option>   Some option.
+  -h, --help              Show this help message and exit.
+  -V, --version           Print version information and exit.
+----
+
+== Help Command
+
+From this release, picocli provides a `help` subcommand (`picocli.CommandLine.HelpCommand`) that can be installed as a subcommand on any application command to provide usage help for the parent command or sibling subcommands. For example:
+
+[source,java]
+----
+@Command(subcommands = HelpCommand.class)
+class AutoHelpDemo implements Runnable {
+
+    @Option(names = "--option", description = "Some option.")
+    String option;
+
+    @Override public void run() { }
+}
+----
+
+
+----
+# print help for the `maincommand` command
+maincommand help
+
+# print help for the `subcommand` command
+maincommand help subcommand
+----
+
+For applications that want to create a custom help command, this release also introduces a new interface `picocli.CommandLine.IHelpCommandInitializable` that provides custom help commands with the information they need: access to the parent command and sibling commands, whether to use Ansi colors or not, and the streams to print the usage help message to.
+
+== `@Unmatched` Annotation
+Unmatched arguments are the command line arguments that could not be assigned to any of the defined options or positional parameters. From this release, fields annotated with `@Unmatched` will be populated with the unmatched arguments. The field must be of type `String[]` or `List<String>`.
+
+If picocli finds a field annotated with `@Unmatched`, it automatically sets `unmatchedArgumentsAllowed` to `true` so no `UnmatchedArgumentException` is thrown when a command line argument cannot be assigned to an option or positional parameter.
+
+== Stdout or Stderr
+From picocli v3.0, the `run` and `call` convenience methods follow unix conventions: print to stdout when the user requested help, and print to stderr when the input was invalid or an unexpected error occurred.
+
+Custom handlers can extend `AbstractHandler` to facilitate following this convention. `AbstractHandler` also provides `useOut` and `useErr` methods to allow customizing the target output streams, and `useAnsi` to customize the Ansi style to use:
+
+[source,java]
+----
+@Command class CustomizeTargetStreamsDemo implements Runnable {
+    public void run() { ... }
+
+    public static void main(String... args) {
+        CommandLine cmd = new CommandLine(new CustomizeTargetStreamsDemo());
+
+        PrintStream myOut = getOutputPrintStream(); // custom stream to send command output to
+        PrintStream myErr = getErrorPrintStream();  // custom stream for error messages
+
+        cmd.parseWithHandlers(
+                new RunLast().useOut(myOut).useAnsi(Help.Ansi.ON),
+                new DefaultExceptionHandler().useErr(myErr).useAnsi(Help.Ansi.OFF),
+                args);
+    }
+}
+----
+
+== Exit Code Support
+From picocli v3.0, the built-in parse result handlers (`RunFirst`, `RunLast` and `RunAll`) and exception handler (`DefaultExceptionHandler`) can specify an exit code. If an exit code was specified, the handler terminates the JVM with the specified status code when finished.
+
+[source,java]
+----
+@Command class ExitCodeDemo implements Runnable {
+    public void run() { throw new ParameterException(new CommandLine(this), "exit code demo"); }
+
+    public static void main(String... args) {
+        CommandLine cmd = new CommandLine(new ExitCodeDemo());
+        cmd.parseWithHandlers(
+                new RunLast().andExit(123),
+                new DefaultExceptionHandler().andExit(456),
+                args);
+    }
+}
+----
+Running this command prints the following to stderr and exits the JVM with status code `456`.
+
+----
+exit code demo
+Usage: <main class>
+----
+
+Custom handlers can extend `AbstractHandler` to inherit this behaviour.
+
+
+== Fine-grained ShowDefault
+
+This release adds a `showDefaultValue` attribute to the `@Option` and `@Parameters` annotation. This allows you to specify for each individual option and positional parameter whether its default value should be shown in the usage help.
+
+This attribute accepts three values:
+
+* `ALWAYS` - always display the default value of this option or positional parameter, even `null` values, regardless what value of `showDefaultValues` was specified on the command
+* `NEVER` - don't show the default value for this option or positional parameter, regardless what value of `showDefaultValues` was specified on the command
+* `ON_DEMAND` - (this is the default) only show the default value for this option or positional parameter if `showDefaultValues` was specified on the command
+
+The `NEVER` value is useful for security sensitive command line arguments like passwords. The `ALWAYS` value is useful when you only want to show the default value for a few arguments but not for all (in combination with `@Command(showDefaultValues = false)`).
+
+== Improved Usage Help Message Layout
+Previously, the usage message layout had a fixed width long option name column: this column is always 24 characters, even if none of the options have a long option name.
+
+This gave strange-looking usage help messages in some cases. For example:
+[source,java]
+----
+@Command(name="ls")
+class App {
+    @Option(names = "-a", description = "display all files") boolean a;
+    @Option(names = "-l", description = "use a long listing format") boolean l;
+    @Option(names = "-t", description = "sort by modification time") boolean t;
+}
+----
+
+The usage message for this example was:
+----
+Usage: ls [-alt]
+  -a                          display all files
+  -l                          use a long listing format
+  -t                          sort by modification time
+----
+From this release, picocli adjusts the width of the long option name column to the longest name (up to max 24).
+
+The new usage message for this example looks like this:
+----
+Usage: ls [-alt]
+  -a     display all files
+  -l     use a long listing format
+  -t     sort by modification time
+----
+
+== Stricter Arity Validation
+
+Until this release, options with mandatory parameters would consume as many arguments as required, even if those arguments matched other option flags. For example:
+
+Given a command like this:
+[source,java]
+----
+class App {
+  @Option(names = "-a", arity = "2")
+  String[] a;
+  
+  @Option(names = "-v")
+  boolean v;
+}
+----
+Prior to this change, the following input would be accepted:
+----
+<command> -a 1 -v
+----
+In previous versions, picocli accepted this and assigned `"1"` and `"-v"` as the two values for the `-a` option.
+From this release, the parser notices that one of the arguments is an option and throws a `MissingParameterException` because not enough parameters were specified for the first option.
+
+
+
+== Potential breaking changes
+=== Parser
+- Parsed values now replace the default value of multi-value (array, Collection or Map) options and positional parameters instead of being appended to them.
+- Stricter arity validation may break existing applications that intentionally consume arguments regardless of whether arguments are other options.
+
+=== Usage Help Output
+- The usage message format changed: it now dynamically adjusts the width of the long option name column. This may break tests.
+
+=== Help API Changes
+The following public fields were removed from the `picocli.CommandLine.Help` class. Instead, set these attributes on a `CommandLine.CommandSpec` object passed to any of the `Help` constructors.
+
+* abbreviateSynopsis 
+* commandListHeading 
+* commandName 
+* customSynopsis 
+* description 
+* descriptionHeading 
+* footer 
+* footerHeading 
+* header 
+* headerHeading 
+* optionFields 
+* optionListHeading 
+* parameterLabelRenderer - replaced with the `Help.parameterLabelRenderer()` method
+* parameterListHeading 
+* requiredOptionMarker
+* separator 
+* showDefaultValues 
+* sortOptions 
+* synopsisHeading 
+
+Method signature changes on inner classes and interfaces of the `Help` class:
+
+* Interface method `CommandLine.Help.IOptionRenderer::render` signature changed: `CommandLine.Option` and `Field` parameters are replaced with a single `CommandLine.OptionSpec` parameter.
+* Interface method `CommandLine.Help.IParameterRenderer::render` signature changed: `CommandLine.Parameters` and `Field` parameters are replaced with a single `CommandLine.PositionalParamSpec` parameter.
+* Interface method `CommandLine.Help.IParamLabelRenderer::renderParameterLabel` signature changed: `Field` parameter replaced with `CommandLine.ArgSpec` parameter.
+* Class `CommandLine.Help.Layout` all methods changed: `Field` parameters replaced by `CommandLine.ArgSpec`, `CommandLine.OptionSpec` and `CommandLine.PositionalParamSpec` parameters.
+- Utility method `CommandLine.Help.join` signature changed: now takes an additional `usageHelpWidth` parameter.
+- Constructor `CommandLine.Help.Layout(ColorScheme)` signature changed: now takes an additional `usageHelpWidth` parameter. 
+- Public field `CommandLine.Help.TextTable.columns` is now private; added public method `CommandLine.Help.TextTable.columns()`.
+- Constructor `CommandLine.Help.TextTable(Ansi)` is replaced with factory method `CommandLine.Help.TextTable.forDefaultColumns(Ansi, int)`.
+- Constructor `CommandLine.Help.TextTable(Ansi, int...)` is replaced with factory method `CommandLine.Help.TextTable.forColumnWidths(Ansi, int...)`.
+- Constructor `CommandLine.Help.TextTable(Ansi, Column...)` modifier changed from public to protected.
+- Added factory method `CommandLine.Help.TextTable.forColumns(Ansi, Column...)`.
+- Renamed `CommandLine.MaxValuesforFieldExceededException` to `CommandLine.MaxValuesExceededException`.
+
+
