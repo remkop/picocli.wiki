@@ -7,6 +7,7 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 * *Customizable usage help*. Like many command line parsers, JCommander is focused on command line parsing, with a fixed usage help message. To customize the usage help in JCommander, one needs to programmatically build a custom help message using the http://jcommander.org/apidocs/com/beust/jcommander/ParameterDescription.html[ParameterDescription] objects returned from the `JCommander` object in your application. By contrast, picocli provides http://picocli.info/#_usage_help[annotations] to easily customize common aspects of the usage help message. If the annotations are not sufficient, picocli provides a http://picocli.info/#_usage_help_api[Help API] for uncommon customizations.
 * *Ansi colors and styles*. Picocli usage help uses unobtrusive and easily customizable colors and styles where supported. Ships with a simple markup notation to allow application authors to colorize custom usage messages like headers, footers, description, etc.
 * *Autocomplete*. Picocli can generate a completion script for Bash and ZSH to autocomplete options and subcommands, for any level of subcommand depth. 
+* Annotations API and programmatic API. JCommander only offers annotations. The programmatic API is useful for dynamic applications where the options are discovered at runtime, useful for building a command-line DSL (domain-specific languages) and allows the use of picocli in JVM languages that don't work well with annotations.
 
 == Parser Comparison
 
@@ -31,11 +32,9 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 
 
 == Some JCommander features not yet implemented in picocli (but on the todo list)
-* [line-through]#read command line arguments from a file# (done in v2.1)
 * support for suppressing password echo to the console 
 * case-insensitive option name matching 
 * support for abbreviated options 
 * internationalization 
 * initializing custom objects from multiple command line arguments (equivalent to `@SubParameter` annotation)
-* [line-through]#reuse without subclassing (equivalent to `@ParametersDelegate` annotation)# - picocli 3.0's `@Mixin` annotation
 
