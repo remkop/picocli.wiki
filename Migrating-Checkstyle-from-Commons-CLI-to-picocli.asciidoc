@@ -19,7 +19,7 @@ Let's go over these and compare how this is done in Commond CLI and in picocli, 
 
 Commons CLI has multiple ways to define options: `Options.addOption`, calling `new Options(...)` and invoking setter methods on this object, the deprecated `OptionBuilder` class, and the recommended `Option.Builder` class.
 
-The checkstyle `Main` class uses the `Options.addOption` method. It defines a number of constants for the option names:
+The Checkstyle `Main` class uses the `Options.addOption` method. It defines a number of constants for the option names:
 
 [source,java]
 ----
@@ -70,13 +70,39 @@ boolean printAST;
 ----
 
 ==== Declarative
-You immediately note a few things: information is all in one place. With Commons CLI, you build a specification by calling a method with String values. Good style now compels you to create constants to avoid "magic values" in your code, like the checkstyle `Main` class. Annotations only accept String literals, so you have no choice but to keep definition and use together. In this case, that results in cleaner code.
+You immediately note a few things: information is all in one place. With Commons CLI, you build a specification by calling a method with String values. Good style now compels you to create constants to avoid "magic values" in your code, like the Checkstyle `Main` class. Annotations only accept String literals, so you have no choice but to keep definition and use together. In this case, that results in cleaner code.
 
 ==== Types
 Another thing that is interesting is that we went from using `true` or `false` in Commons CLI to denote whether the option takes an argument or not, to declaring fields with types. Picocli derives from the type whether the option has an argument: `boolean` fields don't have an argument, `Collection`, `Map` and array fields can have zero to any number of arguments, and any other type means the options takes a single argument. This can be customized (see `arity`) but most of the time the default is good enough.
 
 ==== Type Conversion
 Picocli converts the option parameter String value to the field type. This is convenient: not only does it save the application from doing this work, it also provides some minimal validation on the user input. If the conversion fails, a `ParameterException` is thrown with a user-friendly error message. We will take another look at error handling later. Picocli comes with built-in converters for many, many types, but you can easily provide a custom type converter.
+
+One example: the Checkstyle `Main` class defines a `-x`, `--exclude-regexp` option that allows uses to specify a number of regular expressions for directories to exclude. With Commons CLI, you need to convert the values to `Pattern` objects in the application:
+[source,java]
+----
+private static List<Pattern> getExclusions(CommandLine commandLine) {
+    final List<Pattern> result = new ArrayList<>();
+
+    // ...
+    
+    if (commandLine.hasOption(OPTION_X_NAME)) {
+        for (String value : commandLine.getOptionValues(OPTION_X_NAME)) {
+            result.add(Pattern.compile(value));
+        }
+    }
+    
+    return result;
+}
+----
+By contract, in picocli you would simply declare the option on a `List<Pattern>` (or a `Pattern[]` array) field:
+[source,java]
+----
+@Option(names = {"-x", "--exclude-regexp"}, description = "Regular expression of directory to exclude from CheckStyle")
+List<Pattern> exclusionPatterns;
+----
+Since `java.util.regex.Pattern` is one of the types that picocli has a built-in converter for, this is all that is needed.
+Picocli will instantiate and populate the list if one or more `-x` options are specified on the command line.
 
 ==== Option Names
 Finally, Commons CLI supports "short" and "long" options, like `-t` and `--tree`. (Interestingly, the `DefaultParser` will also accept the `-tree` long option with a single hyphen, even though this is not shown in the usage help message.)
@@ -89,7 +115,20 @@ Picocli lets you have any number of options, with any prefix. For example, this 
 ----
 
 ==== Positional Parameters
-A final thing to notice is that 
+A final thing to notice is how positional parameters are handled. The Commons CLI `CommandLine` parse result class has a method `getArgs` that returns the positional parameters as an array of Strings. The Checkstyle `Main` class uses this to create the list of `File` objects to process.
+
+In picocli, positional parameters are first-class citizens, like named options. Not only can they be strongly typed, parameters at different positions can have different types.
+
+For the Checkstyle use case, all that is needed is a list or array of `File` objects, so we would declare a field to capture the files to process:
+[source,java]
+----
+@Parameters(paramLabel = "file", arity = "1..*", description = "The files to process")
+List<File> filesToProcess;
+----
+
+The `arity = "1..*"` here means that at least one file must be specified, or picocli will show an error message to the user that this argument is missing, followed by the usage help message.
+
+Unline Commons CLI, picocli's usage help message will show an entry for all positional parameters, using the specified parameter label and description. (If the parameter label is omitted picocli will use the field name in `<` and `>` fish brackets.) We will revisit the usage help message later.
 
 === Parse the Command Line Arguments
 
