@@ -1,0 +1,101 @@
+= Migrating from Commons CLI to picocli
+
+Commons CLI, initially released in 2002, is perhaps the most widely used java command line parser.
+So, you're interested in picocli's strong typing, usage help with ANSI colors and autocompletion. How do you migrate your Commons CLI-based application to picocli? Let's take a look using http://checkstyle.sourceforge.net[checkstyle] as an example.
+
+== Command Line Application Patterns
+Many command line applications follow a pattern that looks roughly like this:
+
+. Define the supported options.
+. Parse the command line arguments.
+. Process the results:
+  - Was version help or usage help requested? If so, print out the requested information and quit.
+  - Validate the user input. If invalid, print an error message and the usage help message and quit.
+  - Run the business logic of the application, based on the values specified by the user.
+
+Let's go over these and compare how this is done in Commond CLI and in picocli, using `com.puppycrawl.tools.checkstyle.Main` as an example.
+
+=== Defining options and Positional Parameters
+
+Commons CLI has multiple ways to define options: `Options.addOption`, calling `new Options(...)` and invoking setter methods on this object, the deprecated `OptionBuilder` class, and the recommended `Option.Builder` class.
+
+The checkstyle `Main` class uses the `Options.addOption` method. It defines a number of constants for the option names:
+
+[source,java]
+----
+/** Name for the option 's'. */
+private static final String OPTION_S_NAME = "s";
+
+/** Name for the option 't'. */
+private static final String OPTION_T_NAME = "t";
+
+/** Name for the option '--tree'. */
+private static final String OPTION_TREE_NAME = "tree";
+
+... // and more. Checkstyle Main has 26 options in total.
+----
+The `Main.buildOptions` method constructs and returns an `Options` object that defines the supported options:
+[source,java]
+----
+private static Options buildOptions() {
+    final Options options = new Options();
+    options.addOption(OPTION_C_NAME, true, "Sets the check configuration file to use.");
+    options.addOption(OPTION_O_NAME, true, "Sets the output file. Defaults to stdout");
+    ...
+    options.addOption(OPTION_V_NAME, false, "Print product version and exit");
+    options.addOption(OPTION_T_NAME, OPTION_TREE_NAME, false,
+            "Print Abstract Syntax Tree(AST) of the file");
+    ...
+    return options;
+}
+----
+
+The picocli equivalent of this is more declarative. Picocli has a programmatic API, and it is possible to use a builder-style approach, creating a `CommandSpec` and adding `OptionSpec` and `PositionalParamSpec` objects to it. This is useful for dynamic applications where not all options are known in advance.
+
+However, the simplest way in picocli is to use annotations. This would look something like the below:
+
+[source,java]
+----
+@Option(names = "-c", description = "Sets the check configuration file to use.")
+File configurationFile;
+
+@Option(names = "-o", description = "Sets the output file. Defaults to stdout")
+File outputFile;
+
+@Option(names = "-v", versionHelp = true, description = "Print product version and exit")
+boolean versionHelpRequested;
+
+@Option(names = {"-t", "--tree"}, description = "Print Abstract Syntax Tree(AST) of the file")
+boolean printAST;
+----
+
+==== Declarative
+You immediately note a few things: information is all in one place. With Commons CLI, you build a specification by calling a method with String values. Good style now compels you to create constants to avoid "magic values" in your code, like the checkstyle `Main` class. Annotations only accept String literals, so you have no choice but to keep definition and use together. In this case, that results in cleaner code.
+
+==== Types
+Another thing that is interesting is that we went from using `true` or `false` in Commons CLI to denote whether the option takes an argument or not, to declaring fields with types. Picocli derives from the type whether the option has an argument: `boolean` fields don't have an argument, `Collection`, `Map` and array fields can have zero to any number of arguments, and any other type means the options takes a single argument. This can be customized (see `arity`) but most of the time the default is good enough.
+
+==== Type Conversion
+Picocli converts the option parameter String value to the field type. This is convenient: not only does it save the application from doing this work, it also provides some minimal validation on the user input. If the conversion fails, a `ParameterException` is thrown with a user-friendly error message. We will take another look at error handling later. Picocli comes with built-in converters for many, many types, but you can easily provide a custom type converter.
+
+==== Option Names
+Finally, Commons CLI supports "short" and "long" options, like `-t` and `--tree`. (Interestingly, the `DefaultParser` will also accept the `-tree` long option with a single hyphen, even though this is not shown in the usage help message.)
+
+Picocli lets you have any number of options, with any prefix. For example, this is perfectly fine in picocli:
+
+[source,java]
+----
+@Option(names = {"-t", "-tree", "--tree", "/t", "/tree"}) boolean printAST;
+----
+
+==== Positional Parameters
+A final thing to notice is that 
+
+=== Parse the Command Line Arguments
+
+Commons CLI has a `CommandLineParser` interface with a `parse` method that returns a `CommandLine` representing the parse result. There are a number of parser implementations, all of which are deprecated except `DefaultParser`.
+
+
+=== Process the Results
+  - Was version help or usage help requested? If so, print out the requested information and quit.
+  -
