@@ -121,6 +121,8 @@ Since picocli has a built-in converter for `java.util.regex.Pattern`, this is al
 Picocli will instantiate and populate the list if one or more `-x` options are specified on the command line.
 
 ==== Option Names
+image:https://www.sba.gov/sites/default/files/2017-04/BGG_Choose_Business_Name_DBA.jpg[]
+
 Finally, Commons CLI supports "short" and "long" options, like `-t` and `--tree`. (Interestingly, the Commons CLI  `DefaultParser` will also accept user input where the `-tree` long option is specified with a single hyphen, even though this is not shown in the usage help message.)
 
 Picocli lets you have any number of options, with any prefix. For example, this is perfectly fine in picocli:
