@@ -130,7 +130,7 @@ Picocli lets you have any number of options, with any prefix. For example, this 
 ==== Positional Parameters
 A final thing to notice is how positional parameters are handled. The Commons CLI `CommandLine` parse result class has a method `getArgs` that returns the positional parameters as an array of Strings. The Checkstyle `Main` class uses this to create the list of `File` objects to process.
 
-In picocli, positional parameters are first-class citizens, like named options. Not only can they be strongly typed, parameters at different positions can have different types.
+In picocli, positional parameters are first-class citizens, like named options. Not only can they be strongly typed, parameters at different positions can have different types and separate descriptions to display in the usage help message.
 
 For the Checkstyle use case, all that is needed is a list or array of `File` objects, so we would declare a field to capture the files to process:
 [source,java]
