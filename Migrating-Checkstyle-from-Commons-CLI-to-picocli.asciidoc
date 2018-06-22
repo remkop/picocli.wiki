@@ -128,11 +128,11 @@ Picocli lets you have any number of options, with any prefix. For example, this 
 ----
 
 ==== Positional Parameters
-A final thing to notice is how positional parameters are handled. The Commons CLI `CommandLine` parse result class has a method `getArgs` that returns the positional parameters as an array of Strings. The Checkstyle `Main` class uses this to create the list of `File` objects to process.
+A final thing to notice is how positional parameters are handled. In Commons CLI you cannot define positional parameters up front. Instead, its `CommandLine` parse result class has a method `getArgs` that returns the positional parameters as an array of Strings. The Checkstyle `Main` class uses this to create the list of `File` objects to process.
 
 In picocli, positional parameters are first-class citizens, like named options. Not only can they be strongly typed, parameters at different positions can have different types and separate descriptions to display in the usage help message.
 
-For the Checkstyle use case, all that is needed is a list or array of `File` objects, so we would declare a field to capture the files to process:
+For the Checkstyle use case, all that is needed is a list or array of `File` objects, so we declare a field and annotate it with `@picocli.CommandLine.Parameters` to capture the files to process:
 [source,java]
 ----
 @Parameters(paramLabel = "file", arity = "1..*", description = "The files to process")
@@ -143,11 +143,61 @@ The `arity = "1..*"` here means that at least one file must be specified, or pic
 
 Unline Commons CLI, picocli's usage help message will show an entry for all positional parameters, using the specified parameter label and description. (If the parameter label is omitted picocli will use the field name in `<` and `>` fish brackets.) We will revisit the usage help message later.
 
-=== Parse the Command Line Arguments
+=== Parsing the Command Line Arguments
 
-Commons CLI has a `CommandLineParser` interface with a `parse` method that returns a `CommandLine` representing the parse result. There are a number of parser implementations, all of which are deprecated except `DefaultParser`.
+Commons CLI has a `CommandLineParser` interface with a `parse` method that returns a `CommandLine` representing the parse result. The application then calls `CommandLine.hasOption(String)` to see if a flag was set, or `CommandLine.getOptionValue(String)` to get the option value.
+
+Picocli populates the annotated fields as it parses the command line arguments. Picocli's `parse...` methods also return a `ParseResult` that can be queried on what options were specified and what value they had, but most applications don't actually need to use the `ParseResult` class since they can simply inspect the value of the annotated fields.
 
 
 === Process the Results
-  - Was version help or usage help requested? If so, print out the requested information and quit.
-  -
+When the parser is done, the application needs to run its business logic, but first there are some things to check:
+
+- Was version info or usage help requested? If so, print out the requested information and quit.
+- Was the user input invalid? Print out an error message with the details, print the usage help message and quit.
+- Finally run the business logic - and deal with errors thrown by the business logic.
+
+With Commons CLI, this looks something like this:
+[source,java]
+----
+int exitStatus = 0;
+try {
+    CommandLine commandLine = new DefaultParser().parse(buildOptions(), args);
+
+    // show version and exit if it is requested
+    if (commandLine.hasOption(OPTION_VERSION)) {
+        System.out.println("Checkstyle version: " + version());
+        exitStatus = 0;
+    } else {
+        // run the business logic
+    }
+} catch (ParseException pex) {
+    exitStatus = EXIT_WITH_CLI_VIOLATION;
+    System.out.println(pex.getMessage());
+    printUsage();
+} catch (CheckstyleException ex) {
+    exitStatus = EXIT_WITH_CHECKSTYLE_EXCEPTION_CODE;
+    ex.printStackTrace();
+}
+System.exit(exitStatus);
+----
+
+By making your command implement `Runnable` or `Callable`, you can take advantage of picocli's convenience methods that take care of most of the above, so the application can focus on the business logic. This can look something like this:
+
+[source,java]
+----
+Integer exitStatus = 0;
+try {
+    exitStatus = CommandLine.call(new CliOptions(), args);
+} catch (ExecutionException ex) {
+    exitStatus = EXIT_WITH_CHECKSTYLE_EXCEPTION_CODE;
+    ex.getCause().printStackTrace();
+}
+System.exit(exitStatus == null ? 0 : exitStatus.intValue());
+----
+
+Picocli's `CommandLine.call` method will automatically print version information or usage help if the user requested this, and return a `null` result. Otherwise, it returns the result of invoking `CliOptions.call()`.
+
+Any exceptions thrown by the business logic in the `call` method are caught by picocli and rethrown as an `ExecutionException`. For applications with nested subcommands, this exception allows them to detect which subcommand threw the error.
+
+A nice bonus is that picocli carefully follows command line application conventions in the above: if help is requested, it is printed to standard out, so that users can pipe it to utilities like `grep` or `less`. However, if an error occurs, picocli will print the error message and usage help to the standard error stream. This way, the output of the application can safely be piped to another application, without the next application receiving and parsing the error message by accident.
