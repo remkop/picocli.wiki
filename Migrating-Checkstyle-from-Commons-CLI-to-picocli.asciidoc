@@ -114,7 +114,7 @@ By contract, in picocli you would simply declare the option on a `List<Pattern>`
         description = "Regular expression of directory to exclude from CheckStyle")
 List<Pattern> exclusionPatterns;
 ----
-Since `java.util.regex.Pattern` is one of the types that picocli has a built-in converter for, this is all that is needed.
+Since picocli has a built-in converter for `java.util.regex.Pattern`, this is all that is needed.
 Picocli will instantiate and populate the list if one or more `-x` options are specified on the command line.
 
 ==== Option Names
