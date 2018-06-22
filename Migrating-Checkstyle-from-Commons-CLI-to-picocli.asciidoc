@@ -168,6 +168,9 @@ try {
     if (commandLine.hasOption(OPTION_VERSION)) {
         System.out.println("Checkstyle version: " + version());
         exitStatus = 0;
+    } else if (commandLine.hasOption(OPTION_HELP)) {
+        printUsage();
+        exitStatus = 0;
     } else {
         // run the business logic
     }
@@ -196,8 +199,34 @@ try {
 System.exit(exitStatus == null ? 0 : exitStatus.intValue());
 ----
 
+==== Automatic Help
 Picocli's `CommandLine.call` method will automatically print version information or usage help if the user requested this, and return a `null` result. Otherwise, it returns the result of invoking `CliOptions.call()`.
 
+==== Business Logic Exceptions
 Any exceptions thrown by the business logic in the `call` method are caught by picocli and rethrown as an `ExecutionException`. For applications with nested subcommands, this exception allows them to detect which subcommand threw the error.
 
-A nice bonus is that picocli carefully follows command line application conventions in the above: if help is requested, it is printed to standard out, so that users can pipe it to utilities like `grep` or `less`. However, if an error occurs, picocli will print the error message and usage help to the standard error stream. This way, the output of the application can safely be piped to another application, without the next application receiving and parsing the error message by accident.
+==== Standard Error and Standard Out
+A nice bonus is that picocli carefully follows command line application conventions in the above: if help is requested, it is printed to standard out, so that users can pipe it to utilities like `grep` or `less`. 
+
+However, if an error occurs, picocli will print the error message and usage help to the standard error stream. This way, the output of the application can safely be piped to another application. There is no risk that the next application will receive and parse an error message instead of the expected output by accident.
+
+== Usage Help Message
+Picocli offers both a programmatic API and annotations to customize the usage help message.
+By default, picocli uses ANSI colors and styles in the usage help message on supported platforms.
+Applications can also use ANSI colors and styles in the description or other sections of the usage help message with a simple markup like `@|bg(red) text with red background|@`. See the http://picocli.info/#_usage_help_with_styles_and_colors[relevant section] of the user manual.
+
+For Checkstyle, we created a help message with some ASCII art in the header. The source code looks like this:
+[source,java]
+----
+@Command(name = "checkstyle",
+    customSynopsis = "java com.puppycrawl.tools.checkstyle.Main [options] -c <config.xml> file...",
+    description = "...")
+static class CliOptions implements Callable<Integer> {...}
+----
+
+... and the resulting output looks like this:
+
+INSERT IMAGE
+
+== Command Line Completion
+
