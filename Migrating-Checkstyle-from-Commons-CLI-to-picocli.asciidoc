@@ -34,7 +34,7 @@ private static final String OPTION_TREE_NAME = "tree";
 
 ... // and more. Checkstyle Main has 26 options in total.
 ----
-The `Main.buildOptions` method constructs and returns an `Options` object that defines the supported options:
+The `Main.buildOptions` method uses these constants to construct and return a Commons CLI `Options` object that defines the supported options:
 [source,java]
 ----
 private static Options buildOptions() {
@@ -50,11 +50,11 @@ private static Options buildOptions() {
 }
 ----
 
-The picocli equivalent of this is more declarative with the annotation API. 
+In picocli, you can do define the supported options either with a builder-style approach, or with annotations. 
 
-Picocli also has a programmatic API, and it is possible to use a builder-style approach, creating a `CommandSpec` and adding `OptionSpec` and `PositionalParamSpec` objects to it. The programmatic API is useful for dynamic applications where not all options are known in advance.
+The annotations style is more declarative and is likely the preferred option for most applications because it requires less code. The programmatic API is useful for dynamic applications where not all options are known in advance. If you're interested in the programmatic approach, take a look at the the `CommandSpec` and adding `OptionSpec` and `PositionalParamSpec` classes. See also https://github.com/remkop/picocli/wiki/Programmatic-API[Programmatic API] for more detail.
 
-However, the simplest way in picocli is to use annotations. This would look something like the below:
+In this article we will use the picocli annotations. For the CheckStyle example, this would look something like the below:
 
 [source,java]
 ----
@@ -75,7 +75,17 @@ boolean printAST;
 You immediately note a few things: information is all in one place. With Commons CLI, you build a specification by calling a method with String values. The drawback is that good style now compels you to create constants to avoid "magic values" in your code, like the Checkstyle `Main` class dutifully does. Annotations only accept String literals, so you have no choice but to keep definition and use together. In this case, that arguably results in cleaner code.
 
 ==== Types
-Another thing that is interesting is that we went from using `true` or `false` in Commons CLI to denote whether the option takes an argument or not, to declaring fields with types. Picocli derives from the type whether the option has an argument: `boolean` fields don't have an argument, `Collection`, `Map` and array fields can have zero to any number of arguments, and any other type means the options takes a single argument. This can be customized (see `arity`) but most of the time the default is good enough.
+Another thing that is interesting is that we went from using `true` or `false` in Commons CLI to denote whether the option takes an argument or not, to declaring fields with types. This has a number of advantages:
+
+* automatic type conversion
+* no need to specify if an option requires arguments (usually)
+* assists command line auto-completion
+
+Picocli automatically converts the command line argument to an object of the specified type. We will talk more about how this works below.
+
+Based on the type, picocli "knows" how many arguments the option needs: `boolean` fields don't have an argument, `Collection`, `Map` and array fields can have zero to any number of arguments, and any other type means the options takes a single argument. This can be customized (see `arity`) but most of the time the default is good enough.
+
+Picocli can generate bash completion scripts and JLine Completer candidates, to make your application easier to use for end users. This works best when the options are strongly typed. For example, enums will allow picocli to generate completions with all valid parameters for a given option.
 
 ==== Type Conversion
 Picocli converts the option parameter String value to the field type. This is convenient: not only does it save the application from doing this work, it also provides some minimal validation on the user input. If the conversion fails, a `ParameterException` is thrown with a user-friendly error message. We will take another look at error handling later. Picocli comes with built-in converters for many, many types, but you can easily provide a custom type converter.
@@ -108,7 +118,7 @@ Since `java.util.regex.Pattern` is one of the types that picocli has a built-in 
 Picocli will instantiate and populate the list if one or more `-x` options are specified on the command line.
 
 ==== Option Names
-Finally, Commons CLI supports "short" and "long" options, like `-t` and `--tree`. (Interestingly, the Commons CLI  `DefaultParser` will also accept the `-tree` long option with a single hyphen, even though this is not shown in the usage help message.)
+Finally, Commons CLI supports "short" and "long" options, like `-t` and `--tree`. (Interestingly, the Commons CLI  `DefaultParser` will also accept user input where the `-tree` long option is specified with a single hyphen, even though this is not shown in the usage help message.)
 
 Picocli lets you have any number of options, with any prefix. For example, this is perfectly fine in picocli:
 
