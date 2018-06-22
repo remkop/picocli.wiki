@@ -72,7 +72,7 @@ boolean printAST;
 ----
 
 ==== Declarative
-You immediately note a few things: all information is in one place. With Commons CLI, you build a specification by calling a method with String values. The drawback of such an API is that good style now compels client code to define constants to avoid "magic values", like the Checkstyle `Main` class dutifully does. Annotations only accept String literals, so client code has little choice but to keep definition and usage together. In this case, that arguably results in cleaner code.
+You immediately note a few things. First, all information is now in one place. With Commons CLI, you build a specification by calling a method with String values. The drawback of such an API is that good style now compels client code to define constants to avoid "magic values", like the Checkstyle `Main` class dutifully does. Annotations only accept String literals, so client code has little choice but to keep definition and usage together. In this case, that arguably results in cleaner code.
 
 ==== Types
 Another thing that is interesting is that we went from using `true` or `false` in Commons CLI to denote whether the option takes an argument or not, to declaring fields with types. This has a number of advantages:
@@ -130,7 +130,7 @@ Picocli lets you have any number of options, with any prefix. For example, this 
 ==== Positional Parameters
 A final thing to notice is how positional parameters are handled. In Commons CLI you cannot define positional parameters up front. Instead, its `CommandLine` parse result class has a method `getArgs` that returns the positional parameters as an array of Strings. The Checkstyle `Main` class uses this to create the list of `File` objects to process.
 
-In picocli, positional parameters are first-class citizens, like named options. Not only can they be strongly typed, parameters at different positions can have different types and separate descriptions to display in the usage help message.
+In picocli, positional parameters are first-class citizens, like named options. Not only can they be strongly typed, parameters at different positions can have different types, and each will have a separate description displayed in the usage help message.
 
 For the Checkstyle use case, all that is needed is a list or array of `File` objects, so we declare a field and annotate it with `@picocli.CommandLine.Parameters` to capture the files to process:
 [source,java]
