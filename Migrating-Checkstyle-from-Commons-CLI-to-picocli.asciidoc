@@ -50,9 +50,9 @@ private static Options buildOptions() {
 }
 ----
 
-In picocli, you can do define the supported options either with a builder-style approach, or with annotations. 
+In picocli, you can define supported options either programmatically with builders, similar to the Commons CLI approach, or declaratively with annotations. 
 
-The annotations style is more declarative and is likely the preferred option for most applications because it requires less code. The programmatic API is useful for dynamic applications where not all options are known in advance. If you're interested in the programmatic approach, take a look at the the `CommandSpec` and adding `OptionSpec` and `PositionalParamSpec` classes. See also https://github.com/remkop/picocli/wiki/Programmatic-API[Programmatic API] for more detail.
+The annotations style is likely the preferred option for most applications because it is more declarative and results in less code. The programmatic API is useful for dynamic applications where not all options are known in advance. If you're interested in the programmatic approach, take a look at the the `CommandSpec` and adding `OptionSpec` and `PositionalParamSpec` classes. See also https://github.com/remkop/picocli/wiki/Programmatic-API[Programmatic API] for more detail.
 
 In this article we will use the picocli annotations. For the CheckStyle example, this would look something like the below:
 
