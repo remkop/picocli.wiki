@@ -13,7 +13,7 @@ Many command line applications follow a pattern that looks roughly like this:
   - Validate the user input. If invalid, print an error message and the usage help message and quit.
   - Run the business logic of the application, based on the values specified by the user.
 
-Let's go over these and compare how this is done in Commond CLI and in picocli, using `com.puppycrawl.tools.checkstyle.Main` as an example.
+Let's go over these and compare how this is done in Commond CLI and in picocli, using https://github.com/checkstyle/checkstyle/blob/master/src/main/java/com/puppycrawl/tools/checkstyle/Main.java[`com.puppycrawl.tools.checkstyle.Main`] as an example.
 
 === Defining Options and Positional Parameters
 
