@@ -169,15 +169,15 @@ try {
         System.out.println("Checkstyle version: " + version());
         exitStatus = 0;
     } else if (commandLine.hasOption(OPTION_HELP)) {
-        printUsage();
+        printUsage(System.out);
         exitStatus = 0;
     } else {
         // run the business logic
     }
 } catch (ParseException pex) {
     exitStatus = EXIT_WITH_CLI_VIOLATION;
-    System.out.println(pex.getMessage());
-    printUsage();
+    System.err.println(pex.getMessage());
+    printUsage(System.err);
 } catch (CheckstyleException ex) {
     exitStatus = EXIT_WITH_CHECKSTYLE_EXCEPTION_CODE;
     ex.printStackTrace();
