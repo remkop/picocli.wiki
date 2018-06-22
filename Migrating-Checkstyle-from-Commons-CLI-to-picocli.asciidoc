@@ -72,7 +72,7 @@ boolean printAST;
 ----
 
 ==== Declarative
-You immediately note a few things: information is all in one place. With Commons CLI, you build a specification by calling a method with String values. The drawback is that good style now compels you to create constants to avoid "magic values" in your code, like the Checkstyle `Main` class dutifully does. Annotations only accept String literals, so you have no choice but to keep definition and use together. In this case, that arguably results in cleaner code.
+You immediately note a few things: all information is in one place. With Commons CLI, you build a specification by calling a method with String values. The drawback of such an API is that good style now compels client code to define constants to avoid "magic values", like the Checkstyle `Main` class dutifully does. Annotations only accept String literals, so client code has little choice but to keep definition and usage together. In this case, that arguably results in cleaner code.
 
 ==== Types
 Another thing that is interesting is that we went from using `true` or `false` in Commons CLI to denote whether the option takes an argument or not, to declaring fields with types. This has a number of advantages:
