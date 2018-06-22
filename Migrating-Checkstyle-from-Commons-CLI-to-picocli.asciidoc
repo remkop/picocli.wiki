@@ -72,6 +72,7 @@ boolean printAST;
 ----
 
 ==== Declarative
+image:http://hanslodge.com/images/6ip5GEeKT.jpg[width=300]
 You immediately note a few things. First, all information is now in one place. With Commons CLI, you build a specification by calling a method with String values. The drawback of such an API is that good style now compels client code to define constants to avoid "magic values", like the Checkstyle `Main` class dutifully does. Annotations only accept String literals, so client code has little choice but to keep definition and usage together. In this case, that arguably results in cleaner code.
 
 ==== Types
@@ -88,6 +89,8 @@ Based on the type, picocli "knows" how many arguments the option needs: `boolean
 Picocli can generate bash completion scripts and JLine Completer candidates, to make your application easier to use for end users. This works best when the options are strongly typed. For example, enums will allow picocli to generate completions with all valid parameters for a given option.
 
 ==== Type Conversion
+image:http://www.convertwriteservices.com/img/conversion.png[]
+
 Picocli converts the option parameter String value to the field type. This is convenient: not only does it save the application from doing this work, it also provides some minimal validation on the user input. If the conversion fails, a `ParameterException` is thrown with a user-friendly error message. We will take another look at error handling later. Picocli comes with built-in converters for many, many types, but you can easily provide a custom type converter.
 
 One example: the Checkstyle `Main` class defines a `-x`, `--exclude-regexp` option that allows uses to specify a number of regular expressions for directories to exclude. With Commons CLI, you need to convert the values to `Pattern` objects in the application:
