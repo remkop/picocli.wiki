@@ -5,9 +5,61 @@ The user manual for the latest release is at http://picocli.info[http://picocli.
 == What is picocli
 Picocli is a Java library and mini-framework for creating command line applications with almost no code. 
 
+Supports a variety of command line syntax styles including POSIX, GNU, MS-DOS and more.
+Generates highly customizable usage help messages with <<ANSI Colors and Styles,ANSI colors and styles>>.
+Picocli-based applications can have link:autocomplete.html[command line TAB completion] showing available options, option parameters and subcommands, for any level of nested subcommands.
+
+image:ExampleUsageANSI.png[Screenshot of usage help with Ansi codes enabled]
+
 It is easily used by annotating fields or methods with `@Option` or `@Parameters` to declare what options and positional parameters your application expects. While parsing the command line, picocli will initialize these fields based on the command line arguments. By implementing `Runnable` or `Callable`, you can let picocli kick off your application after parsing is successfully completed.
 
 NOTE: For applications that cannot use the annotations, there is also a programmatic API for defining what options and positional parameters to expect, and a programmatic API for handling parse results. The programmatic API is not covered in this Quick Guide.
 
 === Example
+Here is a small example application that uses the `CommandLine.call` <<Less Boilerplate,convenience method>>
+to do parsing and error handling in one line of code. The <<Fully Automatic Help,mixinStandardHelpOptions>> attribute is all
+that is needed to give your application usage help and version help.
+
+[[CheckSum-application]]
+[source,java]
+----
+@Command(description = "Prints the checksum (MD5 by default) of a file to STDOUT.",
+         name = "checksum", mixinStandardHelpOptions = true, version = "checksum 3.0")
+class CheckSum implements Callable<Void> {
+
+    @Parameters(index = "0", description = "The file whose checksum to calculate.")
+    private File file;
+
+    @Option(names = {"-a", "--algorithm"}, description = "MD5, SHA-1, SHA-256, ...")
+    private String algorithm = "MD5";
+
+    public static void main(String[] args) throws Exception {
+        // CheckSum implements Callable, so parsing, error handling and handling user
+        // requests for usage help or version help can be done with one line of code.
+        CommandLine.call(new CheckSum(), args);
+    }
+
+    @Override
+    public Void call() throws Exception {
+        // your business logic goes here...
+        byte[] fileContents = Files.readAllBytes(file.toPath());
+        byte[] digest = MessageDigest.getInstance(algorithm).digest(fileContents);
+        System.out.println(javax.xml.bind.DatatypeConverter.printHexBinary(digest));
+        return null;
+    }
+}
+----
+
+== Options and Parameters
+Command line arguments can be separated into _options_  and _positional parameters_.
+Options have a name, positional parameters are usually the values that follow the options,
+but they may be mixed.
+
+image:OptionsAndParameters2.png[Example command with annotated @Option and @Parameters]
+
+Picocli has separate annotations for options and positional parameters.
+
+=== Options
+An option must have one or more `names`.
+Option names commonly start with `-` or `--`, but picocli lets you use any option name you want.
 
