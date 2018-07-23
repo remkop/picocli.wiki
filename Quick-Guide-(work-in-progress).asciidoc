@@ -9,7 +9,7 @@ It supports a variety of command line syntax styles including POSIX, GNU, MS-DOS
 It generates highly customizable usage help messages with <<ANSI Colors and Styles,ANSI colors and styles>>.
 Picocli-based applications can have link:autocomplete.html[command line TAB completion] showing available options, option parameters and subcommands, for any level of nested subcommands.
 
-image:ExampleUsageANSI.png[Screenshot of usage help with Ansi codes enabled]
+image:http://picocli.info/images/ExampleUsageANSI.png[Screenshot of usage help with Ansi codes enabled]
 
 == How to use it 
 The easiest is to create a class and annotate its fields or methods with `@Option` or `@Parameters` to declare what options and positional parameters your application expects. While parsing the command line, picocli will initialize these fields based on the command line arguments. By implementing `Runnable` or `Callable`, you can let picocli kick off your application after parsing is successfully completed.
@@ -56,7 +56,7 @@ Command line arguments can be separated into _options_  and _positional paramete
 Options have a name, positional parameters are usually the values that follow the options,
 but they may be mixed.
 
-image:OptionsAndParameters2.png[Example command with annotated @Option and @Parameters]
+image:http://picocli.info/images/OptionsAndParameters2.png[Example command with annotated @Option and @Parameters]
 
 Picocli has separate annotations for options and positional parameters.
 
