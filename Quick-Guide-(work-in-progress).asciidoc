@@ -5,13 +5,14 @@ The user manual for the latest release is at http://picocli.info[http://picocli.
 == What is picocli
 Picocli is a Java library and mini-framework for creating command line applications with almost no code. 
 
-Supports a variety of command line syntax styles including POSIX, GNU, MS-DOS and more.
-Generates highly customizable usage help messages with <<ANSI Colors and Styles,ANSI colors and styles>>.
+It supports a variety of command line syntax styles including POSIX, GNU, MS-DOS and more.
+It generates highly customizable usage help messages with <<ANSI Colors and Styles,ANSI colors and styles>>.
 Picocli-based applications can have link:autocomplete.html[command line TAB completion] showing available options, option parameters and subcommands, for any level of nested subcommands.
 
 image:ExampleUsageANSI.png[Screenshot of usage help with Ansi codes enabled]
 
-It is easily used by annotating fields or methods with `@Option` or `@Parameters` to declare what options and positional parameters your application expects. While parsing the command line, picocli will initialize these fields based on the command line arguments. By implementing `Runnable` or `Callable`, you can let picocli kick off your application after parsing is successfully completed.
+== How to use it 
+The easiest is to create a class and annotate its fields or methods with `@Option` or `@Parameters` to declare what options and positional parameters your application expects. While parsing the command line, picocli will initialize these fields based on the command line arguments. By implementing `Runnable` or `Callable`, you can let picocli kick off your application after parsing is successfully completed.
 
 NOTE: For applications that cannot use the annotations, there is also a programmatic API for defining what options and positional parameters to expect, and a programmatic API for handling parse results. The programmatic API is not covered in this Quick Guide.
 
