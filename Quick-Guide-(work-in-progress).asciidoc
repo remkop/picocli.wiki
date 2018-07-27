@@ -1002,6 +1002,6 @@ To keep this Quick Guide short (or at least, short-ish) some things had to be le
 * https://picocli.info/#_tips_tricks[Tips & Tricks]
 * https://remkop.github.io/picocli/apidocs[API Javadoc]
 
-Don't forget to star &#9733; the link:https://github.com/remkop/picocli[project on GitHub] if you like it!
+Don't forget to star icon:star-o[] the link:https://github.com/remkop/picocli[project on GitHub] if you like it!
 Your stars keep me going! :-)
 
