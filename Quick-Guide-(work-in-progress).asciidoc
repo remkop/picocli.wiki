@@ -11,7 +11,7 @@
 :icons: font
 :imagesdir: images
 
-This is the Quick Guide. For more detail, see the full reference manual at http://picocli.info[http://picocli.info].
+This is the Quick Guide. For more detail, see the full user manual at http://picocli.info[http://picocli.info].
 
 == What is picocli
 Picocli is a Java library and mini-framework for creating command line applications with almost no code.
@@ -150,7 +150,7 @@ assert params.port == 12345;
 assert params.files.equals(Arrays.asList(new File("file1.txt"), new File("file2.txt")));
 ----
 
-The reference manual has more details about options and positional parameters, as well as the `--` http://picocli.info/#_double_dash_code_code[end-of-options delimiter] and parameter files (http://picocli.info/#AtFiles[`@`-files]).
+The user manual has more details about options and positional parameters, as well as the `--` http://picocli.info/#_double_dash_code_code[end-of-options delimiter] and parameter files (http://picocli.info/#AtFiles[`@`-files]).
 
 == Strongly Typed Everything
 When command line options and positional parameters are mapped to the annotated fields,
@@ -159,7 +159,7 @@ the text value is converted to the type of the annotated field.
 === Type Conversion
 Out of the box, picocli can convert command line argument strings to a number of common data types.
 
-See the reference manual for the full list of link:http://picocli.info/#_built_in_types[built-in types], but in general all primitive types and their Object equivalent,
+See the user manual for the full list of link:http://picocli.info/#_built_in_types[built-in types], but in general all primitive types and their Object equivalent,
 any enum, and common classes like `File`, `Date`, `URL`, `BigDecimal`, regex `Pattern` etc. can be used as is.
 Applications running on Java 7 can use `Path`, and on Java 8 the new `java.time` classes can be used.
 
@@ -266,7 +266,7 @@ A `MissingParameterException` is thrown when fewer than the miminum number of pa
 
 ==== Default Arity
 If no `arity` is specified, the number of parameters depends on the field's type.
-The reference manual has more details on http://picocli.info/#_default_arity[arity].
+The user manual has more details on http://picocli.info/#_default_arity[arity].
 
 == Help Options
 
@@ -522,7 +522,7 @@ Section headers can be used to make usage message layout appear more spacious. S
                 "along with a log message from the user describing the changes.")
 class GitCommit { ... }
 ----
-The usage help message generated from this class is shown below in https://picocli.info/#_expanded_example[Expanded Example] in the reference manual.
+The usage help message generated from this class is shown below in https://picocli.info/#_expanded_example[Expanded Example] in the user manual.
 
 
 
@@ -538,22 +538,22 @@ in the synopsis and the option list can be configured with the `separator` attri
 
 ==== Hidden Options and Parameters
 Options and Parameters with the `hidden` attribute set to `true` will not be shown in the usage help message.
-See the https://picocli.info/#_hidden_options_and_parameters[reference manual] for details.
+See the https://picocli.info/#_hidden_options_and_parameters[user manual] for details.
 
 
 ==== Show Default Values
 The link:http://picocli.info/#_default_values[default value] for an option or positional parameter
 can be embedded in the description by specifying the variable `${DEFAULT-VALUE}` in the description text.
-See the https://picocli.info/#_show_default_values[reference manual] for details.
+See the https://picocli.info/#_show_default_values[user manual] for details.
 
 Similarly, it is possible to embed the completion candidates in the description for an option or positional parameter by
 specifying the variable `${COMPLETION-CANDIDATES}` in the description text.
-See the https://picocli.info/#_show_default_values[reference manual] for details.
+See the https://picocli.info/#_show_default_values[user manual] for details.
 
 
 ==== Required-Option Marker
 Required options can be marked in the option list by the character specified with the `requiredOptionMarker` attribute.
-See the https://picocli.info/#_required_option_marker[reference manual] for details.
+See the https://picocli.info/#_required_option_marker[user manual] for details.
 
 ==== Usage Width
 The default width of the usage help message is 80 characters.
@@ -565,7 +565,7 @@ The width can also be set programmatically via the `CommandLine::setUsageHelpWid
 == ANSI Colors and Styles
 === Colorized Example
 
-Below shows the same usage help message as shown in the https://picocli.info/#_expanded_example[Expanded Example] in the reference manual, with ANSI escape codes enabled.
+Below shows the same usage help message as shown in the https://picocli.info/#_expanded_example[Expanded Example] in the user manual, with ANSI escape codes enabled.
 
 image:UsageHelpWithStyle.png[Screenshot of usage help with Ansi codes enabled]
 
@@ -629,7 +629,7 @@ CAUTION: Markup styles cannot be nested, for example: `@|bold this @|underline t
 ==== More Colors
 There are only eight pre-defined named colors, but most terminals support a 256 color indexed palette.
 
-See the  https://picocli.info/#_more_colors[More Colors] section of the reference manual for using these colors as foreground or background colors.
+See the  https://picocli.info/#_more_colors[More Colors] section of the user manual for using these colors as foreground or background colors.
 
 image:256colors.png[256 color indexed palette]
 
@@ -637,13 +637,13 @@ image:256colors.png[256 color indexed palette]
 ==== Color Scheme for Fixed Elements
 Picocli uses a default color scheme for options, parameters and commands.
 There are no annotations to modify this color scheme, but it can be changed programmatically and with system properties.
-For details, see the https://picocli.info/#_configuring_fixed_elements[Color Scheme] section of the reference manual.
+For details, see the https://picocli.info/#_configuring_fixed_elements[Color Scheme] section of the user manual.
 
 
 === Supported Platforms
 Picocli will only emit ANSI escape codes on supported platforms.
 This includes most Unix and Linux platforms.
-See the https://picocli.info/#_supported_platforms[Windows] section of the reference manual for the various options available to add coloring support to the Windows command console.
+See the https://picocli.info/#_supported_platforms[Windows] section of the user manual for the various options available to add coloring support to the Windows command console.
 
 === Forcing ANSI On/Off
 You can force picocli to either always use ANSI codes or never use ANSI codes regardless of the platform:
@@ -718,7 +718,7 @@ Subcommands referenced in a `subcommands` attribute _must_ have a `@Command` ann
 
 
 ==== Nesting Subcommands
-Subcommands can be nested to any arbitrary level of depth. See the https://picocli.info/#_nested_sub_subcommands[Nested sub-Subcommands] section of the reference manual for details.
+Subcommands can be nested to any arbitrary level of depth. See the https://picocli.info/#_nested_sub_subcommands[Nested sub-Subcommands] section of the user manual for details.
 
 
 === Parsing Subcommands
@@ -785,7 +785,7 @@ You may be interested in the <<Convenience Methods for Subcommands,convenience m
 === `@ParentCommand` Annotation
 In command line applications with subcommands, options of the top level command are often intended as "global" options that apply to all the subcommands.
 The `@ParentCommand` annotation makes it easy for subcommands to access their parent command options: subcommand fields annotated with `@ParentCommand` are initialized with a reference to the parent command.
-The reference manual has an example showing https://picocli.info/#__code_parentcommand_code_annotation[how to use the `@ParentCommand` annotation].
+The user manual has an example showing https://picocli.info/#__code_parentcommand_code_annotation[how to use the `@ParentCommand` annotation].
 
 
 === Usage Help for Subcommands
@@ -822,12 +822,12 @@ The description for the subcommand in the list is taken from the subcommand's fi
 ==== Hidden Subcommands
 
 Commands with the `hidden` attribute set to `true` will not be shown in the usage help message of their parent command.
-See the https://picocli.info/#_hidden_subcommands[Hidden Subcommands] section of the reference manual for details.
+See the https://picocli.info/#_hidden_subcommands[Hidden Subcommands] section of the user manual for details.
 
 
 ==== Help Subcommands
 Picocli has a https://picocli.info/#_built_in_help_subcommand[built-in Help subcommand],
-but see the https://picocli.info/#_help_subcommands[Help Subcommands] section of the reference manual if you're interested in creating a custom `help` command.
+but see the https://picocli.info/#_help_subcommands[Help Subcommands] section of the user manual if you're interested in creating a custom `help` command.
 
 
 == Reuse
@@ -851,7 +851,7 @@ public class MyCommand {
 }
 ----
 
-The https://picocli.info/#_reuse[Reuse] section of the reference manual has more extensive examples.
+The https://picocli.info/#_reuse[Reuse] section of the user manual has more extensive examples.
 
 
 == Parsing
@@ -946,7 +946,7 @@ Picocli provides some default `IParseResultHandler2` implementations for common 
 === Parser Configuration
 The picocli parser can be configured to be more strict or lenient.
 You can instruct the parser to allow unknown options and other unmatched arguments, disallow POSIX clustered short options, and stop looking for options once a positional parameter or unmatched argument is found.
-See the https://picocli.info/#_parser_configuration[Parser Configuration] section of the reference manual for details.
+See the https://picocli.info/#_parser_configuration[Parser Configuration] section of the user manual for details.
 
 
 
