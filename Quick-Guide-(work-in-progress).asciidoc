@@ -5,7 +5,7 @@
 :revdate: 2018-07-14
 :toc: left
 :numbered:
-:toclevels: 2
+:toclevels: 1
 :toc-title: Features
 :source-highlighter: coderay
 :icons: font
@@ -31,8 +31,8 @@ If your class implements `Runnable` or `Callable`, you can let picocli kick off 
 NOTE: For applications that cannot use the annotations, there is also a link:picocli-3.0-programmatic-api.html[programmatic API] for defining what options and positional parameters to expect, and a programmatic API for handling parse results. The programmatic API is not covered in this Quick Guide.
 
 === Example
-Here is a small example application that uses the `CommandLine.call` <<Less Boilerplate,convenience method>>
-to do parsing and error handling in one line of code. The <<Fully Automatic Help,mixinStandardHelpOptions>> attribute
+Here is a small example application that uses the `CommandLine.call` <<Runnable and Callable,convenience method>>
+to do parsing and error handling in one line of code. The <<Mixin Standard Help Options,mixinStandardHelpOptions>> attribute
 adds usage help and version help options your application.
 
 .Example `Callable` application
@@ -271,8 +271,8 @@ The user manual has more details on http://picocli.info/#_default_arity[arity].
 == Help Options
 
 === Mixin Standard Help Options
-When the `mixinStandardHelpOptions` command attribute is set to `true`, picocli adds a <<Mixins,mixin>> to the
-command that adds <<Help Options,`usageHelp`>> and <<Help Options,`versionHelp`>> options to the command. For example:
+When the `mixinStandardHelpOptions` command attribute is set to `true`, picocli adds a <<Reuse,mixin>> to the
+command that adds <<Custom Help Options,`usageHelp`>> and <<Custom Help Options,`versionHelp`>> options to the command. For example:
 
 [source,java]
 ----
@@ -329,7 +329,7 @@ if (commandLine.isUsageHelpRequested()) {
 }
 // ... run App's business logic
 ----
-See also <<Runnable and Callable>>.
+See also <<Parsing>> and <<Runnable and Callable>> for how picocli can help reduce boilerplate code.
 
 == Version Help
 === Static Version Information
@@ -696,7 +696,7 @@ Subcommands can be registered declaratively with the `@Command` annotation's `su
 
 [source,java]
 ----
-@Command(subcommands = {
+@Command(name = "git", subcommands = {
     GitStatus.class,
     GitCommit.class,
     GitAdd.class,
@@ -857,12 +857,14 @@ The https://picocli.info/#_reuse[Reuse] section of the user manual has more exte
 == Parsing
 When parsing the command line, an application needs to take care of the following:
 
-* check if usage help was requested - show help message and exit
-* check if version help was requested - show version information and exit
-* if the user input was invalid - show an error describing the problem and show the usage help
-* execute the business logic
+* If usage help was requested - show help message and exit
+* If version help was requested - show version information and exit
+* If the user input was invalid - show an error describing the problem and show the usage help
+* Execute the business logic
 
 In Java code, that roughly looks like the below:
+
+TIP: In the next section we will show how to do the same in a single line of code, so keep reading...
 
 .Before
 
@@ -952,8 +954,7 @@ See the https://picocli.info/#_parser_configuration[Parser Configuration] sectio
 
 
 == Tracing
-Picocli v1.0 introduced support for parser tracing to facilitate troubleshooting.
-
+Picocli supports parser tracing to facilitate troubleshooting.
 System property `picocli.trace` controls the trace level. Supported levels are `OFF`, `WARN`, `INFO`, and `DEBUG`. The default trace level is `WARN`.
 
 Specifying system property `-Dpicocli.trace` without a value will set the trace level to `INFO`.
@@ -970,14 +971,11 @@ Example:
 
 [source,bash]
 ----
-# create a custom 'git' command that invokes picocli.Demo$Git with tracing switched on
-alias git='java -Dpicocli.trace -cp picocli-all.jar picocli.Demo$Git'
+# create a custom 'mygit' command that invokes picocli.Demo$Git with tracing switched on
+alias mygit='java -Dpicocli.trace -cp picocli-all.jar picocli.Demo$Git'
 
 # invoke our command with some parameters
-git --git-dir=/home/rpopma/picocli commit -m "Fixed typos" -- src1.java src2.java src3.java
-
-# remove our 'git' pseudonym from the current shell environment
-unalias git
+mygit --git-dir=/home/rpopma/picocli commit -m "Fixed typos" -- src1.java src2.java src3.java
 ----
 
 Output:
@@ -996,4 +994,14 @@ Picocli-based applications can now have command line completion in Bash or Zsh U
 See the link:autocomplete.html[Autocomplete for Java Command Line Applications] manual for how to generate an autocompletion script tailored to your application.
 
 
+== More
+To keep this Quick Guide short (or at least, short-ish) some things had to be left out. Here are some quick links in case you are interested:
+
+* https://picocli.info/#_picocli_in_other_languages[Picocli in Other Languages]
+* https://picocli.info/#_usage_help_api[Usage Help API] for customizing the usage help message layout
+* https://picocli.info/#_tips_tricks[Tips & Tricks]
+* https://remkop.github.io/picocli/apidocs[API Javadoc]
+
+Don't forget to star &#9733; the link:https://github.com/remkop/picocli[project on GitHub] if you like it!
+Your stars keep me going! :-)
 
