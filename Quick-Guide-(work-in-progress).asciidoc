@@ -23,7 +23,7 @@ Picocli-based applications can have link:autocomplete.html[command line TAB comp
 .Example usage help message
 image:ExampleUsageANSI.png[Screenshot of usage help with Ansi codes enabled]
 
-== How to use it
+== How to Use it
 Create a class and annotate its fields or methods with `@Option` or `@Parameters` to declare what options and positional parameters your application expects.
 While parsing the command line, picocli will initialize these fields based on the command line arguments.
 If your class implements `Runnable` or `Callable`, you can let picocli kick off your application after parsing is successfully completed.
