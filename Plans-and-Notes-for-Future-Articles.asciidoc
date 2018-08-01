@@ -10,13 +10,15 @@ Programmatic API makes it possible to apply picocli in a wide range of applicati
 Lessons learned while migrating the Groovy command line tools from Commons CLI to picocli.
 
 == Interactive CLIs with JLine and Picocli 
-https://github.com/jline/jline2
-https://github.com/jline/jline3
+* https://github.com/jline/jline2
+* https://github.com/jline/jline3
 
 == Using picocli with Dependency Injection containers
+* (partially done) https://docs.micronaut.io/snapshot/guide/index.html#commandLineApps
 
 == Using picocli with JSR-380 Beans Validation 
-https://beanvalidation.org/
+* https://beanvalidation.org/
+* http://www.baeldung.com/javax-validation
 
 == Command Line TAB Autocompletion for Java with Picocli
 Java command line applications can now have TAB autocompletion when running on Bash. Now that Windows 10 natively supports Bash, that means pretty much anywhere! This is how you do it...
