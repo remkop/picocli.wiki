@@ -20,6 +20,7 @@
 * nested sub-subcommands 
 * strongly typed option parameters
 * strongly typed positional parameters
+* interactive password options
 * many, many built-in types
 * easily add custom type converters
 * supports multi-value options
