@@ -32,7 +32,6 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 
 
 == Some JCommander features not yet implemented in picocli (but on the todo list)
-* support for suppressing password echo to the console 
 * case-insensitive option name matching 
 * support for abbreviated options 
 * internationalization 
