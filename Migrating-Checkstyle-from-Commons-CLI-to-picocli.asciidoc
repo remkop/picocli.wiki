@@ -151,7 +151,7 @@ The `arity = "1..*"` here means that at least one file must be specified, or pic
 Unline Commons CLI, picocli's usage help message will show an entry for all positional parameters, using the specified parameter label and description. (If the parameter label is omitted picocli will use the field name in `<` and `>` fish brackets.) We will revisit the usage help message later.
 
 === Parsing the Command Line Arguments
-image:https://www.dnvgl.com//Images/SimBuck_1134x350_tcm8-2468.jpg[width=400]
+image:https://www.dnvgl.com/Images/SimBuck_1134x350_tcm8-2468.jpg[width=400]
 
 Commons CLI has a `CommandLineParser` interface with a `parse` method that returns a `CommandLine` representing the parse result. The application then calls `CommandLine.hasOption(String)` to see if a flag was set, or `CommandLine.getOptionValue(String)` to get the option value.
 
