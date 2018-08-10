@@ -76,7 +76,25 @@ image:http://hanslodge.com/images/6ip5GEeKT.jpg[width=300]
 You immediately note a few things. First, all information is now in one place. With Commons CLI, you build a specification by calling a method with String values. The drawback of such an API is that good style now compels client code to define constants to avoid "magic values", like the Checkstyle `Main` class dutifully does. Annotations only accept String literals, so client code has little choice but to keep definition and usage together. In this case, that arguably results in cleaner code.
 
 ==== Types
-Another thing that is interesting is that we went from using `true` or `false` in Commons CLI to denote whether the option takes an argument or not, to declaring fields with types. This has a number of advantages:
+Another thing that is interesting is that we went from using `true` or `false` in Commons CLI to denote whether the option takes an argument or not:
+
+.Declaring an option with Commons CLI
+[source,java]
+----
+final Options options = new Options();
+options.addOption(OPTION_C_NAME, true, "Sets the check configuration file to use.");
+----
+
+to declaring fields with types in picocli:
+
+.Declaring an option with picocli
+[source,java]
+----
+@Option(names = "-c", description = "Sets the check configuration file to use.")
+File configurationFile;
+----
+
+This has a number of advantages:
 
 * automatic type conversion
 * no need to specify if an option requires arguments (usually)
