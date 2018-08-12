@@ -17,6 +17,7 @@ Let's go over these and compare how this is done in Commond CLI and in picocli, 
 
 === Defining Options and Positional Parameters
 
+==== Commons CLI Example
 Commons CLI has multiple ways to define options: `Options.addOption`, calling `new Options(...)` and invoking setter methods on this object, the deprecated `OptionBuilder` class, and the recommended `Option.Builder` class.
 
 The Checkstyle `Main` class uses the `Options.addOption` method. It starts by defining a number of constants for the option names:
@@ -50,6 +51,8 @@ private static Options buildOptions() {
 }
 ----
 
+==== Picocli Example
+
 In picocli you can define supported options either programmatically with builders, similar to the Commons CLI approach, or declaratively with annotations. 
 
 The annotations style (example follows below), is likely the preferred option for most applications because it is more declarative and results in less code. The programmatic API is useful for dynamic applications where not all options are known in advance. If you're interested in the programmatic approach, take a look at the the `CommandSpec` and adding `OptionSpec` and `PositionalParamSpec` classes. See also https://github.com/remkop/picocli/wiki/Programmatic-API[Programmatic API] for more detail.
@@ -72,10 +75,12 @@ boolean printAST;
 ----
 
 ==== Declarative
+
 image:http://hanslodge.com/images/6ip5GEeKT.jpg[width=300]
+
 You immediately note a few things. First, all information is now in one place. 
 
-With Commons CLI, you build a specification by calling a method with String values. One drawback of a Commons CLI-like API is that good style now compels client code to define constants to avoid "magic values", like the Checkstyle `Main` class dutifully does. Annotations only accept String literals, so definition and usage are automatically placed together in client code. In this case, that arguably results in cleaner code.
+With Commons CLI, you build a specification by calling a method with String values. One drawback of a Commons CLI-like API is that good style compels client code to define constants to avoid "magic values", like the Checkstyle `Main` class dutifully does. Annotations only accept String literals, so definition and usage are automatically placed together without the need to declare constants. In this case, that arguably results in cleaner code.
 
 ==== Types
 Another thing that is interesting is that we went from using `true` or `false` in Commons CLI to denote whether the option takes an argument or not:
