@@ -76,13 +76,16 @@ boolean printAST;
 
 ==== Declarative
 
-image:http://hanslodge.com/images/6ip5GEeKT.jpg[width=300]
+image:http://hanslodge.com/images/6ip5GEeKT.jpg[width=200]
 
 You immediately note a few things. First, all information is now in one place. 
 
 With Commons CLI, you build a specification by calling a method with String values. One drawback of a Commons CLI-like API is that good style compels client code to define constants to avoid "magic values", like the Checkstyle `Main` class dutifully does. Annotations only accept String literals, so definition and usage are automatically placed together without the need to declare constants. In this case, that arguably results in cleaner code.
 
 ==== Types
+
+image::http://picocli.info/images/Type.jpg[width=200]
+
 Another thing that is interesting is that we went from using `true` or `false` in Commons CLI to denote whether the option takes an argument or not:
 
 .Declaring an option with Commons CLI
@@ -114,7 +117,7 @@ Based on the type, picocli "knows" how many arguments the option needs: `boolean
 Picocli can generate bash completion scripts and JLine Completer candidates, to make your application easier to use for end users. This works best when the options are strongly typed. For example, enums will allow picocli to generate completions with all valid parameters for a given option.
 
 ==== Type Conversion
-image:http://www.convertwriteservices.com/img/conversion.png[]
+image:http://www.convertwriteservices.com/img/conversion.png[width=200]
 
 Picocli converts the option parameter String value to the field type. This is convenient: not only does it save the application from doing this work, it also provides some minimal validation on the user input. If the conversion fails, a `ParameterException` is thrown with a user-friendly error message. We will take another look at error handling later. Picocli comes with built-in converters for many, many types, but you can easily provide a custom type converter.
 
@@ -146,7 +149,7 @@ Since picocli has a built-in converter for `java.util.regex.Pattern`, this is al
 Picocli will instantiate and populate the list if one or more `-x` options are specified on the command line.
 
 ==== Option Names
-image:https://www.sba.gov/sites/default/files/2017-04/BGG_Choose_Business_Name_DBA.jpg[]
+image:https://www.sba.gov/sites/default/files/2017-04/BGG_Choose_Business_Name_DBA.jpg[width=200]
 
 Finally, Commons CLI supports "short" and "long" options, like `-t` and `--tree`. (Interestingly, the Commons CLI  `DefaultParser` will also accept user input where the `-tree` long option is specified with a single hyphen, even though this is not shown in the usage help message.)
 
@@ -158,7 +161,7 @@ Picocli lets you have any number of options, with any prefix. For example, this 
 ----
 
 ==== Positional Parameters
-image:http://www.traffic-services.ca/images/location.jpg[]
+image:http://www.traffic-services.ca/images/location.jpg[width=200]
 
 A final thing to notice is how positional parameters are handled. In Commons CLI you cannot define positional parameters up front. Instead, its `CommandLine` parse result class has a method `getArgs` that returns the positional parameters as an array of Strings. The Checkstyle `Main` class uses this to create the list of `File` objects to process.
 
@@ -218,6 +221,8 @@ try {
 System.exit(exitStatus);
 ----
 
+image::http://picocli.info/images/WhereIsMyCode.png[Dude, where's my code?,width=300]
+
 By making your command implement `Runnable` or `Callable`, you can take advantage of picocli's convenience methods that take care of most of the above, so the application can focus on the business logic. This can look something like this:
 
 [source,java]
@@ -233,6 +238,9 @@ System.exit(exitStatus == null ? 0 : exitStatus.intValue());
 ----
 
 ==== Automatic Help
+
+image::http://picocli.info/images/AskingForHelp.jpg[width=200]
+
 If the user requested version information or usage help, picocli's `CommandLine.call` method automatically prints the user requested information, and returns a `null` result. Otherwise, the method returns the result of invoking `CliOptions.call()`.
 
 Picocli does need a little help here: applications need to specify `usageHelp = true` or `versionHelp = true` for options that should trigger the usage help message or version information, respectively. For example:
