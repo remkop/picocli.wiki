@@ -88,18 +88,18 @@ image::http://picocli.info/images/Type.jpg[width=200]
 
 Another thing that is interesting is that we went from using `true` or `false` in Commons CLI to denote whether the option takes an argument or not:
 
-.Declaring an option with Commons CLI
 [source,java]
 ----
+// declaring an option with Commons CLI
 final Options options = new Options();
 options.addOption(OPTION_C_NAME, true, "Sets the check configuration file to use.");
 ----
 
 to declaring fields with types in picocli:
 
-.Declaring an option with picocli
 [source,java]
 ----
+// declaring an option with picocli
 @Option(names = "-c", description = "Sets the check configuration file to use.")
 File configurationFile;
 ----
