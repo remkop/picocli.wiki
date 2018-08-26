@@ -1,8 +1,8 @@
 = picocli - a mighty tiny command line interface
 //:author: Remko Popma
 //:email: rpopma@apache.org
-:revnumber: 3.0.1-SNAPSHOT
-:revdate: 2018-05-01
+:revnumber: 3.6.0-SNAPSHOT
+:revdate: 2018-08-14
 :toc: left
 :numbered:
 :toclevels: 2
@@ -17,9 +17,10 @@ image::https://s3.amazonaws.com/github/ribbons/forkme_right_red_aa0000.png[Fork 
 [quote]
 Every main method deserves picocli!
 
-image:cli.jpg[picocli the Mighty Tiny Command Line Interface]
+image:logo/horizontal.png[picocli the Mighty Tiny Command Line Interface,width=800]
 
 The user manual for the latest release is at http://picocli.info.
+Busy and impatient people may be interested in the link:quick-guide.html[Quick Guide].
 
 == Introduction
 Picocli is a one-file framework for creating Java command line applications with almost zero code.
@@ -28,8 +29,6 @@ Generates highly customizable usage help messages with <<ANSI Colors and Styles,
 Picocli-based applications can have link:autocomplete.html[command line TAB completion] showing available options, option parameters and subcommands, for any level of nested subcommands.
 
 image:ExampleUsageANSI.png[Screenshot of usage help with Ansi codes enabled]
-
-link:autocomplete.html[Command line autocompletion] is in BETA. Comments, bug reports, pull requests welcome!
 
 
 A distinguishing feature of picocli is how it aims
@@ -144,6 +143,55 @@ assert  tar.create;
 assert  tar.archive.equals(new File("result.tar"));
 assert  Arrays.equals(tar.files, new File[] {new File("file1.txt"), new File("file2.txt")});
 ----
+
+=== Interactive (Password) Options
+Picocli 3.5 introduced password support: for options and positional parameters marked as `interactive`, the user is prompted to enter a value on the console.
+When running on Java 6 or higher, picocli will use the https://docs.oracle.com/javase/8/docs/api/java/io/Console.html#readPassword-java.lang.String-java.lang.Object...-[`Console.readPassword`] API so that user input is not echoed to the console.
+
+Example usage:
+
+[source,java]
+----
+class Login implements Callable<Object> {
+    @Option(names = {"-u", "--user"}, description = "User name")
+    String user;
+
+    @Option(names = {"-p", "--password"}, description = "Passphrase", interactive = true)
+    String password;
+
+    public Object call() throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        md.update(password.getBytes());
+        System.out.printf("Hi %s, your passphrase is hashed to %s.%n", user, base64(md.digest()));
+        return null;
+    }
+
+    private String base64(byte[] arr) { /* ... */ }
+}
+----
+When this command is invoked like this:
+[source,java]
+----
+CommandLine.call(new Login(), "-u", "user123", "-p");
+----
+Then the user will be prompted to enter a value:
+
+[source]
+----
+Enter value for --password (Passphrase):
+----
+When running on Java 6 or higher, the user input is not echoed to the console.
+After the user enters a value and presses enter, the `call()` method is invoked, which prints the following:
+[source]
+----
+Hi user123, your passphrase is hashed to 75K3eLr+dx6JJFuJ7LwIpEpOFmwGZZkRiB84PURz6U8=.
+----
+
+TIP: Interactive options will cause the application to wait for input on stdin. If your command also needs to be run in (non-interactive) batch mode, it should provide additional non-interactive alternative options to allow end users to run the command interactively as well as in batch mode.
+In the above example, a `--password:file` option that takes a `File` or `Path` parameter could be added where the application reads the password from a file.
+Another idea is to add a `--password:env` option that takes an environment variable name parameter, where gets the application get the password from the user’s environment variables.
+Combining either of these with an interactive `--password` option gives users a way to run the command in batch mode and provide a password without specifying it in plain text on the command line.
+
 
 === Short Options
 Picocli supports http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap12.html#tag_12_02[POSIX clustered short options]:
@@ -266,6 +314,8 @@ assert demo.files == null;
 assert demo.params.equals(Arrays.asList("-files", "file1", "file2"));
 ----
 
+A custom delimiter can be configured with `CommandLine.setEndOfOptionsDelimiter(String)`.
+
 [[AtFiles]]
 === @-files
 Users sometimes run into system limitations on the length of a command line when creating a
@@ -282,6 +332,9 @@ If an argument contains embedded whitespace, put the whole argument in double or
 (`"-f=My Files\Stuff.java"`).
 
 Lines starting with `#` are comments and are ignored.
+The comment character can be configured with `CommandLine.setAtFileCommentChar(Character)`,
+and comments can be switched off by setting the comment character to `null`.
+
 The file may itself contain additional @-file arguments; any such arguments will be processed recursively.
 
 If the file does not exist, or cannot be read, then the argument will be treated literally, and not removed.
@@ -552,6 +605,37 @@ class TypeDemo {
 }
 ----
 
+== Default Values
+It is possible to define a default value for an option or positional parameter, that is assigned when the user did not specify this option or positional parameter on the command line.
+
+For annotated fields, it is simplest to declare the field with a value:
+[source,java]
+----
+@Option(names = "-c", description = "The count (default: ${DEFAULT-VALUE})")
+int count = 123; // default value is 123
+----
+For <<Annotated Methods,annotated methods>>, use the `defaultValue` annotation attribute. For example, for an annotated interface:
+[source,java]
+----
+interface Spec {
+    @Option(names = "-c", defaultValue = "123", description = "... ${DEFAULT-VALUE} ...")
+    int count();
+}
+----
+Or similarly for an annotated concrete class:
+[source,java]
+----
+class Impl {
+    int count;
+
+    @Option(names = "-c", defaultValue = "123", description = "... ${DEFAULT-VALUE} ...")
+    void setCount(int count) {
+        this.count = count;
+    }
+}
+----
+
+Note that you can use the `${DEFAULT-VALUE}` variable in the `description` of the option or positional parameter and picocli will <<Show Default Values,show>> the actual default value.
 
 == Multiple Values
 Multi-valued options and positional parameters are annotated fields that can capture multiple values from the command line.
@@ -602,7 +686,7 @@ The above example results in six `true` values being added to the `verbosity` ar
 
 === Split Regex
 Options and parameters may also specify a `split` regular expression used to split each option parameter into smaller substrings.
-Each of these strings is converted to the type of the collection or array. See <<Arrays and Collections>>.
+Each of these substrings is converted to the type of the collection or array. See <<Arrays and Collections>>.
 [source,java]
 ----
 @Option(names = "-option", split = ",")
@@ -654,8 +738,6 @@ ArityDemo -s A B C -f 1.0 2.0 /file1 /file2
 ----
 Option `-s` has arity `"1..*"` but instead of consuming all parameters,
 the `-f` argument is recognized as a separate option.
-
-TIP: It is also possible to <<Limiting Cumulative Size,configure the parser>> to use `arity` to limit the total number of values accumulated in an option or positional parameter.
 
 === Default Arity
 If no `arity` is specified, the number of parameters depends on the field's type.
@@ -827,6 +909,7 @@ The field must be of type `String[]` or `List<String>`.
 
 If picocli finds a field annotated with `@Unmatched`, it automatically sets `unmatchedArgumentsAllowed` to `true`
 so no `UnmatchedArgumentException` is thrown when a command line argument cannot be assigned to an option or positional parameter.
+If no unmatched arguments are found, the value of the field annotated with `@Unmatched` is unchanged.
 
 === Unknown Options
 A special case of unmatched input are arguments that resemble options but don't match any of the defined options.
@@ -889,6 +972,14 @@ If toggling is off, flags are simply set to `true` when the option is matched on
 By default, the picocli parser allows POSIX clustered short options, so short options like `-x -v -f SomeFile` can be clustered together like `-xvfSomeFile`.
 From picocli 3.0, applications can call `CommandLine.setPosixClusteredShortOptionsAllowed(false)` to enforce that options must be separated with whitespace on the command line.
 
+=== Lenient Mode (Incubating)
+From picocli 3.2, the parser can be configured to continue parsing invalid input to the end.
+When `collectErrors` is set to `true`, and a problem occurs during parsing, an `Exception` is added to the `ParseResult.errors()` list and parsing continues. The default behaviour (when `collectErrors` is `false`) is to abort parsing by throwing the `Exception`.
+
+This is useful when generating completion candidates on partial input, and is also useful when using picocli in
+languages like Clojure where idiomatic error handling does not involve throwing and catching exceptions.
+
+When using this feature, applications are responsible for actively verifying that no errors occurred before executing the business logic. Use with care!
 
 
 == Help
@@ -1284,7 +1375,7 @@ The `headerHeading` and `footerHeading` may contain format specifiers. See <<Sec
 Section headers can be used to make usage message layout appear more spacious. Section headings may contain embedded line separator (`%n`) format specifiers:
 [source,java]
 ----
-@Command(name = "git-commit",
+@Command(name = "commit",
         sortOptions = false,
         headerHeading = "Usage:%n%n",
         synopsisHeading = "%n",
@@ -1308,7 +1399,7 @@ Usage:
 
 Record changes to the repository.
 
-git-commit [-ap] [--fixup=<commit>] [--squash=<commit>] [-c=<commit>]
+git commit [-ap] [--fixup=<commit>] [--squash=<commit>] [-c=<commit>]
            [-C=<commit>] [-F=<file>] [-m[=<msg>...]] [<files>...]
 
 Description:
@@ -1389,13 +1480,19 @@ Usage: <main class> <host> <port> [<files>...]
 ----
 
 === Show Default Values
-Use the `@Command(showDefaultValues = true)` attribute to append the default value of all non-`null` options and positional parameters to the description column. Picocli uses reflection to get the default values from the annotated fields. For example:
+==== `${DEFAULT-VALUE}` Variable
+From picocli 3.2, it is possible to embed the <<Default Values,default values>> in the description for an option or positional parameter by
+specifying the variable `${DEFAULT-VALUE}` in the description text.
+Picocli uses reflection to get the default values from the annotated fields.
+
+The variable is replaced with the default value regardless of the `@Command(showDefaultValues)` attribute
+and regardless of the `@Option(showDefaultValues)` or `@Parameters(showDefaultValues)` attribute.
 
 [source,java]
 ----
-@Command(showDefaultValues = true)
 class DefaultValues {
-    @Option(names = {"-f", "--file"}, description = "the file to use")
+    @Option(names = {"-f", "--file"},
+            description = "the file to use (default: ${DEFAULT-VALUE})")
     File file = new File("config.xml");
 }
 
@@ -1404,11 +1501,47 @@ CommandLine.usage(new DefaultValues(), System.out);
 This produces the following usage help:
 ----
 Usage: <main class> -f=<file>
-  -f, --file=<file>   the file to use
-                        Default: config.xml
+  -f, --file=<file>   the file to use (default: config.xml)
 ----
 
-Picocli 3.0 gives more fine-grained control and adds a `showDefaultValue` attribute to the `@Option` and `@Parameters` annotation.
+==== `${COMPLETION-CANDIDATES}` Variable
+Similarly, it is possible to embed the completion candidates in the description for an option or positional parameter by
+specifying the variable `${COMPLETION-CANDIDATES}` in the description text.
+
+This works for java `enum` classes and for options or positional parameters of non-enum types for which completion candidates are specified.
+
+[source,java]
+----
+enum Lang { java, groovy, kotlin, javascript, frege, clojure }
+
+static class MyAbcCandidates extends ArrayList<String> {
+    MyAbcCandidates() { super(Arrays.asList("A", "B", "C")); }
+}
+
+class ValidValuesDemo {
+    @Option(names = "-l", description = "Enum values: ${COMPLETION-CANDIDATES}")
+    Lang lang = null;
+
+    @Option(names = "-o", completionCandidates = MyAbcCandidates.class,
+            description = "Candidates: ${COMPLETION-CANDIDATES}")
+    String option;
+}
+
+CommandLine.usage(new ValidValuesDemo(), System.out);
+----
+This produces the following usage help:
+----
+Usage: <main class> -l=<lang> -o=<option>
+  -l=<lang>     Enum values: java, groovy, kotlin, javascript, frege, clojure
+  -o=<option>   Candidates: A, B, C
+----
+
+
+==== Legacy Configuration for Displaying Default Values
+Prior to picocli 3.2, you need to use the `@Command(showDefaultValues = true)` attribute to append the default value of
+ all non-`null` options and positional parameters to the description column.
+
+Additionally, picocli 3.0 introduced a `showDefaultValue` attribute to the `@Option` and `@Parameters` annotation.
 This allows you to specify for each individual option and positional parameter whether its default value should be shown in the usage help.
 This attribute accepts three values:
 
@@ -1416,37 +1549,7 @@ This attribute accepts three values:
 * `NEVER` - don't show the default value for this option or positional parameter, regardless what value of `showDefaultValues` was specified on the command
 * `ON_DEMAND` - (this is the default) only show the default value for this option or positional parameter if `showDefaultValues` was specified on the command
 
-The `NEVER` value is useful for security sensitive command line arguments like passwords. The `ALWAYS` value is useful when you only want to show the default value for a few arguments but not for all (in combination with `@Command(showDefaultValues = false)`).
-[source,java]
-----
-import static picocli.CommandLine.Help.Visibility.*;
-
-@Command(showDefaultValues = true)
-class FineGrainedDefaults {
-    @Option(names = "-a", description = "ALWAYS shown even if null", showDefaultValue = ALWAYS)
-    String optionA;
-
-    @Option(names = "-b", description = "NEVER shown", showDefaultValue = NEVER)
-    String optionB = "xyz";
-
-    @Option(names = "-c", description = "ON_DEMAND hides null", showDefaultValue = ON_DEMAND)
-    String optionC;
-
-    @Option(names = "-d", description = "ON_DEMAND shows non-null", showDefaultValue = ON_DEMAND)
-    String optionD = "abc";
-}
-CommandLine.usage(new FineGrainedDefaults(), System.out);
-----
-This produces the following usage help:
-----
-Usage: <main class> [-a=<optionA>] [-b=<optionB>] [-c=<optionC>] [-d=<optionD>]
-  -a= <optionA>   ALWAYS shown even if null
-                    Default: null
-  -b= <optionB>   NEVER shown
-  -c= <optionC>   ON_DEMAND hides null
-  -d= <optionD>   ON_DEMAND shows non-null
-                    Default: abc
-----
+These legacy mechanisms still work but for maximum flexibility use the variables explained above.
 
 === Required-Option Marker
 Required options can be marked in the option list by the character specified with the `requiredOptionMarker` attribute. By default options are not marked because the synopsis shows users which options are required and which are optional. This feature may be useful in combination with `abbreviatedSynopsis`. For example:
@@ -1522,7 +1625,7 @@ The example below shows how this markup can be used to add colors and styles to 
 
 [source,java]
 ----
-@Command(name = "git-commit",
+@Command(name = "commit",
         sortOptions = false,
         headerHeading = "@|bold,underline Usage|@:%n%n",
         synopsisHeading = "%n",
@@ -1605,7 +1708,10 @@ On Windows, when picocli detects it is running under a Unix variant like Cygwin 
  it will display ANSI colors and styles, otherwise it will not emit ANSI codes.
 
 ==== Windows
-Starting from Windows 10 the Windows console https://msdn.microsoft.com/en-us/library/windows/desktop/mt638032(v=vs.85).aspx[supports ANSI escape sequences], but http://www.nivot.org/blog/post/2016/02/04/Windows-10-TH2-(v1511)-Console-Host-Enhancements[they may need to be enabled].
+Starting from Windows 10 the Windows console https://msdn.microsoft.com/en-us/library/windows/desktop/mt638032(v=vs.85).aspx[supports ANSI escape sequences],
+but https://github.com/Microsoft/WSL/issues/1173#issuecomment-254250445[it's not enabled by default].
+Unless the specific software you're using (e.g. java) enables ANSI processing by calling the https://docs.microsoft.com/en-us/windows/console/setconsolemode[SetConsoleMode] API with the `ENABLE_VIRTUAL_TERMINAL_PROCESSING` (`0x0400`) flag (java doesn't), you won't see colors or get ANSI processing for that application.
+Note that there is a registry setting to https://superuser.com/questions/413073/windows-console-with-ansi-colors-handling/1300251#1300251[change the global default] from _opt in_ to _opt out_.
 
 For Windows version below 10, the Windows command console doesn't support output coloring by default. One option is to install either http://cmder.net/[Cmder], http://sourceforge.net/projects/conemu/[ConEmu], https://github.com/adoxa/ansicon/[ANSICON] or https://mintty.github.io/[Mintty] (used by default in GitBash and Cygwin) to add coloring support to their Windows command console.
 
@@ -1729,7 +1835,9 @@ CommandLine commandLine = new CommandLine(new Git())
 ----
 It is strongly recommended that subcommands have a `@Command` annotation with `name` and `description` attributes.
 
-Subcommands registered programmatically can have a `@Command name` attribute that is different from the command name they are registered with. The `name` attribute value is not used when parsing the command line but only in the usage help synopsis of the subcommand. For example, a git command line could be `git commit -m "message"`, but the usage help for the `commit` subcommand could show `Usage: git-commit <options>`.
+From picocli 3.1, the usage help synopsis of the subcommand shows not only the subcommand name but also the parent command name.
+For example, if the `git` command has a `commit` subcommand, the usage help for the `commit` subcommand shows `Usage: git commit <options>`.
+
 
 CAUTION: _Note on custom type converters:_ custom type converters are registered only with the subcommands and nested
 sub-subcommands that were added _before_ the custom type was registered.
@@ -1828,7 +1936,7 @@ private void handleParseResult(List<CommandLine> parsed) {
 You may be interested in the <<Convenience Methods for Subcommands,convenience methods for subcommands>> to reduce error handling and other boilerplate code in your application.
 
 
-=== `@ParentCommand` annotation
+=== `@ParentCommand` Annotation
 In command line applications with subcommands, options of the top level command are often intended as "global" options that apply to all the subcommands. Prior to picocli 2.2, subcommands had no easy way to access their parent command options unless the parent command made these values available in a global variable.
 
 The `@ParentCommand` annotation introduced in picocli 2.2 makes it easy for subcommands to access their parent command options: subcommand fields annotated with `@ParentCommand` are initialized with a reference to the parent command. For example:
@@ -1881,7 +1989,7 @@ class List implements Runnable {
 
 
 === Usage Help for Subcommands
-After registering subcommands, calling the `commandLine.usage` method will show a usage help message that includes all registered commands. For example:
+After registering subcommands, calling the `commandLine.usage` method will show a usage help message that includes all registered subcommands. For example:
 
 [source,java]
 ----
@@ -1941,10 +2049,13 @@ The above example uses the <<Fully Automatic Help,mixinStandardHelpOptions>> att
 <<Help Options,`usageHelp`>> and <<Help Options,`versionHelp`>> options and registers the `help` subcommand.
 
 The usage help message for each subcommand is produced by calling `CommandLine.usage(new SubCommand(), out)`.
-For example, see <<Section Headings>> for an example subcommand (`git-commit`), which produces the help message shown
+For example, see <<Section Headings>> for an example subcommand (`git commit`), which produces the help message shown
 in <<Expanded Example>>.
 
-=== Hidden subcommands
+From picocli 3.1, the usage help synopsis of the subcommand shows not only the subcommand name but also the parent command name.
+For example, if the `git` command has a `commit` subcommand, the usage help for the `commit` subcommand shows `Usage: git commit <options>`.
+
+=== Hidden Subcommands
 
 Commands with the `hidden` attribute set to `true` will not be shown in the usage help message of their parent command.
 
@@ -1968,7 +2079,7 @@ Commands:
   foo  This is a visible subcommand
 ----
 
-=== Help subcommands
+=== Help Subcommands
 
 Commands with the `helpCommand` attribute set to `true` are treated as help commands.
 When picocli encounters a help command on the command line, required options and required positional parameters of the parent command
@@ -1981,7 +2092,7 @@ See <<Custom Help Subcommands>> for more details on creating help subcommands.
 @Command(helpCommand = true)
 ----
 
-=== Nested sub-subcommands
+=== Nested sub-Subcommands
 The specified object can be an annotated object or a
 `CommandLine` instance with its own nested subcommands. For example:
 
@@ -2139,6 +2250,87 @@ Command attributes may be defined multiple times, but only one value is preserve
 
 
 == Tips & Tricks
+=== Annotated Methods
+From version 3.2, `@Option` and `@Parameter` annotations can be added to methods as well as fields of a class.
+
+For concrete classes, annotate "setter" methods (methods that accept a parameter) and when the option is specified on the command line, picocli will invoke the method with the value specified on the command line, converted to the type of the method parameter.
+
+Alternatively, you may annotate "getter-like" methods (methods that return a value) on an interface, and picocli will create an instance of the interface that returns the values specified on the command line, converted to the method return type.
+
+==== Annotating Methods of an Interface
+The `@Option` and `@Parameters` annotations can be used on methods of an interface that return a value. For example:
+
+[source,java]
+----
+interface Counter {
+    @Option(names = "--count")
+    int getCount();
+}
+----
+You use it by specifying the class of the interface:
+[source,java]
+----
+CommandLine cmd = new CommandLine(Counter.class); // specify a class
+String[] args = new String[] {"--count", "3"};
+cmd.parse(args);
+Counter counter = cmd.getCommand(); // picocli created an instance
+assert counter.getCount() == 3; // method returns command line value
+----
+
+==== Annotating Methods of a Concrete Class
+The `@Option` and `@Parameters` annotations can be used on methods of a class that accept a parameter. For example:
+
+[source,java]
+----
+class Counter {
+    int count;
+
+    @Option(names = "--count")
+    void setCount(int count) {
+        this.count = count;
+    }
+}
+----
+You use it by passing an instance of the class:
+[source,java]
+----
+Counter counter = new Counter(); // the instance to populate
+CommandLine cmd = new CommandLine(counter);
+String[] args = new String[] {"--count", "3"};
+cmd.parse(args);
+assert counter.count == 3; // method was invoked with command line value
+----
+
+Methods annotated with `@Option` and `@Parameters` can do simple input validation by throwing a `ParameterException` when invalid values are specified on the command line.
+
+[source,java]
+----
+class ValidationExample {
+    private Map<String, String> properties = new LinkedHashMap<>();
+
+    @Spec private CommandSpec spec; // injected by picocli
+
+    @Option(names = {"-D", "--property"}, paramLabel = "KEY=VALUE")
+    public void setProperty(Map<String, String> map) {
+        for (String key : map.keySet()) {
+            String newValue = map.get(key);
+            validateUnique(key, newValue);
+            properties.put(key, newValue);
+        }
+    }
+
+    private void validateUnique(String key, String newValue) {
+        String existing = properties.get(key);
+        if (existing != null && !existing.equals(newValue)) {
+            throw new ParameterException(spec.commandLine(),
+                    String.format("Duplicate key '%s' for values '%s' and '%s'.",
+                    key, existing, newValue));
+        }
+    }
+    // ...
+}
+----
+
 
 === Less Boilerplate
 You can omit some of the boilerplate code from your application when the annotated object implements `Runnable` or `Callable`:
@@ -2161,7 +2353,9 @@ try {
     return callable.call();
 } catch (ParameterException ex) {
     System.err.println(ex.getMessage());
-    ex.getCommandLine().usage(System.err);
+    if (!UnmatchedArgumentException.printSuggestions(ex, System.err)) {
+        ex.getCommandLine().usage(System.err);
+    }
     return null;
 } catch (Exception ex) {
     throw new ExecutionException(cmd, "Error while calling " + callable, ex);
@@ -2273,10 +2467,29 @@ Usage: <main class>
 
 Custom handlers can extend `AbstractHandler` to inherit this behaviour.
 
+=== `@Spec` Annotation
+Picocli 3.2 introduces a `@Spec` annotation for injecting the `CommandSpec` model of the command into a command field.
+
+This is useful when a command needs to use the picocli API, for example to walk the command hierarchy and iterate over its sibling commands.
+This complements the `@ParentCommand` annotation;  the `@ParentCommand` annotation injects a user-defined command object, whereas this annotation injects a picocli class.
+
+[source,java]
+----
+class InjectSpecExample implements Runnable {
+   @Spec CommandSpec commandSpec;
+
+   //...
+
+   public void run() {
+       // do something with the injected spec
+   }
+}
+----
+
 
 === Custom Factory
 
-Declaratively registered <<Registering Subcommands Declaratively,subcommands>>, <<Option-specific Type Converters,type converters>> and <<Dynamic Version Information,version providers>> must be instantiated somehow. From picocli 2.2, a custom factory can be specified when constructing a `CommandLine` instance. This allows full control over object creation and opens possibilities for Inversion of Control and Dependency Injection. For example:
+Declaratively registered <<Registering Subcommands Declaratively,subcommands>>, <<Option-specific Type Converters,type converters>> and <<Dynamic Version Information,version providers>> must be instantiated somehow. From picocli 2.2, a custom factory can be specified when constructing a `CommandLine` instance. This allows full control over object creation and opens possibilities for Inversion of Control and Dependency Injection (see <<Dependency Injection,next section>>). For example:
 
 [source,java]
 ----
@@ -2301,6 +2514,57 @@ public interface IFactory {
 ----
 
 If no factory is specified, a default factory is used. The default factory requires that the classes to instantiate have a public no-argument constructor: it instantiates the class by calling first calling `clazz.newInstance()`, and if that fails, `clazz.getDeclaredConstructor().newInstance()`.
+
+=== Dependency Injection
+You can specify a <<Custom Factory>> to integrate with a Dependency Injection container.
+
+The below example shows how to create an `IFactory` implementation with a Guice `Injector`:
+
+[source,java]
+----
+import com.google.inject.*;
+import picocli.CommandLine.IFactory;
+
+public class GuiceFactory implements IFactory {
+    private final Injector injector = Guice.createInjector(new DemoModule());
+
+    @Override
+    public <K> K create(Class<K> aClass) throws Exception {
+        return injector.getInstance(aClass);
+    }
+
+    static class DemoModule extends AbstractModule {
+        @Override
+        protected void configure() {
+            bind(java.util.List.class).to(java.util.LinkedList.class);
+            bind(Runnable.class).to(InjectionDemo.class);
+        }
+    }
+}
+----
+
+Use the custom factory when creating a `CommandLine` instance, or when invoking the `run` or `call` convenience methods:
+
+[source,java]
+----
+import javax.inject.Inject;
+
+@Command(name = "di-demo")
+public class InjectionDemo implements Runnable {
+    @Inject java.util.List list;
+
+    @Option(names = "-x") int x;
+
+    public static void main(String[] args) {
+        CommandLine.run(Runnable.class, new GuiceFactory(), args);
+    }
+
+    @Override
+    public void run() {
+        assert list instanceof java.util.LinkedList;
+    }
+}
+----
 
 
 === Boolean Options with Parameters
@@ -2513,7 +2777,7 @@ The script body is executed if the user input was valid and did not request usag
 
 [source,groovy]
 ----
-@Grab('info.picocli:picocli:3.0.1-SNAPSHOT')
+@Grab('info.picocli:picocli:3.6.0-SNAPSHOT')
 @Command(name = "myScript",
         mixinStandardHelpOptions = true, // add --help and --version options
         description = "@|bold Groovy script|@ @|underline picocli|@ example")
@@ -2538,7 +2802,7 @@ CAUTION: When using a Groovy version older than 2.4.7, use this workaround for t
 
 [source,groovy]
 ----
-@Grab('info.picocli:picocli:3.0.1-SNAPSHOT')
+@Grab('info.picocli:picocli:3.6.0-SNAPSHOT')
 @GrabExclude('org.codehaus.groovy:groovy-all') // work around GROOVY-7613
 ...
 ----
@@ -2640,7 +2904,7 @@ See the <<Source,source code>> below. Copy and paste it into a file called `Comm
 
 === Gradle
 ----
-compile 'info.picocli:picocli:3.0.1-SNAPSHOT'
+compile 'info.picocli:picocli:3.6.0-SNAPSHOT'
 ----
 
 === Maven
@@ -2648,24 +2912,23 @@ compile 'info.picocli:picocli:3.0.1-SNAPSHOT'
 <dependency>
   <groupId>info.picocli</groupId>
   <artifactId>picocli</artifactId>
-  <version>3.0.1-SNAPSHOT</version>
+  <version>3.6.0-SNAPSHOT</version>
 </dependency>
 ----
 
 === Scala SBT
 ----
-libraryDependencies += "info.picocli" % "picocli" % "3.0.1-SNAPSHOT"
+libraryDependencies += "info.picocli" % "picocli" % "3.6.0-SNAPSHOT"
 ----
 
 === Ivy
 
 ----
-<dependency org="info.picocli" name="picocli" rev="3.0.1-SNAPSHOT" />
+<dependency org="info.picocli" name="picocli" rev="3.6.0-SNAPSHOT" />
 ----
 
 === Source
 
-[source,java]
-----
-include::../src/main/java/picocli/CommandLine.java[]
-----
+Picocli has only one source file: link:../src/main/java/picocli/CommandLine.java[CommandLine.java].
+This facilitates including it in your project in source form to avoid having an external dependency on picocli.
+
