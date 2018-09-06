@@ -241,21 +241,25 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 ===================================================================
 --- src/test/java/picocli/I18nTest.java	(revision )
 +++ src/test/java/picocli/I18nTest.java	(revision )
-@@ -19,6 +19,13 @@
+@@ -19,6 +19,17 @@
  import org.junit.Rule;
  import org.junit.Test;
  import org.junit.contrib.java.lang.system.ProvideSystemProperty;
++import picocli.CommandLine.Command;
 +import picocli.CommandLine.Model.ArgSpec;
 +import picocli.CommandLine.Model.OptionSpec;
 +import picocli.CommandLine.Model.PositionalParamSpec;
++import picocli.CommandLine.Option;
++import picocli.CommandLine.Parameters;
 +
++import java.io.File;
 +import java.util.List;
 +import java.util.Locale;
 +import java.util.ResourceBundle;
  
  import static org.junit.Assert.*;
  
-@@ -172,7 +179,49 @@
+@@ -172,7 +183,49 @@
                  "  i18n-sub  i18n-sub header (only one line)%n" +
                  "Shared footer heading%n" +
                  "footer for i18n-top%n");
@@ -306,7 +310,7 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
      }
  
      @Test
-@@ -201,9 +250,152 @@
+@@ -201,9 +254,266 @@
                  "  help  i18n-sub HELP command header%n" +
                  "Shared footer heading%n" +
                  "footer for i18n-sub%n");
@@ -326,7 +330,7 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
  
 +    @Test
 +    public void testGetResourceBundle_nullIfNotSpecified() {
-+        @CommandLine.Command class Noop {}
++        @Command class Noop {}
 +        CommandLine cmd = new CommandLine(new Noop());
 +        assertNull(cmd.getResourceBundle());
 +    }
@@ -347,7 +351,7 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 +
 +    @Test
 +    public void testSetResourceBundle_canBeObtainedWithGet() {
-+        @CommandLine.Command class Noop {}
++        @Command class Noop {}
 +        CommandLine cmd = new CommandLine(new Noop());
 +        assertNull(cmd.getResourceBundle());
 +
@@ -358,7 +362,7 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 +
 +    @Test
 +    public void testSetResourceBundle_descriptionsFromBundle() {
-+        @CommandLine.Command class Noop {}
++        @Command class Noop {}
 +        CommandLine cmd = new CommandLine(new Noop());
 +        assertNull(cmd.getResourceBundle());
 +        assertArrayEquals(new String[0], cmd.getCommandSpec().usageMessage().header());
@@ -461,7 +465,122 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 +            assertSame(arg.toString(), orig, arg.messages().resourceBundle());
 +        }
 +    }
++
++    @Command(name = "git", mixinStandardHelpOptions = true, version = "picocli-3.6.0")
++    static class Git {
++        @Option(names = "--git-dir", descriptionKey = "GITDIR")
++        File path;
++
++        @Command
++        void clone(@Option(names = {"-l", "--local"}) boolean local,
++                   @Option(names = "-q") boolean quiet,
++                   @Option(names = "-v") boolean verbose,
++                   @Option(names = {"-b", "--branch"}) String branch,
++                   @Parameters(index = "0", paramLabel = "<repository>") String repo) {
++            // ... implement business logic
++        }
++
++        @Command
++        void commit(@Option(names = {"-m", "--message"}) String commitMessage,
++                    @Option(names = "--squash", paramLabel = "<commit>") String squash,
++                    @Parameters(paramLabel = "<file>") File[] files) {
++            // ... implement business logic
++        }
++
++        @Command
++        void push(@Option(names = {"-f", "--force"}) boolean force,
++                  @Option(names = "--tags") boolean tags,
++                  @Parameters(index = "0", paramLabel = "<repository>") String repo) {
++            // ... implement business logic
++        }
++    }
++
++    @Test
++    public void testCommandMethodWithoutResources() {
++
++        CommandLine git = new CommandLine(new Git());
++        String gitUsage = String.format("" +
++                "Usage: git [-hV] [--git-dir=<path>] [COMMAND]%n" +
++                "      --git-dir=<path>%n" +
++                "  -h, --help             Show this help message and exit.%n" +
++                "  -V, --version          Print version information and exit.%n" +
++                "Commands:%n" +
++                "  clone%n" +
++                "  commit%n" +
++                "  push%n");
++        assertEquals(gitUsage, git.getUsageMessage());
++
++        String cloneUsage = String.format("" +
++                "Usage: git clone [-lqv] [-b=<arg3>] <repository>%n" +
++                "      <repository>%n" +
++                "  -b, --branch=<arg3>%n" +
++                "  -l, --local%n" +
++                "  -q%n" +
++                "  -v%n");
++        assertEquals(cloneUsage, git.getSubcommands().get("clone").getUsageMessage());
++
++        String commitUsage = String.format("" +
++                "Usage: git commit [--squash=<commit>] [-m=<arg0>] [<file>...]%n" +
++                "      [<file>...]%n" +
++                "      --squash=<commit>%n" +
++                "  -m, --message=<arg0>%n");
++        assertEquals(commitUsage, git.getSubcommands().get("commit").getUsageMessage());
++
++        String pushUsage = String.format("" +
++                "Usage: git push [-f] [--tags] <repository>%n" +
++                "      <repository>%n" +
++                "      --tags%n" +
++                "  -f, --force%n");
++        assertEquals(pushUsage, git.getSubcommands().get("push").getUsageMessage());
++    }
++
++    @Test
++    public void testCommandMethodWithResources() {
++
++        CommandLine git = new CommandLine(new Git());
++        git.setResourceBundle(ResourceBundle.getBundle("picocli.command-method-demo"));
++
++        String gitUsage = String.format("" +
++                "Usage: git [-hV] [--git-dir=<path>] [COMMAND]%n" +
++                "Version control system%n" +
++                "      --git-dir=<path>   Set the path to the repository%n" +
++                "  -h, --help             Show this help message and exit.%n" +
++                "  -V, --version          Print version information and exit.%n" +
++                "Commands:%n" +
++                "  clone   Clone a repository into a new directory%n" +
++                "  commit  Record changes to the repository%n" +
++                "  push    Update remote refs along with associated objects%n");
++        assertEquals(gitUsage, git.getUsageMessage());
++
++        String cloneUsage = String.format("" +
++                "Usage: git clone [-lqv] [-b=<arg3>] <repository>%n" +
++                "Clone a repository into a new directory%n" +
++                "      <repository>      The (possibly remote) repository to clone from.%n" +
++                "  -b, --branch=<arg3>   Point to <name> branch instead of HEAD.%n" +
++                "  -l, --local           Bypass the normal \"Git aware\" transport mechanism.%n" +
++                "  -q                    Operate quietly.%n" +
++                "  -v                    Run verbosely.%n");
++        assertEquals(cloneUsage, git.getSubcommands().get("clone").getUsageMessage());
++
++        String commitUsage = String.format("" +
++                "Usage: git commit [--squash=<commit>] [-m=<arg0>] [<file>...]%n" +
++                "Record changes to the repository%n" +
++                "      [<file>...]         The files to commit.%n" +
++                "      --squash=<commit>   Construct a commit message for use with rebase%n" +
++                "                            --autosquash.%n" +
++                "  -m, --message=<arg0>    Use the given <msg> as the commit message.%n");
++        assertEquals(commitUsage, git.getSubcommands().get("commit").getUsageMessage());
++
++        String pushUsage = String.format("" +
++                "Usage: git push [-f] [--tags] <repository>%n" +
++                "Update remote refs along with associated objects%n" +
++                "      <repository>   The \"remote\" repository that is destination of a push operation.%n" +
++                "      --tags         All refs under refs/tags are pushed.%n" +
++                "  -f, --force        Disable checks.%n");
++        assertEquals(pushUsage, git.getSubcommands().get("push").getUsageMessage());
++    }
  }
+
 ```
 
 SharedMessages_ja.properties
@@ -503,6 +622,31 @@ i18n-top.i18n-sub.help.usage.header = i18n-sub\u7528 HELP \u30b3\u30de\u30f3\u30
 
 ```
 
+command-method-demo
 
+```
+# shared between all commands
+help = Show this help message and exit.
+version = Print version information and exit.
 
+# command-specific strings
+git.usage.description = Version control system
+git.GITDIR = Set the path to the repository
 
+git.clone.usage.description = Clone a repository into a new directory
+git.clone.local = Bypass the normal "Git aware" transport mechanism.
+git.clone.q = Operate quietly.
+git.clone.v = Run verbosely.
+git.clone.branch = Point to <name> branch instead of HEAD.
+git.clone.<repository>[0] = The (possibly remote) repository to clone from.
+
+git.commit.usage.description = Record changes to the repository
+git.commit.message = Use the given <msg> as the commit message.
+git.commit.squash = Construct a commit message for use with rebase --autosquash.
+git.commit.<file>[0..*] = The files to commit.
+
+git.push.usage.description = Update remote refs along with associated objects
+git.push.force = Disable checks.
+git.push.tags = All refs under refs/tags are pushed.
+git.push.<repository>[0] = The "remote" repository that is destination of a push operation.
+```
