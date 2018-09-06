@@ -2272,7 +2272,9 @@ Command attributes may be defined multiple times, but only one value is preserve
 == Internationalization
 
 From version 3.6, usage help message sections and the description for options and positional parameters can be specified in a resource bundle.
-A resource bundle can be set via annotations and programmatically. Annotation example:
+A resource bundle can be set via annotations and programmatically.
+
+Annotation example:
 
 [source,java]
 ----
@@ -2304,13 +2306,13 @@ usage.descriptionHeading = Description:%n
 usage.description.0 = first line
 usage.description.1 = second line
 usage.description.2 = third line
-usage.synopsisHeading = Usage:&#92;u0020
+usage.synopsisHeading = Usage:\u0020
 
 # Leading whitespace is removed by default.
-# Start with &#92;u0020 to keep the leading whitespace.
+# Start with \u0020 to keep the leading whitespace.
 usage.customSynopsis.0 =      Usage: ln [OPTION]... [-T] TARGET LINK_NAME   (1st form)
-usage.customSynopsis.1 = &#92;u0020 or:  ln [OPTION]... TARGET                  (2nd form)
-usage.customSynopsis.2 = &#92;u0020 or:  ln [OPTION]... TARGET... DIRECTORY     (3rd form)
+usage.customSynopsis.1 = \u0020 or:  ln [OPTION]... TARGET                  (2nd form)
+usage.customSynopsis.2 = \u0020 or:  ln [OPTION]... TARGET... DIRECTORY     (3rd form)
 
 # Headings can contain the %n character to create multi-line values.
 usage.parameterListHeading = %nPositional parameters:%n
@@ -2329,7 +2331,7 @@ version = Print version information and exit.
 
 Resources for multiple commands can be specified in a single ResourceBundle. Keys and their value can be
 shared by multiple commands (so you don't need to repeat them for every command), but keys can be prefixed with
-`fully qualified command name + "."` to specify different values for different commands.
+`command name + "."` to specify different values for different commands.
 The most specific key wins. For example:
 
 [source]
