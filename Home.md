@@ -26,15 +26,16 @@
 * supports multi-value options
 * supports Maps for options and positional parameters (like `-Dkey=value` Java system properties)
 * intuitive model for how many arguments an option consumes
-* allows any option prefix
 * fluent API 
 * convenience methods for Runnable and Callable commands
 * supports both mixins and subclassing for reuse
 * built-in support for standard `--help` and `--version` options (zero code)
 * built-in `help` subcommand
 * uses `STDERR` for error messages, `STDOUT` for requested help by default
-* parser tracing to facilitate troubleshooting
+* allows any option prefix
 * POSIX-style clustered short options
+* highly configurable parser
+* parser tracing to facilitate troubleshooting
 * quality documentation
 * built-in Groovy script support
 * easily integrates with Dependency Injection containers
