@@ -20,9 +20,9 @@
 * nested sub-subcommands 
 * strongly typed option parameters
 * strongly typed positional parameters
-* interactive password options
 * many, many built-in types
 * easily add custom type converters
+* interactive password options
 * supports multi-value options
 * supports Maps for options and positional parameters (like `-Dkey=value` Java system properties)
 * intuitive model for how many arguments an option consumes
