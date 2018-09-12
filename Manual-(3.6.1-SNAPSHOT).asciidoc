@@ -1,13 +1,15 @@
 = picocli - a mighty tiny command line interface
 //:author: Remko Popma
 //:email: rpopma@apache.org
-:revnumber: 3.6.0-SNAPSHOT
-:revdate: 2018-08-14
+:revnumber: 3.6.1-SNAPSHOT
+:revdate: 2018-09-12
 :toc: left
 :numbered:
 :toclevels: 2
 :toc-title: Features
 :source-highlighter: coderay
+//:source-highlighter: highlightjs
+//:highlightjs-theme: darkula
 :icons: font
 :imagesdir: images
 
@@ -613,13 +615,16 @@ class TypeDemo {
 == Default Values
 It is possible to define a default value for an option or positional parameter, that is assigned when the user did not specify this option or positional parameter on the command line.
 
+=== Field Values
 For annotated fields, it is simplest to declare the field with a value:
 [source,java]
 ----
 @Option(names = "-c", description = "The count (default: ${DEFAULT-VALUE})")
 int count = 123; // default value is 123
 ----
-For <<option-parameters-methods,`@Option` and `@Parameters`-annotated methods>> and <<command-methods,`@Command`-annotated methods>>, use the `defaultValue` annotation attribute. For example, for an annotated interface:
+
+=== `defaultValue` Annotation
+For <<option-parameters-methods,@Option and @Parameters-annotated methods>> and <<command-methods,@Command-annotated methods>>, use the `defaultValue` annotation attribute. For example, for an annotated interface:
 [source,java]
 ----
 interface Spec {
@@ -651,6 +656,38 @@ class CommandMethod {
 ----
 
 Note that you can use the `${DEFAULT-VALUE}` variable in the `description` of the option or positional parameter and picocli will <<Show Default Values,show>> the actual default value.
+
+=== Default Provider
+Finally, you can specify a default provider in the `@Command` annotation:
+
+[source,java]
+----
+@Command(defaultValueProvider = MyDefaultProvider.class)
+class MyCommand // ...
+----
+
+The default provider allows you to get default values from a configuration file or some other central place.
+Default providers need to implement the `picocli.CommandLine.IDefaultValueProvider` interface:
+
+[source,java]
+----
+public interface IDefaultValueProvider {
+
+    /**
+     * Returns the default value for an option or positional parameter or {@code null}.
+     * The returned value is converted to the type of the option/positional parameter
+     * via the same type converter used when populating this option/positional
+     * parameter from a command line argument.
+     *
+     * @param argSpec the option or positional parameter, never {@code null}
+     * @return the default value for the option or positional parameter, or {@code null} if
+     *       this provider has no default value for the specified option or positional parameter
+     * @throws Exception when there was a problem obtaining the default value
+     */
+    String defaultValue(ArgSpec argSpec) throws Exception;
+}
+----
+
 
 == Multiple Values
 Multi-valued options and positional parameters are annotated fields that can capture multiple values from the command line.
@@ -2299,7 +2336,7 @@ Example properties resource bundle:
 # Usage Help Message Sections
 # ---------------------------
 # Numbered resource keys can be used to create multi-line sections.
-usage.headerHeading = This is my app. It does stuff.%n
+usage.headerHeading = This is my app. It does stuff. Good stuff.%n
 usage.header   = header first line
 usage.header.0 = header second line
 usage.descriptionHeading = Description:%n
@@ -2484,31 +2521,16 @@ For example:
 
 [source,java]
 ----
-@Command(name = "git", mixinStandardHelpOptions = true, version = "picocli-3.6.0")
+@Command(name = "git", mixinStandardHelpOptions = true,
+         resourceBundle = "Git_Messages", version = "picocli-3.6.0")
 class Git {
     @Option(names = "--git-dir", descriptionKey = "GITDIR")
     Path path;
 
     @Command
-    void clone(@Option(names = {"-l", "--local"}) boolean local,
-               @Option(names = "-q") boolean quiet,
-               @Option(names = "-v") boolean verbose,
-               @Option(names = {"-b", "--branch"}) String branch,
-               @Parameters(index = "0", paramLabel = "<repository>") String repo) {
-        // ... implement business logic
-    }
-
-    @Command
     void commit(@Option(names = {"-m", "--message"}) String commitMessage,
                 @Option(names = "--squash", paramLabel = "<commit>") String squash,
                 @Parameters(paramLabel = "<file>") File[] files) {
-        // ... implement business logic
-    }
-
-    @Command
-    void push(@Option(names = {"-f", "--force"}) boolean force,
-              @Option(names = "--tags") boolean tags,
-              @Parameters(index = "0", paramLabel = "<repository>") String repo) {
         // ... implement business logic
     }
 }
@@ -2518,17 +2540,13 @@ Use `@Command(addMethodSubcommands = false)` on the class `@Command` annotation 
 
 ==== Description Text in ResourceBundle
 
-The usage help of the above top-level `git` example command is very minimal:
+The usage help of the above `git commit` example command is very minimal:
 
 ----
-Usage: git [-hV] [--git-dir=<path>] [COMMAND]
-      --git-dir=<path>
-  -h, --help             Show this help message and exit.
-  -V, --version          Print version information and exit.
-Commands:
-  clone
-  commit
-  push
+Usage: git commit [--squash=<commit>] [-m=<arg0>] [<file>...]
+      [<file>...]
+      --squash=<commit>
+  -m, --message=<arg0>
 ----
 
 You can use a <<Internationalization,resource bundle>> to move the descriptions out of the code:
@@ -2542,36 +2560,21 @@ version = Print version information and exit.
 git.usage.description = Version control system
 git.GITDIR = Set the path to the repository
 
-git.clone.usage.description = Clone a repository into a new directory
-git.clone.local = Bypass the normal "Git aware" transport mechanism.
-git.clone.q = Operate quietly.
-git.clone.v = Run verbosely.
-git.clone.branch = Point to <name> branch instead of HEAD.
-git.clone.<repository>[0] = The (possibly remote) repository to clone from.
-
 git.commit.usage.description = Record changes to the repository
 git.commit.message = Use the given <msg> as the commit message.
 git.commit.squash = Construct a commit message for use with rebase --autosquash.
 git.commit.<file>[0..*] = The files to commit.
-
-git.push.usage.description = Update remote refs along with associated objects
-git.push.force = Disable checks.
-git.push.tags = All refs under refs/tags are pushed.
-git.push.<repository>[0] = The "remote" repository that is destination of a push operation.
 ----
 
-With this resource bundle, the usage help for the `git` command looks like this:
+With this resource bundle, the usage help for the `git commit` command looks like this:
 
 ----
-Usage: git [-hV] [--git-dir=<path>] [COMMAND]
-Version control system
-      --git-dir=<path>   Set the path to the repository
-  -h, --help             Show this help message and exit.
-  -V, --version          Print version information and exit.
-Commands:
-  clone   Clone a repository into a new directory
-  commit  Record changes to the repository
-  push    Update remote refs along with associated objects
+Usage: git commit [--squash=<commit>] [-m=<arg0>] [<file>...]
+Record changes to the repository
+      [<file>...]         The files to commit.
+      --squash=<commit>   Construct a commit message for use with rebase
+                            --autosquash.
+  -m, --message=<arg0>    Use the given <msg> as the commit message.
 ----
 
 === Less Boilerplate
@@ -3019,7 +3022,7 @@ The script body is executed if the user input was valid and did not request usag
 
 [source,groovy]
 ----
-@Grab('info.picocli:picocli:3.6.0-SNAPSHOT')
+@Grab('info.picocli:picocli:3.6.1-SNAPSHOT')
 @Command(name = "myScript",
         mixinStandardHelpOptions = true, // add --help and --version options
         description = "@|bold Groovy script|@ @|underline picocli|@ example")
@@ -3044,7 +3047,7 @@ CAUTION: When using a Groovy version older than 2.4.7, use this workaround for t
 
 [source,groovy]
 ----
-@Grab('info.picocli:picocli:3.6.0-SNAPSHOT')
+@Grab('info.picocli:picocli:3.6.1-SNAPSHOT')
 @GrabExclude('org.codehaus.groovy:groovy-all') // work around GROOVY-7613
 ...
 ----
@@ -3146,7 +3149,7 @@ See the <<Source,source code>> below. Copy and paste it into a file called `Comm
 
 === Gradle
 ----
-compile 'info.picocli:picocli:3.6.0-SNAPSHOT'
+compile 'info.picocli:picocli:3.6.1-SNAPSHOT'
 ----
 
 === Maven
@@ -3154,19 +3157,19 @@ compile 'info.picocli:picocli:3.6.0-SNAPSHOT'
 <dependency>
   <groupId>info.picocli</groupId>
   <artifactId>picocli</artifactId>
-  <version>3.6.0-SNAPSHOT</version>
+  <version>3.6.1-SNAPSHOT</version>
 </dependency>
 ----
 
 === Scala SBT
 ----
-libraryDependencies += "info.picocli" % "picocli" % "3.6.0-SNAPSHOT"
+libraryDependencies += "info.picocli" % "picocli" % "3.6.1-SNAPSHOT"
 ----
 
 === Ivy
 
 ----
-<dependency org="info.picocli" name="picocli" rev="3.6.0-SNAPSHOT" />
+<dependency org="info.picocli" name="picocli" rev="3.6.1-SNAPSHOT" />
 ----
 
 === Source
