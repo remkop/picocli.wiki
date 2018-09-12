@@ -21,11 +21,11 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 * Arguments can be broken up by specifying a `split` regular expression; no need to implement a `IParameterSplitter` interface
 * Strongly typed collections (not only Lists) just work; no need to implement a `IStringConverter<List>` interface
 * Strongly typed Maps (not only Map<String, String>) just work; no need for a `@DynamicParameter` annotation
-* No `IDefaultProvider`, no `IParameterValidator` (I'm open to be convinced otherwise, but I just didn't see how picocli interfaces would add more value than applications implementing a custom solution.)
+* No `IParameterValidator` (I'm open to be convinced otherwise, but I just didn't see how picocli interfaces would add more value than applications implementing a custom solution.)
 
 === Picocli Conveniences
 * Register nested subcommands via http://picocli.info/#_nested_sub_subcommands[annotations or fluent API].
-* Fluent and compact API to http://picocli.info/#_less_boilerplate[minimize boilerplate] client code.
+* Fluent and compact API to http://picocli.info/#_less_boilerplate[minimize boilerplate] client code: `Runnable` and `Callable` classes and https://picocli.info/#command-methods[@Command-annotated methods] can parse the command line and run the business logic in a single line of code.
 * Powerful parser http://picocli.info/#_tracing[tracing].
 * Many built-in type converters for commonly used types.
 * Works with Java 5 or higher (but is designed to facilitate the use of Java 8 lambdas). JCommander requires Java 8.
@@ -34,6 +34,5 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 == Some JCommander features not yet implemented in picocli (but on the todo list)
 * case-insensitive option name matching 
 * support for abbreviated options 
-* internationalization 
 * initializing custom objects from multiple command line arguments (equivalent to `@SubParameter` annotation)
 
