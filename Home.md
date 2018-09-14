@@ -28,7 +28,7 @@
 * intuitive model for how many arguments an option consumes
 * fluent API 
 * convenience methods for Runnable and Callable `@Command` classes
-* convenience methods for `@Command` methods
+* or easily run `@Command` methods
 * supports both mixins and subclassing for reuse
 * built-in support for standard `--help` and `--version` options (zero code)
 * built-in `help` subcommand
