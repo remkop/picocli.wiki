@@ -1,6 +1,6 @@
 = How does picocli compare to JCommander?
 
-If you like JCommander you’ll love picocli. Picocli is JCommander on steroids. 
+If you like JCommander you’ll love picocli. Picocli is like JCommander on steroids. 
 
 JCommander is a great product and is one of the https://github.com/remkop/picocli/wiki/CLI-Comparison[sources] of inspiration for picocli. This page gives a quick overview of the differences between picocli and JCommander. The views below are my views, and as picocli's author I am biased. I still hope this page is useful for people that are trying to decide which command line parsing library to use.
 
