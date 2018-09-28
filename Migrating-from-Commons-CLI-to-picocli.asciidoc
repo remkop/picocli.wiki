@@ -208,7 +208,7 @@ try {
         printUsage(System.out);
         exitStatus = 0;
     } else {
-        // run the business logic
+        exitStatus = runBusinessLogic();
     }
 } catch (ParseException pex) {
     exitStatus = EXIT_WITH_CLI_VIOLATION;
