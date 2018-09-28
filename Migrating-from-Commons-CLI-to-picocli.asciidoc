@@ -240,18 +240,22 @@ For applications that want to control the exit code, one idea is to create a cus
 [source,java]
 ----
 public static void main(String[] args) {
-    class MyErrorHandler extends DefaultExceptionHandler<List<Object>> {
-        @Override
-        public List<Object> handleExecutionException(ExecutionException ex,
-                                                     ParseResult parseResult) {
-            ex.getCause().printStackTrace();
-            System.exit(EXIT_WITH_CHECKSTYLE_EXCEPTION_CODE);
-            return null;
+    Integer exitCode;
+    try {
+        ParseResult parseResult = new CommandLine(new Main())
+                .setUsageHelpWidth(HELP_WIDTH).parse(args);
+        if (!CommandLine.printHelpIfRequested(parseResult)) {
+            exitCode = call();
         }
+    } catch (ParameterException ex) {
+        exitCode = EXIT_WITH_INVALID_USER_INPUT_CODE;
+        System.err.println(ex.getMessage());
+        ex.getCommandLine().usage(System.err);
+    } catch (CheckstyleException ex) {
+        exitCode = EXIT_WITH_CHECKSTYLE_EXCEPTION_CODE;
+        ex.printStackTrace();
     }
-    new CommandLine(new Main()).parseWithHandlers(
-            new RunLast(),
-            new MyErrorHandler().andExit(EXIT_WITH_INVALID_USER_INPUT_CODE));
+    System.exit(exitCode);
 }
 ----
 
