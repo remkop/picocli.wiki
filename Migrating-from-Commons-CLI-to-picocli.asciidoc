@@ -221,7 +221,6 @@ try {
 System.exit(exitStatus);
 ----
 
-image::http://picocli.info/images/WhereIsMyCode.png[Dude, where's my code?,width=300]
 
 By making your command implement `Runnable` or `Callable`, you can take advantage of picocli's convenience methods that take care of most of the above, so the application can focus on the business logic. At its simplest, this can look something like this:
 
@@ -235,7 +234,7 @@ public class Main implements Callable<Integer> {
     public Integer call() throws CheckstyleException { ...
 ----
 
-For applications that want to control the exit code, one idea is to create a custom exception handler:
+Checkstyle needs to control the exit code, and the code below shows one way to accomplish this:
 
 [source,java]
 ----
