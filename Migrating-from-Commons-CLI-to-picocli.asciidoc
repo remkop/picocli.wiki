@@ -196,7 +196,7 @@ When the parser is done, the application needs to run its business logic, but fi
 With Commons CLI, this looks something like this:
 [source,java]
 ----
-int exitStatus = 0;
+int exitStatus;
 try {
     CommandLine commandLine = new DefaultParser().parse(buildOptions(), args);
 
@@ -223,18 +223,36 @@ System.exit(exitStatus);
 
 image::http://picocli.info/images/WhereIsMyCode.png[Dude, where's my code?,width=300]
 
-By making your command implement `Runnable` or `Callable`, you can take advantage of picocli's convenience methods that take care of most of the above, so the application can focus on the business logic. This can look something like this:
+By making your command implement `Runnable` or `Callable`, you can take advantage of picocli's convenience methods that take care of most of the above, so the application can focus on the business logic. At its simplest, this can look something like this:
 
 [source,java]
 ----
-Integer exitStatus = 0;
-try {
-    exitStatus = CommandLine.call(new CliOptions(), args);
-} catch (ExecutionException ex) {
-    exitStatus = EXIT_WITH_CHECKSTYLE_EXCEPTION_CODE;
-    ex.getCause().printStackTrace();
+public class Main implements Callable<Integer> {
+    public static void main(String[] args) {
+        CommandLine.call(new Main(), args);
+    }
+
+    public Integer call() throws CheckstyleException { ...
+----
+
+For applications that want to control the exit code, one idea is to create a custom exception handler:
+
+[source,java]
+----
+public static void main(String[] args) {
+    class MyErrorHandler extends DefaultExceptionHandler<List<Object>> {
+        @Override
+        public List<Object> handleExecutionException(ExecutionException ex,
+                                                     ParseResult parseResult) {
+            ex.getCause().printStackTrace();
+            System.exit(EXIT_WITH_CHECKSTYLE_EXCEPTION_CODE);
+            return null;
+        }
+    }
+    new CommandLine(new Main()).parseWithHandlers(
+            new RunLast(),
+            new MyErrorHandler().andExit(EXIT_WITH_INVALID_USER_INPUT_CODE));
 }
-System.exit(exitStatus == null ? 0 : exitStatus.intValue());
 ----
 
 ==== Automatic Help
@@ -325,6 +343,8 @@ public final class Main
 
 === Spotbugs
 
+Spotbugs configuration to suppress false positive warnings:
+
 [source,xml]
 ----
 <FindBugsFilter>
@@ -373,5 +393,5 @@ To summarize some of the main points when converting an application from Commons
 * You can use https://picocli.info/#option-parameters-methods[annotated methods] for options and positional parameters that require more validation than just type conversion.
 * Use strong types like `java.nio.file.Path` or `java.util.regex.Pattern` where possible for option and positional parameter fields.
 * Use `enum` types for options or positional parameters with a limited set of valid values. Not only will picocli validate the input for you, you can also https://picocli.info/#_show_default_values[show all values] in the usage help message with `@Option(description = "Option x. Valid values: ${COMPLETION-CANDIDATES}")`.
-* Be aware that the Commons CLI default parser will recognize both single hyphen and double hyphen long options, even though the usage help message will only show options with double hyphens. You need to decide whether to continue to support this. Use picocli https://picocli.info/#_hidden_options_and_parameters["hidden"] options to declare long options with a single hyphen if you want to mimic the exact same behaviour as Commons CLI: hidden options won't be shown in the usage help message.
+* Be aware that the Commons CLI default parser will recognize both single hyphen and double hyphen long options, even though the usage help message will only show options with double hyphens. You need to decide whether to continue to support this. Use `@Option(names = "-xxx", hidden = true)` to declare long options with a single hyphen if you want to mimic the exact same behaviour as Commons CLI: hidden options picocli https://picocli.info/#_hidden_options_and_parameters[won't be shown] in the usage help message.
 
