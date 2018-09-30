@@ -1,6 +1,6 @@
 = Migrating from Commons CLI to picocli
 
-Commons CLI, initially released in 2002, is perhaps the most widely used java command line parser, but its API shows its age. 
+Commons CLI, initially released in 2002, is perhaps the most widely used java command line parser, but its API shows its age.
 Applications looking for a modern approach with a minimum of boilerplate code may be interested in picocli. Picocli offers a fluent API with strong typing, usage help with ANSI colors, autocompletion and a host of other features. How do you migrate your Commons CLI-based application to picocli? Let's take a look using http://checkstyle.sourceforge.net[Checkstyle] as an example.
 
 == Command Line Application Patterns
@@ -53,7 +53,7 @@ private static Options buildOptions() {
 
 ==== Picocli Example
 
-In picocli you can define supported options either programmatically with builders, similar to the Commons CLI approach, or declaratively with annotations. 
+In picocli you can define supported options either programmatically with builders, similar to the Commons CLI approach, or declaratively with annotations.
 
 The annotations style (example follows below), is likely the preferred option for most applications because it is more declarative and results in less code. The programmatic API is useful for dynamic applications where not all options are known in advance. If you're interested in the programmatic approach, take a look at the the `CommandSpec` and adding `OptionSpec` and `PositionalParamSpec` classes. See also https://github.com/remkop/picocli/wiki/Programmatic-API[Programmatic API] for more detail.
 
@@ -76,15 +76,15 @@ boolean printAST;
 
 ==== Declarative
 
-image:http://hanslodge.com/images/6ip5GEeKT.jpg[width=200]
+image:https://picocli.info/images/declare.jpg[width=200]
 
-You immediately note a few things. First, all information is now in one place. 
+You immediately note a few things. First, all information is now in one place.
 
 With Commons CLI, you build a specification by calling a method with String values. One drawback of a Commons CLI-like API is that good style compels client code to define constants to avoid "magic values", like the Checkstyle `Main` class dutifully does. Annotations only accept String literals, so definition and usage are automatically placed together without the need to declare constants. In this case, that arguably results in cleaner code.
 
 ==== Types
 
-image::http://picocli.info/images/Type.jpg[width=200]
+image::https://picocli.info/images/Type.jpg[width=200]
 
 Another thing that is interesting is that we went from using `true` or `false` in Commons CLI to denote whether the option takes an argument or not:
 
@@ -117,7 +117,7 @@ Based on the type, picocli "knows" how many arguments the option needs: `boolean
 Picocli can generate bash completion scripts and JLine Completer candidates, to make your application easier to use for end users. This works best when the options are strongly typed. For example, enums will allow picocli to generate completions with all valid parameters for a given option.
 
 ==== Type Conversion
-image:http://www.convertwriteservices.com/img/conversion.png[width=200]
+image:https://picocli.info/images/convert.png[width=200]
 
 Picocli converts the option parameter String value to the field type. This is convenient: not only does it save the application from doing this work, it also provides some minimal validation on the user input. If the conversion fails, a `ParameterException` is thrown with a user-friendly error message. We will take another look at error handling later. Picocli comes with built-in converters for many, many types, but you can easily provide a custom type converter.
 
@@ -128,20 +128,20 @@ private static List<Pattern> getExclusions(CommandLine commandLine) {
     final List<Pattern> result = new ArrayList<>();
 
     // ...
-    
+
     if (commandLine.hasOption(OPTION_X_NAME)) {
         for (String value : commandLine.getOptionValues(OPTION_X_NAME)) {
             result.add(Pattern.compile(value));
         }
     }
-    
+
     return result;
 }
 ----
 By contract, in picocli you would simply declare the option on a `List<Pattern>` (or a `Pattern[]` array) field:
 [source,java]
 ----
-@Option(names = {"-x", "--exclude-regexp"}, 
+@Option(names = {"-x", "--exclude-regexp"},
         description = "Regular expression of directory to exclude from CheckStyle")
 List<Pattern> exclusionPatterns;
 ----
@@ -149,7 +149,7 @@ Since picocli has a built-in converter for `java.util.regex.Pattern`, this is al
 Picocli will instantiate and populate the list if one or more `-x` options are specified on the command line.
 
 ==== Option Names
-image:https://www.sba.gov/sites/default/files/2017-04/BGG_Choose_Business_Name_DBA.jpg[width=200]
+image:https://picocli.info/images/name.jpg[width=200]
 
 Finally, Commons CLI supports "short" and "long" options, like `-t` and `--tree`. (Interestingly, the Commons CLI  `DefaultParser` will also accept user input where the `-tree` long option is specified with a single hyphen, even though this is not shown in the usage help message.)
 
@@ -161,7 +161,7 @@ Picocli lets you have any number of options, with any prefix. For example, this 
 ----
 
 ==== Positional Parameters
-image:http://www.traffic-services.ca/images/location.jpg[width=200]
+image:https://picocli.info/images/location.jpg[width=200]
 
 A final thing to notice is how positional parameters are handled. In Commons CLI you cannot define positional parameters up front. Instead, its `CommandLine` parse result class has a method `getArgs` that returns the positional parameters as an array of Strings. The Checkstyle `Main` class uses this to create the list of `File` objects to process.
 
@@ -179,7 +179,7 @@ The `arity = "1..*"` here means that at least one file must be specified, or pic
 Unline Commons CLI, picocli's usage help message will show an entry for all positional parameters, using the specified parameter label and description. (If the parameter label is omitted picocli will use the field name in `<` and `>` fish brackets.) We will revisit the usage help message later.
 
 === Parsing the Command Line Arguments
-image:https://www.dnvgl.com/Images/SimBuck_1134x350_tcm8-2468.jpg[width=400]
+image:https://picocli.info/images/pipeline.jpg[width=400]
 
 Commons CLI has a `CommandLineParser` interface with a `parse` method that returns a `CommandLine` representing the parse result. The application then calls `CommandLine.hasOption(String)` to see if a flag was set, or `CommandLine.getOptionValue(String)` to get the option value.
 
@@ -260,7 +260,7 @@ public static void main(String[] args) {
 
 ==== Automatic Help
 
-image::http://picocli.info/images/AskingForHelp.jpg[width=200]
+image::https://picocli.info/images/AskingForHelp.jpg[width=200]
 
 If the user requested version information or usage help, picocli's `CommandLine.call` method automatically prints the user requested information, and returns a `null` result. Otherwise, the method returns the result of invoking `CliOptions.call()`.
 
@@ -275,7 +275,7 @@ boolean usageHelpRequested;
 Any exceptions thrown by the business logic in the `call` method are caught by picocli and rethrown as an `ExecutionException`. For applications with nested subcommands, this exception allows them to detect which subcommand threw the error.
 
 ==== Standard Error and Standard Out
-A nice bonus is that picocli carefully follows command line application conventions in the above: if help is requested, it is printed to _standard out_, so that users can pipe it to utilities like `grep` or `less`. 
+A nice bonus is that picocli carefully follows command line application conventions in the above: if help is requested, it is printed to _standard out_, so that users can pipe it to utilities like `grep` or `less`.
 
 However, if an error occurs, picocli will print the error message and usage help to the _standard error_ stream. This way, the output of the application can safely be piped to another application. There is no risk that the next application will receive and parse an error message instead of the expected output by accident.
 
@@ -285,12 +285,12 @@ Commons CLI offers a `HelpFormatter` class to customize the usage help message, 
 [source,java]
 ----
 Options options = new Options();
-options.addOption(OPTION_C_NAME, true, "Sets the check configuration file to use."); 
+options.addOption(OPTION_C_NAME, true, "Sets the check configuration file to use.");
 ...
 
-HelpFormatter formatter = new HelpFormatter();    
-formatter.setWidth(HELP_WIDTH);    
-formatter.printHelp(String.format("java %s [options] -c <config.xml> file...",    
+HelpFormatter formatter = new HelpFormatter();
+formatter.setWidth(HELP_WIDTH);
+formatter.printHelp(String.format("java %s [options] -c <config.xml> file...",
         Main.class.getName()), options);
 ----
 
@@ -299,16 +299,16 @@ In contrast, a picocli-based application can easily customize the usage help mes
 For Checkstyle, we kept it simple and just added a better description. The source code looks like this:
 [source,java]
 ----
-@Command(name = "checkstyle", description = "Checkstyle verifies that the specified "  
-         + "source code files adhere to the specified rules. By default errors are "  
-         + "reported to standard out in plain format. Checkstyle requires a configuration "  
-         + "XML file that configures the checks to apply.",  
+@Command(name = "checkstyle", description = "Checkstyle verifies that the specified "
+         + "source code files adhere to the specified rules. By default errors are "
+         + "reported to standard out in plain format. Checkstyle requires a configuration "
+         + "XML file that configures the checks to apply.",
      mixinStandardHelpOptions = true, versionProvider = Main.VersionProvider.class)
 public final class Main { // ...
 ----
 
 A fun bonus is that picocli uses ANSI colors and styles in the usage help message on supported platforms.
-Applications can also use ANSI colors and styles in the description or other sections of the usage help message with a simple markup like `@|bg(red) text with red background|@`. See the http://picocli.info/#_usage_help_with_styles_and_colors[relevant section] of the user manual.
+Applications can also use ANSI colors and styles in the description or other sections of the usage help message with a simple markup like `@|bg(red) text with red background|@`. See the https://picocli.info/#_usage_help_with_styles_and_colors[relevant section] of the user manual.
 
 
 The resulting output looks like this:
@@ -317,7 +317,7 @@ INSERT IMAGE
 
 == Warnings from Static Code Checkers
 
-When writing this article, I submitted a pull request to the Checkstyle project with the changes discussed above, to put all this in practice and share the results. The Checkstyle project applies all of its rules to its own code, and on top of that checks its own source with a combination of Intelli/J Idea inspections, PMD checks and Spotbug checks. 
+When writing this article, I submitted a pull request to the Checkstyle project with the changes discussed above, to put all this in practice and share the results. The Checkstyle project applies all of its rules to its own code, and on top of that checks its own source with a combination of Intelli/J Idea inspections, PMD checks and Spotbug checks.
 
 It turns out that static code checkers will generate a number of "false positive" warnings for idiomatic picocli code, since fields annotated with `@Option`, `@Parameters` or `@Spec` appear to never be assigned a value, other than the initial value. This causes a number of warnings, most commonly these:
 
@@ -335,13 +335,13 @@ Intelli/J inspections can be suppressed in comments in the source code:
 
 [source,java]
 ----
-/**  
+/**
  * Wrapper command line program for the Checker.
  * @noinspection UseOfSystemOutOrSystemErr, unused, FieldMayBeFinal, CanBeFinal,
  *              MismatchedQueryAndUpdateOfCollection
  **
 @Command(name = "checkstyle", description = "...")
-public final class Main 
+public final class Main
 ----
 
 === Spotbugs
@@ -374,18 +374,18 @@ Out of the box, PMD knows it should not apply its "ImmutableField" and "UnusedPr
 
 [source,xml]
 ----
-<rule ref="category/java/design.xml/ImmutableField">  
-    <property name="ignoredAnnotations"  
-              value="picocli.CommandLine.Option  
-                    |picocli.CommandLine.Parameters  
-                    |picocli.CommandLine.Spec"/>  
-</rule>  
-<rule ref="category/java/bestpractices.xml/UnusedPrivateField">  
-    <property name="ignoredAnnotations"  
-              value="picocli.CommandLine.Option  
-                    |picocli.CommandLine.Parameters  
-                    |picocli.CommandLine.Spec"/>  
-</rule>  
+<rule ref="category/java/design.xml/ImmutableField">
+    <property name="ignoredAnnotations"
+              value="picocli.CommandLine.Option
+                    |picocli.CommandLine.Parameters
+                    |picocli.CommandLine.Spec"/>
+</rule>
+<rule ref="category/java/bestpractices.xml/UnusedPrivateField">
+    <property name="ignoredAnnotations"
+              value="picocli.CommandLine.Option
+                    |picocli.CommandLine.Parameters
+                    |picocli.CommandLine.Spec"/>
+</rule>
 ----
 
 == Wrapping Up
