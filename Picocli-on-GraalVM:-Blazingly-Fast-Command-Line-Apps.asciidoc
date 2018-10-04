@@ -136,4 +136,4 @@ GraalVM is an exciting new technology that allows Java programs to run as native
 
 The `ReflectionConfigGenerator` tool included in the `picocli-codegen` module allows picocli-based applications to be compiled to native executables with extremely fast startup times.
 
-Please star icon:star-o[] https://github.com/oracle/graal[GraalVM] and https://github.com/remkop/picocli[picocli on GitHub] if you like the projects!
+Please star &#x2606; https://github.com/oracle/graal[GraalVM] and https://github.com/remkop/picocli[picocli on GitHub] if you like the projects!
