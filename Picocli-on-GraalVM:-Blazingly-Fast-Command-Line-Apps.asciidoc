@@ -1,4 +1,6 @@
 = Picocli on GraalVM: Blazingly Fast Command Line Apps
+:source-highlighter: highlightjs
+:highlightjs-theme: darkula
 
 == GraalVM
 
