@@ -11,7 +11,7 @@
 ### autocomplete for your command line application
 ...so users of your application can just press `<TAB>` to see the available options and subcommands.
 
-### 20+ more reasons to use picocli
+### 30 more reasons to use picocli
 
 * runs on Java 5 or higher
 * annotation API - almost no code
