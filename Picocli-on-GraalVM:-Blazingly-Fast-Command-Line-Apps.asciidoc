@@ -52,7 +52,7 @@ The generated `reflect.json` files looks something like this:
     ],
     "methods" : [
         { "name" : "setMinimum", "parameterTypes" : ["int"] },
-        { "name" : "setOtherFiles", "parameterTypes" : ["class [Ljava.io.File;"] },
+        { "name" : "setOtherFiles", "parameterTypes" : ["[Ljava.io.File;"] },
         { "name" : "multiply", "parameterTypes" : ["int", "int"] }
     ]
   },
