@@ -41,4 +41,4 @@
 * quality documentation
 * built-in Groovy script support
 * easily integrates with Dependency Injection containers
-
+* easily integrates with JLine 2 to create interactive shell applications
