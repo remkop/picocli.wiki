@@ -16,6 +16,7 @@
 * runs on Java 5 or higher
 * annotation API - almost no code
 * programmatic API - for dynamic configuration
+* runs on GraalVM - for extremely fast startup
 * git-style subcommands
 * nested sub-subcommands 
 * strongly typed option parameters
