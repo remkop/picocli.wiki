@@ -104,7 +104,7 @@ Let's first run the application in Java, and time it to see how long it takes to
 ----
 $ time java -cp  picocli-3.7.0-SNAPSHOT.jar:picocli-codegen-3.7.0-SNAPSHOT-tests.jar \
     picocli.codegen.aot.graalvm.Example --version
-3.7.0
+3.7.0-SNAPSHOT
 
 real    0m0.492s
 user    0m0.847s
@@ -116,7 +116,7 @@ On Java Hotspot, it takes about half a second to run. Now, we run the native ima
 [source,bash]
 ----
 $ time ./picocli.codegen.aot.graalvm.example --version
-3.7.0
+3.7.0-SNAPSHOT
 
 real    0m0.003s
 user    0m0.000s
