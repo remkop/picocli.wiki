@@ -1,0 +1,60 @@
+```
+        Set<? extends Element> explicitOptions = roundEnv.getElementsAnnotatedWith(CommandLine.Option.class);
+        for (Element element : explicitOptions) {
+            System.out.printf("@Option: cls=%s, type=%s, enclosed=%s, enclosing=%s, kind=%s%n", element.getClass().getName(), element.asType(), element.getEnclosedElements(), element.getEnclosingElement(), element.getKind());
+            if (element.getKind() == ElementKind.FIELD) {
+                VariableElement variable = (VariableElement) element;
+                System.out.printf("  constant value: %s%n", variable.getConstantValue());
+                TypeMirror typeMirror = variable.asType();
+                System.out.printf("  typeMirror: %s, kind=%s%n", typeMirror, typeMirror.getKind());
+                if (typeMirror.getKind() == TypeKind.DECLARED) {
+                    DeclaredType declaredType = (DeclaredType) typeMirror;
+                    Element declaredTypeElement = declaredType.asElement();
+                    System.out.printf("    declaredType: %s, typeArguments=%s, asElement.kind=%s%n", declaredType, declaredType.getTypeArguments(), declaredTypeElement.getKind());
+                    if (declaredTypeElement.getKind() == ElementKind.CLASS) {
+                        TypeElement typeElement = (TypeElement) declaredTypeElement;
+                        System.out.printf("      typeElement: %s, nestingKind=%s, interfaces=%s%n", typeElement, typeElement.getNestingKind(), typeElement.getInterfaces());
+                        for (TypeMirror tm : typeElement.getInterfaces()) {
+                            DeclaredType declaredTM = (DeclaredType) tm;
+                            Element declaredTMElement = declaredTM.asElement();
+                            TypeElement declaredTMElementTypeElem = (TypeElement) declaredTMElement;
+                            System.out.printf("        typeMirror: %s, kind=%s, asElement.Type=%s, typeArgs=%s, enclosing=%s%n",
+                                    tm, tm.getKind(), declaredTMElement.getKind(), declaredTM.getTypeArguments(), declaredTM.getEnclosingType());
+                            System.out.printf("        typeElement: %s, kind=%s, super=%s, interfaces=%s%n",
+                                    declaredTMElementTypeElem, declaredTMElementTypeElem.getKind(), declaredTMElementTypeElem.getSuperclass(),
+                                    declaredTMElementTypeElem.getInterfaces());
+
+                        }
+                    }
+                }
+
+            } else if (element.getKind() == ElementKind.METHOD) {
+```
+
+----
+```
+@Option: cls=com.sun.tools.javac.code.Symbol$VarSymbol, type=java.util.HashMap<java.util.concurrent.TimeUnit,java.lang.Integer>, enclosed=, enclosing=hello.HelloWorld, kind=FIELD
+  constant value: null
+  typeMirror: java.util.HashMap<java.util.concurrent.TimeUnit,java.lang.Integer>, kind=DECLARED
+    declaredType: java.util.HashMap<java.util.concurrent.TimeUnit,java.lang.Integer>, typeArguments=java.util.concurrent.TimeUnit,java.lang.Integer, asElement.kind=CLASS
+      typeElement: java.util.HashMap, nestingKind=TOP_LEVEL, interfaces=java.util.Map<K,V>,java.lang.Cloneable,java.io.Serializable
+        typeMirror: java.util.Map<K,V>, kind=DECLARED, asElement.Type=INTERFACE, typeArgs=K,V, enclosing=none
+        typeElement: java.util.Map, kind=INTERFACE, super=none, interfaces=
+        typeMirror: java.lang.Cloneable, kind=DECLARED, asElement.Type=INTERFACE, typeArgs=, enclosing=none
+        typeElement: java.lang.Cloneable, kind=INTERFACE, super=none, interfaces=
+        typeMirror: java.io.Serializable, kind=DECLARED, asElement.Type=INTERFACE, typeArgs=, enclosing=none
+        typeElement: java.io.Serializable, kind=INTERFACE, super=none, interfaces=
+@Option: cls=com.sun.tools.javac.code.Symbol$VarSymbol, type=java.util.ArrayList<java.lang.Long>, enclosed=, enclosing=hello.HelloWorld, kind=FIELD
+  constant value: null
+  typeMirror: java.util.ArrayList<java.lang.Long>, kind=DECLARED
+    declaredType: java.util.ArrayList<java.lang.Long>, typeArguments=java.lang.Long, asElement.kind=CLASS
+      typeElement: java.util.ArrayList, nestingKind=TOP_LEVEL, interfaces=java.util.List<E>,java.util.RandomAccess,java.lang.Cloneable,java.io.Serializable
+        typeMirror: java.util.List<E>, kind=DECLARED, asElement.Type=INTERFACE, typeArgs=E, enclosing=none
+        typeElement: java.util.List, kind=INTERFACE, super=none, interfaces=java.util.Collection<E>
+        typeMirror: java.util.RandomAccess, kind=DECLARED, asElement.Type=INTERFACE, typeArgs=, enclosing=none
+        typeElement: java.util.RandomAccess, kind=INTERFACE, super=none, interfaces=
+        typeMirror: java.lang.Cloneable, kind=DECLARED, asElement.Type=INTERFACE, typeArgs=, enclosing=none
+        typeElement: java.lang.Cloneable, kind=INTERFACE, super=none, interfaces=
+        typeMirror: java.io.Serializable, kind=DECLARED, asElement.Type=INTERFACE, typeArgs=, enclosing=none
+        typeElement: java.io.Serializable, kind=INTERFACE, super=none, interfaces=
+```
