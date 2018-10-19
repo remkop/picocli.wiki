@@ -1,3 +1,4 @@
+```
 Index: picocli-codegen/README.md
 IDEA additional info:
 Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
@@ -91,7 +92,7 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 +assemble.dependsOn generateGraalReflectionConfig
 +```
 \ No newline at end of file
-
+```
 
 ----
 ```
