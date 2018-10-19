@@ -6,7 +6,7 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 ===================================================================
 --- picocli-codegen/README.md	(revision )
 +++ picocli-codegen/README.md	(revision )
-@@ -14,3 +14,84 @@
+@@ -14,3 +14,88 @@
  The output of `ReflectionConfigGenerator` is intended to be passed to the `-H:ReflectionConfigurationFiles=/path/to/reflectconfig` option of the `native-image` GraalVM utility. This allows picocli-based applications to be compiled to a native image.
  
  See [Picocli on GraalVM: Blazingly Fast Command Line Apps](https://github.com/remkop/picocli/wiki/Picocli-on-GraalVM:-Blazingly-Fast-Command-Line-Apps) for details.
@@ -24,21 +24,10 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 +
 +#### Maven
 +
-+For Maven, add the `picocli-codegen` dependency to your `pom.xml`:
-+
-+```xml
-+<dependencies>
-+  <!-- add the picocli-codegen module to your dependencies -->
-+ <dependency>
-+   <groupId>info.picocli</groupId>
-+   <artifactId>picocli-codegen</artifactId>
-+   <version>3.6.1</version>
-+  </dependency>
-+</dependencies>
-+```
-+
-+Then, add an `exec:java` goal to generate a Graal reflection configuration file with the `ReflectionConfigGenerator` tool.
++For Maven, add an `exec:java` goal to generate a Graal reflection configuration file with the `ReflectionConfigGenerator` tool.
 +This example uses the `process-classes` phase of the build, there are [alternatives](http://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html).
++
++Note that the `picocli-codegen` module is only added as a dependency for the `exec` plugin, so it does not need to be added to the project dependencies.
 +
 +```xml
 +<build>
@@ -46,7 +35,7 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 +    <plugin>
 +      <groupId>org.codehaus.mojo</groupId>
 +      <artifactId>exec-maven-plugin</artifactId>
-+      <version>1.2.1</version>
++      <version>1.6.0</version>
 +      <executions>
 +        <execution>
 +          <id>generateGraalReflectionConfig</id>
@@ -57,6 +46,8 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 +        </execution>
 +      </executions>
 +      <configuration>
++        <includeProjectDependencies>true</includeProjectDependencies>
++        <includePluginDependencies>true</includePluginDependencies>
 +        <mainClass>picocli.codegen.aot.graalvm.ReflectionConfigGenerator</mainClass>
 +        <arguments>
 +          <argument>--output=target/cli-reflect.json</argument>
@@ -64,6 +55,14 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 +          <argument>com.your.package.YourCommand2</argument>
 +        </arguments>
 +      </configuration>
++      <dependencies>
++        <dependency>
++          <groupId>info.picocli</groupId>
++          <artifactId>picocli-codegen</artifactId>
++          <version>3.6.1</version>
++          <type>jar</type>
++        </dependency>
++      </dependencies>
 +    </plugin>
 +  </plugins>
 +</build>
@@ -71,11 +70,16 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 +
 +#### Gradle
 +
-+For Gradle, add the `picocli-codegen` module to your `gradle.build`:
++For Gradle, add a custom configuration for the `picocli-codegen` module to your `gradle.build`.
++This allows us to add this module to the classpath of our custom task without adding it as a dependency to the "standard" build.
 +
 +```gradle
++configurations {
++    generateConfig
++}
 +dependencies {
-+    compile 'info.picocli:picocli-codegen:3.6.1'
++    compile 'info.picocli:picocli:3.6.1'
++    generateConfig 'info.picocli:picocli-codegen:3.6.1'
 +}
 +```
 +
@@ -85,7 +89,7 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 +```gradle
 +task(generateGraalReflectionConfig, dependsOn: 'classes', type: JavaExec) {
 +    main = 'picocli.codegen.aot.graalvm.ReflectionConfigGenerator'
-+    classpath = sourceSets.main.runtimeClasspath
++    classpath = configurations.generateConfig + sourceSets.main.runtimeClasspath
 +    def outputFile = new File(project.buildDir, 'cli-reflect.json')
 +    args = ["--output=$outputFile", 'com.your.package.YourCommand1', 'com.your.package.YourCommand2']
 +}
