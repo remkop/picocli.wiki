@@ -1,0 +1,263 @@
+```
+package interpolation;
+
+import picocli.CommandLine;
+import picocli.CommandLine.InitializationException;
+import picocli.CommandLine.Model.CommandSpec;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.ResourceBundle;
+import java.util.Set;
+
+public class Interpolator {
+    private final CommandSpec commandSpec;
+    private final Map<String, ILookup> lookups = new HashMap<String, ILookup>();
+
+    public Interpolator(CommandSpec commandSpec) {
+        this.commandSpec = commandSpec;
+        lookups.put("sys", new ILookup() { public String get(String key) { return System.getProperty(key); } });
+        lookups.put("env", new ILookup() { public String get(String key) { return System.getenv(key); } });
+        lookups.put("resource", new ILookup() {
+            public String get(String key) {
+                ResourceBundle rb = commandSpec.resourceBundle();
+                return (rb != null && rb.containsKey(key)) ? rb.getString(key) : null;
+            }
+        });
+    }
+
+    public String interpolate(String original) {
+        String result1 = original.replaceAll("\\$\\{COMMAND-NAME}", commandSpec.name());
+        String result = result1.replaceAll("\\$\\{COMMAND-FULL-NAME}", commandSpec.qualifiedName());
+        if (commandSpec.parent() != null) {
+            String tmp = result.replaceAll("\\$\\{PARENT-COMMAND-NAME}", commandSpec.parent().name());
+            result = tmp.replaceAll("\\$\\{PARENT-COMMAND-FULL-NAME}", commandSpec.parent().qualifiedName());
+        }
+        return resolveLookups(result, new HashSet<String>(), new HashMap<String, String>());
+    }
+
+    private String resolveLookups(String text, Set<String> visited, Map<String, String> resolved) {
+        if (text == null) { return null; }
+        for (String lookupKey : lookups.keySet()) {
+            ILookup lookup = lookups.get(lookupKey);
+            String prefix = "${" + lookupKey + ":";
+            int sysStartPos = -1;
+            while ((sysStartPos = text.indexOf(prefix, sysStartPos)) >= 0) {
+                int endPos = text.indexOf('}', sysStartPos + prefix.length());
+                if (endPos < 0) { endPos = text.length() - 1; }
+                String fullKey = text.substring(sysStartPos + prefix.length(), endPos);
+                String actualKey = fullKey;
+
+                int defaultStartPos = fullKey.indexOf(":-");
+                if (defaultStartPos >= 0) { actualKey = fullKey.substring(0, defaultStartPos); }
+                if (resolved.containsKey(prefix + actualKey)) { return resolved.get(prefix + actualKey); }
+                if (visited.contains(prefix + actualKey)) {
+                    throw new InitializationException("Lookup '" + prefix + actualKey + "' has a circular reference.");
+                }
+                visited.add(prefix + actualKey);
+                String value = lookup.get(actualKey);
+                if (value == null && defaultStartPos >= 0) {
+                    int start = sysStartPos + prefix.length() + defaultStartPos + 2;
+                    endPos = start + findActualEndPos(endPos - start, text.substring(start)); // everything after :-
+                    String defaultValue = text.substring(start, endPos);
+                    value = resolveLookups(defaultValue, visited, resolved);
+                }
+                resolved.put(prefix + actualKey, value);
+
+                // interpolate
+                text = text.substring(0, sysStartPos) + value + text.substring(endPos + 1);
+                sysStartPos += value == null ? 4 : value.length();
+            }
+        }
+        return text;
+    }
+
+    private int findActualEndPos(int naiveEndPos, String text) {
+        for (String lookupKey : lookups.keySet()) {
+            int pos = text.indexOf("${" + lookupKey + ":");
+            while (pos >= 0 && pos < naiveEndPos) {
+                naiveEndPos = text.indexOf("}", naiveEndPos + 1);
+                if (naiveEndPos < 0) {
+                    return text.length() - 1;
+                }
+                pos = text.indexOf("${" + lookupKey + ":", pos + lookupKey.length() + 3);
+            }
+        }
+        return naiveEndPos;
+    }
+
+    interface ILookup {
+        String get(String key);
+    }
+}
+```
+
+test
+```
+package interpolation;
+
+import org.junit.jupiter.api.Test;
+import picocli.CommandLine;
+import picocli.CommandLine.Model.CommandSpec;
+
+import java.util.Arrays;
+import java.util.Enumeration;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.ResourceBundle;
+import java.util.Set;
+import java.util.Vector;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class InterpolatorTest {
+    @Test
+    void interpolateCommandName() {
+        CommandSpec hierarchy = createTestSpec();
+        CommandSpec spec = hierarchy.subcommands().get("sub").getSubcommands().get("subsub").getCommandSpec();
+        Interpolator interpolator = new Interpolator(spec);
+        String original = "This is a description for ${COMMAND-NAME}, whose fqcn is ${COMMAND-FULL-NAME}. It's parent is ${PARENT-COMMAND-NAME}, also known as ${PARENT-COMMAND-FULL-NAME}.";
+        String expected = "This is a description for subsub, whose fqcn is top sub subsub. It's parent is sub, also known as top sub.";
+        assertEquals(expected, interpolator.interpolate(original));
+    }
+
+    @Test
+    void interpolateResources() {
+        CommandSpec hierarchy = createTestSpec();
+        hierarchy.resourceBundle(createResourceBundle("myProp=myValue"));
+        Interpolator interpolator = new Interpolator(hierarchy);
+        String original = "This is a system property: ${resource:myProp}.";
+        String expected = "This is a system property: myValue.";
+
+        assertEquals(expected, interpolator.interpolate(original));
+    }
+
+    @Test
+    void interpolateSystemPropertyDefault() {
+        CommandSpec hierarchy = createTestSpec();
+        Interpolator interpolator = new Interpolator(hierarchy);
+        String original = "This is an undefined system property: ${sys:myProp:-defaultValue}.";
+        String expected = "This is an undefined system property: defaultValue.";
+
+        System.clearProperty("myProp");
+        assertEquals(expected, interpolator.interpolate(original));
+    }
+
+    @Test
+    void interpolateSystemPropertyWithLookupInDefaultNotFound() {
+        CommandSpec hierarchy = createTestSpec();
+        Interpolator interpolator = new Interpolator(hierarchy);
+        String original = "This is an undefined system property with default lookup: ${sys:myProp:-${sys:lookup:-defaultValue}}.";
+        String expected = "This is an undefined system property with default lookup: defaultValue.";
+
+        System.clearProperty("myProp");
+        assertEquals(expected, interpolator.interpolate(original));
+    }
+
+    @Test
+    void interpolateSystemPropertyWithLookupInDefaultFound() {
+        CommandSpec hierarchy = createTestSpec();
+        Interpolator interpolator = new Interpolator(hierarchy);
+        String original = "This is an undefined system property with default lookup: ${sys:myProp:-${sys:lookup:-defaultValue}}.";
+        String expected = "This is an undefined system property with default lookup: myValue.";
+
+        System.setProperty("lookup", "myValue");
+        assertEquals(expected, interpolator.interpolate(original));
+        System.clearProperty("lookup");
+    }
+
+    @Test
+    void interpolateSystemPropertyWithDoublyNestedLookup() {
+        CommandSpec hierarchy = createTestSpec();
+        Interpolator interpolator = new Interpolator(hierarchy);
+        String original = "abc ${sys:key:-${sys:other:-${env:__undefined__picocli:-fixedvalue}}} dev.";
+        String expected = "abc fixedvalue dev.";
+        assertEquals(expected, interpolator.interpolate(original));
+    }
+
+    @Test
+    void interpolateSystemPropertyWithMultipleLookupsInDefault() {
+        CommandSpec hierarchy = createTestSpec();
+        Interpolator interpolator = new Interpolator(hierarchy);
+        String original = "abc ${sys:key:-${sys:blah} and ${sys:other:-${env:__undefined__picocli:-fixedvalue}}} dev.";
+        String expected = "abc null and fixedvalue dev.";
+        assertEquals(expected, interpolator.interpolate(original));
+    }
+
+    @Test
+    void interpolateSystemPropertyWithMultipleLookupsInDefaultFoundFirst() {
+        CommandSpec hierarchy = createTestSpec();
+        Interpolator interpolator = new Interpolator(hierarchy);
+        String original = "abc ${sys:key:-${sys:blah} and ${sys:other:-${env:__undefined__picocli:-fixedvalue}}} dev.";
+        String expected = "abc xxx and fixedvalue dev.";
+
+        System.setProperty("blah", "xxx");
+        assertEquals(expected, interpolator.interpolate(original));
+        System.clearProperty("blah");
+    }
+
+    @Test
+    void interpolateSystemPropertyWithMultipleLookupsInDefaultFoundSecond() {
+        CommandSpec hierarchy = createTestSpec();
+        Interpolator interpolator = new Interpolator(hierarchy);
+        String original = "abc ${sys:key:-${sys:blah} and ${sys:other:-${env:__undefined__picocli:-fixedvalue}}} dev.";
+        String expected = "abc null and yyy dev.";
+
+        System.setProperty("other", "yyy");
+        assertEquals(expected, interpolator.interpolate(original));
+        System.clearProperty("other");
+    }
+
+    // TODO
+    //
+    // abc ${sys:key:-aa${sys:other:-bb${env:var:-fixedvalue}x}y} dev
+    // abc ${sys:key:-${sys:first:-firstDefault}${sys:second:-secondDefault}} dev
+
+    private CommandSpec createTestSpec() {
+        CommandSpec result = CommandSpec.create().name("top")
+                .addSubcommand("sub", CommandSpec.create().name("sub")
+                        .addSubcommand("subsub", CommandSpec.create().name("subsub")));
+        return result;
+    }
+
+    @Test
+    void testCreateResourceBundle() {
+        ResourceBundle rb = createResourceBundle("a=b", "c=d");
+        assertEquals("b", rb.getString("a"));
+        assertEquals("d", rb.getString("c"));
+
+        Set<String> expected = new HashSet<>(Arrays.asList("a", "c"));
+        Enumeration<String> keys = rb.getKeys();
+        assertTrue(keys.hasMoreElements());
+        assertTrue(expected.remove(keys.nextElement()));
+        assertTrue(keys.hasMoreElements());
+        assertTrue(expected.remove(keys.nextElement()));
+        assertTrue(expected.isEmpty());
+    }
+
+    private ResourceBundle createResourceBundle(String... keyValuePairs) {
+        Map<String, String> map = new HashMap<String, String>();
+        for (String keyValue : keyValuePairs) {
+            String[] pair = keyValue.split("=", 2);
+            map.put(pair[0], pair[1]);
+        }
+        return createResourceBundle(map);
+    }
+
+    private ResourceBundle createResourceBundle(final Map<String, String> map) {
+        return new ResourceBundle() {
+            @Override
+            protected Object handleGetObject(String key) {
+                return map.get(key);
+            }
+
+            @Override
+            public Enumeration<String> getKeys() {
+                return new Vector<String>(map.keySet()).elements();
+            }
+        };
+    }
+}
+```
