@@ -15,6 +15,7 @@ _In alphabetic order:_
 * [Jarasandha Store Filesystem](https://github.com/AshwinJay/jarasandha)
 * [Java Manta CLI](https://github.com/joyent/java-manta)
 * [JSafebox](https://github.com/0rtis/jsafebox) uses picocli for CLI interaction
+* [Kilt](https://github.com/hupfdule/kilt) uses picocli for providing a standalone CLI for Kilt to export java i18n resource bundles to Excel sheets (and import again) and to generate a facade for type-safe access to resource bundles
 * [Ktlint](https://github.com/shyiko/ktlint) 
 * [Kravemir SVG Labels](https://github.com/kravemir/svg-labels)
 * Major Japanese investment bank (name withheld)
