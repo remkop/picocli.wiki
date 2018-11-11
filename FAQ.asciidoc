@@ -33,4 +33,4 @@ Please see the link:CLI-Comparison[CLI comparison] page for a detailed compariso
 === Aren't you just reinventing the wheel?
 But I love wheels!
 
-image:https://media.licdn.com/mpr/mpr/AAEAAQAAAAAAAARIAAAAJDRlMzk3Y2Y0LWQ0OTktNDU1Yi05MDk0LTJiYTVhODE0ODZjNA.jpg[]
+image:https://storiesofworld.com/wp-content/uploads/2016/04/Wheels-376x262.png[]
