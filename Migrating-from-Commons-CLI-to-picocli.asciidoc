@@ -22,10 +22,9 @@ Also important, what are the benefits for you as the developer? Will this help m
 * More declarative
 * Many conveniences: type conversion, automatic help, etc.
 * Quality documentation
-
-Fewer small annoyances: 
-* You cannot prevent Commons CLI from recognizing long options with a single `-` hyphen even if its usage help message only shows long options with two `--` dashes? 
-* It is surprisingly difficult in Commons CLI to create an application with a required option that also has a `--help` option. Commons CLI has no special treatment for help options and will complain about the missing required option.
+* Fewer small annoyances: 
+** You cannot prevent Commons CLI from recognizing long options with a single `-` hyphen even if its usage help message only shows long options with two `--` dashes.
+** It is surprisingly difficult in Commons CLI to create an application with a required option that also has a `--help` option. Commons CLI has no special treatment for help options and will complain about the missing required option when the user specifies `<command> --help`.
 
 === Future Expansion
 Finally, other than the immediate pay-off, what is the upwards potential of doing this migration?
