@@ -64,6 +64,8 @@ Let's go over these and compare how this is done in Commond CLI and in picocli, 
 
 === Defining Options and Positional Parameters
 
+image:https://greenbookblog.org/wp-content/uploads/2018/02/pexels-photo-533189-768x576.jpeg[width=200]
+
 ==== Commons CLI Example
 Commons CLI has multiple ways to define options: `Options.addOption`, calling `new Options(...)` and invoking setter methods on this object, the deprecated `OptionBuilder` class, and the recommended `Option.Builder` class.
 
