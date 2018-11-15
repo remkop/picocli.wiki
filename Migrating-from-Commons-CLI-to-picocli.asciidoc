@@ -46,12 +46,13 @@ Picocli has a lot of advanced features. Your application may not use these featu
 Finally, picocli is *actively maintained*, whereas Commons CLI seems to be near-dormant with 4 releases in 16 years.
 
 == An Example Migration: CheckStyle
+The CheckStyle project was interested in migrating from Commons CLI to get cleaner code, and provide end users with a better experience. The rest of this article uses the CheckStyle command line utility to demonstrate what the code looks like before and after migrating to picocli.
+
 
 image:https://picocli.info/images/checkstyle-logo-260x50.png[width=200]
 
 //image:https://www.insuremypath.org/sites/default/files/styles/490x350/public/2018-03/pexels-photo-704767.jpeg?itok=lAiP3j-p[width=200]
 
-The CheckStyle project was interested in migrating from Commons CLI to get cleaner code, and provide end users with a better experience. The rest of this article uses the CheckStyle command line utility to demonstrate what the code looks like before and after migrating to picocli.
 
 A command line application needs to do three things:
 
