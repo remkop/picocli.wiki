@@ -3,7 +3,6 @@
 Commons CLI, initially released in 2002, is perhaps the most widely used java command line parser, but its API shows its age.
 Applications looking for a modern approach with a minimum of boilerplate code may be interested in picocli. Picocli offers a fluent API with strong typing, usage help with ANSI colors, autocompletion and a host of other features. Why is it worth the trouble to migrate, and how do you migrate your Commons CLI-based application to picocli? Let's take a look using http://checkstyle.sourceforge.net[Checkstyle] as an example.
 
-_Note that, as the picocli author, I am biased._
 
 == Why Migrate?
 Is migrating from Commons CLI to picocli worth the trouble? What is the benefit of moving from one command line parser to another? Isn't that just redecorating the living room of our application?
@@ -298,12 +297,12 @@ A fun bonus is that picocli uses ANSI colors and styles in the usage help messag
 Applications can also use ANSI colors and styles in the description or other sections of the usage help message with a simple markup like `@|bg(red) text with red background|@`. See the https://picocli.info/#_usage_help_with_styles_and_colors[relevant section] of the user manual.
 
 
-The resulting output looks like this:
+The resulting output for CheckStyle looks like this:
 
 INSERT IMAGE
 
 
-== Wrapping Up
+== Wrapping Up: Quick Tips
 
 To summarize some of the main points when converting an application from Commons CLI to picocli:
 
@@ -312,4 +311,17 @@ To summarize some of the main points when converting an application from Commons
 * Use strong types like `java.nio.file.Path` or `java.util.regex.Pattern` where possible for option and positional parameter fields.
 * Use `enum` types for options or positional parameters with a limited set of valid values. Not only will picocli validate the input for you, you can also https://picocli.info/#_show_default_values[show all values] in the usage help message with `@Option(description = "Option x. Valid values: ${COMPLETION-CANDIDATES}")`.
 * Be aware that the Commons CLI default parser will recognize both single hyphen and double hyphen long options, even though the usage help message will only show options with double hyphens. You need to decide whether to continue to support this. Use `@Option(names = "-xxx", hidden = true)` to declare long options with a single hyphen if you want to mimic the exact same behaviour as Commons CLI: hidden options picocli https://picocli.info/#_hidden_options_and_parameters[won't be shown] in the usage help message.
+
+== Conclusion
+
+Migrating from Commons CLI to picocli can give end users a more pleasant user experience, and can give developers significant benefits in increased maintainability and potential for future expansion. Migration is still a manual process (tool support is on the TODO list), but is relatively straightforward. 
+
+Good to see that the CheckStyle maintainers were happy with the result:
+
+[quote, @checkstyle_java, (twitter link)]
+____
+Checkstyle migrated from Apache CLI to @picocli (will be released in 8.15), finally documentation of CLI arguments is now well organized in declarative way in code, and checkstyle's CLI is following CLI best practices.
+____
+
+If you like what you saw, please star https://github.com/remkop/picocli[picocli on GitHub] and tell your friends!
 
