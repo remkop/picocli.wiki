@@ -35,16 +35,16 @@ Picocli has a lot of advanced features. Your application may not use these featu
 
 Finally, picocli is actively maintained, whereas Commons CLI seems to be near-dormant with 4 releases in 16 years.
 
-== Migration by Example: CheckStyle
+== An Example Migration: CheckStyle
 
-Many command line applications follow a pattern that looks roughly like this:
+A command line application needs to do three things:
 
 . Define the supported options.
 . Parse the command line arguments.
 . Process the results:
   - Was version help or usage help requested? If so, print out the requested information and quit.
   - Validate the user input. If invalid, print an error message and the usage help message and quit.
-  - Run the business logic of the application, based on the values specified by the user.
+  - Finally, run the business logic of the application, based on the values specified by the user.
 
 Let's go over these and compare how this is done in Commond CLI and in picocli, using https://github.com/checkstyle/checkstyle/blob/master/src/main/java/com/puppycrawl/tools/checkstyle/Main.java[`com.puppycrawl.tools.checkstyle.Main`] as an example.
 
