@@ -35,8 +35,8 @@ Picocli has a lot of advanced features. Your application may not use these featu
 
 Finally, picocli is actively maintained, whereas Commons CLI seems to be near-dormant with 4 releases in 16 years.
 
+== Migration by Example: CheckStyle
 
-== Command Line Application Patterns
 Many command line applications follow a pattern that looks roughly like this:
 
 . Define the supported options.
