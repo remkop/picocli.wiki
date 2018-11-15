@@ -37,6 +37,8 @@ Fewer small annoyances:
 * It is surprisingly difficult in Commons CLI to create an application with a required option that also has a `--help` option. Commons CLI has no special treatment for help options and will complain about the missing required option when the user specifies `<command> --help`. Picocli has built-in support for common (and custom) help options.
 
 === Future Expansion
+image:https://cdn.psychologytoday.com/sites/default/files/styles/image-article_inline_full/public/field_blog_entry_images/2017-08/seeing-the-future.jpg[width=200]
+
 Finally, other than the immediate pay-off, are there any future benefits to be gained by migrating from Commons CLI to picocli?
 
 Picocli has a lot of advanced features. Your application may not use these features yet, but if you want to expand your application in the future, picocli has support for nested https://picocli.info/#_subcommands[subcommands] (and sub-subcommands to any depth), integrates with Dependency Injection frameworks, and has tools to generate completion scripts to give your application https://picocli.info/autocomplete.html[command line completion] in bash and zsh shells.
