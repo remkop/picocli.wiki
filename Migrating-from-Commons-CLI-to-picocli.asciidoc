@@ -45,7 +45,7 @@ A command line application needs to do three things:
 . Parse the command line arguments.
 . Process the results:
   - Was version help or usage help requested? If so, print out the requested information and quit.
-  - Validate the user input. If invalid, print an error message and the usage help message and quit.
+  - Validate the user input. If invalid, print an error message and quit.
   - Finally, run the business logic of the application, based on the values specified by the user.
 
 Let's go over these and compare how this is done in Commond CLI and in picocli, using https://github.com/checkstyle/checkstyle/blob/master/src/main/java/com/puppycrawl/tools/checkstyle/Main.java[`com.puppycrawl.tools.checkstyle.Main`] as an example.
@@ -176,9 +176,10 @@ private static List<Pattern> getExclusions(CommandLine commandLine) {
 By contract, in picocli you would simply declare the option on a `List<Pattern>` (or a `Pattern[]` array) field:
 [source,java]
 ----
-@Option(names = {"-x", "--exclude-regexp"},
-        description = "Regular expression of directory to exclude from CheckStyle")
-List<Pattern> exclusionPatterns;
+/** Option that allows users to specify a regex of paths to exclude. */ 
+@Option(names = {"-x", "--exclude-regexp"}, 
+        description = "Regular expression of directory to exclude from CheckStyle") 
+private List<Pattern> excludeRegex = new ArrayList<>(); 
 ----
 Since picocli has a built-in converter for `java.util.regex.Pattern`, this is all that is needed.
 Picocli will instantiate and populate the list if one or more `-x` options are specified on the command line.
