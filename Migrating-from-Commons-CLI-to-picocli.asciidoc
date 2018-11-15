@@ -47,7 +47,7 @@ Finally, picocli is actively maintained, whereas Commons CLI seems to be near-do
 
 == An Example Migration: CheckStyle
 
-image:https://i2.wp.com/www.techreport.co.za/wp-content/uploads/2018/09/pexels-photo-1126288.jpeg?resize=214%2C140[width=200]
+image:https://www.insuremypath.org/sites/default/files/styles/490x350/public/2018-03/pexels-photo-704767.jpeg?itok=lAiP3j-p[width=200]
 
 A command line application needs to do three things:
 
