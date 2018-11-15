@@ -314,14 +314,15 @@ To summarize some of the main points when converting an application from Commons
 
 == Conclusion
 
-Migrating from Commons CLI to picocli can give end users a more pleasant user experience, and can give developers significant benefits in increased maintainability and potential for future expansion. Migration is still a manual process (tool support is on the TODO list), but is relatively straightforward. 
+Migrating from Commons CLI to picocli can give end users a more pleasant user experience, and can give developers significant benefits in increased maintainability and potential for future expansion. Migration is a manual process, but is relatively straightforward. 
 
-Good to see that the CheckStyle maintainers were happy with the result:
+Personally, I was glad to see that the CheckStyle maintainers were happy with the result:
 
-[quote, @checkstyle_java, (twitter link)]
+[quote, CheckStyle maintainer Roman Ivanov, (twitter link)]
 ____
 Checkstyle migrated from Apache CLI to @picocli (will be released in 8.15), finally documentation of CLI arguments is now well organized in declarative way in code, and checkstyle's CLI is following CLI best practices.
 ____
+
 
 If you like what you saw, please star https://github.com/remkop/picocli[picocli on GitHub] and tell your friends!
 
