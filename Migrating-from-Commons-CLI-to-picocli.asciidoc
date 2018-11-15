@@ -40,7 +40,7 @@ image:https://cdn.psychologytoday.com/sites/default/files/styles/image-article_i
 
 Finally, other than the immediate pay-off, are there any future benefits to be gained by migrating from Commons CLI to picocli?
 
-Picocli has a lot of advanced features. Your application may not use these features yet, but if you want to expand your application in the future, picocli has support for nested https://picocli.info/#_subcommands[subcommands] (and sub-subcommands to any depth), integrates with Dependency Injection frameworks, and has tools to generate completion scripts to give your application https://picocli.info/autocomplete.html[command line completion] in bash and zsh shells.
+Picocli has a lot of *advanced features*. Your application may not use these features yet, but if you want to expand your application in the future, picocli has support for nested https://picocli.info/#_subcommands[subcommands] (and sub-subcommands to any depth), integrates with Dependency Injection frameworks, and has tools to generate completion scripts to give your application https://picocli.info/autocomplete.html[command line completion] in bash and zsh shells.
 
 Finally, picocli is *actively maintained*, whereas Commons CLI seems to be near-dormant with 4 releases in 16 years.
 
