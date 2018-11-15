@@ -20,6 +20,7 @@ _In alphabetic order:_
 * [Kravemir SVG Labels](https://github.com/kravemir/svg-labels)
 * Major Japanese investment bank (name withheld)
 * [Multi CLI](https://mvnrepository.com/artifact/com.blackbuild.multicli/multi-cli)
+* [Pantheon](https://github.com/PegaSysEng/pantheon) Enterprise Ethereum client by Pegasys
 * [Spring Boot Picocli Starter](https://github.com/kakawait/picocli-spring-boot-starter)
 * [Syndesis App Server CLI](https://github.com/syndesisio/syndesis)
 * [Upserve Uppend](https://github.com/upserve/uppend)
