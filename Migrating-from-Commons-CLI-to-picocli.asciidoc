@@ -35,7 +35,7 @@ Generally a picocli application will have a lot *less code* than the Commons CLI
 Solves some small annoyances:
 
 * The default parser in Commons CLI recognizes long options with a single `-` hyphen even if its usage help message only shows long options with two `--` dashes. I did not see a way to prevent this. By contrast, picocli gives fine-grained and exact control over the option prefix.
-* It is surprisingly difficult in Commons CLI to create an application with a required option that also has a `--help` option. Commons CLI has no special treatment for help options and will complain about the missing required option when the user specifies `<command> --help`. Picocli has built-in support for common (and custom) help options.
+* It is surprisingly difficult in Commons CLI to create an application with a required option that also has a `--help` option. Commons CLI has no special treatment for help options and will complain about the missing required option when the user specifies `<command> --help`. Picocli has built-in support for common (and custom) https://picocli.info/#_help_options[help options].
 
 === Future Expansion
 image:https://cdn.psychologytoday.com/sites/default/files/styles/image-article_inline_full/public/field_blog_entry_images/2017-08/seeing-the-future.jpg[width=200]
