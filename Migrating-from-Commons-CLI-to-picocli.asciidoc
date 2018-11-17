@@ -115,16 +115,16 @@ In this article we will use the picocli annotations. For the CheckStyle example,
 [source,java]
 ----
 @Option(names = "-c", description = "Sets the check configuration file to use.")
-File configurationFile;
+private File configurationFile;
 
 @Option(names = "-o", description = "Sets the output file. Defaults to stdout")
-File outputFile;
+private File outputFile;
 
 @Option(names = "-v", versionHelp = true, description = "Print product version and exit")
-boolean versionHelpRequested;
+private boolean versionHelpRequested;
 
 @Option(names = {"-t", "--tree"}, description = "Print Abstract Syntax Tree(AST) of the file")
-boolean printAST;
+private boolean printAST;
 ----
 
 ==== Declarative
@@ -133,7 +133,7 @@ image:https://picocli.info/images/declare.jpg[width=200]
 
 You immediately note a few things. First, all information is now in one place.
 
-With Commons CLI, you build a specification by calling a method with String values. One drawback of a Commons CLI-like API is that good style compels client code to define constants to avoid "magic values", like the Checkstyle `Main` class dutifully does. Annotations only accept String literals, so definition and usage are automatically placed together without the need to declare constants. In this case, that arguably results in cleaner code.
+With Commons CLI, you build a specification by calling a method with String values. One drawback of an API like this is that good style compels client code to define constants to avoid "magic values", like the Checkstyle `Main` class dutifully does. Annotations only accept String literals, so definition and usage are automatically placed together without the need to declare constants. This results in cleaner and less code.
 
 ==== Types
 
