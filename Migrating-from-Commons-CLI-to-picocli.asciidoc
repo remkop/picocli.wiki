@@ -242,7 +242,7 @@ Commons CLI has a `CommandLineParser` interface with a `parse` method that retur
 Picocli populates the annotated fields as it parses the command line arguments. Picocli's `parse...` methods also return a `ParseResult` that can be queried on what options were specified and what value they had, but most applications don't actually need to use the `ParseResult` class since they can simply inspect the value of the annotated fields.
 
 
-=== Process the Results
+=== Processing the Results
 When the parser is done, the application needs to run its business logic, but first there are some things to check:
 
 - Was version info or usage help requested? If so, print out the requested information and quit.
@@ -287,7 +287,10 @@ public class Main implements Callable<Integer> {
         CommandLine.call(new Main(), args);
     }
 
-    public Integer call() throws CheckstyleException { ...
+    public Integer call() throws CheckstyleException {
+        // business logic here
+    }
+}
 ----
 
 Checkstyle needs to control the exit code, and has some strict internal requirements for error handling, so we ended up not using the convenience methods and kept the parse result processing very similar to what it was with Commons CLI.
@@ -317,7 +320,7 @@ To summarize some of the main points when converting an application from Commons
 
 Migrating from Commons CLI to picocli can give end users a more pleasant user experience, and can give developers significant benefits in increased maintainability and potential for future expansion. Migration is a manual process, but is relatively straightforward.
 
-Personally, I was glad to see that the CheckStyle maintainers were happy with the result:
+Update: the CheckStyle project accepted a pull request with the changes in this article. From CheckStyle 8.15 the command line tools will be using picocli. It looks like the CheckStyle maintainers were happy with the result:
 
 [quote, CheckStyle maintainer Roman Ivanov, (twitter link)]
 ____
