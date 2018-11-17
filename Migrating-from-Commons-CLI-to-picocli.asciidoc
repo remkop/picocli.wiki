@@ -71,7 +71,7 @@ image:https://picocli.info/images/pexels-photo-97077.jpeg[width=200]
 // image:https://greenbookblog.org/wp-content/uploads/2018/02/pexels-photo-533189-768x576.jpeg[width=200]
 
 ==== Commons CLI Example
-Commons CLI has multiple ways to define options: `Options.addOption`, calling `new Options(...)` and invoking setter methods on this object, the deprecated `OptionBuilder` class, and the recommended `Option.Builder` class.
+Commons CLI has multiple ways to define options: `Options.addOption`, calling `new Options(...)` and invoking methods on this object, the deprecated `OptionBuilder` class, and the recommended `Option.Builder` class.
 
 The Checkstyle `Main` class uses the `Options.addOption` method. It starts by defining a number of constants for the option names:
 
@@ -108,7 +108,7 @@ private static Options buildOptions() {
 
 In picocli you can define supported options either programmatically with builders, similar to the Commons CLI approach, or declaratively with annotations.
 
-The annotations style (example follows below), is likely the preferred option for most applications because it is more declarative and results in less code. Picocli also offers a programmatic API, which may be useful for dynamic applications where not all options are known in advance. If you're interested in the programmatic approach, take a look at the the `CommandSpec`, `OptionSpec` and `PositionalParamSpec` classes. See also https://github.com/remkop/picocli/wiki/Programmatic-API[Programmatic API] for more detail.
+Picocli’s programmatic API may be useful for dynamic applications where not all options are known in advance. If you're interested in the programmatic approach, take a look at the the `CommandSpec`, `OptionSpec` and `PositionalParamSpec` classes. See also https://github.com/remkop/picocli/wiki/Programmatic-API[Programmatic API] for more detail.
 
 In this article we will use the picocli annotations. For the CheckStyle example, this would look something like the below:
 
