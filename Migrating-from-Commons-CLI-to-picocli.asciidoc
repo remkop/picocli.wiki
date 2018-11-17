@@ -72,7 +72,7 @@ image:https://picocli.info/images/pexels-photo-97077.jpeg[width=200]
 
 // image:https://greenbookblog.org/wp-content/uploads/2018/02/pexels-photo-533189-768x576.jpeg[width=200]
 
-==== Commons CLI Example
+==== Defining Options with Commons CLI
 Commons CLI has multiple ways to define options: `Options.addOption`, constructing a `new Options(...)` and invoking methods on this object, the deprecated `OptionBuilder` class, and the recommended `Option.Builder` class.
 
 The Checkstyle `Main` class uses the `Options.addOption` method. It starts by defining a number of constants for the option names:
@@ -106,7 +106,7 @@ private static Options buildOptions() {
 }
 ----
 
-==== Picocli Example
+==== Defining Options with Picocli
 
 In picocli you can define supported options either programmatically with builders, similar to the Commons CLI approach, or declaratively with annotations.
 
