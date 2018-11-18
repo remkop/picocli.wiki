@@ -300,7 +300,7 @@ Migrating from Commons CLI to picocli can give end users a more pleasant user ex
 
 Update: the CheckStyle project accepted a pull request with the changes in this article. From CheckStyle 8.15 its command line tools will be using picocli. It looks like the CheckStyle maintainers were happy with the result:
 
-[quote, CheckStyle maintainer Roman Ivanov, https://twitter.com/checkstyle_java/status/1057246772089606144?s=21]
+[quote, CheckStyle maintainer Roman Ivanov, https://twitter.com/checkstyle_java/status/1057246772089606144[https://twitter.com/checkstyle_java/status/1057246772089606144]]
 ____
 Checkstyle migrated from Apache CLI to @picocli (will be released in 8.15), finally documentation of CLI arguments is now well organized in declarative way in code, and checkstyle's CLI is following CLI best practices.
 ____
