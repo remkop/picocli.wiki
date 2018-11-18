@@ -67,7 +67,9 @@ A command line application needs to do three things:
 . Parse the command line arguments
 . Process the results
 
-Let's go over these and compare how this is done in Commond CLI and in picocli, using CheckStyle's command line utility as an example. The resulting source code after the migration can be found here: https://github.com/checkstyle/checkstyle/blob/master/src/main/java/com/puppycrawl/tools/checkstyle/Main.java[`com.puppycrawl.tools.checkstyle.Main`].
+Let's go over these and compare how this is done in Commond CLI and in picocli, using CheckStyle's `com.puppycrawl.tools.checkstyle.Main` command line utility as an example. 
+
+Here is the full source code [before] and https://github.com/checkstyle/checkstyle/blob/master/src/main/java/com/puppycrawl/tools/checkstyle/Main.java[after] the migration. 
 
 === Defining Options and Positional Parameters
 
