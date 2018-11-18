@@ -55,7 +55,8 @@ Finally, picocli is *actively maintained*, whereas Commons CLI seems to be near-
 
 == An Example Migration: CheckStyle
 
-image:https://picocli.info/images/pexels-photo-97077.jpeg[width=200]
+image:https://picocli.info/images/checkstyle-logo-260x50.png[width=200]
+
 
 The CheckStyle project was interested in migrating from Commons CLI to get cleaner code, and provide end users with a better experience. The rest of this article uses the CheckStyle command line utility to demonstrate what the code looks like before and after migrating to picocli.
 
@@ -73,8 +74,7 @@ Let's go over these and compare how this is done in Commond CLI and in picocli, 
 
 === Defining Options and Positional Parameters
 
-image:https://picocli.info/images/checkstyle-logo-260x50.png[width=200]
-
+// image:https://picocli.info/images/pexels-photo-97077.jpeg[width=200]
 
 // image:https://greenbookblog.org/wp-content/uploads/2018/02/pexels-photo-533189-768x576.jpeg[width=200]
 
