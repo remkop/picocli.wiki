@@ -17,7 +17,7 @@ Applications looking for a modern approach with a minimum of boilerplate code ma
 
 
 == Why Migrate?
-Is migrating from Commons CLI to picocli worth the trouble? What is the benefit of moving from one command line parser to another? Isn't that just redecorating the living room of our application?
+Is migrating from Commons CLI to picocli worth the trouble? What is the benefit of moving from one command line parser to another? Is this more than just redecorating the living room of our application?
 
 
 === End User Experience
