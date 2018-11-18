@@ -12,8 +12,8 @@
 :icons: font
 :imagesdir: images
 
-Commons CLI, initially released in 2002, is perhaps the most widely used java command line parser, but its API shows its age.
-Applications looking for a modern approach with a minimum of boilerplate code may be interested in picocli. Why is it worth the trouble to migrate, and how do you migrate your Commons CLI-based application to picocli? Picocli offers a fluent API with strong typing, usage help with ANSI colors, autocompletion and a host of other features. Let's take a look using http://checkstyle.sourceforge.net[Checkstyle] as an example.
+Apache Commons CLI, initially released in 2002, is perhaps the most widely used java command line parser, but its API shows its age.
+Applications looking for a modern approach with a minimum of boilerplate code may be interested in https://github.com/remkop/picocli[picocli]. Why is it worth the trouble to migrate, and how do you migrate your Commons CLI-based application to picocli? Picocli offers a fluent API with strong typing, usage help with ANSI colors, autocompletion and a host of other features. Let's take a look using http://checkstyle.sourceforge.net[Checkstyle] as an example.
 
 
 == Why Migrate?
