@@ -260,7 +260,7 @@ System.exit(exitStatus);
 ----
 
 
-By making your command implement `Runnable` or `Callable`, you can take advantage of picocli's convenience methods that take care of most of the above, so the application can focus on the business logic. At its simplest, this can look something like this:
+Picocli offers some convenience methods that take care of most of the above. By making your command implement `Runnable` or `Callable`, the application can focus on the business logic. At its simplest, this can look something like this:
 
 [source,java]
 ----
