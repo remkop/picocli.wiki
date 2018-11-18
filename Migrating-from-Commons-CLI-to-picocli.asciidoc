@@ -69,7 +69,7 @@ A command line application needs to do three things:
 
 Let's go over these and compare how this is done in Commond CLI and in picocli, using CheckStyle's `com.puppycrawl.tools.checkstyle.Main` command line utility as an example. 
 
-Here is the full source code [before] and https://github.com/checkstyle/checkstyle/blob/master/src/main/java/com/puppycrawl/tools/checkstyle/Main.java[after] the migration. 
+The full source code https://github.com/checkstyle/checkstyle/blob/c998a06ad78213e31b2449e9c9e466c2ff8222f9/src/main/java/com/puppycrawl/tools/checkstyle/Main.java[before] and https://github.com/checkstyle/checkstyle/blob/master/src/main/java/com/puppycrawl/tools/checkstyle/Main.java[after] the migration is on GitHub. 
 
 === Defining Options and Positional Parameters
 
