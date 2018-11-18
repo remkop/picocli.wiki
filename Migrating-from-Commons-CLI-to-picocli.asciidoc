@@ -54,10 +54,11 @@ Picocli has a lot of *advanced features*. Your application may not use these fea
 Finally, picocli is *actively maintained*, whereas Commons CLI seems to be near-dormant with 4 releases in 16 years.
 
 == An Example Migration: CheckStyle
+
+image:https://picocli.info/images/pexels-photo-97077.jpeg[width=200]
+
 The CheckStyle project was interested in migrating from Commons CLI to get cleaner code, and provide end users with a better experience. The rest of this article uses the CheckStyle command line utility to demonstrate what the code looks like before and after migrating to picocli.
 
-
-image:https://picocli.info/images/checkstyle-logo-260x50.png[width=200]
 
 //image:https://www.insuremypath.org/sites/default/files/styles/490x350/public/2018-03/pexels-photo-704767.jpeg?itok=lAiP3j-p[width=200]
 
@@ -66,16 +67,14 @@ A command line application needs to do three things:
 
 . Define the supported options
 . Parse the command line arguments
-. Process the results:
-  - Was version help or usage help requested? If so, print out the requested information and quit.
-  - Validate the user input. If invalid, print an error message and quit.
-  - Finally, run the business logic of the application, based on the values specified by the user.
+. Process the results
 
 Let's go over these and compare how this is done in Commond CLI and in picocli, using CheckStyle's command line utility as an example. The resulting source code after the migration can be found here: https://github.com/checkstyle/checkstyle/blob/master/src/main/java/com/puppycrawl/tools/checkstyle/Main.java[`com.puppycrawl.tools.checkstyle.Main`].
 
 === Defining Options and Positional Parameters
 
-image:https://picocli.info/images/pexels-photo-97077.jpeg[width=200]
+image:https://picocli.info/images/checkstyle-logo-260x50.png[width=200]
+
 
 // image:https://greenbookblog.org/wp-content/uploads/2018/02/pexels-photo-533189-768x576.jpeg[width=200]
 
