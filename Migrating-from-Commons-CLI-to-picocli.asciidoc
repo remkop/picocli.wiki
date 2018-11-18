@@ -221,6 +221,10 @@ Picocli populates the annotated fields as it parses the command line arguments. 
 
 
 === Processing the Results
+
+image:http://www.associatedegreeonline.com/wp-content/uploads/2011/11/3578759393_b3649488fe.jpg[width=300]
+
+
 When the parser is done, the application needs to run its business logic, but first there are some things to check:
 
 - Was version info or usage help requested? If so, print out the requested information and quit.
