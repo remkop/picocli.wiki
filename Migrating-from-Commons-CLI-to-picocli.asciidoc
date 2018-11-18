@@ -150,6 +150,8 @@ image::https://picocli.info/images/Type.jpg[width=200]
 
 Commons CLI uses a boolean flag to denote whether the option takes an argument or not. Picocli lets you use types directly. Based on the type, picocli "knows" how many arguments the option needs: `boolean` fields don't have an argument, `Collection`, `Map` and array fields can have zero to any number of arguments, and any other type means the options takes a single argument. This can be customized (see https://picocli.info/#_arity[`arity`]) but most of the time the default is good enough.
 
+Use `enum` types for options or positional parameters with a limited set of valid values. Not only will picocli validate the input for you, you can also https://picocli.info/#_show_default_values[show all values] in the usage help message with `@Option(description = "Option x. Valid values: ${COMPLETION-CANDIDATES}")`.
+
 ===== Less Code
 
 image:https://picocli.info/images/convert.png[width=150]
@@ -288,15 +290,9 @@ For CheckStyle, we kept it to the bare minimum, and the resulting output for Che
 image:https://picocli.info/images/checkstyle-usage.png[]
 
 
-== Wrapping Up: Quick Tips
+== Wrapping Up: a Final Tip
 
-To summarize some of the main points when converting an application from Commons CLI to picocli:
-
-* Use annotated fields to define options and positional parameters.
-* You can use https://picocli.info/#option-parameters-methods[annotated methods] for options and positional parameters that require more validation than just type conversion.
-* Use strong types like `java.nio.file.Path` or `java.util.regex.Pattern` where possible for option and positional parameter fields.
-* Use `enum` types for options or positional parameters with a limited set of valid values. Not only will picocli validate the input for you, you can also https://picocli.info/#_show_default_values[show all values] in the usage help message with `@Option(description = "Option x. Valid values: ${COMPLETION-CANDIDATES}")`.
-* Be aware that the Commons CLI default parser will recognize both single hyphen and double hyphen long options, even though the usage help message will only show options with double hyphens. You need to decide whether to continue to support this. Use `@Option(names = "-xxx", hidden = true)` to declare long options with a single hyphen if you want to mimic the exact same behaviour as Commons CLI: hidden options picocli https://picocli.info/#_hidden_options_and_parameters[won't be shown] in the usage help message.
+Be aware that the Commons CLI default parser will recognize both single hyphen and double hyphen long options, even though the usage help message will only show options with double hyphens. You need to decide whether to continue to support this. Use `@Option(names = "-xxx", hidden = true)` to declare long options with a single hyphen if you want to mimic the exact same behaviour as Commons CLI: hidden options picocli https://picocli.info/#_hidden_options_and_parameters[won't be shown] in the usage help message.
 
 == Conclusion
 
