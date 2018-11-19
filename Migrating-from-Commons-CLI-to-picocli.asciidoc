@@ -292,7 +292,7 @@ public class Main implements Callable<Integer> {
 }
 ----
 
-Checkstyle needs to control the exit code, and has some strict internal requirements for error handling, so we ended up not using the convenience methods and kept the parse result processing very similar to what it was with Commons CLI.
+The Checkstyle `Main` class needs to control the exit code, and has some strict internal requirements for error handling, so we ended up not using the convenience methods and kept the parse result processing very similar to what it was with Commons CLI.
 
 
 == Usage Help Message
