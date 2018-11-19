@@ -51,7 +51,9 @@ Finally, other than the immediate pay-off, are there any future benefits to be g
 
 Picocli has a lot of *advanced features*. Your application may not use these features yet, but if you want to expand your application in the future, picocli has support for nested https://picocli.info/#_subcommands[subcommands] (and sub-subcommands to any depth), https://picocli.info/#_mixins[mixins] for reuse, can easily https://picocli.info/#_dependency_injection[integrate with] Dependency Injection containers, and a growing tool framework to https://github.com/remkop/picocli/tree/master/picocli-codegen[generate] documentation and configuration files from a picocli `CommandSpec` model.
 
-Finally, picocli is *actively maintained*, whereas Commons CLI seems to be near-dormant with 6 releases in 16 years and many outstanding https://issues.apache.org/jira/browse/CLI-275?jql=project%20%3D%20CLI%20AND%20resolution%20%3D%20Unresolved%20ORDER%20BY%20issuetype%20ASC[open issues].
+Finally, picocli is *actively maintained*, whereas Commons CLI seems to be near-dormant with 6 releases in 16 years.
+
+// and many outstanding https://issues.apache.org/jira/browse/CLI-275?jql=project%20%3D%20CLI%20AND%20resolution%20%3D%20Unresolved%20ORDER%20BY%20issuetype%20ASC[open issues].
 
 == An Example Migration: CheckStyle
 
