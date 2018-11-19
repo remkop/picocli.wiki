@@ -162,7 +162,7 @@ Picocli https://picocli.info/#_strongly_typed_everything[converts] the option pa
 
 Let's look at an example to see how useful this is.  The Checkstyle `Main` class defines a `-x`, `--exclude-regexp` option that allows uses to specify a number of regular expressions for directories to exclude.
 
-With Commons CLI, you need to convert the String values to `java.util.regex.Pattern` objects in the application:
+With Commons CLI, you need to convert the String values that were matched on the command line to `java.util.regex.Pattern` objects in the application:
 [source,java]
 ----
 /** 
