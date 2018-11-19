@@ -165,6 +165,11 @@ Let's look at an example to see how useful this is.  The Checkstyle `Main` class
 With Commons CLI, you need to convert the String values to `java.util.regex.Pattern` objects in the application:
 [source,java]
 ----
+/** 
+ * Gets the list of exclusions from the parse results. 
+ * @param commandLine object representing the result of parsing the command line
+ * @return List of exclusion patterns. 
+ */ 
 private static List<Pattern> getExclusions(CommandLine commandLine) {
     final List<Pattern> result = new ArrayList<>();
 
