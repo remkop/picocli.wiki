@@ -309,7 +309,9 @@ image:https://picocli.info/images/checkstyle-usage.png[]
 
 == Wrapping Up: a Final Tip
 
-Be aware that the Commons CLI default parser will recognize both single hyphen (`-`) and double hyphen (`--`) long options, even though the usage help message will only show options with double hyphens. You need to decide whether to continue to support this. Use `@Option(names = "-xxx", hidden = true)` to declare long options with a single hyphen if you want to mimic the exact same behaviour as Commons CLI: hidden options picocli https://picocli.info/#_hidden_options_and_parameters[won't be shown] in the usage help message.
+Be aware that the Commons CLI default parser will recognize both single hyphen (`-`) and double hyphen (`--`) long options, even though the usage help message will only show options with double hyphens. You need to decide whether to continue to support this. 
+
+In picocli you can use `@Option(names = "-xxx", hidden = true)` to declare long options with a single hyphen if you want to mimic the exact same behaviour as Commons CLI: hidden options in picocli https://picocli.info/#_hidden_options_and_parameters[are not shown] in the usage help message.
 
 == Conclusion
 
