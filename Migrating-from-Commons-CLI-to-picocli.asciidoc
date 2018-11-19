@@ -213,7 +213,7 @@ In Commons CLI you cannot define positional parameters up front. Instead, its `C
 
 In picocli, https://picocli.info/#_positional_parameters[positional parameters] are first-class citizens, like named options. Not only can they be strongly typed, parameters at different positions can have different types, and each will have a separate entry and description listed in the usage help message.
 
-For example, Checkstyle needs a list of files to process, so we declare a field and annotate it with `@Parameters`. The `arity = "1..*"` attribute means that at least one file must be specified, or picocli will show an error message about the missing argument.
+For example, the Checkstyle `Main` class needs a list of files to process, so we declare a field and annotate it with `@Parameters`. The `arity = "1..*"` attribute means that at least one file must be specified, or picocli will show an error message about the missing argument.
 
 [source,java]
 ----
