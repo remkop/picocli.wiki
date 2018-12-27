@@ -87,3 +87,231 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
  }
 \ No newline at end of file
 ```
+aaa
+```
+Index: src/test/java/picocli/CommandLineHelpTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- src/test/java/picocli/CommandLineHelpTest.java	(date 1545915236413)
++++ src/test/java/picocli/CommandLineHelpTest.java	(date 1545915236413)
+@@ -1242,6 +1242,18 @@
+         assertArrayEquals(expected, fields);
+     }
+ 
++    @Test
++    public void testSortByShortestOptionNameAlphabetically_handlesNulls() throws Exception {
++        Help.SortByShortestOptionNameAlphabetically sort = new Help.SortByShortestOptionNameAlphabetically();
++        OptionSpec a = OptionSpec.builder("-a").build();
++        OptionSpec b = OptionSpec.builder("-b").build();
++        assertEquals(1, sort.compare(null, a));
++        assertEquals(-1, sort.compare(a, null));
++        assertEquals(-1, sort.compare(a, b));
++        assertEquals(0, sort.compare(a, a));
++        assertEquals(1, sort.compare(b, a));
++    }
++
+     @Test
+     public void testSortByOptionOrder() throws Exception {
+         class App {
+@@ -2812,6 +2824,89 @@
+             assertEquals(ansi.new Text(""), lines[i++]);
+         }
+     }
++
++    @Test
++    public void testTextHashCode() {
++        Help.Ansi ansi = Help.Ansi.ON;
++        assertEquals(ansi.new Text("a").hashCode(), ansi.new Text("a").hashCode());
++        assertNotEquals(ansi.new Text("a").hashCode(), ansi.new Text("b").hashCode());
++    }
++
++    @Test
++    public void testTextAppendString() {
++        Help.Ansi ansi = Help.Ansi.ON;
++        assertEquals(ansi.new Text("a").append("xyz"), ansi.new Text("a").concat("xyz"));
++    }
++
++    @Test
++    public void testTextAppendText() {
++        Help.Ansi ansi = Help.Ansi.ON;
++        Text xyz = ansi.new Text("xyz");
++        assertEquals(ansi.new Text("a").append(xyz), ansi.new Text("a").concat(xyz));
++    }
++
++    @Test
++    public void testStyleParseAllowsMissingClosingBrackets() {
++        IStyle whiteBg = Style.parse("bg(white")[0];
++        assertEquals(Style.bg_white.on(), whiteBg.on());
++
++        IStyle blackFg = Style.parse("fg(black")[0];
++        assertEquals(Style.fg_black.on(), blackFg.on());
++    }
++
++    @Test
++    public void testColorSchemeDefaultConstructorHasAnsiAuto() {
++        ColorScheme colorScheme = new ColorScheme();
++        assertEquals(Help.Ansi.AUTO, colorScheme.ansi());
++    }
++
++    @Test
++    public void testLayoutConstructorCreatesDefaultColumns() {
++        ColorScheme colorScheme = new ColorScheme();
++        Help.Layout layout = new Help.Layout(colorScheme, 99);
++
++        TextTable expected = TextTable.forDefaultColumns(Help.Ansi.OFF, 99);
++        assertEquals(expected.columns().length, layout.table.columns().length);
++        for (int i = 0; i < expected.columns().length; i++) {
++            assertEquals(expected.columns()[i].indent, layout.table.columns()[i].indent);
++            assertEquals(expected.columns()[i].width, layout.table.columns()[i].width);
++            assertEquals(expected.columns()[i].overflow, layout.table.columns()[i].overflow);
++        }
++    }
++
++    @Test
++    public void testTextTableConstructorRequiresAtLeastOneColumn() {
++        try {
++            new TextTable(Help.Ansi.OFF, new Help.Column[0]);
++        } catch (IllegalArgumentException ex) {
++            assertEquals("At least one column is required", ex.getMessage());
++        }
++    }
++
++    @Test
++    public void testTextTablePutValue() {
++        TextTable tt = new TextTable(Help.Ansi.OFF, new Help.Column[] {new Help.Column(30, 2, Help.Column.Overflow.SPAN)});
++        try {
++            tt.putValue(1, 0, Help.Ansi.OFF.text("abc"));
++        } catch (IllegalArgumentException ex) {
++            assertEquals("Cannot write to row 1: rowCount=0", ex.getMessage());
++        }
++    }
++
++    @Test
++    public void testTextTableAddRowValues() {
++        TextTable tt = new TextTable(Help.Ansi.OFF, new Help.Column[] {new Help.Column(30, 2, Help.Column.Overflow.SPAN)});
++        tt.addRowValues(new String[] {null});
++        assertEquals(Help.Ansi.EMPTY_TEXT, tt.textAt(0, 0));
++    }
++
++    @Test
++    public void testTextTableCellAt() {
++        TextTable tt = new TextTable(Help.Ansi.OFF, new Help.Column[] {new Help.Column(30, 2, Help.Column.Overflow.SPAN)});
++        tt.addRowValues(new String[] {null});
++        assertEquals(Help.Ansi.EMPTY_TEXT, tt.cellAt(0, 0));
++    }
++
+     @Test
+     public void testEmbeddedNewLinesInUsageSections() throws UnsupportedEncodingException {
+         @Command(description = "first line\nsecond line\nthird line", headerHeading = "headerHeading1\nheaderHeading2",
+```
+bbb
+```
+Index: src/test/java/picocli/CommandLineTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- src/test/java/picocli/CommandLineTest.java	(date 1545912382108)
++++ src/test/java/picocli/CommandLineTest.java	(date 1545912382108)
+@@ -884,6 +884,40 @@
+         assertEquals(stripAnsiTrace(expected), stripAnsiTrace(actual));
+     }
+ 
++    @Test
++    public void testTracerIsWarn() {
++        final String PROPERTY = "picocli.trace";
++        String old = System.getProperty(PROPERTY);
++
++        try {
++            System.clearProperty(PROPERTY);
++            assertTrue("WARN enabled by default", new CommandLine.Tracer().isWarn());
++
++            System.setProperty(PROPERTY, "OFF");
++            assertFalse("WARN can be disabled by setting to OFF", new CommandLine.Tracer().isWarn());
++
++            System.setProperty(PROPERTY, "WARN");
++            assertTrue("WARN can be explicitly enabled", new CommandLine.Tracer().isWarn());
++
++        } finally {
++            if (old == null) {
++                System.clearProperty(PROPERTY);
++            } else {
++                System.setProperty(PROPERTY, old);
++            }
++        }
++    }
++
++    @Test
++    public void testAssertEquals() throws Exception {
++        Method m = Class.forName("picocli.CommandLine$Assert").getDeclaredMethod("equals", Object.class, Object.class);
++        m.setAccessible(true);
++        assertTrue("null equals null", (Boolean) m.invoke(null, null, null));
++        assertFalse("String !equals null", (Boolean) m.invoke(null, "", null));
++        assertFalse("null !equals String", (Boolean) m.invoke(null, null, ""));
++        assertTrue("String equals String", (Boolean) m.invoke(null, "", ""));
++    }
++
+     private File[] fileArray(final String ... paths) {
+         File[] result = new File[paths.length];
+         for (int i = 0; i < result.length; i++) {
+@@ -2295,6 +2329,36 @@
+         assertEquals(Arrays.asList("z", "y", "x"), ex.getUnmatched());
+     }
+ 
++    @Test
++    public void testUnmatchedExceptionIsUnknownOption() {
++        CommandLine cmd = new CommandLine(CommandSpec.create());
++
++        assertFalse("unmatch list is null", new UnmatchedArgumentException(cmd, "").isUnknownOption());
++        assertFalse("unmatch list is empty", new UnmatchedArgumentException(cmd, new ArrayList<String>()).isUnknownOption());
++
++        List<String> likeAnOption = Arrays.asList("-x");
++        assertTrue("first unmatched resembles option", new UnmatchedArgumentException(cmd, likeAnOption).isUnknownOption());
++
++        List<String> unlikeOption = Arrays.asList("xxx");
++        assertFalse("first unmatched doesn't resembles option", new UnmatchedArgumentException(cmd, unlikeOption).isUnknownOption());
++    }
++
++    @Test
++    public void testParameterExceptionDisallowsArgSpecAndValueBothNull() {
++        CommandLine cmd = new CommandLine(CommandSpec.create());
++
++        try {
++            new ParameterException(cmd, "", null, null);
++        } catch (IllegalArgumentException ex) {
++            assertEquals("ArgSpec and value cannot both be null", ex.getMessage());
++        }
++        try {
++            new ParameterException(cmd, "", new Throwable(), null, null);
++        } catch (IllegalArgumentException ex) {
++            assertEquals("ArgSpec and value cannot both be null", ex.getMessage());
++        }
++    }
++
+     @Test
+     public void test149UnmatchedShortOptionsAreMisinterpretedAsOperands() {
+         class App {
+```
+
+ccc
+
+```
+Index: src/main/java/picocli/CommandLine.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- src/main/java/picocli/CommandLine.java	(date 1545913381449)
++++ src/main/java/picocli/CommandLine.java	(date 1545913381449)
+@@ -10229,7 +10229,7 @@
+                     for (int i = 0; i < plain.length(); i++, end = i) {
+                         char c = plain.charAt(i);
+                         boolean eol = c == '\n';
+-                        eol |= (c == '\r' && i + 1 < plain.length() && plain.charAt(i + 1) == '\n' && ++i > 0); // \r\n
++                        if (c == '\r' && i + 1 < plain.length() && plain.charAt(i + 1) == '\n') { eol = true; i++; } // \r\n
+                         eol |= c == '\r';
+                         if (eol) {
+                             result.add(this.substring(start, end));
+```
