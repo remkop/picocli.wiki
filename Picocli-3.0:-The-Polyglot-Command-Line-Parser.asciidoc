@@ -186,7 +186,7 @@ Custom handlers can extend `AbstractHandler` to facilitate following this conven
 
         cmd.parseWithHandlers(
                 new RunLast().useOut(myOut).useAnsi(Help.Ansi.ON),
-                new DefaultExceptionHandler().useErr(myErr).useAnsi(Help.Ansi.OFF),
+                new DefaultExceptionHandler<List<Object>>().useErr(myErr).useAnsi(Help.Ansi.OFF),
                 args);
     }
 }
@@ -204,7 +204,7 @@ From picocli v3.0, the built-in parse result handlers (`RunFirst`, `RunLast` and
         CommandLine cmd = new CommandLine(new ExitCodeDemo());
         cmd.parseWithHandlers(
                 new RunLast().andExit(123),
-                new DefaultExceptionHandler().andExit(456),
+                new DefaultExceptionHandler<List<Object>>().andExit(456),
                 args);
     }
 }
