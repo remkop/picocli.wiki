@@ -1,0 +1,101 @@
+```
+Index: src/main/java/picocli/CommandLine.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- src/main/java/picocli/CommandLine.java	(date 1548923065628)
++++ src/main/java/picocli/CommandLine.java	(date 1548923065628)
+@@ -5248,14 +5248,7 @@
+              * @see CommandSpec#defaultValueProvider()
+              * @see ArgSpec#defaultValue() */
+             public String defaultValueString() {
+-                String fromProvider = null;
+-                IDefaultValueProvider defaultValueProvider = null;
+-                try {
+-                    defaultValueProvider = commandSpec.defaultValueProvider();
+-                    fromProvider = defaultValueProvider == null ? null : defaultValueProvider.defaultValue(this);
+-                } catch (Exception ex) {
+-                    new Tracer().info("Error getting default value for %s from %s: %s", this, defaultValueProvider, ex);
+-                }
++                String fromProvider = defaultValueFromProvider();
+                 String defaultVal = fromProvider == null ? this.defaultValue() : fromProvider;
+                 Object value = defaultVal == null ? initialValue() : defaultVal;
+                 if (value != null && value.getClass().isArray()) {
+@@ -5268,6 +5261,18 @@
+                 return String.valueOf(value);
+             }
+ 
++            private String defaultValueFromProvider() {
++                String fromProvider = null;
++                IDefaultValueProvider defaultValueProvider = null;
++                try {
++                    defaultValueProvider = commandSpec.defaultValueProvider();
++                    fromProvider = defaultValueProvider == null ? null : defaultValueProvider.defaultValue(this);
++                } catch (Exception ex) {
++                    new Tracer().info("Error getting default value for %s from %s: %s", this, defaultValueProvider, ex);
++                }
++                return fromProvider;
++            }
++
+             /** Returns the explicitly set completion candidates for this option or positional parameter, valid enum
+              * constant names, or {@code null} if this option or positional parameter does not have any completion
+              * candidates and its type is not an enum.
+@@ -5337,7 +5342,7 @@
+             protected boolean internalShowDefaultValue(boolean usageHelpShowDefaults) {
+                 if (showDefaultValue() == Help.Visibility.ALWAYS)   { return true; }  // override global usage help setting
+                 if (showDefaultValue() == Help.Visibility.NEVER)    { return false; } // override global usage help setting
+-                if (initialValue == null && defaultValue() == null) { return false; } // no default value to show
++                if (initialValue == null && defaultValue() == null && defaultValueFromProvider() == null) { return false; } // no default value to show
+                 return usageHelpShowDefaults && !isBoolean(type());
+             }
+             /** Returns the Messages for this arg specification, or {@code null}.
+```
+
+anad
+
+```
+Index: src/test/java/picocli/CommandLineDefaultProviderTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- src/test/java/picocli/CommandLineDefaultProviderTest.java	(date 1548923454046)
++++ src/test/java/picocli/CommandLineDefaultProviderTest.java	(date 1548923454046)
+@@ -243,4 +243,35 @@
+         });
+         assertEquals(expected2, cmd.getUsageMessage(CommandLine.Help.Ansi.OFF));
+     }
++    static class FooDefaultProvider implements IDefaultValueProvider {
++        public String defaultValue(ArgSpec argSpec) throws Exception {
++            return "DURATION".equals(argSpec.paramLabel()) ? "1200" : null;
++        }
++    }
++
++    @Test
++    public void testIssue616DefaultProviderWithShowDefaultValues() {
++        @Command(name = "foo", mixinStandardHelpOptions = true,
++        defaultValueProvider = FooDefaultProvider.class,
++        showDefaultValues = true)
++        class FooCommand implements Runnable {
++
++            @Option(names = {"-d", "--duration"}, paramLabel = "DURATION", arity = "1",
++            description = "The duration, in seconds.")
++            Integer duration;
++
++            public void run() {
++                System.out.printf("duration=%s%n", duration);
++            }
++        }
++
++        String expected = String.format("" +
++                "Usage: foo [-hV] [-d=DURATION]%n" +
++                "  -d, --duration=DURATION   The duration, in seconds.%n" +
++                "                              Default: 1200%n" +
++                "  -h, --help                Show this help message and exit.%n" +
++                "  -V, --version             Print version information and exit.%n");
++        String actual = new CommandLine(new FooCommand()).getUsageMessage();
++        assertEquals(expected, actual);
++    }
+ }
+```
