@@ -28,7 +28,7 @@
 |Remko Popma |2017-04-15|3.9.0|2019-01-04|5|Apache 2.0
 
 |https://github.com/airlift/airline[**Airline**]
-|Airlift|2012-01-15|0.7 |2015-02-03 |8|Apache 2.0
+|Airlift|2012-01-15|0.8 |2017-08-28 |8|Apache 2.0
 
 |https://github.com/rvesse/airline[**Airline 2**]
 |Rob Vesse |2015-06-22 |2.6.0 |2018-09-03 |7 |Apache 2.0
@@ -45,8 +45,8 @@
 | http://clajr.sourceforge.net/[**clajr**]
 |Marco Tonti  |2006-05-16|0.9 |2006-05-16|4 |LGPL 2
 
-| http://code.google.com/p/cli-parser/[**cli-parser**]
-|Sam Pullara |2011-09-18 |1.1.2 |2014-04-29 |5 |Apache 2.0
+| https://github.com/spullara/cli-parser [**cli-parser**]
+|Sam Pullara |2011-09-18 |1.1.5 |2019-01-25 |5 |Apache 2.0
 
 | http://ostermiller.org/utils/CmdLn.html[**CmdLn**]
 |Stephen Ostermiller|2003-01 |1.08.02 |2010 |5|GPL
@@ -94,7 +94,7 @@
 | http://jewelcli.lexicalscope.com/[**jewelcli**]
 |Tim Wood |2011-10-20 |0.8.9 |2014-02-13 |6 |Apache 2.0
 
-| http://jopt-simple.sourceforge.net[**JOpt simple**]
+| http://jopt-simple.github.io/jopt-simple/ [**JOpt simple**]
 |Paul Holser |06-Nov-2011? |6.0 |2016-12-06 |8 |MIT
 
 | http://www.martiansoftware.com/jsap/[**jsap**]
