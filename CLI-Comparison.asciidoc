@@ -94,7 +94,7 @@
 | http://jewelcli.lexicalscope.com/[**jewelcli**]
 |Tim Wood |2011-10-20 |0.8.9 |2014-02-13 |6 |Apache 2.0
 
-| http://jopt-simple.github.io/jopt-simple/ [**JOpt simple**]
+| http://jopt-simple.github.io/jopt-simple/[**JOpt simple**]
 |Paul Holser |06-Nov-2011? |6.0 |2016-12-06 |8 |MIT
 
 | http://www.martiansoftware.com/jsap/[**jsap**]
