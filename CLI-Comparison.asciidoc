@@ -31,7 +31,7 @@
 |Airlift|2012-01-15|0.7 |2015-02-03 |8|Apache 2.0
 
 |https://github.com/rvesse/airline[**Airline 2**]
-|Rob Vesse |2015-06-22 |2.2.0 |2016-09-20 |7 |Apache 2.0
+|Rob Vesse |2015-06-22 |2.6.0 |2018-09-03 |7 |Apache 2.0
 
 | https://github.com/tatsuhiro-t/argparse4j[**argparse4j**]
 |Tatsuhiro Tsujikawa |2011-11-30 |0.8.1 |2017-09-18 |6 |MIT
