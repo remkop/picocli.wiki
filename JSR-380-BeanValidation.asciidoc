@@ -104,6 +104,12 @@ public class User implements Runnable {
 
     @Override
     public void run() {
+        validate();
+        
+        // ... now run the business logic
+    }
+
+    private void validate() {
         System.out.println(spec.commandLine().getParseResult().originalArgs());
         System.out.println(this);
 
@@ -116,8 +122,6 @@ public class User implements Runnable {
             for (ConstraintViolation<User> violation : violations) {
                 errorMsg += "ERROR: " + violation.getMessage() + "\n";
             }
-
-            // picocli will print the exception message followed by usage help
             throw new ParameterException(spec.commandLine(), errorMsg);
         }
     }
