@@ -116,10 +116,47 @@ public class User implements Runnable {
             for (ConstraintViolation<User> violation : violations) {
                 errorMsg += "ERROR: " + violation.getMessage() + "\n";
             }
+
+            // picocli will print the exception message followed by usage help
             throw new ParameterException(spec.commandLine(), errorMsg);
         }
     }
 }
+----
+
+Now let's run this application with some invalid input:
+
+----
+picocli.examples.jsr380.beanvalidation.User -d 2019-03-01 -n Remko -p "" -p a -w -e remkop@yahoo@com --aboutMe about
+----
+
+We get the following output to STDOUT:
+----
+[-d, 2019-03-01, -n, Remko, -p, , -p, a, -w, -e, remkop@yahoo@com, --aboutMe, about]
+User{name='Remko', working=true, aboutMe='about', age=0, email='remkop@yahoo@com', preferences=[, a], dateOfBirth=2019-03-01}
+----
+
+And the following output to STDERR:
+----
+Feb 08, 2019 5:11:59 PM org.hibernate.validator.internal.util.Version <clinit>
+INFO: HV000001: Hibernate Validator 6.0.2.Final
+ERROR: Age should not be less than 18
+ERROR: must be a past date
+ERROR: must not be blank
+ERROR: About Me must be between 10 and 200 characters
+ERROR: Email should be valid
+
+Usage: <main class> [-w] [-a=<age>] [-d=<dateOfBirth>] [-e=<email>]
+                    [-m=<aboutMe>] [-n=<name>] [-p=<preferences>]...
+  -a, --age=<age>           between 18-150
+  -d, --dateOfBirth=<dateOfBirth>
+                            past
+  -e, --email=<email>       valid email
+  -m, --aboutMe=<aboutMe>   between 10-200 chars
+  -n, --name=<name>         mandatory
+  -p, --preferences=<preferences>
+                            not blank
+  -w, --working             Must be true
 ----
 
 
