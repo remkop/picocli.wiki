@@ -1,8 +1,8 @@
 = picocli - a mighty tiny command line interface
 //:author: Remko Popma
 //:email: rpopma@apache.org
-:revnumber: 3.6.1-SNAPSHOT
-:revdate: 2018-09-12
+:revnumber: 4.0.0-alpha-1-SNAPSHOT
+:revdate: 2019-02-17
 :toc: left
 :numbered:
 :toclevels: 2
@@ -22,7 +22,7 @@ Every main method deserves picocli!
 image:logo/horizontal.png[picocli the Mighty Tiny Command Line Interface,width=800]
 
 The user manual for the latest release is at http://picocli.info.
-Busy and impatient people may be interested in the link:quick-guide.html[Quick Guide].
+For the busy and impatient: there is also a link:quick-guide.html[Quick Guide].
 
 == Introduction
 Picocli is a one-file framework for creating Java command line applications with almost zero code.
@@ -67,7 +67,7 @@ assert  app.inputFiles != null && app.inputFiles.length == 2;
 ----
 
 Here is a small example application that uses the `CommandLine.call` <<Less Boilerplate,convenience method>>
-to do parsing and error handling in one line of code. The <<Fully Automatic Help,mixinStandardHelpOptions>> attribute is all
+to do parsing and error handling in one line of code. The <<Mixin Standard Help Options,mixinStandardHelpOptions>> attribute is all
 that is needed to give your application usage help and version help.
 
 [[CheckSum-application]]
@@ -325,6 +325,7 @@ A custom delimiter can be configured with `CommandLine.setEndOfOptionsDelimiter(
 
 [[AtFiles]]
 === @-files
+==== Argument Files for Long Command Lines
 Users sometimes run into system limitations on the length of a command line when creating a
 command line with lots of options or with long arguments for options.
 
@@ -335,8 +336,12 @@ it expands the contents of that file into the argument list.
 
 An argument file can include options and positional parameters in any combination.
 The arguments within a file can be space-separated or newline-separated.
-If an argument contains embedded whitespace, put the whole argument in double or single quotes
-(`"-f=My Files\Stuff.java"`).
+If an argument contains embedded whitespace, put the whole argument in double or single quotes.
+Within quoted values, backslashes need to be escaped with another backslash.
+
+For example, it is possible to have a path with a space,
+such as `c:\Program Files` that can be specified as either `"c:\\Program Files"` or,
+to avoid an escape, `c:\Program" "Files`.
 
 Lines starting with `#` are comments and are ignored.
 The comment character can be configured with `CommandLine.setAtFileCommentChar(Character)`,
@@ -374,6 +379,18 @@ with an additional '@' symbol, e.g. '@@somearg' will become '@somearg' and not b
 This feature is similar to the 'Command Line Argument File' processing supported by gcc, javadoc and javac.
 The documentation for these tools shows further examples.
 
+==== Simplified Format
+
+From picocli 3.8.1, a simpler argument file format is also supported where every line (except empty lines and comment lines)
+is interpreted as a single argument. Arguments containing whitespace do not need to be quoted,
+but it is not possible to have arguments with embedded newlines or to have empty string arguments without quotes.
+From picocli 3.9, this simpler argument format is fully compatible with http://jcommander.org/#__syntax[JCommander]'s `@-file` argument file format.
+
+You can tell picocli to use the simplified argument file format programmatically with `CommandLine.setUseSimplifiedAtFiles(true)`,
+or by setting system property `picocli.useSimplifiedAtFiles` without a value or with value `"true"`
+(case-insensitive). The system property is useful to allow end users control over the format.
+
+
 == Strongly Typed Everything
 When command line options and positional parameters are mapped to the annotated fields,
 the text value is converted to the type of the annotated field.
@@ -381,7 +398,7 @@ the text value is converted to the type of the annotated field.
 === Built-in Types
 Out of the box, picocli can convert command line argument strings to a number of common data types.
 
-Most of the built-in types work with Java 5, but picocli also has some default converters for Java 7 types like `Path` and Java 8 types like `Duration`, etc. These converters are only available when running on a Java version that supports them. See the below list for details.
+Most of the built-in types work with Java 5, but picocli also has some default converters for Java 7 types like `Path` and Java 8 types like `Duration`, etc. These converters are loaded using reflection and are only available when running on a Java version that supports them. See the below list for details.
 
 * any Java primitive type or their wrapper
 * any `enum`
@@ -389,24 +406,30 @@ Most of the built-in types work with Java 5, but picocli also has some default c
 * `java.math.BigDecimal`, `java.math.BigInteger`
 * `java.nio.Charset`
 * `java.io.File`
-* `java.nio.file.Path` (from picocli 2.2, requires Java 7 or higher)
 * `java.net.InetAddress`
 * `java.util.regex.Pattern`
 * `java.util.Date` (for values in `"yyyy-MM-dd"` format)
-* `java.sql.Time` (for values in any of the `"HH:mm"`, `"HH:mm:ss"`, `"HH:mm:ss.SSS"`, or `"HH:mm:ss,SSS"` formats)
-* `java.sql.Timestamp` (from picocli 2.2, for values in the `"yyyy-MM-dd HH:mm:ss"` or `"yyyy-MM-dd HH:mm:ss.fffffffff"` formats)
 * `java.net.URL`, `java.net.URI`
 * `java.util.UUID`
-* `java.time` value objects: `Duration`, `Instant`, `LocalDate`, `LocalDateTime`, `LocalTime`, `MonthDay`, `OffsetDateTime`, `OffsetTime`, `Period`, `Year`, `YearMonth`, `ZonedDateTime`, `ZoneId`, `ZoneOffset`  (from picocli 2.2, requires Java 8 or higher, invokes the `parse` method of these classes)
 * `java.lang.Class` (from picocli 2.2, for the fully qualified class name)
 * `java.nio.ByteOrder` (from picocli 2.2, for the Strings `"BIG_ENDIAN"` or `"LITTLE_ENDIAN"`)
 * `java.util.Currency` (from picocli 2.2, for the ISO 4217 code of the currency)
 * `java.net.NetworkInterface` (from picocli 2.2, for the InetAddress or name of the network interface)
 * `java.util.TimeZoneConverter` (from picocli 2.2, for the ID for a TimeZone)
+
+Converters loaded using reflection:
+
+* `java.nio.file.Path` (from picocli 2.2, requires Java 7 or higher)
+* `java.time` value objects: `Duration`, `Instant`, `LocalDate`, `LocalDateTime`, `LocalTime`, `MonthDay`, `OffsetDateTime`, `OffsetTime`, `Period`, `Year`, `YearMonth`, `ZonedDateTime`, `ZoneId`, `ZoneOffset`  (from picocli 2.2, requires Java 8 or higher, invokes the `parse` method of these classes)
+* `java.sql.Time` (for values in any of the `"HH:mm"`, `"HH:mm:ss"`, `"HH:mm:ss.SSS"`, or `"HH:mm:ss,SSS"` formats)
+* `java.sql.Timestamp` (from picocli 2.2, for values in the `"yyyy-MM-dd HH:mm:ss"` or `"yyyy-MM-dd HH:mm:ss.fffffffff"` formats)
 * `java.sql.Connection` (from picocli 2.2, for a database url of the form `jdbc:subprotocol:subname`)
 * `java.sql.Driver` (from picocli 2.2, for a database URL of the form `jdbc:subprotocol:subname`)
 
-
+TIP: Sometimes loading converters with reflection is not desirable.
+Use system property `picocli.converters.excludes` to specify a comma-separated list of fully qualified class names for which the converter should not be loaded.
+Regular expressions are supported.
+For example, invoking the program with `-Dpicocli.converters.excludes=java.sql.Ti.*` will not load type converters for `java.sql.Time` and `java.sql.Timestamp`.
 
 === Custom Type Converters
 Register a custom type converter to handle data types other than the above built-in ones.
@@ -535,9 +558,9 @@ Convert convert = CommandLine.populateCommand(new Convert(), args);
 // convert.files now has two File objects
 ----
 
-NOTE: If a collection is returned from a type converter, the _contents_ of the collection are added to the field, not the collection itself.
+NOTE: If a collection is returned from a type converter, the _contents_ of the collection are added to the field or method parameter, not the collection itself.
 
-If the field is `null`, picocli will instantiate it when the option or positional parameter is matched.
+If the field or method parameter is `null`, picocli will instantiate it when the option or positional parameter is successfully matched.
 If the `Collection` type is not a concrete class, picocli will make a best effort to instantiate it based on the field type:
 `List -> ArrayList`, `OrderedSet -> TreeSet`, `Set -> LinkedHashSet`, `Queue -> LinkedList`, otherwise, `ArrayList`.
 
@@ -611,6 +634,12 @@ class TypeDemo {
     List<CharSequence> text;
 }
 ----
+
+=== Enum Types
+It is encouraged to use `enum` types for options or positional parameters with a limited set of valid values.
+Not only will picocli validate the input, it allows you to <<Show Default Values,show all values>> in the usage help message with `@Option(description = "Valid values: ${COMPLETION-CANDIDATES}")`. It also allows command line completion to suggest completion candidates for the values of this option.
+
+Enum value matching is case-sensitive by default, but from 3.4 this can be controlled with `CommandLine::setCaseInsensitiveEnumValuesAllowed` and `CommandSpec::caseInsensitiveEnumValuesAllowed`.
 
 == Default Values
 It is possible to define a default value for an option or positional parameter, that is assigned when the user did not specify this option or positional parameter on the command line.
@@ -760,6 +789,7 @@ With the above option, command line arguments like the following are interpreted
 -fix 8=FIX.4.4|9=69|35=A|49=MBT|56=TargetCompID|34=9|52=20130625-04:05:32.682|98=0|108=30|10=052
 ----
 
+See <<Quoted Values>> for details on handling more complex cases.
 
 === Arity
 Sometimes you want to define an option that requires more than one option parameter _for each option occurrence_ on the command line.
@@ -955,7 +985,7 @@ When unmatched arguments are allowed, the above input will be accepted and a WAR
 
 The unmatched argument values can be obtained with the `CommandLine.getUnmatchedArguments()` method.
 
-=== `@Unmatched` annotation
+=== `@Unmatched` annotation [[unmatched-annotation]]
 From picocli 3.0, fields annotated with `@Unmatched` will be populated with the unmatched arguments.
 The field must be of type `String[]` or `List<String>`.
 
@@ -1023,6 +1053,7 @@ If toggling is off, flags are simply set to `true` when the option is matched on
 === POSIX Clustered Short Options
 By default, the picocli parser allows POSIX clustered short options, so short options like `-x -v -f SomeFile` can be clustered together like `-xvfSomeFile`.
 From picocli 3.0, applications can call `CommandLine.setPosixClusteredShortOptionsAllowed(false)` to enforce that options must be separated with whitespace on the command line.
+(This also means that option parameters must be separated from the option name by whitespace or the `=` <<Option-Parameter Separators,separator>> character, so `-D key=value` and `-D=key=value` will be recognized but `-Dkey=value` will not.)
 
 === Lenient Mode (Incubating)
 From picocli 3.2, the parser can be configured to continue parsing invalid input to the end.
@@ -1032,6 +1063,45 @@ This is useful when generating completion candidates on partial input, and is al
 languages like Clojure where idiomatic error handling does not involve throwing and catching exceptions.
 
 When using this feature, applications are responsible for actively verifying that no errors occurred before executing the business logic. Use with care!
+
+=== Quoted Values
+From picocli 3.7, quotes around command line parameters are preserved by default (previously they were removed). This can be configured with `CommandLine::setTrimQuotes`.
+
+Also, when <<Split Regex,splitting>> parameters, quoted strings are no longer split. This can be configured with `CommandLine::setSplitQuotedStrings`.
+
+Example:
+```
+@Option(names = "-x", split = ",")
+String[] parts;
+```
+
+Given input like below:
+
+```
+<command> -x "-Dvalues=a,b,c","-Dother=1,2"
+```
+This results in the `parts` array having the following values:
+```
+"-Dvalues=a,b,c"
+"-Dother=1,2"
+```
+
+Given input like below:
+
+```
+<command> -x a,b,"c,d,e",f,"xxx,yyy"
+```
+This results in the `parts` array having the following values:
+```
+a
+b
+"c,d,e"
+f
+"xxx,yyy"
+```
+
+When the `splitQuotedStrings` parser attribute is set to `true` the `split` regex is applied to the parameter value regardless of quotes.
+This can be useful when using a regular expression that is designed to handle quotes.
 
 
 == Help
@@ -1134,7 +1204,7 @@ myapp help
 ----
 
 === Custom Help Subcommands
-Custom help subcommands should mark themselves as a <<Help subcommands,help command>> to tell picocli not to throw a `MissingParameterException` when required options are missing.
+Custom help subcommands should mark themselves as a <<Help Subcommands,help command>> to tell picocli not to throw a `MissingParameterException` when required options are missing.
 
 [source,java]
 ----
@@ -1165,7 +1235,7 @@ public interface IHelpCommandInitializable {
 From picocli v2.0, the <<Less Boilerplate,convenience methods>> will automatically print usage help and version information
 when a help option was specified on the command line (options annotated with the `versionHelp` or `usageHelp` attribute - but not the `help` attribute).
 
-The same holds for the `mixinStandardHelpOptions` attribute, the built-in `HelpCommand` and any custom help subcommands marked as a <<Help subcommands,help command>>.
+The same holds for the `mixinStandardHelpOptions` attribute, the built-in `HelpCommand` and any custom help subcommands marked as a <<Help Subcommands,help command>>.
 
 The following <<Less Boilerplate,convenience methods>> automatically print help:
 
@@ -1239,7 +1309,7 @@ The markup will be rendered as ANSI escape codes on supported systems.
 
 image:VersionInfoWithColors.png[Screenshot of version information containing markup with Ansi styles and colors]
 
-From picocli v1.0, the `version` may contain https://docs.oracle.com/javase/7/docs/api/java/util/Formatter.html[format specifiers]:
+From picocli v1.0, the `version` may contain <<Format Specifiers,format specifiers>>:
 
 [source,java]
 ----
@@ -1289,9 +1359,9 @@ public interface IVersionProvider {
 Version providers declared with the `versionProvider` attribute need to have a public no-argument constructor to be instantiated, unless a <<Custom Factory>> is installed to instantiate classes.
 
 The GitHub project has a manifest file-based
-https://github.com/remkop/picocli/blob/master/examples/src/main/java/picocli/examples/VersionProviderDemo2.java[example]
+https://github.com/remkop/picocli/blob/master/picocli-examples/src/main/java/picocli/examples/VersionProviderDemo2.java[example]
 and a build-generated version properties file-based
-https://github.com/remkop/picocli/blob/master/examples/src/main/java/picocli/examples/VersionProviderDemo1.java[example] version provider implementation.
+https://github.com/remkop/picocli/blob/master/picocli-examples/src/main/java/picocli/examples/VersionProviderDemo1.java[example] version provider implementation.
 
 == Usage Help
 === Compact Example
@@ -1362,10 +1432,10 @@ Some annotated fields in the below example class have a `paramLabel` attribute a
 ----
 @Command()
 class ParamLabels {
-    @Option(names = "-f",    paramLabel = "FILE", description = "a file")      File f;
-    @Option(names = "-n",    description = "a number option")                  int number;
-    @Parameters(index = "0", paramLabel = "NUM", description = "number param") int n;
-    @Parameters(index = "1", description = "the host parameter")               InetAddress host;
+    @Option(names = "-f",    description = "a file",       paramLabel = "FILE") File f;
+    @Option(names = "-n",    description = "a number option")                   int number;
+    @Parameters(index = "0", description = "number param", paramLabel = "NUM")  int n;
+    @Parameters(index = "1", description = "the host parameter")                InetAddress host;
 }
 ----
 NOTE: For demonstration purposes the above example mixes the all-uppercase (e.g., `NUM`) style label and the fish bracket (e.g., `<number>`) style labels. For real applications, mixing these label styles should be avoided. An application should consistently use only one style.
@@ -1378,6 +1448,11 @@ By default the options list displays options in alphabetical order. Use the `sor
 @Command(sortOptions = false)
 ----
 
+=== Reordering Options
+When mixing `@Option` methods and `@Option` fields, options do not reliably appear in declaration order.
+
+The `@Option(order = <int>)` attribute can be used to explicitly control the position in the usage help message at which the option should be shown.
+Options with a lower number are shown before options with a higher number.
 
 === Abbreviated Synopsis
 If a command is very complex and has many options, it is sometimes desirable to suppress details from the synopsis with the `abbreviateSynopsis` attribute. For example:
@@ -1420,12 +1495,24 @@ class Ln { ... }
 The `header` will be shown at the top of the usage help message (before the synopsis). The first header line is also the line shown in the subcommand list if your command has subcommands (see <<Usage Help for Subcommands>>).
 
 Use the `footer` attribute to specify one or more lines to show below the generated usage help message.
+
 Each element of the attribute String array is displayed on a separate line.
 
-The `headerHeading` and `footerHeading` may contain format specifiers. See <<Section Headings>>.
+=== Format Specifiers
+All usage help message elements can have embedded line separator (`%n`) format specifiers.
+These are converted to the platform-specific line separator when the usage help message is printed.
+
+<<Static Version Information,Version help>> may have format specifiers that format additional arguments passed to the `printVersionHelp` method.
+
+See the https://docs.oracle.com/javase/8/docs/api/java/util/Formatter.html[java.util.Formatter javadoc] for details.
+
+IMPORTANT: Note that to show percent `'%'` characters in the usage help message, they need to be escaped with another `%`. For example: `@Parameters(description = "%%-age of the total")` is rendered as `%-age of the total`.
+
+An alternative way to control the layout of the usage help message is that some sections (`header`, `footer`, and `description`) can be specified as an array of Strings,
+where each element of the array is displayed on a separate line in the usage help message.
 
 === Section Headings
-Section headers can be used to make usage message layout appear more spacious. Section headings may contain embedded line separator (`%n`) format specifiers:
+Section headers can be used to make usage message layout appear more spacious. The example below demonstrates the use of embedded line separator (`%n`) format specifiers:
 [source,java]
 ----
 @Command(name = "commit",
@@ -1793,10 +1880,28 @@ This overrides the value of system property `picocli.ansi`. For example:
 ----
 import picocli.CommandLine.Help.Ansi;
 
-App app = CommandLine.usage(new App(), System.out, Ansi.OFF, args);
+// print usage help message to STDOUT without ANSI escape codes
+CommandLine.usage(new App(), System.out, Ansi.OFF);
 ----
 
+=== Heuristics for Enabling ANSI
 
+Below is the exact sequence of steps picocli uses to determine whether or not to emit ANSI escape codes.
+
+. If `Ansi.ON` or `Ansi.OFF` is <<Forcing ANSI On/Off,explicitly specified>>, either via system property `picocli.ansi` or programmatically, this value is used.
+. ANSI is disabled when environment variable https://no-color.org/[`NO_COLOR`] is defined (regardless of its value).
+. ANSI is enabled when environment variable https://bixense.com/clicolors/[`CLICOLOR_FORCE`] is defined and has any value other than `0` (zero).
+. ANSI is enabled when JAnsi Console is https://github.com/fusesource/jansi[installed].
+. ANSI is disabled when environment variable https://bixense.com/clicolors/[`CLICOLOR == 0`].
+. ANSI is disabled when environment variable https://conemu.github.io/en/AnsiEscapeCodes.html#Environment_variable[`ConEmuANSI == OFF`].
+. ANSI is disabled when Picocli https://stackoverflow.com/questions/1403772/how-can-i-check-if-a-java-programs-input-output-streams-are-connected-to-a-term[_guesses_] the program's output stream is not connected to a terminal: when `System.console()` returns `null`. This check is omitted if picocli _guesses_ the program is running in a Windows https://www.cygwin.com/[Cygwin] or http://www.mingw.org/wiki/MSYS[MSYS] environment: when system property `os.name` starts with `"Windows"` and either environment variable `TERM` starts with `xterm` or environment variable `OSTYPE` is defined.
+. ANSI is enabled when environment variable https://github.com/adoxa/ansicon/blob/master/readme.txt[`ANSICON`] is defined.
+. ANSI is enabled when environment variable https://bixense.com/clicolors/[`CLICOLOR == 1`].
+. ANSI is enabled when environment variable https://conemu.github.io/en/AnsiEscapeCodes.html#Environment_variable[`ConEmuANSI == ON`].
+. ANSI is enabled when picocli detects the program is running in a non-Windows OS (system property `os.name` does not start with `"Windows"`).
+. ANSI is enabled when picocli _guesses_ the program is running in a https://www.cygwin.com/[Cygwin] or http://www.mingw.org/wiki/MSYS[MSYS] environment (either environment variable `TERM` starts with `xterm` or environment variable `OSTYPE` is defined).
+
+ANSI escape codes are not emitted if none of the above apply.
 
 == Usage Help API
 For further customization of the usage help message, picocli has a Help API.
@@ -1806,28 +1911,72 @@ Details of the Help API are out of scope for this document, but the following se
 === Reordering Sections
 One thing you may want to do is reorder sections of the usage message or add custom sections.
 
-To reorder sections, you need to use the `CommandLine.Help` class directly. The `CommandLine.usage` method implementation looks like this:
+Picocli 3.9 introduces new API to facilitate customizing the usage help message:
+`IHelpFactory` allows applications to plug in `Help` subclasses, and
+`IHelpSectionRenderer` allows applications to add custom sections to the usage help message, or redefine existing sections.
+
+The usage help message is no longer hard-coded, but is now constructed from the section renderers defined in `CommandLine::getHelpSectionMap` (or `UsageMessageSpec::sectionMap` for a single `CommandSpec`).
+By default this map contains the predefined section renderers:
 
 [source,java]
 ----
-Help help = new Help(annotatedObject);
-StringBuilder sb = new StringBuilder()
-        .append(help.headerHeading())
-        .append(help.header())
-        .append(help.synopsisHeading())      //e.g. Usage:
-        .append(help.synopsis())             //e.g. <main> [OPTIONS] [ARGUMENTS]
-        .append(help.descriptionHeading())   //e.g. %nDescription:%n%n
-        .append(help.description())          //e.g. "application description"
-        .append(help.parameterListHeading()) //e.g. %nPositional parameters:%n%n
-        .append(help.parameterList())        //e.g. [FILE...] the files to convert
-        .append(help.optionListHeading())    //e.g. %nOptions:%n%n
-        .append(help.optionList())           //e.g. -h, --help   displays this help
-        .append(help.commandListHeading())   //e.g. %nCommands:%n%n
-        .append(help.commandList())          //e.g.    add       adds a to b
-        .append(help.footerHeading())
-        .append(help.footer());
+// The default section renderers delegate to methods in Help for their implementation
+// (using Java 8 lambda notation for brevity):
+Map<String, IHelpSectionRenderer> map = new HashMap<>();
+map.put(SECTION_KEY_HEADER_HEADING,         help -> help.headerHeading());
+map.put(SECTION_KEY_HEADER,                 help -> help.header());
+
+//e.g. Usage:
+map.put(SECTION_KEY_SYNOPSIS_HEADING,       help -> help.synopsisHeading());
+
+//e.g. <cmd> [OPTIONS] <subcmd> [COMMAND-OPTIONS] [ARGUMENTS]
+map.put(SECTION_KEY_SYNOPSIS,               help -> help.synopsis(help.synopsisHeadingLength()));
+
+//e.g. %nDescription:%n%n
+map.put(SECTION_KEY_DESCRIPTION_HEADING,    help -> help.descriptionHeading());
+
+//e.g. {"Converts foos to bars.", "Use options to control conversion mode."}
+map.put(SECTION_KEY_DESCRIPTION,            help -> help.description());
+
+//e.g. %nPositional parameters:%n%n
+map.put(SECTION_KEY_PARAMETER_LIST_HEADING, help -> help.parameterListHeading());
+
+//e.g. [FILE...] the files to convert
+map.put(SECTION_KEY_PARAMETER_LIST,         help -> help.parameterList());
+
+//e.g. %nOptions:%n%n
+map.put(SECTION_KEY_OPTION_LIST_HEADING,    help -> help.optionListHeading());
+
+//e.g. -h, --help   displays this help and exits
+map.put(SECTION_KEY_OPTION_LIST,            help -> help.optionList());
+
+//e.g. %nCommands:%n%n
+map.put(SECTION_KEY_COMMAND_LIST_HEADING,   help -> help.commandListHeading());
+
+//e.g.    add       adds the frup to the frooble
+map.put(SECTION_KEY_COMMAND_LIST,           help -> help.commandList());
+map.put(SECTION_KEY_FOOTER_HEADING,         help -> help.footerHeading());
+map.put(SECTION_KEY_FOOTER,                 help -> help.footer());
 ----
-In your application, instead of calling `CommandLine.usage(new MainClass(), System.err)`, you can alter the above code to, for example, list subcommands first, then global options and finally the parameters.
+
+Applications can add, remove or replace sections in this map. The `CommandLine::getHelpSectionKeys` method (or `UsageMessageSpec::sectionKeys` for a single `CommandSpec`) returns the section keys in the order that the usage help message should render the sections. The default keys are (in order):
+
+. SECTION_KEY_HEADER_HEADING
+. SECTION_KEY_HEADER
+. SECTION_KEY_SYNOPSIS_HEADING
+. SECTION_KEY_SYNOPSIS
+. SECTION_KEY_DESCRIPTION_HEADING
+. SECTION_KEY_DESCRIPTION
+. SECTION_KEY_PARAMETER_LIST_HEADING
+. SECTION_KEY_PARAMETER_LIST
+. SECTION_KEY_OPTION_LIST_HEADING
+. SECTION_KEY_OPTION_LIST
+. SECTION_KEY_COMMAND_LIST_HEADING
+. SECTION_KEY_COMMAND_LIST
+. SECTION_KEY_FOOTER_HEADING
+. SECTION_KEY_FOOTER
+
+This ordering may be modified with the `CommandLine::setHelpSectionKeys` setter method (or `UsageMessageSpec::sectionKeys(List)` for a single `CommandSpec`).
 
 
 
@@ -1927,6 +2076,19 @@ Custom type converters registered on a `CommandLine` instance will apply to all 
 
 Subcommands referenced in a `subcommands` attribute need to have a public no-argument constructor to be instantiated, unless a <<Custom Factory>> is installed to instantiate classes.
 
+=== Subcommand Aliases
+Commands may optionally define an `aliases` attribute to provide alternate names for commands that will be recognized by the parser. Aliases are displayed in the default help output. For example:
+[source,java]
+----
+@Command(name = "status", aliases = {"st"}, description = "Show the working tree status.")
+class GitStatus { ... }
+----
+
+Would result in this help fragment:
+
+----
+status, st    Show the working tree status.
+----
 === Subcommands as Methods
 From picocli 3.6 it is possible to register subcommands in a very compact manner by having a `@Command` class with `@Command`-annotated methods. The methods are automatically <<Subcommand Methods, registered as subcommands>> of the `@Command` class.
 
@@ -2085,6 +2247,8 @@ The most commonly used git commands are:
   tag       Create, list, delete or verify a tag object signed with GPG.
 ----
 
+The description of each subcommand in the command list is taken from the subcommand's first `header` line, or the first `description` line if it does not have a `header` defined.
+
 The above usage help message is produced from the annotations on the class below:
 [source,java]
 ----
@@ -2102,15 +2266,34 @@ class Git {
 }
 ----
 
-The above example uses the <<Fully Automatic Help,mixinStandardHelpOptions>> attribute to mix in
+The above example uses the <<Mixin Standard Help Options,mixinStandardHelpOptions>> attribute to mix in
 <<Help Options,`usageHelp`>> and <<Help Options,`versionHelp`>> options and registers the `help` subcommand.
 
-The usage help message for each subcommand is produced by calling `CommandLine.usage(new SubCommand(), out)`.
-For example, see <<Section Headings>> for an example subcommand (`git commit`), which produces the help message shown
-in <<Expanded Example>>.
+TIP: Use the `@Spec` annotation for subcommands that need to show the usage help message explicitly.
 
 From picocli 3.1, the usage help synopsis of the subcommand shows not only the subcommand name but also the parent command name.
 For example, if the `git` command has a `commit` subcommand, the usage help for the `commit` subcommand shows `Usage: git commit <options>`.
+
+If a subcommand explicitly wants to show the usage help message, the `@Spec` annotation may be useful.
+The injected `CommandSpec` has its parent command initialized correctly, so the usage help can show the fully qualified name of the subcommand.
+
+[source,java]
+----
+@Command(name = "commit", description = "...")
+class Commit implements Runnable {
+    @Spec CommandSpec spec;
+
+    public void run() {
+        if (shouldShowHelp()) {
+            spec.commandLine().usage(System.out);
+        }
+    }
+}
+----
+
+For example, see <<Section Headings>> for an example subcommand (`git commit`), which produces the help message shown
+in <<Expanded Example>>.
+
 
 === Hidden Subcommands
 
@@ -2190,6 +2373,10 @@ class GrandChild3Command3 { }
 ...
 ----
 
+By default, the usage help message only shows the subcommands of the specified command,
+and not the nested sub-subcommands. This can be customized by specifying your own <<Reordering Sections,`IHelpSectionRenderer`>> for the command list section.
+The `picocli-examples` module has an https://github.com/remkop/picocli/blob/master/picocli-examples/src/main/java/picocli/examples/customhelp/ShowAll.java[example] that shows how to accomplish this.
+
 == Reuse
 You may find yourself defining the same options, parameters or command attributes in many command line applications.
 To reduce duplication, picocli supports both subclassing and mixins as ways to reuse such options and attributes.
@@ -2229,7 +2416,7 @@ public class MyCommand extends ReusableOptions { ... }
 Picocli 3.0 introduces the concept of "mixins". Mixins are a convenient alternative to subclassing:
 picocli annotations from _any_ class can be added to ("mixed in" with) another command.
 This includes options, positional parameters, subcommands and command attributes.
-Picocli <<Fully Automatic Help,mixinStandardHelpOptions>> internally uses a mixin.
+Picocli <<Mixin Standard Help Options,mixinStandardHelpOptions>> internally uses a mixin.
 
 A mixin is a separate class with options, positional parameters, subcommands and command attributes
 that you want to reuse in other commands.
@@ -2311,6 +2498,8 @@ Command attributes may be defined multiple times, but only one value is preserve
 From version 3.6, usage help message sections and the description for options and positional parameters can be specified in a resource bundle.
 A resource bundle can be set via annotations and programmatically.
 
+=== Configuration
+
 Annotation example:
 
 [source,java]
@@ -2329,6 +2518,7 @@ CommandLine cmd = new CommandLine(new I18nDemo2());
 cmd.setResourceBundle(ResourceBundle.getBundle("my.org.I18nDemo2_Messages"));
 ----
 
+=== Example Resource Bundle
 Example properties resource bundle:
 
 [source]
@@ -2365,9 +2555,10 @@ help = Show this help message and exit.
 version = Print version information and exit.
 ----
 
+=== Shared Resource Bundles
 
 Resources for multiple commands can be specified in a single ResourceBundle. Keys and their value can be
-shared by multiple commands (so you don't need to repeat them for every command), but keys can be prefixed with
+shared by multiple commands (so you don't need to repeat them for every command), but alternatively, keys can be prefixed with
 `command name + "."` to specify different values for different commands.
 The most specific key wins. For example:
 
@@ -2383,6 +2574,34 @@ usage.footer.0 = footer line 0
 usage.footer.1 = footer line 1
 ----
 
+=== Localizing the Built-In Help
+
+The built-in `picocli.CommandLine.HelpCommand` can be localized as follows:
+
+* `help.usage.header` controls the help command summary in the subcommand list
+* `helpCommand.help` is the resource bundle key for the `--help` option of the help subcommand
+* `helpCommand.command` is the resource bundle key for the `COMMAND` positional parameter of the help subcommand
+
+[source]
+----
+# for a specific subcommand, e.g., `parent help`
+parent.help.usage.header=This is the `help` subcommand of the `parent` command
+parent.help.helpCommand.help = Specialized description of --help option of help subcommand for parent command
+parent.help.helpCommand.command = Specialized description of COMMAND parameter of help subcommand for parent command
+
+# or have one global entry for the `help` subcommand (for any and all commands)
+help.usage.header=This is the `help` subcommand
+helpCommand.help = Shared description of --help option of built-in help subcommand
+helpCommand.command = Shared description of COMMAND parameter of built-in help subcommand
+----
+
+=== Localizing Default Values
+Options with a <<Default Values,default value>> can use the `${DEFAULT-VALUE}` variable in the localized option description in the resource bundle:
+
+[source]
+----
+userName=Specify the user name. The default is ${DEFAULT-VALUE}.
+----
 
 
 == Tips & Tricks
@@ -2577,6 +2796,27 @@ Record changes to the repository
   -m, --message=<arg0>    Use the given <msg> as the commit message.
 ----
 
+==== Mixin Support in `@Command` Methods
+
+From picocli 3.8, `@Command` methods accept `@Mixin` parameters.
+All options and positional parameters defined in the mixin class are added to the command.
+
+Example:
+
+```java
+class CommonParams {
+    @Option(names = "-x") int x;
+    @Option(names = "-y") int y;
+}
+
+class App {
+    @Command
+    public void doit(@Mixin CommonParams params, @Option(names = "-z") int z) {}
+}
+```
+
+In the above example, the `-x` and `-y` options are added to the other options of the `doit` command.
+
 === Less Boilerplate
 You can omit some of the boilerplate code from your application when the annotated object implements `Runnable` or `Callable`:
 
@@ -2760,58 +3000,6 @@ public interface IFactory {
 
 If no factory is specified, a default factory is used. The default factory requires that the classes to instantiate have a public no-argument constructor: it instantiates the class by calling first calling `clazz.newInstance()`, and if that fails, `clazz.getDeclaredConstructor().newInstance()`.
 
-=== Dependency Injection
-You can specify a <<Custom Factory>> to integrate with a Dependency Injection container.
-
-The below example shows how to create an `IFactory` implementation with a Guice `Injector`:
-
-[source,java]
-----
-import com.google.inject.*;
-import picocli.CommandLine.IFactory;
-
-public class GuiceFactory implements IFactory {
-    private final Injector injector = Guice.createInjector(new DemoModule());
-
-    @Override
-    public <K> K create(Class<K> aClass) throws Exception {
-        return injector.getInstance(aClass);
-    }
-
-    static class DemoModule extends AbstractModule {
-        @Override
-        protected void configure() {
-            bind(java.util.List.class).to(java.util.LinkedList.class);
-            bind(Runnable.class).to(InjectionDemo.class);
-        }
-    }
-}
-----
-
-Use the custom factory when creating a `CommandLine` instance, or when invoking the `run` or `call` convenience methods:
-
-[source,java]
-----
-import javax.inject.Inject;
-
-@Command(name = "di-demo")
-public class InjectionDemo implements Runnable {
-    @Inject java.util.List list;
-
-    @Option(names = "-x") int x;
-
-    public static void main(String[] args) {
-        CommandLine.run(Runnable.class, new GuiceFactory(), args);
-    }
-
-    @Override
-    public void run() {
-        assert list instanceof java.util.LinkedList;
-    }
-}
-----
-
-
 === Boolean Options with Parameters
 By default the value of a boolean field is toggled to its logical negative when the field's option is specified on the command line.
 
@@ -2938,6 +3126,171 @@ the https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.htm
 Generally, many applications use options for optional values and parameters for mandatory values.
 However, picocli lets you make options required if you want to, see <<Required Arguments>>.
 
+
+== Dependency Injection
+
+=== Guice Example
+The below example shows how to create a <<Custom Factory,custom `IFactory`>> implementation with a Guice `Injector`:
+
+[source,java]
+----
+import com.google.inject.*;
+import picocli.CommandLine.IFactory;
+
+public class GuiceFactory implements IFactory {
+    private final Injector injector = Guice.createInjector(new DemoModule());
+
+    @Override
+    public <K> K create(Class<K> aClass) throws Exception {
+        return injector.getInstance(aClass);
+    }
+
+    static class DemoModule extends AbstractModule {
+        @Override
+        protected void configure() {
+            bind(java.util.List.class).to(java.util.LinkedList.class);
+            bind(Runnable.class).to(InjectionDemo.class);
+        }
+    }
+}
+----
+
+Use the custom factory when creating a `CommandLine` instance, or when invoking the `run` or `call` convenience methods:
+
+[source,java]
+----
+import javax.inject.Inject;
+
+@Command(name = "di-demo")
+public class InjectionDemo implements Runnable {
+    @Inject java.util.List list;
+
+    @Option(names = "-x") int x;
+
+    public static void main(String[] args) {
+        CommandLine.run(Runnable.class, new GuiceFactory(), args);
+    }
+
+    @Override
+    public void run() {
+        assert list instanceof java.util.LinkedList;
+    }
+}
+----
+
+=== Spring Boot Example
+A custom factory is not always necessary.
+The below example shows how to use picocli with Spring Boot:
+
+[source,java]
+----
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import picocli.CommandLine;
+
+@SpringBootApplication
+public class MySpringBootApp implements CommandLineRunner {
+
+    @Autowired
+    private MyCommand myCommand;
+
+    public static void main(String[] args) {
+        // let Spring instantiate and inject dependencies
+        SpringApplication.run(MySpringBootApp.class, args);
+    }
+
+    @Override
+    public void run(String... args) {
+        // let picocli parse command line args and run the business logic
+        CommandLine.call(myCommand, args);
+    }
+}
+----
+
+[TIP]
+====
+It may be a good idea to define an option `--spring.config.location` in your command.
+Spring Boot allows end users to specify the `spring.config.location` Spring environment property as a command line option to specify an alternative location for the `application.properties` file.
+Defining this option prevents picocli from throwing an `UnmatchedArgumentException` ("Unknown option") when it sees an option it cannot match.
+You can make it a `hidden` option so it is not shown in the usage help message, or add a description that explains its meaning.
+
+Alternatively, you can define an <<unmatched-annotation,unmatched>> field to capture _all_ unknown options (and positional parameters):
+
+[source,java]
+----
+@Unmatched List<String> unmatched;
+----
+====
+
+When your command is annotated with `@org.springframework.stereotype.Component` Spring can autodetect it for dependency injection.
+The business logic of your command looks like any other picocli command with options and parameters.
+
+[source,java]
+----
+import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Autowired;
+import picocli.CommandLine.Command;
+import picocli.CommandLine.Option;
+import java.util.concurrent.Callable;
+
+@Component
+@Command(name = "myCommand")
+public class MyCommand implements Callable<Void> {
+
+    @Autowired
+    private SomeService someService;
+
+    // Prevent "Unknown option" error when users use
+    // the Spring Boot parameter 'spring.config.location' to specify
+    // an alternative location for the application.properties file.
+    @Option(names = "--spring.config.location", hidden = true)
+    private String springConfigLocation;
+
+    @Option(names = { "-x", "--option" }, description = "example option")
+    private boolean flag;
+
+    public Void call() throws Exception {
+        // business logic here
+        return null;
+    }
+}
+----
+
+=== Micronaut Example
+The Micronaut microservices framework provides https://docs.micronaut.io/latest/guide/index.html#picocli[built-in support] for picocli with its `PicocliRunner` class.
+
+[source,java]
+----
+import io.micronaut.configuration.picocli.PicocliRunner;
+import io.micronaut.http.annotation.*;
+import io.micronaut.http.client.*;
+import javax.inject.Inject;
+
+import picocli.CommandLine.Command;
+import picocli.CommandLine.Option;
+
+@Command(name = "myMicronautApp")
+public class MyMicronautApp implements Runnable {
+
+    @Client("https://api.github.com")
+    @Inject RxHttpClient client;
+
+    @Option(names = {"-x", "--option"}, description = "example option")
+    boolean flag;
+
+    public static void main(String[] args) throws Exception {
+        // let Micronaut instantiate and inject services
+        PicocliRunner.run(MyMicronautApp.class, args);
+    }
+
+    public void run() {
+        // business logic here
+    }
+}
+----
+
 == Tracing
 Picocli v1.0 introduced support for parser tracing to facilitate troubleshooting.
 
@@ -3022,7 +3375,7 @@ The script body is executed if the user input was valid and did not request usag
 
 [source,groovy]
 ----
-@Grab('info.picocli:picocli:3.6.1-SNAPSHOT')
+@Grab('info.picocli:picocli:4.0.0-alpha-1-SNAPSHOT')
 @Command(name = "myScript",
         mixinStandardHelpOptions = true, // add --help and --version options
         description = "@|bold Groovy script|@ @|underline picocli|@ example")
@@ -3047,7 +3400,7 @@ CAUTION: When using a Groovy version older than 2.4.7, use this workaround for t
 
 [source,groovy]
 ----
-@Grab('info.picocli:picocli:3.6.1-SNAPSHOT')
+@Grab('info.picocli:picocli:4.0.0-alpha-1-SNAPSHOT')
 @GrabExclude('org.codehaus.groovy:groovy-all') // work around GROOVY-7613
 ...
 ----
@@ -3074,6 +3427,24 @@ class MyApp : Runnable {
 }
 fun main(args: Array<String>) = CommandLine.run(MyApp(), *args)
 ----
+
+When specify a class as an argument of an annotation, use a Kotlin class (https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.reflect/-k-class/index.html[KClass]).
+The Kotlin compiler will automatically convert it to a Java class, so that the Java code will be able to see the annotations and arguments normally.
+
+[source,kotlin]
+----
+@Command(name = "top", // ...
+        subcommands = [SubCmd::class, picocli.CommandLine.HelpCommand::class])
+class TopCmd { // ...
+}
+
+@Command(name = "sub", /* ... */)
+class SubCmd { // ...
+}
+----
+
+
+
 
 Kotlin versions prior to 1.2 did not allow the https://kotlinlang.org/docs/reference/annotations.html[array literal syntax in annotations], so with older versions of Kotlin you will have to write `arrayOf(...)` for the `names`, `description` and `type` attributes.
 
@@ -3131,11 +3502,13 @@ Picocli API Javadoc can be found https://remkop.github.io/picocli/apidocs[here].
 == GitHub Project
 The https://github.com/remkop/picocli[GitHub project] has the source code, tests, build scripts, etc.
 
-Star icon:star-o[] or fork icon:code-fork[] this project on GitHub if you like it!
-(Projects with many icon:code-fork[] forks are easier to find on GitHub Search.)
+Star icon:star-o[] and/or fork icon:code-fork[] this project on GitHub if you like it!
 
 == Issue Tracker
-Please use the https://github.com/remkop/picocli/issues[Issue Tracker] to report bugs or request features.
+The GitHub https://github.com/remkop/picocli/issues[Issue Tracker] can be used to report bugs or request features. There is also a <<Mailing List>>, and for questions where the user community may know the answer, https://stackoverflow.com/questions/tagged/picocli[StackOverflow] is both a good resource and a great way to build an online knowledge base.
+
+== Mailing List
+Join the https://groups.google.com/d/forum/picocli[picocli Google group] if you are interested in discussing anything picocli-related and receiving announcements on new releases.
 
 == License
 Picocli is licensed under the https://github.com/remkop/picocli/blob/master/LICENSE[Apache License 2.0].
@@ -3149,7 +3522,7 @@ See the <<Source,source code>> below. Copy and paste it into a file called `Comm
 
 === Gradle
 ----
-compile 'info.picocli:picocli:3.6.1-SNAPSHOT'
+compile 'info.picocli:picocli:4.0.0-alpha-1-SNAPSHOT'
 ----
 
 === Maven
@@ -3157,23 +3530,23 @@ compile 'info.picocli:picocli:3.6.1-SNAPSHOT'
 <dependency>
   <groupId>info.picocli</groupId>
   <artifactId>picocli</artifactId>
-  <version>3.6.1-SNAPSHOT</version>
+  <version>4.0.0-alpha-1-SNAPSHOT</version>
 </dependency>
 ----
 
 === Scala SBT
 ----
-libraryDependencies += "info.picocli" % "picocli" % "3.6.1-SNAPSHOT"
+libraryDependencies += "info.picocli" % "picocli" % "4.0.0-alpha-1-SNAPSHOT"
 ----
 
 === Ivy
 
 ----
-<dependency org="info.picocli" name="picocli" rev="3.6.1-SNAPSHOT" />
+<dependency org="info.picocli" name="picocli" rev="4.0.0-alpha-1-SNAPSHOT" />
 ----
 
 === Source
 
-Picocli has only one source file: link:../src/main/java/picocli/CommandLine.java[CommandLine.java].
+Picocli has only one source file: link:https://github.com/remkop/picocli/blob/master/src/main/java/picocli/CommandLine.java[CommandLine.java].
 This facilitates including it in your project in source form to avoid having an external dependency on picocli.
 
