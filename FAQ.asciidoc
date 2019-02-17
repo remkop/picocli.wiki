@@ -38,5 +38,5 @@ image:https://storiesofworld.com/wp-content/uploads/2016/04/Wheels-376x262.png[]
 === Why support Java 5?
 Why not support a more modern version of Java, like Java 8?
 
-* This allows more people to use picocli. There are many (mostly corporate) environments with systems that are stuck on older versions of Java. There may not be many users in this situation, but I see no reason to exclude them.
+* Using Java 5 allows more people to use picocli. There are many (mostly corporate) environments with systems that are stuck on older versions of Java. There may not be many users in this situation, but I see no reason to exclude them.
 * Java 5 has all the facilities that are needed. I agree that using a later version of Java would make maintenance and development more convenient for me and for contributors, but that is a trade-off I'm willing to take. For example, I would love to be able to use default methods on interfaces for API evolution, instead of the more clumsy-looking `IExceptionHandler2`, but I don't consider this a compelling reason to start requiring Java 8 from picocli users. 
