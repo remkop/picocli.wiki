@@ -449,12 +449,88 @@ Convert convert = CommandLine.populateCommand(new Convert(), args);
 
 // convert.patterns now has two Pattern objects
 // convert.files now has two File objects
-// convert.timeout now has four TimeUnit-Long key-value pairs
+// convert.timeout now has four {TimeUnit:Long} key-value pairs
 ----
 
-=== Multiple Occurrences
 === Split Regex
-=== Arity
+Options and parameters may specify a `split` regular expression used to split each option parameter into smaller substrings. Each of these substrings is converted to the type of the collection or array.
+
+[source,java]
+----
+@Option(names = "-option", split = ",")
+int[] values;
+----
+A single command line argument like the following will be split up and three `int` values are added to the array:
+----
+-option 111,222,333
+----
+
+Similarly for Maps:
+[source,java]
+----
+@Option(names = "-fix", split = "\\|")
+Map<Integer, String> message;
+----
+With the above option, command line arguments like the following is split up into a set of key-value pairs that are put into the map:
+----
+-fix 8=FIX.4.4|9=69|35=A|49=MBT|56=TargetCompID|34=9|52=20130625-04:05:32.682|98=0|108=30|10=052
+----
+
+== Arity
+Sometimes you want to define an option that requires more than one option parameter _for each option occurrence_ on the command line.
+
+The `arity` attribute lets you control exactly how many parameters to consume for each option occurrence.
+
+The `arity` attribute can specify an exact number of required parameters, or a _range_ with a minimum and a maximum number of parameters.
+The maximum can be an exact upper bound, or it can be `"*"` to denote _any number_ of parameters. For example:
+[source, java]
+----
+class ArityDemo {
+    @Parameters(arity = "1..3", descriptions = "one to three Files")
+    File[] files;
+
+    @Option(names = "-f", arity = "2", description = "exactly two floating point numbers")
+    double[] doubles;
+
+    @Option(names = "-s", arity = "1..*", description = "at least one string")
+    String[] strings;
+}
+----
+A `MissingParameterException` is thrown when fewer than the miminum number of parameters is specified on the command line.
+
+=== Default Arity
+If no `arity` is specified, the number of parameters depends on the field's type.
+
+==== Option Arity
+.Default `arity` for options
+[grid=cols,cols="30,5,65",options="header"]
+|===
+| @Option Field Type | Default Arity | Notes
+| boolean      | 0 |Boolean options by default don't require an option parameter. The field is toggled to its logical negative when the option name is recognized. (This can be switched off.)
+| Single-valued type (e.g., `int`, `String`, `File`) | 1 | The option name must be followed by a value.
+| Multi-valued type (arrays, collections or maps) | 1 | The option name must be followed by a value.
+|===
+
+
+==== Positional Parameter Arity
+
+.Default `arity` for positional parameters
+[grid=cols,cols="30,5,65",options="header"]
+|===
+| @Parameters Field Type | Default Arity | Notes
+| boolean      | 1 |Positional parameters of type `boolean` or `Boolean` require a value. Only `true` or `false` (case insensitive) are valid values.
+| Single-valued type (e.g., `int`, `String`, `File`) | 1 | One parameter required for each position.
+| Multi-valued type (arrays, collections or maps) | 0..1 | For multi-valued positional parameters (arrays, collections or maps), values are optional, not required.
+|===
+
+
+`@Parameters` fields are applied to a command line argument if their index matches the argument's position.
+The default index is `\*`, meaning all positions.
+A `@Parameters` field with `index = "*"` is applied multiple times: once for each positional parameter on the command line.
+
+When a `@Parameters` field is applied (because its index matches the index of the positional parameter), the field may consume zero, one or more arguments, depending on its arity.
+
+
 === Default Arity
 === Optional Values
 
