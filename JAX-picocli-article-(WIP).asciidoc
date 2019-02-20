@@ -296,7 +296,7 @@ Two things to note: the description may contain a `${DEFAULT-VALUE}` variable th
  -x=MULTIPLIER   The multiplier, 123 by default.
 ----
 
-Another way is to implement the `IDefaultProvider` interface, for example to get defaults from a properties file. The interface looks like the below. The `ArgSpec` class is part of the programmatic API and is the superclass of `OptionSpec` and `PositionalParamSpec`.
+Another way is to implement the `IDefaultProvider` interface, for example to get defaults from a properties file. The interface looks like the below.
 
 [source,java]
 ----
@@ -304,6 +304,8 @@ public interface IDefaultValueProvider {
     String defaultValue(ArgSpec argSpec) throws Exception;
 }
 ----
+
+NOTE: The `ArgSpec` class is part of the programmatic API and is the superclass of `OptionSpec` and `PositionalParamSpec`.
 
 The default provider can be wired into the command via the `@Command` annotation:
 [source,java]
@@ -314,8 +316,7 @@ class MyCommand { /*...*/ }
 
 
 === Password Options
-For options and positional parameters marked as `interactive`, the user is prompted to enter a value on the console.
-User input is not echoed to the console (except when running on Java 5).
+For options and positional parameters marked as `interactive`, the user is prompted to enter a value on the console. When running on Java 6 or higher, the user input is not echoed to the console.
 
 Example usage:
 
@@ -348,7 +349,7 @@ Then the user will be prompted to enter a value:
 ----
 Enter value for --passphrase (Passphrase):
 ----
-When running on Java 6 or higher, the user input is not echoed to the console. After the user enters a password value and presses enter, the `call()` method is invoked, which prints something like the following:
+After the user enters a password value and presses enter, the `call()` method is invoked, which prints something like the following:
 [source]
 ----
 Hi user123, your passphrase is hashed to 75K3eLr+dx6JJFuJ7LwIpEpOFmwGZZkRiB84PURz6U8=.
@@ -377,9 +378,80 @@ class PositionalParameters {
 
 
 == Type Conversion
-// mention enums
+When arguments are matched on the command line, the text value is converted to the type of the option or positional parameter. For annotated fields this is the type of the field.
+
+Out of the box, picocli supports many common types: all primitive types and their wrapper types, any `enum` type, `BigDecimal`, `BigInteger`, `File`, `Path`, `URL`, `URI`, `InetAddress`, `java.util.regex.Pattern`, `Date`, `Time`, `Timestamp`, all value objects in Java 8's `java.time` package, and more. See the user manual for the full list.
+
+If necessary, applications can customize and extend this by defining their own type converters. The `ITypeConverter` interface looks like this:
+
+[source,java]
+----
+public interface ITypeConverter<K> {
+    K convert(String value) throws Exception;
+}
+----
+
+Custom type converters can be registered with the `CommandLine::registerConverter(Class, ITypeConverter)` method. All options and positional parameters with the specified type will be converted by the specified converter. For example:
+
+[source,java]
+----
+CommandLine cl = new CommandLine(app)
+cl.registerConverter(Locale.class, s -> new Locale.Builder().setLanguageTag(s).build());
+cl.registerConverter(Cipher.class, s -> Cipher.getInstance(s));
+----
+
+Type converters can also be registered for specific options and positional parameters:
+
+[source,java]
+----
+class App {
+    @Option(names = "--sqlType", converter = SqlTypeConverter.class)
+    int sqlType;
+}
+
+class SqlTypeConverter implements ITypeConverter<Integer> {
+    public Integer convert(String value) throws Exception {
+        switch (value) {
+            case "ARRAY"  : return Types.ARRAY;
+            case "BIGINT" : return Types.BIGINT;
+            ...
+        }
+    }
+}
+----
 
 == Multiple Values
+Multiple parameters can be captured together in an array, `Map` or `Collection` field. The elements can be of any type for which a converter is registered. For example:
+
+[source,java]
+----
+import java.util.regex.Pattern;
+import java.io.File;
+
+class Convert {
+    @Option(names = "-patterns", description = "the regex patterns to use");
+    Pattern[] patterns;
+
+    @Parameters(/* type = File.class, */ description = "the files to convert")
+    List<File> files; // picocli infers type from the generic type
+
+    @Option(names = {"-u", "--timeUnit"});
+    Map<TimeUnit, Long> timeout;
+}
+----
+
+[source,java]
+----
+String[] args = { "-patterns", "a*b", "-patterns", "[a-e][i-u]",
+                  "file1.txt", "file2.txt",
+                  "-uDAYS=3", "-u", "HOURS=23", "-u=MINUTES=59", "--timeUnit=SECONDS=13"};
+Convert convert = CommandLine.populateCommand(new Convert(), args);
+
+// convert.patterns now has two Pattern objects
+// convert.files now has two File objects
+// convert.timeout now has four TimeUnit-Long key-value pairs
+----
+
 === Multiple Occurrences
 === Split Regex
 === Arity
