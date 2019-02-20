@@ -119,11 +119,18 @@ The usage help message looks familiar; it is what was shown after the error mess
 
 To summarize, we just created a full-fledged application with all the bells and whistles expected from a production-quality command line utility, using a minimal amount of code.
 
-Let's take a closer look. In the rest of this article we will first take a look at picocli's "entry points": there are APIs for just parsing command line parameters and there are "convenience APIs" that parse the user input and automatically invoke the business logic of your application. We will also go into the details of defining options and positional parameters, how picocli converts argument Strings to strongly typed option values, how to control that options can be specified multiple times and with how many parameters. After that there is a section on how to customize the usage help and version help, and liven things up with ANSI colors.
+=== What's Next
+In the rest of this article we will first take a look at picocli's "entry points": there are APIs for just parsing command line parameters and there are "convenience APIs" that parse the user input and automatically invoke the business logic of your application.
+
+We will also go into the details of defining options and positional parameters, how picocli converts argument Strings to strongly typed option values, how to control that options can be specified multiple times and with how many parameters.
+
+After that there is a section on how to customize the usage help and version help, and liven things up with ANSI colors.
 
 Many larger command line applications have subcommands, `git` being a famous example. We will show how picocli makes it very easy to create commands with subcommands.
 
-Furthermore this article will explain how picocli can give your application autocompletion in bash and zsh, how Groovy scripts can use the picocli annotations, and how to build command line applications that integrate with Dependency Injection containers like Spring Boot and Micronaut. We will briefly touch on advanced user input validation and how picocli can be used to create interactive shell applications with the `JLine` library. We will wrap up with some Tips and Tricks and a brief comparison with other command line libraries.
+Furthermore this article will explain how picocli can give your application autocompletion in bash and zsh, how Groovy scripts can use the picocli annotations, and how to build command line applications that integrate with Dependency Injection containers like Spring Boot and Micronaut.
+
+We will briefly touch on advanced user input validation and how picocli can be used to create interactive shell applications with the `JLine` library. We will wrap up with some Tips and Tricks and a brief comparison with other command line libraries.
 
 == Defining and Running a Picocli Application
 
@@ -174,17 +181,17 @@ assert cmd.getUnmatchedArguments().equals(Arrays.asList("-y=unknown"))
 ----
 
 === Parsing and Running
-The above examples are a bit academic. A real application needs to do more than that, specifically:
+The above examples are a bit academic. A real application needs to do more, specifically:
 
 . Handle invalid user input, and report any problems to the user (potentially suggesting alternatives for simple typos).
 . Check if the user requested usage help, and print this help and abort processing if this was the case.
 . Check if the user requested version information, and print this information and abort processing if this was the case.
 . Finally, run the business logic of the application.
 
-The above is so common that picocli provides some shortcuts, the so-called "convenience" methods:
+The above is so common that picocli provides some shortcuts, the so-called "convenience" methods. These methods take care of invalid user input and requests for usage help and version information as described above, and give you some options on where to put the business logic of the application.
 
 * Static method `CommandLine::run(Runnable, String...)` calls `Runnable::run` when parsing succeeds.
-* Static method `CommandLine::run(Callable, String...)` calls `Callable::call` when parsing succeeds.
+* Static method `CommandLine::call(Callable, String...)` calls `Callable::call` when parsing succeeds.
 * Static method `CommandLine::invoke(String, Class, String...)` calls the specified `@Command`-annotated method in the specified class when the user input was successfully parsed.
 * Instance method `CommandLine::parseWithHandler(IParseResultHandler2, String[])` calls `IParseResultHandler2::handleParseResult(ParseResult)` when parsing succeeds.
 * Instance method `CommandLine::parseWithHandlers(IParseResultHandler2, IExceptionHandler2, String...)` calls `IParseResultHandler2::handleParseResult(ParseResult)` when parsing succeeds, and the specified exception handler when parsing fails or the parse result handler threw an exception.
