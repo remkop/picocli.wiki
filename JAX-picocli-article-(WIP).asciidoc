@@ -2,9 +2,9 @@
 :source-highlighter: coderay
 :icons: font
 
-> the library you didn't know you were missing...
+> picocli, the library you didn't know you were missing...
 
-Picocli, "a mighty tiny command line processor", is a one-file framework for creating JVM command line applications (Java, Groovy, Kotlin, Scala, etc) with almost zero code.
+Picocli, the self-described "mighty tiny command line processor", is a one-file framework for creating JVM command line applications (in Java, Groovy, Kotlin, Scala, etc.) with almost zero code.
 It has an annotations API and a programmatic API, and features usage help with ANSI colors, command line autocompletion and support for nested subcommands.
 Its source code lives in a single file, so you have the option to include it in source form; this lets end users run picocli-based applications without requiring picocli as an external dependency.
 
@@ -57,7 +57,7 @@ Let's run this program, first without any input:
 $ java CheckSum
 ----
 
-This gives an error message saying the file parameter is missing:
+This gives an error message saying the `<file>` parameter is missing:
 
 image:images/jax/checksum-help.png[]
 //----
@@ -92,17 +92,17 @@ $ sha1sum picocli-3.9.5.jar
 f659a2feef0e8f7f8458aaf7d36c4d92f65320c8 *picocli-3.9.5.jar
 ----
 
-That seems to work fine, it looks like we have a valid checksum utility.
+As you can see, that all works fine. It looks like we have a valid checksum utility.
 
 You may have noticed that the error message above showed two more options: `--help` and `--version`, even though the application does not define any options like `@Option(names = {"-h", "--help"})` or similar for version. Where are these coming from?
 
-These two options were added because we defined the command with `@Command(mixinStandardHelpOptions = true /* ... */)`. Usage help and version information are so common for command line applications that picocli provides this shortcut. Internally this uses a mechanism called "mixins" and we will go into more detail later on how you can define your own mixins to define reusable elements. But first, let's see what these options actually do.
+These two options were added because we defined the command with `@Command(mixinStandardHelpOptions = true /* ... */)`. Usage help and version information are so common for command line applications that picocli provides this shortcut. Internally this uses a mechanism called "mixins" and we will go into more detail later on how you can define your own mixins to define reusable elements. But first, let's see what these options actually do, starting with the `--version` option.
 
 ----
 $ java CheckSum --version
 checksum 3.0
 ----
-The version information shown is what was specified in the command annotation: `@Command(version = "checksum 3.0" /* ... */)`. We will show later that you can also get the version information from a JAR file's manifest or some other place.
+The version information shown is what was specified in the command annotation: `@Command(version = "checksum 3.0" /* ... */)`. We will show later that you can also get the version information from a JAR file's manifest or some other place. Next, the `--help` option:
 
 ----
 $ java CheckSum --help
@@ -119,17 +119,108 @@ The usage help message looks familiar; it is what was shown after the error mess
 
 To summarize, we just created a full-fledged application with all the bells and whistles expected from a production-quality command line utility, using a minimal amount of code.
 
-Let's take a closer look. In the rest of this article we will first take a look at picocli's "entry points": there are APIs for just parsing command line parameters and there are "convenience APIs" that parse the user input and automatically invoke the business logic of your application.
-We will also go into the details of defining options and positional parameters, how picocli converts argument Strings to strongly typed option values,
-how to control that options can be specified multiple times and with how many parameters. After that there is a section on how to customize the usage help and version help, and liven things up with ANSI colors.
+Let's take a closer look. In the rest of this article we will first take a look at picocli's "entry points": there are APIs for just parsing command line parameters and there are "convenience APIs" that parse the user input and automatically invoke the business logic of your application. We will also go into the details of defining options and positional parameters, how picocli converts argument Strings to strongly typed option values, how to control that options can be specified multiple times and with how many parameters. After that there is a section on how to customize the usage help and version help, and liven things up with ANSI colors.
 
 Many larger command line applications have subcommands, `git` being a famous example. We will show how picocli makes it very easy to create commands with subcommands.
 
-Furthermore this article will explain how picocli can give your application autocompletion in bash and zsh, how Groovy scripts can use the picocli annotations, and how to build command line applications that integrate with Dependency Injection containers like Spring Boot and Micronaut.
-We will briefly touch on advanced user input validation and how picocli can be used to create interactive shell applications with the `JLine` library.
-We will wrap up with some Tips and Tricks and a brief comparison with other command line libraries.
+Furthermore this article will explain how picocli can give your application autocompletion in bash and zsh, how Groovy scripts can use the picocli annotations, and how to build command line applications that integrate with Dependency Injection containers like Spring Boot and Micronaut. We will briefly touch on advanced user input validation and how picocli can be used to create interactive shell applications with the `JLine` library. We will wrap up with some Tips and Tricks and a brief comparison with other command line libraries.
 
-== Parsing and Running
+== Defining and Running a Picocli Application
+
+The general outline of any command line application is:
+
+* define the top-level command and its subcommands
+* define options and positional parameters
+* parse the user input
+* inspect the result
+
+Picocli offers an annotations API and a programmatic API. In this section we will focus on the annotations API. The Tips and Tricks section below will briefly show the programmatic API.
+
+To define a command or a subcommand, annotate a class or a method with `@Command`. The `@Command` annotation is not strictly necessary, but useful because it is a convenient way to set the command name, description, and other elements of the usage help message. Subcommands can be specified in the `@Command` annotation but can also be added to a command programmatically.
+
+To define options and positional parameters, annotate a field or a method with `@Option` or `@Parameters`. Here is an example of a minimal command:
+
+[source,java]
+----
+class Minimal {
+    @Option(names = "-x") int x;
+}
+----
+
+For the next step, parsing the user input, there are broadly two approaches: either just parse the input, or parse the input and run the business logic.
+
+=== Simply Parsing
+The static method `CommandLine::populateCommand` accepts a command object and an array of command line arguments, parses the input, injects values for matched options and positional parameters into the annotated elements of the command, and returns the command object. For example:
+
+.Using the `CommandLine::populateCommand` method for simple use cases
+[source,java]
+----
+Minimal result = CommandLine.populateCommand(new Minimal(), "-x", "5");
+assert result.x == 5;
+----
+
+The `populateCommand` static method is useful for very straightforward commands and for testing, but is limited. To customize the parser behaviour or the usage help message, you need to create a `CommandLine` instance:
+
+.Using the `CommandLine::parse` or `parseArgs` method for more flexibility
+[source,java]
+----
+Minimal minimal = new Minimal();
+CommandLine cmd = new CommandLine(minimal)
+    .setCommandName("minimal")
+    .setUnmatchedArgumentsAllowed(true);
+
+ParseResult parseResult = cmd.parseArgs("-x", "5");
+
+assert minimal.x == 5;
+int defaultValue = -1;
+assert parseResult.hasMatchedOption("-x");
+assert parseResult.matchedOptionValue("-x", defaultValue) == 5;
+----
+
+The `parseArgs` method returns a `ParseResult` object that can be used to inspect the parse results. This is especially useful when options and positional parameters were defined programmatically instead of with the annotations API. The `parse` method is similar to the `parseArgs` method but has a different return type and can be considered legacy.
+
+=== Parsing and Running
+The above examples are a bit academic. A real application needs to do a bit more than that, for example:
+
+* catch any `ParameterException` thrown by picocli when the user specified invalid input, and report this problem to the user (potentially suggesting alternatives if the user made a typo in an option or subcommand)
+* check if the user requested usage help, and print this help and abort processing if this was the case
+* check if the user requested version information, and print this information and abort processing if this was the case
+* finally, run the business logic of the application
+
+The above is so common that picocli provides some shortcuts, the so-called "convenience" methods:
+
+* Static method `CommandLine::run(Runnable, String...)` calls `Runnable::run` when parsing succeeds.
+* Static method `CommandLine::run(Callable, String...)` calls `Callable::call` when parsing succeeds.
+* Static method `CommandLine::invoke(String, Class, String...)` calls the specified `@Command`-annotated method in the specified class when the user input was successfully parsed.
+* Instance method `CommandLine::parseWithHandler(IParseResultHandler2, String[])` calls `IParseResultHandler2::handleParseResult(ParseResult)` when parsing succeeds.
+* Instance method `CommandLine::parseWithHandlers(IParseResultHandler2, IExceptionHandler2, String...)` calls `IParseResultHandler2::handleParseResult(ParseResult)` when parsing succeeds, and the specified exception handler when parsing fails or the parse result handler threw an exception.
+
+The first four in this list use picocli's built-in default exception handler, which takes care of invalid user input and requests for usage help and version information as described above.
+
+The static `run`, `call` and `invoke` methods are simple and straightforward but limited in that they won't allow you to customize the parser behaviour or the usage help message. The `parseWithHandler` methods are more verbose but more flexible. For example:
+
+.Using the `CommandLine::parseWithHandler` method for more flexibility
+[source,java]
+----
+class MyRunnable implements Runnable {
+    @Option(names = "-x") int x;
+
+    public void run() {
+        System.out.println("You specified " + x);
+    }
+}
+CommandLine cmd = new CommandLine(new MyRunnable())
+    .setCommandName("myRunnable")
+    .setUnmatchedArgumentsAllowed(true);
+
+cmd.parseWithHandler(new RunLast(), "-x", "5");
+----
+
+
+=== Inspecting the Parse Result
+After parsing, the application needs to inspect the specified options and positional parameters to determine what action to take. When using the annotations API, the most straightforward thing to do is to inspect the value of the fields annotated with `@Option` and `@Parameters`.
+
+When the command is defined using the programmatic API, and there are no annotated fields, the application can use the `ParseResult` class to inspect the parse result. With this class the application can determine whether an option or positional parameter was specified on the command line, what its value was, whether the user requested usage help or version info, whether a subcommand was specified, whether any undefined options were specified, and more.
 
 == Options and Parameters
 
@@ -191,6 +282,9 @@ We will wrap up with some Tips and Tricks and a brief comparison with other comm
 === Resource Bundles
 === @-files
 === Parser Configuration
+=== `@ParentCommand` Annotation
+=== `@Spec` Annotation
+=== Programmatic API
 
 
 == Comparison to Other Libraries
