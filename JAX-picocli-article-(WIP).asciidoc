@@ -2,9 +2,9 @@
 :source-highlighter: coderay
 :icons: font
 
-> picocli, the library you didn't know you were missing...
+> a mighty tiny command line processor
 
-Picocli, the self-described "mighty tiny command line processor", is a one-file framework for creating JVM command line applications (in Java, Groovy, Kotlin, Scala, etc.) with almost zero code.
+Picocli is a one-file framework for creating JVM command line applications (in Java, Groovy, Kotlin, Scala, etc.) with almost zero code.
 It has an annotations API and a programmatic API, and features usage help with ANSI colors, command line autocompletion and support for nested subcommands.
 Its source code lives in a single file, so you have the option to include it in source form; this lets end users run picocli-based applications without requiring picocli as an external dependency.
 
@@ -73,7 +73,7 @@ image:images/jax/checksum-help.png[]
 
 The `<file>` positional parameter does not have a default, so this a mandatory parameter. The `--algorithm` option does have a default: `"MD5"`, so it is optional.
 
-Note that our program does not have any logic to validate the user input. Picocli does this automatically as part of the `CommandLine.call(Callable, String[])` invocation in our `main` method. Later we will show some alternatives that give more control to the application.
+Note that our program does not have any logic to validate the user input. The validation was done automatically by picocli as part of the `CommandLine.call(Callable, String[])` invocation in our `main` method. Later we will show some alternatives that give more control to the application.
 
 Now let's try running this program with some valid input, and see how the output compares to the GNU `md5sum` and `sha1sum` utilities:
 
@@ -92,7 +92,7 @@ $ sha1sum picocli-3.9.5.jar
 f659a2feef0e8f7f8458aaf7d36c4d92f65320c8 *picocli-3.9.5.jar
 ----
 
-As you can see, the hashes are identical. It looks like we have a valid checksum utility.
+The hashes are identical. It looks like we just created a valid checksum utility.
 
 You may have noticed that the error message above showed two more options: `--help` and `--version`, even though the application does not define any options like `@Option(names = {"-h", "--help"})` or similar for version. Where are these coming from?
 
@@ -122,7 +122,7 @@ To summarize, we just created a full-fledged application with all the bells and 
 === What's Next
 In the rest of this article we will first take a look at picocli's "entry points": there are APIs for just parsing command line parameters and there are "convenience APIs" that parse the user input and automatically invoke the business logic of your application.
 
-We will also go into the details of defining options and positional parameters, how picocli converts argument Strings to strongly typed option values, how to control that options can be specified multiple times and with how many parameters.
+We will also go into the details of defining options and positional parameters, how picocli converts argument Strings to strongly typed option values, how to define options that can be specified multiple times and with multiple parameters.
 
 After that there is a section on how to customize the usage help and version help, and liven things up with ANSI colors.
 
@@ -166,9 +166,9 @@ Minimal result = CommandLine.populateCommand(new Minimal(), "-x", "5");
 assert result.x == 5;
 ----
 
-The `populateCommand` static method is useful for very straightforward commands and for testing, but is limited. To customize the parser behaviour or the usage help message, you need to create a `CommandLine` instance:
+The `populateCommand` static method is useful for very straightforward commands and for testing, but is limited. To customize the parser behaviour or the usage help message, you need to create a `CommandLine` instance and call the `parseArgs` method:
 
-.Using the `CommandLine::parse` or `parseArgs` method for more flexibility
+.Using the `CommandLine::parseArgs` method for more flexibility
 [source,java]
 ----
 Minimal minimal = new Minimal();
@@ -190,11 +190,11 @@ The above examples are a bit academic. A real application needs to do more, spec
 
 The above is so common that picocli provides some shortcuts, the so-called "convenience" methods. These methods take care of invalid user input and requests for usage help and version information as described above, and give you some options on where to put the business logic of the application.
 
-* Static method `CommandLine::run(Runnable, String...)` calls `Runnable::run` when parsing succeeds.
-* Static method `CommandLine::call(Callable, String...)` calls `Callable::call` when parsing succeeds.
+* Static method `CommandLine::run(Runnable, String...)` calls the Runnable when parsing succeeds.
+* Static method `CommandLine::call(Callable, String...)` calls the Callable when parsing succeeds.
 * Static method `CommandLine::invoke(String, Class, String...)` calls the specified `@Command`-annotated method in the specified class when the user input was successfully parsed.
-* Instance method `CommandLine::parseWithHandler(IParseResultHandler2, String[])` calls `IParseResultHandler2::handleParseResult(ParseResult)` when parsing succeeds.
-* Instance method `CommandLine::parseWithHandlers(IParseResultHandler2, IExceptionHandler2, String...)` calls `IParseResultHandler2::handleParseResult(ParseResult)` when parsing succeeds, and the specified exception handler when parsing fails or the parse result handler threw an exception.
+* Instance method `CommandLine::parseWithHandler(IParseResultHandler2, String[])` calls the specified result handler when parsing succeeds.
+* Instance method `CommandLine::parseWithHandlers(IParseResultHandler2, IExceptionHandler2, String...)` calls the specified result handler when parsing succeeds, and the specified exception handler when parsing fails or the parse result handler threw an exception.
 
 The first four methods in this list use picocli's built-in default exception handler, which takes care of invalid user input and requests for usage help and version information as described above.
 
