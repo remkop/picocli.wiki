@@ -1,14 +1,26 @@
-= picocli, the library you didn't know you were missing
+= A Whirlwind Tour of Picocli
+:source-highlighter: coderay
+:icons: font
 
-_Draft article_
+> the library you didn't know you were missing...
 
-- What is picocli, and why would you use it?
-- Unique features that set it apart from other libraries.
-- Some use cases with example source code and screenshots.
-- Tips and tricks
+Picocli, "a mighty tiny command line processor", is a one-file framework for creating JVM command line applications (Java, Groovy, Kotlin, Scala, etc) with almost zero code.
+It has an annotations API and a programmatic API, and features usage help with ANSI colors, command line autocompletion and support for nested subcommands.
+Its source code lives in a single file, so you have the option to include it in source form; this lets end users run picocli-based applications without requiring picocli as an external dependency.
+
+
+//_Draft article_
+//
+//- What is picocli, and why would you use it?
+//- Unique features that set it apart from other libraries.
+//- Some use cases with example source code and screenshots.
+//- Tips and tricks
+
+== Example
+Let's take a look at an example to see what this looks like.
 
 [[CheckSum-application]]
-[source,java]
+[source,java,linenums]
 ----
 @Command(description = "Prints the checksum (MD5 by default) of a file to STDOUT.",
          name = "checksum", mixinStandardHelpOptions = true, version = "checksum 3.0")
@@ -36,3 +48,150 @@ class CheckSum implements Callable<Void> {
     }
 }
 ----
+
+Given that this program has only 25 lines of code, you may be surprised at how much functionality it packs.
+
+Let's run this program, first without any input:
+
+----
+$ java CheckSum
+----
+
+This gives an error message saying the file parameter is missing:
+
+image:images/jax/checksum-help.png[]
+//----
+//Missing required parameter: <file>
+//Usage: checksum [-hV] [-a=<algorithm>] <file>
+//Prints the checksum (MD5 by default) of a file to STDOUT.
+//      <file>      The file whose checksum to calculate.
+//  -a, --algorithm=<algorithm>
+//                  MD5, SHA-1, SHA-256, ...
+//  -h, --help      Show this help message and exit.
+//  -V, --version   Print version information and exit.
+//----
+
+The `<file>` positional parameter does not have a default, so this a mandatory parameter. The `--algorithm` option does have a default: `"MD5"`, so it is optional.
+
+Note that our program does not have any logic to validate the user input. Picocli does this automatically as part of the `CommandLine.call(Callable, String[])` invocation in our `main` method. Later we will show some alternatives that give more control to the application.
+
+Now let's try running this program with some valid input, and see how the output compares to the GNU `md5sum` and `sha1sum` utilities:
+
+----
+$ java CheckSum picocli-3.9.5.jar
+509e3e2602854d5b88e2e7baa476a7fe
+
+$ md5sum picocli-3.9.5.jar
+509e3e2602854d5b88e2e7baa476a7fe *picocli-3.9.5.jar
+
+
+$ java CheckSum --algorithm=SHA1 picocli-3.9.5.jar
+f659a2feef0e8f7f8458aaf7d36c4d92f65320c8
+
+$ sha1sum picocli-3.9.5.jar
+f659a2feef0e8f7f8458aaf7d36c4d92f65320c8 *picocli-3.9.5.jar
+----
+
+That seems to work fine, it looks like we have a valid checksum utility.
+
+You may have noticed that the error message above showed two more options: `--help` and `--version`, even though the application does not define any options like `@Option(names = {"-h", "--help"})` or similar for version. Where are these coming from?
+
+These two options were added because we defined the command with `@Command(mixinStandardHelpOptions = true /* ... */)`. Usage help and version information are so common for command line applications that picocli provides this shortcut. Internally this uses a mechanism called "mixins" and we will go into more detail later on how you can define your own mixins to define reusable elements. But first, let's see what these options actually do.
+
+----
+$ java CheckSum --version
+checksum 3.0
+----
+The version information shown is what was specified in the command annotation: `@Command(version = "checksum 3.0" /* ... */)`. We will show later that you can also get the version information from a JAR file's manifest or some other place.
+
+----
+$ java CheckSum --help
+Usage: checksum [-hV] [-a=<algorithm>] <file>
+Prints the checksum (MD5 by default) of a file to STDOUT.
+      <file>      The file whose checksum to calculate.
+  -a, --algorithm=<algorithm>
+                  MD5, SHA-1, SHA-256, ...
+  -h, --help      Show this help message and exit.
+  -V, --version   Print version information and exit.
+----
+
+The usage help message looks familiar; it is what was shown after the error message "Missing required parameter: <file>" when we gave the program invalid input. The synopsis (the bit after "Usage:") shows the command name as `checksum`, since that is what we specified in the command definition `@Command(name = "checksum" /* ... */)`.
+
+To summarize, we just created a full-fledged application with all the bells and whistles expected from a production-quality command line utility, using a minimal amount of code.
+
+Let's take a closer look. In the rest of this article we will first take a look at picocli's "entry points": there are APIs for just parsing command line parameters and there are "convenience APIs" that parse the user input and automatically invoke the business logic of your application.
+We will also go into the details of defining options and positional parameters, how picocli converts argument Strings to strongly typed option values,
+how to control that options can be specified multiple times and with how many parameters. After that there is a section on how to customize the usage help and version help, and liven things up with ANSI colors.
+
+Many larger command line applications have subcommands, `git` being a famous example. We will show how picocli makes it very easy to create commands with subcommands.
+
+Furthermore this article will explain how picocli can give your application autocompletion in bash and zsh, how Groovy scripts can use the picocli annotations, and how to build command line applications that integrate with Dependency Injection containers like Spring Boot and Micronaut.
+We will briefly touch on advanced user input validation and how picocli can be used to create interactive shell applications with the `JLine` library.
+We will wrap up with some Tips and Tricks and a brief comparison with other command line libraries.
+
+== Parsing and Running
+
+== Options and Parameters
+
+// briefly mention here that there is an alternative style with annotated methods instead of annotated fields
+
+=== Option Names
+// Windows style /a /b
+// POSIX short options -a -b, can be clustered. Example: tar -xvfTARFILE
+
+=== Default Values
+// option description can include ${DEFAULT-VALUE}; values taken from field initial value, or `@Option(defaultValue = "xxx")` annotation.
+
+=== Password Options
+
+=== Positional Parameters
+
+
+== Type Conversion
+// mention enums
+
+== Multiple Values
+=== Multiple Occurrences
+=== Split Regex
+=== Arity
+=== Default Arity
+=== Optional Values
+
+== Required Arguments
+=== Required Options
+// TODO move to <Options and Parameters>?
+=== Required Parameters
+
+== Help
+=== Triggering Help
+=== Customizing the Usage Help Message
+=== Dynamic Version Information
+=== ANSI Colors
+
+== Subcommands
+
+== Mixins
+
+== Autocompletion
+
+== Groovy Scripts
+
+== Dependency Injection
+
+== Advanced Input Validation
+
+== Interactive Shell Applications
+
+//=== Validation
+== Alternative Styles
+=== Annotated Methods for Options and Positional Parameters
+=== Command Methods
+
+== Tips and Tricks
+=== Resource Bundles
+=== @-files
+=== Parser Configuration
+
+
+== Comparison to Other Libraries
+//Unique features that set it apart from other libraries.
