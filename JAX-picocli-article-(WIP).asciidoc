@@ -122,7 +122,7 @@ To summarize, we just created a full-fledged application with all the bells and 
 === What's Next
 In the rest of this article we will first take a look at picocli's "entry points": there are APIs for just parsing command line parameters and there are "convenience APIs" that parse the user input and automatically invoke the business logic of your application.
 
-We will also go into the details of defining options and positional parameters, how picocli converts argument Strings to strongly typed option values, how to define options that can be specified multiple times and with multiple parameters.
+We will also go into the details of defining options and positional parameters, how picocli converts argument Strings to strongly typed option values, how to define options that can be specified multiple times or take multiple parameters.
 
 After that there is a section on how to customize the usage help and version help, and liven things up with ANSI colors.
 
