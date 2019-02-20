@@ -92,7 +92,7 @@ $ sha1sum picocli-3.9.5.jar
 f659a2feef0e8f7f8458aaf7d36c4d92f65320c8 *picocli-3.9.5.jar
 ----
 
-As you can see, that all works fine. It looks like we have a valid checksum utility.
+As you can see, the hashes are identical. It looks like we have a valid checksum utility.
 
 You may have noticed that the error message above showed two more options: `--help` and `--version`, even though the application does not define any options like `@Option(names = {"-h", "--help"})` or similar for version. Where are these coming from?
 
@@ -235,20 +235,145 @@ assert parseResult.hasMatchedOption("-x");
 assert parseResult.matchedOptionValue("-x", defaultValue) == 5;
 ----
 
-== Options and Parameters
+== Options and Positional Parameters
+Command line arguments can be separated into _options_  and _positional parameters_. Options have a name, positional parameters are values without a name. Positional parameters often follow the options, but they may be mixed.
 
-// briefly mention here that there is an alternative style with annotated methods instead of annotated fields
+image:images/OptionsAndParameters2.png[Example command with annotated @Option and @Parameters]
+
+Picocli has separate annotations for options and positional parameters. The `@Option` and `@Parameters` annotations can be used on fields and on methods. In the examples below we will mostly use annotated fields, and the <Alternative Styles> section near the end of this article will demonstrate annotated methods.
 
 === Option Names
-// Windows style /a /b
-// POSIX short options -a -b, can be clustered. Example: tar -xvfTARFILE
+There are no restrictions on the option name prefix: applications are free to create Windows DOS-style options like `/A` `/B`, Unix POSIX-style short options like `-x` `-y`, GNU-style long options like `--long-option` or anything else. You can also use all styles together for a single option if you want. An option can have as many names as you want.
+
+Picocli does have special support for POSIX-style short options, in the sense that the parser recognizes clustered short options. For example, given the following command definition:
+
+[source,java]
+----
+@Command(name = "tar")
+class Tar {
+    @Option(names = "-x") boolean extract;
+    @Option(names = "-v") boolean verbose;
+    @Option(names = "-f") File file;
+}
+----
+Picocli will consider the following two inputs equivalent to each other:
+
+----
+tar -xvfTARFILE
+tar -x -v -f TARFILE
+----
+
 
 === Default Values
-// option description can include ${DEFAULT-VALUE}; values taken from field initial value, or `@Option(defaultValue = "xxx")` annotation.
+As we already saw earlier with the `CheckSum` example in the beginning of this article, an easy way to give an option or positional parameter a default value is to assign the annotated field a value in its declaration. The initial value becomes the default value:
+
+[source,java]
+----
+@Option(names = "-x")
+double multiplier = Double.PI;
+
+@Parameters
+File file = new File(System.getProperty("user.home"));
+----
+
+Both the `@Option` and the `@Parameters` annotations also have a `defaultValue` attribute where a default value can be specified. This is especially useful for annotated methods. For example:
+
+[source,java]
+----
+@Option(names = "-x", defaultValue = "123", paramLabel = "MULTIPLIER",
+        description = "The multiplier, ${DEFAULT-VALUE} by default.")
+void setMultiplier(int multiplier) { this.multiplier = multiplier; }
+
+@Parameters(defaultValue = ".", paramLabel = "DIRECTORY",
+            description = "The directory to write to, "${DEFAULT-VALUE}" by default.")
+void setDirectory(File directory) { this.directory = directory; }
+----
+
+Two things to note: the description may contain a `${DEFAULT-VALUE}` variable that will be replaced with the option's default value in the usage help message. Also, use the `paramLabel` to specify the name of the option parameter or positional parameter in the usage help. For example:
+
+----
+     DIRECTORY   The directory to write to, "." by default.
+ -x=MULTIPLIER   The multiplier, 123 by default.
+----
+
+Another way is to implement the `IDefaultProvider` interface, for example to get defaults from a properties file. The interface looks like the below. The `ArgSpec` class is part of the programmatic API and is the superclass of `OptionSpec` and `PositionalParamSpec`.
+
+[source,java]
+----
+public interface IDefaultValueProvider {
+    String defaultValue(ArgSpec argSpec) throws Exception;
+}
+----
+
+The default provider can be wired into the command via the `@Command` annotation:
+[source,java]
+----
+@Command(defaultProvider = MyDefaultProvider.class)
+class MyCommand { /*...*/ }
+----
+
 
 === Password Options
+For options and positional parameters marked as `interactive`, the user is prompted to enter a value on the console.
+User input is not echoed to the console (except when running on Java 5).
+
+Example usage:
+
+[source,java]
+----
+class Login implements Callable<Object> {
+    @Option(names = {"-u", "--user"}, description = "User name")
+    String user;
+
+    @Option(names = {"-p", "--passphrase"}, description = "Passphrase", interactive = true)
+    String password;
+
+    public Object call() throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        md.update(password.getBytes());
+        System.out.printf("Hi %s, your passphrase is hashed to %s.%n", user,
+                Base64.getEncoder().encodeToString(md.digest()));
+        return null;
+    }
+}
+----
+When this command is invoked like this:
+[source,java]
+----
+CommandLine.call(new Login(), "-u", "user123", "-p");
+----
+Then the user will be prompted to enter a value:
+
+[source]
+----
+Enter value for --passphrase (Passphrase):
+----
+When running on Java 6 or higher, the user input is not echoed to the console. After the user enters a password value and presses enter, the `call()` method is invoked, which prints something like the following:
+[source]
+----
+Hi user123, your passphrase is hashed to 75K3eLr+dx6JJFuJ7LwIpEpOFmwGZZkRiB84PURz6U8=.
+----
 
 === Positional Parameters
+Any command line arguments that are not subcommands or options (or option parameters) are interpreted as positional parameters.
+
+Use the (zero-based) `index` attribute to specify exactly which parameters to capture. Omitting the `index` attribute means the field captures _all_ positional parameters. Array or collection fields can capture multiple values.
+
+The `index` attribute accepts _range_ values, so an annotation like `@Parameters(index="2..4")` captures the arguments at index 2, 3 and 4. Range values can be _open-ended_. For example, `@Parameters(index="3..*")` captures all arguments from index 3 and up.
+
+For example:
+
+[source,java]
+----
+class PositionalParameters {
+    @Parameters(hidden = true)  // "hidden": don't show this parameter in usage help message
+    List<String> allParameters; // no "index" attribute: captures _all_ arguments (as Strings)
+
+    @Parameters(index = "0")    InetAddress host;
+    @Parameters(index = "1")    int port;
+    @Parameters(index = "2..*") File[] files;
+}
+----
 
 
 == Type Conversion
