@@ -92,7 +92,7 @@ $ sha1sum picocli-3.9.5.jar
 f659a2feef0e8f7f8458aaf7d36c4d92f65320c8 *picocli-3.9.5.jar
 ----
 
-The hashes are identical. It looks like we just created a valid checksum utility.
+The hashes are identical. It looks like our checksum utility is working correctly.
 
 You may have noticed that the error message above showed two more options: `--help` and `--version`, even though the application does not define any options like `@Option(names = {"-h", "--help"})` or similar for version. Where are these coming from?
 
@@ -115,7 +115,7 @@ Prints the checksum (MD5 by default) of a file to STDOUT.
   -V, --version   Print version information and exit.
 ----
 
-The usage help message looks familiar; it is what was shown after the error message "Missing required parameter: <file>" when we gave the program invalid input. The synopsis (the bit after "Usage:") shows the command name as `checksum`, since that is what we specified in the command definition `@Command(name = "checksum" /* ... */)`.
+The usage help message looks familiar; it is what was shown after the error message "Missing required parameter: <file>" when we gave the program invalid input. The synopsis (after "Usage:") shows the command name as `checksum`, since that is what we specified in the command definition `@Command(name = "checksum" /* ... */)`.
 
 To summarize, we just created a full-fledged application with all the bells and whistles expected from a production-quality command line utility, using a minimal amount of code.
 
@@ -157,16 +157,17 @@ class Minimal {
 For the next step, parsing the user input, there are broadly two approaches: either just parse the input, or parse the input and run the business logic.
 
 === Simply Parsing
-The static method `CommandLine::populateCommand` accepts a command object and an array of command line arguments, parses the input, injects values for matched options and positional parameters into the annotated elements of the command, and returns the command object. For example:
+The static method `CommandLine::populateCommand` accepts a command object and an array of command line arguments. It parses the input, injects values for matched options and positional parameters into the annotated elements of the command, and returns the command object. For example:
 
 .Using the `CommandLine::populateCommand` method for simple use cases
 [source,java]
 ----
-Minimal result = CommandLine.populateCommand(new Minimal(), "-x", "5");
+String[] args = new String[] {"-x", "5"};
+Minimal result = CommandLine.populateCommand(new Minimal(), args);
 assert result.x == 5;
 ----
 
-The `populateCommand` static method is useful for very straightforward commands and for testing, but is limited. To customize the parser behaviour or the usage help message, you need to create a `CommandLine` instance and call the `parseArgs` method:
+The `populateCommand` static method is useful for very straightforward commands and for testing, but is limited. To customize the parser behaviour you need to create a `CommandLine` instance and call the `parseArgs` method:
 
 .Using the `CommandLine::parseArgs` method for more flexibility
 [source,java]
@@ -181,22 +182,19 @@ assert cmd.getUnmatchedArguments().equals(Arrays.asList("-y=unknown"))
 ----
 
 === Parsing and Running
-The above examples are a bit academic. A real application needs to do more, specifically:
+The above examples are a bit academic. A real-world application needs to be more robust, specifically:
 
-. Handle invalid user input, and report any problems to the user (potentially suggesting alternatives for simple typos).
+. Handle invalid user input, and report any problems to the user (potentially suggesting alternative options and subcommands for simple typos if we want to get fancy).
 . Check if the user requested usage help, and print this help and abort processing if this was the case.
 . Check if the user requested version information, and print this information and abort processing if this was the case.
 . Finally, run the business logic of the application.
 
-The above is so common that picocli provides some shortcuts, the so-called "convenience" methods. These methods take care of invalid user input and requests for usage help and version information as described above, and give you some options on where to put the business logic of the application.
+The above is so common that picocli provides some shortcuts, the so-called "convenience" methods. These methods take care of invalid user input and requests for usage help and version information as described above.
 
-* Static method `CommandLine::run(Runnable, String...)` calls the Runnable when parsing succeeds.
-* Static method `CommandLine::call(Callable, String...)` calls the Callable when parsing succeeds.
-* Static method `CommandLine::invoke(String, Class, String...)` calls the specified `@Command`-annotated method in the specified class when the user input was successfully parsed.
-* Instance method `CommandLine::parseWithHandler(IParseResultHandler2, String[])` calls the specified result handler when parsing succeeds.
-* Instance method `CommandLine::parseWithHandlers(IParseResultHandler2, IExceptionHandler2, String...)` calls the specified result handler when parsing succeeds, and the specified exception handler when parsing fails or the parse result handler threw an exception.
+* `CommandLine` static methods `run`, `call` and `invoke` accept a Runnable, Callable or a `@Command`-annotated method. Any subcommands in the annotations must also be a `@Command`-annotated method or a class implementing Runnable or Callable. After the input was parsed successfully, the Runnable, Callable or method of the subcommand specified by the end user on the command line is invoked.
+* `CommandLine` instance methods `parseWithHandler` and `parseWithHandlers` calls the specified result handler when parsing succeeds, or the exception handler when an error occurred. The `run`, `call` and `invoke` static methods delegate to this method with the `RunLast` result handler and default exception handler.
 
-The first four methods in this list use picocli's built-in default exception handler, which takes care of invalid user input and requests for usage help and version information as described above.
+The default result handler (`RunLast`) takes care of requests for usage help and version information as described above, and invokes the most specific subcommand. The default exception handler takes care of invalid user input and runtime errors in the business logic.
 
 The static `run`, `call` and `invoke` methods are simple and straightforward but are limited in that they won't allow you to customize the parser behaviour or the usage help message. The `parseWithHandler` methods are more verbose but more flexible. For example:
 
@@ -395,9 +393,9 @@ Custom type converters can be registered with the `CommandLine::registerConverte
 
 [source,java]
 ----
-CommandLine cl = new CommandLine(app)
-cl.registerConverter(Locale.class, s -> new Locale.Builder().setLanguageTag(s).build());
-cl.registerConverter(Cipher.class, s -> Cipher.getInstance(s));
+CommandLine cmd = new CommandLine(app)
+cmd.registerConverter(Locale.class, s -> new Locale.Builder().setLanguageTag(s).build());
+cmd.registerConverter(Cipher.class, s -> Cipher.getInstance(s));
 ----
 
 Type converters can also be registered for specific options and positional parameters:
@@ -421,7 +419,7 @@ class SqlTypeConverter implements ITypeConverter<Integer> {
 ----
 
 == Multiple Values
-Multiple parameters can be captured together in an array, `Map` or `Collection` field. The elements can be of any type for which a converter is registered. For example:
+Multiple parameters, or multiple occurrences of an option can be captured in an array, `Map` or `Collection` field. The elements can be of any type for which a converter is registered. For example:
 
 [source,java]
 ----
@@ -435,8 +433,11 @@ class Convert {
     @Parameters(/* type = File.class, */ description = "the files to convert")
     List<File> files; // picocli infers type from the generic type
 
+    @Option(names = "-D"); // support -Dkey=value properties
+    Map<String, String> properties;
+
     @Option(names = {"-u", "--timeUnit"});
-    Map<TimeUnit, Long> timeout;
+    Map<TimeUnit, Long> timeout; // picocli infers type from the generic type
 }
 ----
 
@@ -463,17 +464,6 @@ int[] values;
 A single command line argument like the following will be split up and three `int` values are added to the array:
 ----
 -option 111,222,333
-----
-
-Similarly for Maps:
-[source,java]
-----
-@Option(names = "-fix", split = "\\|")
-Map<Integer, String> message;
-----
-With the above option, command line arguments like the following is split up into a set of key-value pairs that are put into the map:
-----
--fix 8=FIX.4.4|9=69|35=A|49=MBT|56=TargetCompID|34=9|52=20130625-04:05:32.682|98=0|108=30|10=052
 ----
 
 == Arity
@@ -531,23 +521,212 @@ A `@Parameters` field with `index = "*"` is applied multiple times: once for eac
 When a `@Parameters` field is applied (because its index matches the index of the positional parameter), the field may consume zero, one or more arguments, depending on its arity.
 
 
-=== Default Arity
-=== Optional Values
 
-== Required Arguments
-=== Required Options
-// TODO move to <Options and Parameters>?
-=== Required Parameters
+== Customizing the Usage Help Message
+We have already seen some of the annotation attributes that can be used to customize aspects of the usage help message. For example, the `@Command(name = "xxx")` to set the command name, the `paramLabel` attribute to set the name of the option parameter or positional parameter, and the `${DEFAULT-VALUE}` variable in the description of options or positional parameters.
 
-== Help
-=== Triggering Help
-=== Customizing the Usage Help Message
-=== Dynamic Version Information
-=== ANSI Colors
+There is also a `${COMPLETION-CANDIDATES}` variable that can be used in the description of an option or positional parameter that will be expanded into the values of an `enum`, or the `completionCandidates` of a non-`enum` option.
+
+Below follow a few more.
+
+=== Usage Width
+The default width of the usage help message is 80 characters. This can be modified with the `@Command(usageHelpWidth = <int>)` attribute. End users can override with system property `picocli.usage.width`.
+
+=== Section Headings
+Section headers can be used to make usage message layout appear more spacious. The example below demonstrates the use of embedded line separator (`%n`) format specifiers:
+[source,java]
+----
+@Command(name = "commit",
+        sortOptions = false,
+        headerHeading = "Usage:%n%n",
+        synopsisHeading = "%n",
+        descriptionHeading = "%nDescription:%n%n",
+        parameterListHeading = "%nParameters:%n",
+        optionListHeading = "%nOptions:%n",
+        header = "Record changes to the repository.",
+        description = "Stores the current contents of the index in a new commit " +
+                "along with a log message from the user describing the changes.")
+class GitCommit { ... }
+----
+
+The below example demonstrates what a customized usage message with more vertical spacing and custom headings can look like.
+
+image:images/UsageHelpWithStyle.png[Screenshot of usage help with Ansi codes enabled]
+
+=== Option Ordering
+By default, options are sorted alphabetically. You can switch this off by setting `@Command(sortOptions = false)`. This will show options in the order they are declared in the class. You can explicitly specify the order in which they should be listed with the `@Option(order = <int>)` attribute.
+
+=== Abbreviated Synopsis
+If a command is very complex and has many options, it is sometimes desirable to suppress details from the synopsis with the `@Command(abbreviateSynopsis = true)` attribute. An abbreviated synopsis looks something like this:
+----
+Usage: <main class> [OPTIONS] [<files>...]
+----
+Note that the positional parameters are not abbreviated.
+
+=== Custom Synopsis
+For even more control of the synopsis, use the `customSynopsis` attribute to specify one ore more synopsis lines. For example:
+----
+Usage: ln [OPTION]... [-T] TARGET LINK_NAME   (1st form)
+  or:  ln [OPTION]... TARGET                  (2nd form)
+  or:  ln [OPTION]... TARGET... DIRECTORY     (3rd form)
+  or:  ln [OPTION]... -t DIRECTORY TARGET...  (4th form)
+----
+To produce a synopsis like the above, specify the literal text in the `customSynopsis` attribute:
+[source,java]
+----
+@Command(synopsisHeading = "", customSynopsis = {
+        "Usage: ln [OPTION]... [-T] TARGET LINK_NAME   (1st form)",
+        "  or:  ln [OPTION]... TARGET                  (2nd form)",
+        "  or:  ln [OPTION]... TARGET... DIRECTORY     (3rd form)",
+        "  or:  ln [OPTION]... -t DIRECTORY TARGET...  (4th form)",
+})
+class Ln { ... }
+----
+
+=== Hidden
+The `@Command`, `@Option` and `@Parameters` annotations all have a `hidden` attribute. Setting this attribute to `true` means the subcommand, option or parameters won't be shown in the usage help message.
+
+== ANSI Colors
+Picocli generates help that uses ANSI styles and colors for contrast to emphasize important information like commands, options, and parameters. The default color scheme for these elements can be overridden programmatically and with system properties.
+
+In addition, you can use colors and styles in the descriptions, header and footer of the usage help message.
+
+Picocli supports a custom markup notation for mixing colors and styles in text, where `@|` starts a styled section, and `|@` ends it. Immediately following the `@|` is a comma-separated list of colors and styles, so `@|STYLE1[,STYLE2]... text|@`. For example:
+
+[source,java]
+----
+@Command(description = "Custom @|bold,underline styles|@ and @|fg(red) colors|@.")
+----
+image:images/DescriptionWithColors.png[Description with Ansi styles and colors]
+
+Adding a banner is easy. The usage help is the face of your application, so be creative!
+
+[source,java]
+----
+@Command(header = {
+                "@|green        .__                    .__  .__ |@",
+                "@|green ______ |__| ____  ____   ____ |  | |__||@",
+                "@|green \\____ \\|  |/ ___\\/  _ \\_/ ___\\|  | |  ||@",
+                "@|green |  |_> >  \\  \\__(  <_> )  \\___|  |_|  ||@",
+                "@|green |   __/|__|\\___  >____/ \\___  >____/__||@",
+                "@|green |__|           \\/           \\/         |@",
+                ""}, // ...
+----
+image:images/picocli.Demo.png[]
+
+== Dynamic Version Information
+The `@Command` annotation supports a `versionProvider` attribute. Applications may specify a `IVersionProvider` implementation in this attribute, and picocli will instantiate this class and invoke it to collect version information.
+
+[source,java]
+----
+@Command(versionProvider = com.my.custom.ManifestVersionProvider.class)
+class App { ... }
+----
+
+This is useful when the version of an application should be detected dynamically at runtime. For example, an implementation may return version information obtained from the JAR manifest, a properties file or some other source.
+
+Custom version providers need to implement the `picocli.CommandLine.IVersionProvider` interface:
+
+[source,java]
+----
+public interface IVersionProvider {
+    String[] getVersion() throws Exception;
+}
+----
+
+See the `VersionProviderDemo` classes in the `picocli-examples` module on GitHub for examples of getting the version from the JAR manifest file as well as from a version properties file that is updated for every build.
 
 == Subcommands
 
-== Mixins
+Subcommands can be registered declaratively with the `@Command` annotation's `subcommands` attribute, like this:
+
+[source,java]
+----
+@Command(subcommands = {
+    GitStatus.class,
+    GitCommit.class,
+    GitAdd.class // ...
+})
+public class Git { ... }
+----
+
+Alternatively, subcommands can be registered programmatically with the `CommandLine.addSubcommand` method, like this:
+
+[source,java]
+----
+CommandLine commandLine = new CommandLine(new Git())
+        .addSubcommand("status",   new GitStatus())
+        .addSubcommand("commit",   new GitCommit())
+        .addSubcommand("add",      new GitAdd());
+----
+
+A third, more compact, way to register subcommands is to have a `@Command` class with `@Command`-annotated methods. The methods are automatically registered as subcommands of the `@Command` class. For example:
+
+[source,java]
+----
+@Command(name = "git", mixinStandardHelpOptions = true, resourceBundle = "Git_Messages")
+class Git {
+    @Option(names = "--git-dir", descriptionKey = "GITDIR")
+    Path path;
+
+    @Command
+    void commit(@Option(names = {"-m", "--message"}) String commitMessage,
+                @Parameters(paramLabel = "<file>")   File[] files) {
+        // ... implement business logic
+    }
+}
+----
+With `@Command` methods it may be useful to put the option and parameters descriptions in a resource bundle to avoid cluttering the code.
+
+Subcommands can have multiple aliases. Subcommands can be nested to any level.
+
+== Mixins for Reuse
+You may find yourself defining the same options, parameters or command attributes in many command line applications. To reduce duplication, picocli supports both subclassing and mixins as ways to reuse such options and attributes.
+
+For example, let's say that we want to reuse some usage help attributes that give a spacious layout, and a `verbosity` option. We create a `ReusableOptions` class, like this:
+
+[source,java]
+----
+@Command(synopsisHeading      = "%nUsage:%n%n",
+         descriptionHeading   = "%nDescription:%n%n",
+         parameterListHeading = "%nParameters:%n%n",
+         optionListHeading    = "%nOptions:%n%n",
+         commandListHeading   = "%nCommands:%n%n")
+public class ReusableOptions {
+
+    @Option(names = { "-v", "--verbose" }, description = {
+        "Specify multiple -v options to increase verbosity.",
+        "For example, `-v -v -v` or `-vvv`" })
+    protected boolean[] verbosity = new boolean[0];
+}
+----
+
+A command can include a mixin by annotating a field with `@Mixin`. All picocli annotations found in the mixin class are added to the command that has a field annotated with `@Mixin`. The following example shows how we would mix in the sample `ReusableOptions` class defined above:
+
+[source,java]
+----
+@Command(name = "zip", description = "Example reuse with @Mixin annotation.")
+public class MyCommand {
+
+    // adds the options defined in ReusableOptions to this command
+    @Mixin
+    private ReusableOptions myMixin;
+    ...
+}
+----
+
+This adds the `-v` option to the `zip` command. After parsing, the results can be obtained from the annotated fields as usual:
+
+[source,java]
+----
+MyCommand zip = new MyCommand();
+CommandLine commandLine = new CommandLine(zip);
+commandLine.parse("-vvv");
+
+// the options defined in ReusableOptions have been added to the zip command
+assert zip.myMixin.verbosity.length == 3;
+----
+
 
 == Autocompletion
 
