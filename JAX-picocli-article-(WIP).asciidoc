@@ -1,6 +1,8 @@
 = A Whirlwind Tour of Picocli
 :source-highlighter: coderay
 :icons: font
+//:imagesdir: http://picocli.info
+
 
 > a mighty tiny command line processor
 
@@ -8,13 +10,6 @@ Picocli is a one-file framework for creating JVM command line applications (in J
 It has an annotations API and a programmatic API, and features usage help with ANSI colors, command line autocompletion and support for nested subcommands.
 Its source code lives in a single file, so you have the option to include it in source form; this lets end users run picocli-based applications without requiring picocli as an external dependency.
 
-
-//_Draft article_
-//
-//- What is picocli, and why would you use it?
-//- Unique features that set it apart from other libraries.
-//- Some use cases with example source code and screenshots.
-//- Tips and tricks
 
 == Example
 Let's take a look at an example to see what a picocli-based command line application looks like.
@@ -59,7 +54,7 @@ $ java CheckSum
 
 This gives an error message saying the `<file>` parameter is missing:
 
-image:images/jax/checksum-help.png[]
+image:images/checksum-help.png[]
 //----
 //Missing required parameter: <file>
 //Usage: checksum [-hV] [-a=<algorithm>] <file>
@@ -119,7 +114,7 @@ The usage help message looks familiar; it is what was shown after the error mess
 
 To summarize, we just created a full-fledged application with all the bells and whistles expected from a production-quality command line utility, using a minimal amount of code.
 
-=== What's Next
+=== What's Next in this Article
 In the rest of this article we will first take a look at picocli's "entry points": there are APIs for just parsing command line parameters and there are "convenience APIs" that parse the user input and automatically invoke the business logic of your application.
 
 We will also go into the details of defining options and positional parameters, how picocli converts argument Strings to strongly typed option values, how to define options that can be specified multiple times and options that take multiple parameters.
@@ -870,8 +865,8 @@ The generated `reflect.json` files looks something like this:
     "allDeclaredMethods" : true,
     "allPublicMethods" : true,
     "fields" : [
-        { "name" : "file" },
         { "name" : "algorithm" },
+        { "name" : "file" },
     ],
   },
 ...
@@ -885,9 +880,9 @@ We create a native image for our application with the following command:
 [source,bash]
 ----
 graalvm-ce-1.0.0-rc12/bin/native-image \
-    -cp picocli-3.9.5.jar:myapplication.jar \
+    -cp picocli-3.9.5.jar:checksum.jar:jansi-1.17.1.jar \
     -H:ReflectionConfigurationFiles=reflect.json -H:+ReportUnsupportedElementsAtRuntime \
-    -H:name=jchecksum
+    -H:Name=jchecksum
     --static --no-server com.example.CheckSum
 ----
 
@@ -902,16 +897,16 @@ To compare the difference in startup speed, compare running it in HotSpot versus
 .Running the command in HotSpot
 [source]
 ----
-$ time java -cp  picocli-3.9.5.jar:checksum.jar \
+$ time java -cp "picocli-3.9.5.jar;checksum.jar" \
     com.example.CheckSum --version
 checksum 3.0
 
-real    0m0.492s
-user    0m0.847s
-sys     0m0.070s
+real    0m0.324s
+user    0m0.375s
+sys     0m0.141s
 ----
 
-On Java Hotspot, it takes about half a second to start the JVM and print the version information. Now, we run the native image:
+On Java Hotspot, it takes about a third of a second to start the JVM and print the version information. Now, we run the native image:
 
 .Running the native image
 [source]
@@ -919,12 +914,12 @@ On Java Hotspot, it takes about half a second to start the JVM and print the ver
 $ time ./jchecksum --version
 checksum 3.0
 
-real    0m0.003s
+real    0m0.038s
 user    0m0.000s
-sys     0m0.004s
+sys     0m0.031s
 ----
 
-The startup time is now down to 3 milliseconds!
+The startup time is now down to 38 milliseconds! This is on the Ubuntu distribution on Windows Subsystem for Linux on Windows 10.
 
 All command line parsing functionality works as expected, with type conversion, validation and help with ANSI colors. This is exciting news when you want to write command line applications and services in Java and have them run instantaneously.
 
