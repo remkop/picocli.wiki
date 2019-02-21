@@ -466,63 +466,31 @@ A single command line argument like the following will be split up and three `in
 -option 111,222,333
 ----
 
-== Arity
-Sometimes you want to define an option that requires more than one option parameter _for each option occurrence_ on the command line.
+== Dynamic Version Information
+Remember that the `CheckSum` example showed version information from a static `@Command(version = "xxx")` attribute? Often you want to manage version information in a single place, and have picocli obtain this information dynamically at runtime. For example, an implementation may return version information obtained from the JAR manifest, a properties file or some other source.
 
-The `arity` attribute lets you control exactly how many parameters to consume for each option occurrence.
+The `@Command` annotation supports a `versionProvider` attribute, where applications cay specify a `IVersionProvider` implementation class:
 
-The `arity` attribute can specify an exact number of required parameters, or a _range_ with a minimum and a maximum number of parameters.
-The maximum can be an exact upper bound, or it can be `"*"` to denote _any number_ of parameters. For example:
-[source, java]
+[source,java]
 ----
-class ArityDemo {
-    @Parameters(arity = "1..3", descriptions = "one to three Files")
-    File[] files;
+@Command(versionProvider = my.custom.VersionProvider.class)
+class App { ... }
+----
 
-    @Option(names = "-f", arity = "2", description = "exactly two floating point numbers")
-    double[] doubles;
 
-    @Option(names = "-s", arity = "1..*", description = "at least one string")
-    String[] strings;
+Custom version providers need to implement the `picocli.CommandLine.IVersionProvider` interface:
+
+[source,java]
+----
+public interface IVersionProvider {
+    String[] getVersion() throws Exception;
 }
 ----
-A `MissingParameterException` is thrown when fewer than the miminum number of parameters is specified on the command line.
 
-=== Default Arity
-If no `arity` is specified, the number of parameters depends on the field's type.
-
-==== Option Arity
-.Default `arity` for options
-[grid=cols,cols="30,5,65",options="header"]
-|===
-| @Option Field Type | Default Arity | Notes
-| boolean      | 0 |Boolean options by default don't require an option parameter. The field is toggled to its logical negative when the option name is recognized. (This can be switched off.)
-| Single-valued type (e.g., `int`, `String`, `File`) | 1 | The option name must be followed by a value.
-| Multi-valued type (arrays, collections or maps) | 1 | The option name must be followed by a value.
-|===
+See the `VersionProviderDemo` classes in the `picocli-examples` module on GitHub for examples of getting the version from the JAR manifest file or a version properties file.
 
 
-==== Positional Parameter Arity
-
-.Default `arity` for positional parameters
-[grid=cols,cols="30,5,65",options="header"]
-|===
-| @Parameters Field Type | Default Arity | Notes
-| boolean      | 1 |Positional parameters of type `boolean` or `Boolean` require a value. Only `true` or `false` (case insensitive) are valid values.
-| Single-valued type (e.g., `int`, `String`, `File`) | 1 | One parameter required for each position.
-| Multi-valued type (arrays, collections or maps) | 0..1 | For multi-valued positional parameters (arrays, collections or maps), values are optional, not required.
-|===
-
-
-`@Parameters` fields are applied to a command line argument if their index matches the argument's position.
-The default index is `\*`, meaning all positions.
-A `@Parameters` field with `index = "*"` is applied multiple times: once for each positional parameter on the command line.
-
-When a `@Parameters` field is applied (because its index matches the index of the positional parameter), the field may consume zero, one or more arguments, depending on its arity.
-
-
-
-== Customizing the Usage Help Message
+== Usage Help
 We have already seen some of the annotation attributes that can be used to customize aspects of the usage help message. For example, the `@Command(name = "xxx")` to set the command name, the `paramLabel` attribute to set the name of the option parameter or positional parameter, and the `${DEFAULT-VALUE}` variable in the description of options or positional parameters.
 
 There is also a `${COMPLETION-CANDIDATES}` variable that can be used in the description of an option or positional parameter that will be expanded into the values of an `enum`, or the `completionCandidates` of a non-`enum` option.
@@ -614,29 +582,11 @@ Adding a banner is easy. The usage help is the face of your application, so be c
 ----
 image:images/picocli.Demo.png[]
 
-== Dynamic Version Information
-The `@Command` annotation supports a `versionProvider` attribute. Applications may specify a `IVersionProvider` implementation in this attribute, and picocli will instantiate this class and invoke it to collect version information.
-
-[source,java]
-----
-@Command(versionProvider = com.my.custom.ManifestVersionProvider.class)
-class App { ... }
-----
-
-This is useful when the version of an application should be detected dynamically at runtime. For example, an implementation may return version information obtained from the JAR manifest, a properties file or some other source.
-
-Custom version providers need to implement the `picocli.CommandLine.IVersionProvider` interface:
-
-[source,java]
-----
-public interface IVersionProvider {
-    String[] getVersion() throws Exception;
-}
-----
-
-See the `VersionProviderDemo` classes in the `picocli-examples` module on GitHub for examples of getting the version from the JAR manifest file as well as from a version properties file that is updated for every build.
 
 == Subcommands
+When your application grows larger, it often makes sense to organize pieces of functionality into subcommands. Git, Angular, Docker, and Puppet are examples of applications that make good use of subcommands.
+
+Picocli has extensive support for subcommands: subcommands are easy to create, can have multiple aliases, and can be nested to any level.
 
 Subcommands can be registered declaratively with the `@Command` annotation's `subcommands` attribute, like this:
 
@@ -676,12 +626,11 @@ class Git {
     }
 }
 ----
-With `@Command` methods it may be useful to put the option and parameters descriptions in a resource bundle to avoid cluttering the code.
+TIP: With `@Command` methods it may be useful to put the option and parameters descriptions in a resource bundle to avoid cluttering the code.
 
-Subcommands can have multiple aliases. Subcommands can be nested to any level.
 
 == Mixins for Reuse
-You may find yourself defining the same options, parameters or command attributes in many command line applications. To reduce duplication, picocli supports both subclassing and mixins as ways to reuse such options and attributes.
+You may find yourself defining the same options, parameters or command attributes in many command line applications. To reduce duplication, picocli supports both subclassing and mixins as ways to reuse such options and attributes. In this section we will focus on mixins.
 
 For example, let's say that we want to reuse some usage help attributes that give a spacious layout, and a `verbosity` option. We create a `ReusableOptions` class, like this:
 
@@ -719,9 +668,7 @@ This adds the `-v` option to the `zip` command. After parsing, the results can b
 
 [source,java]
 ----
-MyCommand zip = new MyCommand();
-CommandLine commandLine = new CommandLine(zip);
-commandLine.parse("-vvv");
+MyCommand zip = CommandLine.populateCommand(new MyCommand(), "-vvv");
 
 // the options defined in ReusableOptions have been added to the zip command
 assert zip.myMixin.verbosity.length == 3;
@@ -729,28 +676,258 @@ assert zip.myMixin.verbosity.length == 3;
 
 
 == Autocompletion
+Picocli-based applications can have command line completion in Bash or ZSH Unix shells. Picocli can generate an autocompletion script tailored to your application.
+
+With this script installed, users can type the first few letters of a subcommand or an option, then press the TAB key, and the Unix shell will complete the subcommand or option.
+
+In the case of multiple possible completions, the Unix shell will display all subcommands or options beginning with those few characters. The user can type more characters and press TAB again to see a new, narrowed-down list if the typed characters are still ambiguous, or else complete the subcommand or option.
+
+=== Generating a Completion Script
+First, we need to create a starter script to run your command line application. The name of this script will be the name of your command.
+
+In this example we will use the `CheckSum` application from the beginning of this article. Let's say we want to call our command `jchecksum`, so we create a starter script called `jchecksum`, with the following content:
+
+[source,bash]
+----
+#!/usr/bin/env bash
+
+LIBS=/home/user/me/libs
+CP="${LIBS}/checksum-1.0.jar:${LIBS}/picocli-3.9.5.jar"
+java -cp "${CP}" 'com.example.CheckSum' $@
+----
+
+You probably want to `chmod 755 jchecksum` to make the script executable. Try calling it on the command line with `./jchecksum --version` to see if the script works.
+
+To generate a completion script, we call `picocli.AutoComplete`, and give it the name of the class and the name of the command:
+[source,bash]
+----
+java -cp "checksum-1.0.jar:picocli-3.9.5.jar" picocli.AutoComplete -n jchecksum com.example.CheckSum
+----
+
+This will generate a file called `jchecksum_completion` in the current directory.
+
+=== Installing the Completion Script
+Simply source the completion script to install it in your current bash session:
+
+[source,bash]
+----
+. jchecksum_completion
+----
+Now, if your type `jchecksum [TAB]` the bash shell will show the available options for this command.
+
+To install the completion script permanently, add it to your `.bash_profile`. Below is a one-liner that adds all completion scripts in the current directory to your `.bash_profile`. It will not create duplicate entries, so it can be invoked multiple times.
+
+[source,bash]
+----
+$ for f in $(find . -name "*_completion"); do line=". $(pwd)/$f"; grep "$line" ~/.bash_profile || echo "$line" >> ~/.bash_profile; done
+----
+
 
 == Groovy Scripts
+Picocli offers special support for Groovy scripts, to allow the picocli annotations to be used directly in the script without creating a class. All that is needed is to add the `@picocli.groovy.PicocliScript` annotation to the script. For example:
+
+[source,groovy, linenums]
+----
+@Grab('info.picocli:picocli:3.9.5')
+@Command(header = [
+        $/@|bold,green    ___                            ___ _           _                  |@/$,
+        $/@|bold,green   / __|_ _ ___  _____ ___  _     / __| |_  ___ __| |__ ____  _ _ __  |@/$,
+        $/@|bold,green  | (_ | '_/ _ \/ _ \ V / || |   | (__| ' \/ -_) _| / /(_-< || | '  \ |@/$,
+        $/@|bold,green   \___|_| \___/\___/\_/ \_, |    \___|_||_\___\__|_\_\/__/\_,_|_|_|_||@/$,
+        $/@|bold,green                         |__/                                         |@/$
+        ],
+        description = "Print a checksum of each specified FILE.",
+        mixinStandardHelpOptions = true, version = 'checksum v1.2.3', showDefaultValues = true,
+        footerHeading = "%nFor more details, see:%n",
+        footer = ["[1] https://docs.oracle.com/javase/9/docs/specs/security/standard-names.html",
+                "ASCII Art thanks to http://patorjk.com/software/taag/"]
+)
+@picocli.groovy.PicocliScript
+import groovy.transform.Field
+import java.security.MessageDigest
+import static picocli.CommandLine.*
+
+@Parameters(arity="1", paramLabel="FILE", description="The file(s) whose checksum to calculate.")
+@Field private File[] files
+
+@Option(names = ["-a", "--algorithm"], description = [
+        "MD2, MD5, SHA-1, SHA-256, SHA-384, SHA-512, or",
+        "  any other MessageDigest algorithm. See [1] for more details."])
+@Field private String algorithm = "MD5"
+
+files.each {
+  println MessageDigest.getInstance(algorithm).digest(it.bytes).encodeHex().toString() + "\t" + it
+}
+----
+The usage help message for our script looks like this:
+
+image:images/GroovyChecksumWithBanner.png[Customized header and footer with styles and colors]
+
 
 == Dependency Injection
+=== Spring Boot
+The below example shows how to use picocli with Spring Boot:
 
-== Advanced Input Validation
+[source,java]
+----
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import picocli.CommandLine;
+
+@SpringBootApplication
+public class MySpringBootApp implements CommandLineRunner {
+
+    @Autowired
+    private MyCommand myCommand;
+
+    public static void main(String[] args) {
+        // let Spring instantiate and inject dependencies
+        SpringApplication.run(MySpringBootApp.class, args);
+    }
+
+    @Override
+    public void run(String... args) {
+        // let picocli parse command line args and run the business logic
+        CommandLine.call(myCommand, args);
+    }
+}
+----
+
+When your command is annotated with `@org.springframework.stereotype.Component`, Spring can autodetect it for dependency injection. The business logic of your command looks like any other picocli command with options and parameters.
+
+[source,java]
+----
+import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Autowired;
+import picocli.CommandLine.Command;
+import picocli.CommandLine.Option;
+import java.util.concurrent.Callable;
+
+@Component
+@Command(name = "myCommand")
+public class MyCommand implements Callable<Void> {
+
+    @Autowired
+    private SomeService someService;
+
+    @Option(names = { "-x", "--option" }, description = "example option")
+    private boolean flag;
+
+    public Void call() throws Exception {
+        // business logic here
+        someService.doUsefullStuff(flag);
+        return null;
+    }
+}
+----
+
+=== Micronaut
+Other than Spring, I should mention Micronaut. Micronaut is an up-and-coming star in the world of microservices, and has strong dependency injection capabilities. It is worth checking out.
+
+Micronaut offers special support for using picocli to create standalone command-line applications that use and interact with services in a Microservice infrastructure. The Micronaut CLI itself is also implemented using picocli under the hood to support the subcommands like `create-app`, `create-function`, etc.
+
 
 == Interactive Shell Applications
+JLine is a well-known library for creating interactive shell applications.
 
-//=== Validation
-== Alternative Styles
-=== Annotated Methods for Options and Positional Parameters
-=== Command Methods
+From the JLine web site: "It is similar in functionality to BSD editline and GNU readline but with additional features that bring it on par with the ZSH line editor."
 
-== Tips and Tricks
-=== Resource Bundles
-=== @-files
-=== Parser Configuration
-=== `@ParentCommand` Annotation
-=== `@Spec` Annotation
-=== Programmatic API
+JLine and picocli complement each other well. JLine has support for history, highlighting, input tokenization, and a framework for command line completion. Picocli can parse an array of strings and execute a command or subcommand.
+
+Combining these two libraries makes it easy to build powerful interactive shell applications. Picocli has two modules, `picocli-shell-jline2` and `picocli-shell-jline2`, for this purpose.
+
+These modules have a `PicocliJLineCompleter` class that shows context-sensitive completion candidates for options, option parameters and subcommands of a set of picocli commands. (The readme of each module has an example.) Applications that use picocli to define their commands no longer need to hand-code Completers for their commands and options. (An early version of this is used in the Micronaut CLI.)
+
+== Blazingly Fast with GraalVM
+
+image::images/picocli-on-graalvm.png[]
+
+GraalVM allows you to compile your programs ahead-of-time into a native executable. The resulting program has faster startup time and lower runtime memory overhead compared to a Java VM. This is especially useful for command line utilities, which are often short-lived.
+
+GraalVM has limited support for Java reflection and it needs to know ahead of time the reflectively accessed program elements.
+
+The `picocli-codegen` module includes the `ReflectionConfigGenerator` tool that generates a GraalVM configuration file. This configuration file lists the program elements that will be accessed reflectively in a picocli-based application. This configuration file should be passed to the `-H:ReflectionConfigurationFiles=/path/to/reflectconfig` option of the `native-image` GraalVM utility.
+
+=== Generating the Configuration File
+[source,bash]
+----
+java -cp \
+picocli-3.9.5.jar:picocli-codegen-3.9.5.jar:checksum.jar \
+picocli.codegen.aot.graalvm.ReflectionConfigGenerator com.example.CheckSum > reflect.json
+----
+
+The generated `reflect.json` files looks something like this:
+
+[source,json]
+----
+[
+  {
+    "name" : "com.example.CheckSum",
+    "allDeclaredConstructors" : true,
+    "allPublicConstructors" : true,
+    "allDeclaredMethods" : true,
+    "allPublicMethods" : true,
+    "fields" : [
+        { "name" : "file" },
+        { "name" : "algorithm" },
+    ],
+  },
+...
+]
+----
+
+=== Creating a Native Image
+
+We create a native image for our application with the following command:
+
+[source,bash]
+----
+graalvm-ce-1.0.0-rc12/bin/native-image \
+    -cp picocli-3.9.5.jar:myapplication.jar \
+    -H:ReflectionConfigurationFiles=reflect.json -H:+ReportUnsupportedElementsAtRuntime \
+    -H:name=jchecksum
+    --static --no-server com.example.CheckSum
+----
+
+The `reflect.json` is in the current directory, and I added `-H:+ReportUnsupportedElementsAtRuntime` to get a useful error message in case something goes wrong.
 
 
-== Comparison to Other Libraries
-//Unique features that set it apart from other libraries.
+=== Running the Native Image
+If compilation went well, we now have a native executable `jchecksum` in the current directory.
+
+To compare the difference in startup speed, compare running it in HotSpot versus the native executable.
+
+.Running the command in HotSpot
+[source]
+----
+$ time java -cp  picocli-3.9.5.jar:checksum.jar \
+    com.example.CheckSum --version
+checksum 3.0
+
+real    0m0.492s
+user    0m0.847s
+sys     0m0.070s
+----
+
+On Java Hotspot, it takes about half a second to start the JVM and print the version information. Now, we run the native image:
+
+.Running the native image
+[source]
+----
+$ time ./jchecksum --version
+checksum 3.0
+
+real    0m0.003s
+user    0m0.000s
+sys     0m0.004s
+----
+
+The startup time is now down to 3 milliseconds!
+
+All command line parsing functionality works as expected, with type conversion, validation and help with ANSI colors. This is exciting news when you want to write command line applications and services in Java and have them run instantaneously.
+
+
+== Conclusion
+I would have liked to tell you more. I haven't been able to talk about resource bundles, @-files, parser configuration options, the `@ParentCommand` annotation, the `@Spec` annotation, the programmatic API, and various other topics. I hope I've been able to give you some idea of picocli's capabilities, and where it could be useful. Don't hesitate to star the project on GitHub if you like it!
