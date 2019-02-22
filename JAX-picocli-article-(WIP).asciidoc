@@ -7,7 +7,7 @@
 > a mighty tiny command line processor
 
 
-image:images/logo/horizontal.png[picocli the Mighty Tiny Command Line Interface]
+image:images/logo/horizontal.png[picocli a Mighty Tiny Command Line Interface]
 
 
 Picocli is a one-file framework for creating JVM command line applications (in Java, Groovy, Kotlin, Scala, etc.) with almost zero code.
@@ -25,7 +25,7 @@ We will use this small, but realistic, example CheckSum utility to demonstrate v
 [source,java,linenums]
 ----
 @Command(description = "Prints the checksum (MD5 by default) of a file to STDOUT.",
-         name = "jchecksum", mixinStandardHelpOptions = true, version = "jchecksum 3.0")
+       name = "jchecksum", mixinStandardHelpOptions = true, version = "jchecksum 3.0")
 class CheckSum implements Callable<Void> {
 
     @Parameters(index = "0", description = "The file whose checksum to calculate.")
@@ -45,7 +45,7 @@ class CheckSum implements Callable<Void> {
         // your business logic goes here...
         byte[] fileContents = Files.readAllBytes(file.toPath());
         byte[] digest = MessageDigest.getInstance(algorithm).digest(fileContents);
-        System.out.printf("%0" + (digest.length * 2) + "x%n", new BigInteger(1, digest));
+        System.out.printf("%0" + (digest.length*2) + "x%n", new BigInteger(1,digest));
         return null;
     }
 }
@@ -138,7 +138,7 @@ The general outline of any command line application is:
 Picocli offers an annotations API and a programmatic API (the "model"). In this article we will focus on the annotations API.
 
 .Classes and Interfaces for Defining a CommandSpec Model
-image:../../docs/apidocs/picocli/doc-files/class-diagram-definition.png[Classes and Interfaces for Defining a CommandSpec Model]
+image:images/class-diagram-definition.png[Classes and Interfaces for Defining a CommandSpec Model, pdfwidth=95%]
 
 To define a command or a subcommand, annotate a class or a method with `@Command`. The `@Command` annotation can be omitted, but is a convenient way to set the command name, description, and other elements of the usage help message. Subcommands can be specified in the `@Command` annotation but can also be added to a command programmatically.
 
@@ -188,7 +188,7 @@ The above examples are a bit academic. A real-world application needs to be more
 . Finally, run the business logic of the application.
 
 .Classes Related to Parsing Command Line Arguments
-image:../../docs/apidocs/picocli/doc-files/class-diagram-parsing.png[Classes Related to Parsing Command Line Arguments]
+image:images/class-diagram-parsing.png[Classes Related to Parsing Command Line Arguments]
 
 The above is so common that picocli provides some shortcuts, the so-called "convenience" methods. These methods take care of invalid user input and requests for usage help and version information as described above.
 
@@ -326,7 +326,7 @@ class Login implements Callable<Object> {
     @Option(names = {"-u", "--user"}, description = "User name")
     String user;
 
-    @Option(names = {"-p", "--passphrase"}, description = "Passphrase", interactive = true)
+    @Option(names = {"-p", "--passphrase"}, interactive=true, description="Passphrase")
     String password;
 
     public Object call() throws Exception {
@@ -747,12 +747,12 @@ Picocli offers special support for Groovy scripts, to allow the picocli annotati
 ----
 @Grab('info.picocli:picocli:3.9.5')
 @Command(header = [
-    $/@|bold,green    ___                            ___ _           _                  |@/$,
-    $/@|bold,green   / __|_ _ ___  _____ ___  _     / __| |_  ___ __| |__ ____  _ _ __  |@/$,
-    $/@|bold,green  | (_ | '_/ _ \/ _ \ V / || |   | (__| ' \/ -_) _| / /(_-< || | '  \ |@/$,
-    $/@|bold,green   \___|_| \___/\___/\_/ \_, |    \___|_||_\___\__|_\_\/__/\_,_|_|_|_||@/$,
-    $/@|bold,green                         |__/                                         |@/$
-    ],
+ $/@|green    ___                            ___ _           _                  |@/$,
+ $/@|green   / __|_ _ ___  _____ ___  _     / __| |_  ___ __| |__ ____  _ _ __  |@/$,
+ $/@|green  | (_ | '_/ _ \/ _ \ V / || |   | (__| ' \/ -_) _| / /(_-< || | '  \ |@/$,
+ $/@|green   \___|_| \___/\___/\_/ \_, |    \___|_||_\___\__|_\_\/__/\_,_|_|_|_||@/$,
+ $/@|green                         |__/                                         |@/$
+ ],
     description = "Print a checksum of each specified FILE.",
     mixinStandardHelpOptions = true, version = 'gchecksum v1.2.3', showDefaultValues = true,
     footerHeading = "%nFor more details, see:%n",
@@ -773,7 +773,7 @@ import static picocli.CommandLine.*
 @Field private String algorithm = "MD5"
 
 files.each {
-  println "" + MessageDigest.getInstance(algorithm).digest(it.bytes).encodeHex() + "\t" + it
+  println ""+MessageDigest.getInstance(algorithm).digest(it.bytes).encodeHex()+"\t"+it
 }
 ----
 The usage help message for our script looks like this:
@@ -883,7 +883,7 @@ From the JLine web site: "It is similar in functionality to BSD editline and GNU
 
 JLine and picocli complement each other well. JLine has support for history, highlighting, input tokenization, and a framework for command line completion. Picocli can parse an array of strings and execute a command or subcommand.
 
-Combining these two libraries makes it easy to build powerful interactive shell applications. Picocli has two modules, `picocli-shell-jline2` and `picocli-shell-jline2`, for this purpose.
+Combining these two libraries makes it easy to build powerful interactive shell applications. Picocli has two modules, `picocli-shell-jline2` and `picocli-shell-jline3`, for this purpose.
 
 These modules have a `PicocliJLineCompleter` class that shows context-sensitive completion candidates for options, option parameters and subcommands of a set of picocli commands. The readme of the modules has an example. Applications that use picocli to define their commands no longer need to hand-code Completers for their commands and options. (An early version of this is used in the Micronaut CLI.)
 
@@ -933,8 +933,9 @@ We create a native image for our application with the following command:
 ----
 graalvm-ce-1.0.0-rc12/bin/native-image \
     -cp picocli-3.9.5.jar:checksum.jar:jansi-1.17.1.jar \
-    -H:ReflectionConfigurationFiles=reflect.json -H:+ReportUnsupportedElementsAtRuntime \
-    -H:Name=jchecksum
+    -H:ReflectionConfigurationFiles=reflect.json \
+    -H:+ReportUnsupportedElementsAtRuntime \
+    -H:Name=jchecksum \
     --static --no-server picocli.example.CheckSum
 ----
 
@@ -977,31 +978,5 @@ All command line parsing functionality works as expected, with type conversion, 
 
 
 == Conclusion
-I would have liked to tell you more. I haven't been able to talk about resource bundles, @-files, parser configuration options, the `@ParentCommand` annotation, the `@Spec` annotation, the programmatic API, and various other topics. I hope I've been able to give you some idea of picocli's capabilities, and where it could be useful. Don't hesitate to star the project on GitHub if you like it!
+Picocli has many more features you may be interested in, like resource bundles, @-files, parser configuration options, the `@ParentCommand` annotation, the `@Spec` annotation, the programmatic API, and more... I hope I've been able to give you some idea of picocli's capabilities, and where it could be useful. Star the project on GitHub if you like it!
 
-----
-,Picocli,"Apache
-Commons
-CLI",JCommander,Args4j,JOpt Simple,Argparse4j,Airline
-Last release,2019-02-18,2017-03-09,2017-06-04,2016-01-31,2018-09-11,2017-09-18,2017-08-28
-Java version,5,5,8,6,8,6,8
-License,Apache 2.0,Apache 2.0,Apache 2.0,MIT,MIT,MIT,Apache 2.0
-Documentation,Excellent,Good,Excellent,Minimal,Excellent,Excellent,Minimal
-Dependencies,-,-,-,-,-,-,"Google
-Guava"
-API,Annotations and Programmatic,Programmatic only,Annotations only,Annotations only,Programmatic only,Programmatic only,Annotations only
-Type conversion,Yes,No,Yes,Yes,Yes,Yes,Yes
-Typed positional parameters,Yes,No,No,Yes,No,Yes,Yes
-Clustered short options,Yes,Yes,No,No,Yes,No?,Yes?
-Any option prefix,Yes,No,Yes,Yes,No,Yes,No?
-Exclusive options,No (soon),Yes,No,Yes,Yes,Yes,?
-Option dependencies,No (soon),No,No,Yes,Yes,No,No
-Repeating option groups,No (soon),No,No,No,No,No,No
-Subcommands,Yes,No,Yes,Yes,No,Yes,Yes
-Subcommand aliases,Yes,No,Yes,No,No,Yes,No
-Argument @file,Yes,No,Yes,Yes,No,Yes,No?
-Runner,Yes,No,No,Yes,No,No,Yes
-Autocompletion,Yes,No,No,No,No,No,Yes
-ANSI colors,Yes,No,No,No,No,No,No
-Internationalization,Yes,No,Yes,Yes,No,Yes,No
-----
