@@ -14,6 +14,9 @@ Its source code lives in a single file, so you have the option to include it in 
 == Example
 Let's take a look at an example to see what a picocli-based command line application looks like.
 
+=== A CheckSum Utility
+We 
+
 [[CheckSum-application]]
 [source,java,linenums]
 ----
@@ -35,10 +38,10 @@ class CheckSum implements Callable<Void> {
 
     @Override
     public Void call() throws Exception {
-        // your business logic goes here...
+	    // your business logic goes here...
         byte[] fileContents = Files.readAllBytes(file.toPath());
         byte[] digest = MessageDigest.getInstance(algorithm).digest(fileContents);
-        System.out.println(javax.xml.bind.DatatypeConverter.printHexBinary(digest));
+        System.out.printf("%0" + (digest.length * 2) + "x%n", new BigInteger(1, digest));
         return null;
     }
 }
@@ -898,28 +901,28 @@ To compare the difference in startup speed, compare running it in HotSpot versus
 [source]
 ----
 $ time java -cp "picocli-3.9.5.jar;checksum.jar" \
-    com.example.CheckSum --version
-checksum 3.0
+    com.example.CheckSum picocli-3.9.5.jar
+509e3e2602854d5b88e2e7baa476a7fe
 
-real    0m0.324s
-user    0m0.375s
-sys     0m0.141s
+real    0m0.517s
+user    0m0.869s
+sys     0m0.082s
 ----
 
-On Java Hotspot, it takes about a third of a second to start the JVM and print the version information. Now, we run the native image:
+On Oracle Hotspot, it takes about half a second to start the JVM and print the checksum. Now, we run the native image:
 
 .Running the native image
 [source]
 ----
-$ time ./jchecksum --version
-checksum 3.0
+$ time ./jchecksum picocli-3.9.5.jar
+509e3e2602854d5b88e2e7baa476a7fe
 
-real    0m0.038s
-user    0m0.000s
-sys     0m0.031s
+real    0m0.006s
+user    0m0.003s
+sys     0m0.002s
 ----
 
-The startup time is now down to 38 milliseconds! This is on the Ubuntu distribution on Windows Subsystem for Linux on Windows 10.
+The startup time is now down to 6 milliseconds!
 
 All command line parsing functionality works as expected, with type conversion, validation and help with ANSI colors. This is exciting news when you want to write command line applications and services in Java and have them run instantaneously.
 
