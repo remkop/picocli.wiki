@@ -7,6 +7,7 @@ _In alphabetic order:_
 * [Apache Log4j](http://logging.apache.org/log4j/2.x/) uses picocli [from Log4j 2.9](https://blogs.apache.org/logging/entry/log4j-2-9-released) to let users run Log4j2 utility applications without requiring an external dependency.
 * [AuthZForce CE Core PDP CLI](https://github.com/authzforce/core) Authorization PDP (Policy Decision Point) engine 
 * [cormorant](https://github.com/webfolderio/cormorant) uses picocli to start and stop the server.
+* [db2csv](https://github.com/kchaitanya863/db2csv) uses picocli to save database tables as csv files.
 * [Ethereum Tool](https://www.e-contract.be/products/ethereum-tool) by e-contract.be
 * [Hadoop FSImage Analyzer (HFSA) Tool](https://github.com/marcelmay/hfsa/tree/master/tool)
 * [Hltri Inquire](https://github.com/utd-hltri/inquire) Information Retrieval (IR) and Question Answering (Q&A) Project - University of Texas at Dallas
