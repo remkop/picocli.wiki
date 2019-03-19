@@ -67,15 +67,18 @@ public class Sort implements Callable<Void> {
     @Option(names = {"-u", "--unique"}, description = "Output only distinct values")
     boolean unique;
 
-    @Option(names = {"-c", "--count"}, description = "Prefix lines by the number of occurrences")
+    @Option(names = {"-c", "--count"}, description = "Prefix values by the number of occurrences")
     boolean count;
 
     @Option(names = {"-r", "--reverse"}, description = "Reverse sort order")
     boolean reverse;
 
+    @Option(names = {"-s", "--skip"}, paramLabel = "NUM", description = "Skip the first NUM values")
+    long skip;
+
     @Override
     public Void call() throws Exception {
-        Stream<String> sorted = Files.readAllLines(path).stream().sorted(
+        Stream<String> sorted = Files.readAllLines(path).stream().skip(skip).sorted(
                 reverse ? Comparator.reverseOrder() : Comparator.naturalOrder());
         if (unique) {
             Map<String, Long> collect = sorted.collect(
