@@ -53,11 +53,11 @@ import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.concurrent.Callable;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.counting;
+import static java.util.stream.Collectors.groupingBy;
 
 @Command(name = "sort", mixinStandardHelpOptions = true, version = "sort 1.0",
     description = "Sort input lines and write to standard output.")
@@ -83,7 +83,7 @@ public class Sort implements Callable<Void> {
                 reverse ? Comparator.reverseOrder() : Comparator.naturalOrder());
         if (unique) {
             String format = count ? "%d\t%s%n" : "%2$s%n";
-            sorted.collect(Collectors.groupingBy(identity(), LinkedHashMap::new, counting()))
+            sorted.collect(groupingBy(identity(), LinkedHashMap::new, counting()))
                     .forEach((str, num) -> { System.out.printf(format, num, str); });
         } else {
             sorted.forEach(System.out::println);
