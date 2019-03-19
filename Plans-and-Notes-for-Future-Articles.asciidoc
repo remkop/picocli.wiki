@@ -82,8 +82,8 @@ public class Sort implements Callable<Void> {
                 reverse ? Comparator.reverseOrder() : Comparator.naturalOrder());
         if (unique) {
             Map<String, Long> grouped = sorted.collect(
-                    Collectors.groupingBy(Function.identity(),
-                            LinkedHashMap::new, Collectors.counting()));
+                    Collectors.groupingBy(Function.identity(), LinkedHashMap::new,
+                            Collectors.counting()));
             String format = count ? "%d\t%s%n" : "%2$s%n";
             grouped.forEach((str, num) -> { System.out.printf(format, num, str); });
         } else {
