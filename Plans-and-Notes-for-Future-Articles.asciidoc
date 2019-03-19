@@ -52,11 +52,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
-import java.util.Map;
 import java.util.concurrent.Callable;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+
+import static java.util.function.Function.identity;
+import static java.util.stream.Collectors.counting;
 
 @Command(name = "sort", mixinStandardHelpOptions = true, version = "sort 1.0",
     description = "Sort input lines and write to standard output.")
@@ -81,11 +82,9 @@ public class Sort implements Callable<Void> {
         Stream<String> sorted = Files.lines(path).skip(skip).sorted(
                 reverse ? Comparator.reverseOrder() : Comparator.naturalOrder());
         if (unique) {
-            Map<String, Long> grouped = sorted.collect(
-                    Collectors.groupingBy(Function.identity(), LinkedHashMap::new,
-                            Collectors.counting()));
             String format = count ? "%d\t%s%n" : "%2$s%n";
-            grouped.forEach((str, num) -> { System.out.printf(format, num, str); });
+            sorted.collect(Collectors.groupingBy(identity(), LinkedHashMap::new, counting()))
+                    .forEach((str, num) -> { System.out.printf(format, num, str); });
         } else {
             sorted.forEach(System.out::println);
         }
