@@ -50,11 +50,12 @@ import picocli.CommandLine.Parameters;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.concurrent.Callable;
 import java.util.stream.Stream;
 
+import static java.util.Comparator.naturalOrder;
+import static java.util.Comparator.reverseOrder;
 import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.counting;
 import static java.util.stream.Collectors.groupingBy;
@@ -80,7 +81,7 @@ public class Sort implements Callable<Void> {
     @Override
     public Void call() throws Exception {
         Stream<String> sorted = Files.lines(path).skip(skip).sorted(
-                reverse ? Comparator.reverseOrder() : Comparator.naturalOrder());
+                reverse ? reverseOrder() : naturalOrder());
         if (unique) {
             String format = count ? "%d\t%s%n" : "%2$s%n";
             sorted.collect(groupingBy(identity(), LinkedHashMap::new, counting()))
