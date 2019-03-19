@@ -78,7 +78,7 @@ public class Sort implements Callable<Void> {
 
     @Override
     public Void call() throws Exception {
-        Stream<String> sorted = Files.readAllLines(path).stream().skip(skip).sorted(
+        Stream<String> sorted = Files.lines(path).skip(skip).sorted(
                 reverse ? Comparator.reverseOrder() : Comparator.naturalOrder());
         if (unique) {
             Map<String, Long> collect = sorted.collect(
