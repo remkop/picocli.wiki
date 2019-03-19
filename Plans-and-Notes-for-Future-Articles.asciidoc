@@ -81,11 +81,11 @@ public class Sort implements Callable<Void> {
         Stream<String> sorted = Files.lines(path).skip(skip).sorted(
                 reverse ? Comparator.reverseOrder() : Comparator.naturalOrder());
         if (unique) {
-            Map<String, Long> collect = sorted.collect(
+            Map<String, Long> grouped = sorted.collect(
                     Collectors.groupingBy(Function.identity(),
                             LinkedHashMap::new, Collectors.counting()));
             String format = count ? "%d\t%s%n" : "%2$s%n";
-            collect.forEach((str, num) -> { System.out.printf(format, num, str); });
+            grouped.forEach((str, num) -> { System.out.printf(format, num, str); });
         } else {
             sorted.forEach(System.out::println);
         }
