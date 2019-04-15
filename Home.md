@@ -13,7 +13,7 @@
 
 ### 30 more reasons to use picocli
 
-* runs on Java 5 or higher
+* runs on Java 5 or higher (tested on Java 5, 6, 7, 8, 9, 10, 11, 12, 13ea)
 * annotation API - almost no code
 * programmatic API - for dynamic configuration
 * runs on GraalVM - for extremely fast startup
