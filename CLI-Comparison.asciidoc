@@ -367,7 +367,7 @@
 
 
 | http://picocli.info[**picocli**]
-|yes|no |minimal|yes
+|yes|yes (in 4.0) |minimal|yes
 
 |https://github.com/airlift/airline[**Airline**]
 |yes |no|no|no
