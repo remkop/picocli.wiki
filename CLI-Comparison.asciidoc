@@ -367,7 +367,7 @@
 
 
 | http://picocli.info[**picocli**]
-|yes|yes (in 4.0) |minimal|yes
+|yes|yes (in 4.0) |minimal (use https://github.com/remkop/picocli/wiki/JSR-380-BeanValidation[jsr-380])|yes
 
 |https://github.com/airlift/airline[**Airline**]
 |yes |no|no|no
