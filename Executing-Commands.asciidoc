@@ -7,9 +7,7 @@ Many command line applications return an https://en.wikipedia.org/wiki/Exit_stat
 
 The new `execute` API returns an `int`, and applications can use this value to call `System.exit` if desired. 
 
-Older versions of picocli had some exit code support where picocli would call `System.exit`, but this is now deprecated.
-
-== Example Usage
+For example:
 
 ```java
 public static void main(String... args) {
@@ -18,6 +16,8 @@ public static void main(String... args) {
   System.exit(exitCode);
 }
 ```
+
+Older versions of picocli had some exit code support where picocli would call `System.exit`, but this is now deprecated.
 
 == Generating an Exit Code
 
