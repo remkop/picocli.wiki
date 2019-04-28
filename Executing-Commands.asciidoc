@@ -53,7 +53,7 @@ class Wave implements Runnable, IExitCodeGenerator {
 
 == Exception Exit Codes
 
-By default, the `execute` method returns `64` for invalid input, and `70` when an exception occurred in the Runnable, Callable or command method (`EX_USAGE` and `EX_SOFTWARE`, respectively, from Linux `sysexits.h`). This can be customized with the `@Command` annotation. For example:
+By default, the `execute` method returns `64` for invalid input, and `70` when an exception occurred in the Runnable, Callable or command method. (These values are `EX_USAGE` and `EX_SOFTWARE`, respectively, from Linux `sysexits.h`). This can be customized with the `@Command` annotation. For example:
 
 ```java 
 @Command(exitCodeOnInvalidInput = 123,
