@@ -42,11 +42,11 @@ Commands with a user object that implements `Runnable` can implement the `IExitC
 ```java
 @Command(name = "wave")
 class Wave implements Runnable, IExitCodeGenerator {
-  public int getExitCode() {
-    return 3;
-  }
   public void run() {
     System.out.println("wave");
+  }
+  public int getExitCode() {
+    return 3;
   }
 }
 ```
