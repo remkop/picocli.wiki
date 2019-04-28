@@ -58,6 +58,7 @@ The new `CommandLine.execute` and `CommandLine.tryExecute` methods are instance 
 ```java
 public static void main(String... args) {
   CommandLine cmd = new CommandLine(new App());
+  cmd.setCaseInsensitiveEnumValuesAllowed(true);
   cmd.setAllowOverwrite(true);
   cmd.setExpandAtFiles(true);
   cmd.execute(args);
