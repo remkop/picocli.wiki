@@ -19,7 +19,7 @@ Older versions of picocli had some limited exit code support where picocli would
 
 == Generating an Exit Code
 
-`@Command`-annotated classes that implement `Callable` and `@Command`-annotated methods can simply return an `int` or `Integer` value that will be returned from `CommandLine.execute`. For example:
+`@Command`-annotated classes that implement `Callable` and `@Command`-annotated methods can simply return an `int` or `Integer`, and this value will be returned from `CommandLine.execute`. For example:
 
 ```java
 @Command(name = "greet")
