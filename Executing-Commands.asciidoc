@@ -1,0 +1,44 @@
+= Executing Commands
+
+Picocli 4.0 introduced new API to execute commands. Let’s take a quick look at what changed. 
+
+== Exit Code
+Many command line applications return an https://en.wikipedia.org/wiki/Exit_status[exit code] integer value to signify success or failure. Zero often means success, other than that, conventions differ. 
+
+The new `execute` API returns an `int`, and applications can use this value to call `System.exit` if desired. 
+
+Older versions of picocli had some exit code support where picocli would call `System.exit`, but this is now deprecated.
+
+== Configuration
+The new `CommandLine.execute` and `CommandLine.tryExecute` methods are instance methods. The older `run`, `call` and `invoke` methods are static methods. Static methods don’t allow configuration. The new API lets applications configure the parser or other aspects before execution.
+
+== Example Commands
+
+```java
+@Command(name = "greet")
+class Greet implements Callable<Integer> {
+  public Integer call() {
+    System.out.println("hi");
+    return 1;
+  }
+
+  @Command(subcommands = Shout.class)
+  int wave() {
+    System.out.println("wave");
+    return 2;
+  }
+}
+
+@Command(name = "shout")
+class Shout implements Runnable, IExitCodeGenerator {
+  public int getExitCode() {
+    return 3;
+  }
+  public void run() {
+    System.out.println("HI!");
+  }
+}
+```
+
+The above commands form a hierarchy, where `greet` is the top-level command, with one subcommand, `wave`. The `wave` subcommand has a sub-subcommand `shout`.
+
