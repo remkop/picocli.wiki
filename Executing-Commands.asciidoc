@@ -5,7 +5,7 @@ Picocli 4.0 introduced new API to execute commands. Let’s take a quick look at
 == Exit Code
 Many command line applications return an https://en.wikipedia.org/wiki/Exit_status[exit code] to signify success or failure. Zero often means success, a non-zero exit code is often used for errors, but other than that, meanings differ per application. 
 
-The new `execute` method returns an `int`, and applications can use this value to call `System.exit` if desired. For example:
+The new `CommandLine.execute` method returns an `int`, and applications can use this value to call `System.exit` if desired. For example:
 
 ```java
 public static void main(String... args) {
