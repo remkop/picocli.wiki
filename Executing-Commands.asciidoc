@@ -1,6 +1,9 @@
+:toc: left
+:numbered:
+
 = Executing Commands
 
-Picocli 4.0 introduced new API to execute commands. Let’s take a quick look at what changed. 
+Picocli 4.0 introduces new API to execute commands. Let’s take a quick look at what changed. 
 
 == Exit Code
 Many command line applications return an https://en.wikipedia.org/wiki/Exit_status[exit code] to signify success or failure. Zero often means success, a non-zero exit code is often used for errors, but other than that, meanings differ per application. 
@@ -35,13 +38,16 @@ class Greet implements Callable<Integer> {
     return 2;
   }
 }
+
+assert 1 == new CommandLine(new Greet()).execute();
+assert 2 == new CommandLine(new Greet()).execute("shout");
 ```
 
 Commands with a user object that implements `Runnable` can implement the `IExitCodeGenerator` interface to generate an exit code. For example:
 
 ```java
 @Command(name = "wave")
-class Wave implements Runnable, IExitCodeGenerator {
+class Gesture implements Runnable, IExitCodeGenerator {
   public void run() {
     System.out.println("wave");
   }
@@ -49,15 +55,17 @@ class Wave implements Runnable, IExitCodeGenerator {
     return 3;
   }
 }
+
+assert 3 == new CommandLine(new Gesture()).execute();
 ```
 
 == Exception Exit Codes
 
-By default, the `execute` method returns `64` for invalid input, and `70` when an exception occurred in the Runnable, Callable or command method. (These values are `EX_USAGE` and `EX_SOFTWARE`, respectively, from Linux `sysexits.h`). This can be customized with the `@Command` annotation. For example:
+By default, the `execute` method returns `64` for invalid input, and `70` when an exception occurred in the Runnable, Callable or command method. (For reference, these values are `EX_USAGE` and `EX_SOFTWARE`, respectively, from Unix and Linux https://www.freebsd.org/cgi/man.cgi?query=sysexits&sektion=3[sysexits.h]). This can be customized with the `@Command` annotation. For example:
 
 ```java 
 @Command(exitCodeOnInvalidInput = 123,
-  exitCodeOnExecutionException = 456)
+   exitCodeOnExecutionException = 456)
 ```
 
 Additionally, applications can configure a `IExitCodeExceptionMapper` to map a specific exception to an exit code:
@@ -89,7 +97,7 @@ public static void main(String... args) {
 
 == Execution Configuration
 
-The following configuration is only applicable with the `execute` and `tryExecute` methods (and `executeHelpRequest`):
+The following configuration methods are only applicable with the `execute` and `tryExecute` methods (and `executeHelpRequest`):
 
 * get/setOut
 * get/setErr
@@ -98,3 +106,13 @@ The following configuration is only applicable with the `execute` and `tryExecut
 * get/setParameterExceptionHandler
 * get/setExecutionExceptionHandler
 * get/setExitCodeExceptionMapper
+
+The above methods are not applicable (and ignored) with other entry points like `parse`, `parseArgs`, `populateCommand`, `run`, `call`, `invoke`, `parseWithHandler` and `parseWithHandlers`.
+
+== API Evolution and Trade-offs
+
+Previous versions of picocli offered the `run`, `call` and `invoke` methods to execute a `Runnable`, `Callable` or `Method` command. These are static methods, with the drawback that they don't allow configuration, as mentioned above.
+
+One advantage these methods have is that they are type-safe: it is a compile-time error when an application tries to pass anything else than a `Runnable` to the `run` method, and a `Callable` to the `call` method. The `execute` method does not have this type safety, since the `CommandLine` constructor allows any `Object` as a parameter.
+
+A final major difference is the return value. The `call` and `invoke` static methods allow commands to return any value, while the `execute` method only returns an `int` exit code.
