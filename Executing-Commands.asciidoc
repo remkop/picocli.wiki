@@ -51,8 +51,6 @@ class Wave implements Runnable, IExitCodeGenerator {
 }
 ```
 
-The above commands define two top-level commands,  `greet` and `wave`. The `greet` command has one subcommand, `shout`. 
-
 
 == Configuration
 The new `CommandLine.execute` and `CommandLine.tryExecute` methods are instance methods. The older `run`, `call` and `invoke` methods are static methods. Static methods don’t allow configuration. The new API lets applications configure the parser or other aspects before execution. For example:
