@@ -21,7 +21,7 @@ public static void main(String... args) {
 
 == Generating an Exit Code
 
-`@Command`-annotated classes that implement `Callable`, and `@Command`-annotated methods can simply return the exit code `int` or `Integer` value. For example:
+`@Command`-annotated classes that implement `Callable` and `@Command`-annotated methods can simply return an `int` or `Integer` value that will be returned from `CommandLine.execute`. For example:
 
 ```java
 @Command(name = "greet")
