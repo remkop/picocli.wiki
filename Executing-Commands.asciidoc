@@ -22,23 +22,22 @@ class Greet implements Callable<Integer> {
     return 1;
   }
 
-  @Command(subcommands = Shout.class)
-  int wave() {
-    System.out.println("wave");
+  @Command
+  int shout() {
+    System.out.println("HI!");
     return 2;
   }
 }
 
-@Command(name = "shout")
-class Shout implements Runnable, IExitCodeGenerator {
+@Command(name = "wave")
+class Wave implements Runnable, IExitCodeGenerator {
   public int getExitCode() {
     return 3;
   }
   public void run() {
-    System.out.println("HI!");
+    System.out.println("wave");
   }
 }
 ```
 
-The above commands form a hierarchy, where `greet` is the top-level command, with one subcommand, `wave`. The `wave` subcommand has a sub-subcommand `shout`.
-
+The above commands define two top-level commands,  `greet` and `wave`. The `greet` command has one subcommand, `shout`. 
