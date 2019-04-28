@@ -57,7 +57,7 @@ By default, the `execute` method returns `64` for invalid input, and `70` when a
 
 ```java 
 @Command(exitCodeOnInvalidInput = 123,
-  exitCodeOnExcecutionException = 456)
+  exitCodeOnExecutionException = 456)
 ```
 
 Additionally, applications can configure a `IExitCodeExceptionMapper` to map a specific exception to an exit code:
@@ -80,8 +80,21 @@ The new `CommandLine.execute` and `CommandLine.tryExecute` methods are instance 
 public static void main(String... args) {
   CommandLine cmd = new CommandLine(new App());
   cmd.setCaseInsensitiveEnumValuesAllowed(true);
-  cmd.setAllowOverwrite(true);
-  cmd.setExpandAtFiles(true);
+  cmd.setUnmarchedArgumentsAllowed(true);
+  cmd.setStopAtPositional(true);
+  cmd.setExpandAtFiles(false);
   cmd.execute(args);
 }
 ```
+
+== Execution Configuration
+
+The following configuration is only applicable with the `execute` and `tryExecute` methods (and `executeHelpRequest`):
+
+* get/setOut
+* get/setErr
+* get/setColorScheme
+* get/setExecutionStrategy
+* get/setParameterExceptionHandler
+* get/setExecutionExceptionHandler
+* get/setExitCodeExceptionMapper
