@@ -15,7 +15,7 @@ public static void main(String... args) {
 }
 ```
 
-Older versions of picocli had some exit code support where picocli would call `System.exit`, but this is now deprecated.
+Older versions of picocli had some limited exit code support where picocli would call `System.exit`, but this is now deprecated.
 
 == Generating an Exit Code
 
