@@ -3,11 +3,9 @@
 Picocli 4.0 introduced new API to execute commands. Let’s take a quick look at what changed. 
 
 == Exit Code
-Many command line applications return an https://en.wikipedia.org/wiki/Exit_status[exit code] to signify success or failure. Zero often means success, a non-zero exit code often means error, but other than that, conventions differ. 
+Many command line applications return an https://en.wikipedia.org/wiki/Exit_status[exit code] to signify success or failure. Zero often means success, a non-zero exit code is often used for errors, but other than that, meanings differ per application. 
 
-The new `execute` API returns an `int`, and applications can use this value to call `System.exit` if desired. 
-
-For example:
+The new `execute` method returns an `int`, and applications can use this value to call `System.exit` if desired. For example:
 
 ```java
 public static void main(String... args) {
@@ -57,4 +55,13 @@ The above commands define two top-level commands,  `greet` and `wave`. The `gree
 
 
 == Configuration
-The new `CommandLine.execute` and `CommandLine.tryExecute` methods are instance methods. The older `run`, `call` and `invoke` methods are static methods. Static methods don’t allow configuration. The new API lets applications configure the parser or other aspects before execution.
+The new `CommandLine.execute` and `CommandLine.tryExecute` methods are instance methods. The older `run`, `call` and `invoke` methods are static methods. Static methods don’t allow configuration. The new API lets applications configure the parser or other aspects before execution. For example:
+
+```java
+public static void main(String... args) {
+  CommandLine cmd = new CommandLine(new App());
+  cmd.setAllowOverwrite(true);
+  cmd.setExpandAtFiles(true);
+  cmd.execute(args);
+}
+```
