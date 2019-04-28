@@ -12,6 +12,15 @@ Older versions of picocli had some exit code support where picocli would call `S
 == Configuration
 The new `CommandLine.execute` and `CommandLine.tryExecute` methods are instance methods. The older `run`, `call` and `invoke` methods are static methods. Static methods don’t allow configuration. The new API lets applications configure the parser or other aspects before execution.
 
+== Example Usage
+
+```java
+public static void main(String... args) {
+  int exitCode = new CommandLine(new App()).execute(args);
+System.exit(exitCode);
+}
+```
+
 == Example Commands
 
 ```java
