@@ -16,8 +16,9 @@ The new `CommandLine.execute` and `CommandLine.tryExecute` methods are instance 
 
 ```java
 public static void main(String... args) {
-  int exitCode = new CommandLine(new App()).execute(args);
-System.exit(exitCode);
+  CommandLine cmd = new CommandLine(new App());
+  int exitCode = cmd.execute(args);
+  System.exit(exitCode);
 }
 ```
 
