@@ -51,6 +51,16 @@ class Wave implements Runnable, IExitCodeGenerator {
 }
 ```
 
+== Exception Exit Codes
+
+By default, the `execute` method returns `66` for invalid input, and `70` when the Runnable, Callable or Method command throws an exception. This can be customized via the command annotation. For example:
+
+```java 
+@Command(exitCodeOnInvalidInput = 123,
+  exitCodeOnExcecutionException = 456)
+```
+
+Additionally, applications can configure a `IExitCodeExceptionMapper`. 
 
 == Configuration
 The new `CommandLine.execute` and `CommandLine.tryExecute` methods are instance methods. The older `run`, `call` and `invoke` methods are static methods. Static methods don’t allow configuration. The new API lets applications configure the parser or other aspects before execution. For example:
