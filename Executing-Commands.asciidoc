@@ -9,9 +9,6 @@ The new `execute` API returns an `int`, and applications can use this value to c
 
 Older versions of picocli had some exit code support where picocli would call `System.exit`, but this is now deprecated.
 
-== Configuration
-The new `CommandLine.execute` and `CommandLine.tryExecute` methods are instance methods. The older `run`, `call` and `invoke` methods are static methods. Static methods don’t allow configuration. The new API lets applications configure the parser or other aspects before execution.
-
 == Example Usage
 
 ```java
@@ -22,7 +19,9 @@ public static void main(String... args) {
 }
 ```
 
-== Example Commands
+== Generating an Exit Code
+
+`@Command`-annotated classes that implement `Callable`, and `@Command`-annotated methods can simply return the exit code `int` or `Integer` value. For example:
 
 ```java
 @Command(name = "greet")
@@ -38,7 +37,11 @@ class Greet implements Callable<Integer> {
     return 2;
   }
 }
+```
 
+Commands with a user object that implements `Runnable` can implement the `IExitCodeGenerator` interface to generate an exit code. For example:
+
+```java
 @Command(name = "wave")
 class Wave implements Runnable, IExitCodeGenerator {
   public int getExitCode() {
@@ -51,3 +54,7 @@ class Wave implements Runnable, IExitCodeGenerator {
 ```
 
 The above commands define two top-level commands,  `greet` and `wave`. The `greet` command has one subcommand, `shout`. 
+
+
+== Configuration
+The new `CommandLine.execute` and `CommandLine.tryExecute` methods are instance methods. The older `run`, `call` and `invoke` methods are static methods. Static methods don’t allow configuration. The new API lets applications configure the parser or other aspects before execution.
