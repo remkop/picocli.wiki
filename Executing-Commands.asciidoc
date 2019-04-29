@@ -111,8 +111,8 @@ The above methods are not applicable (and ignored) with other entry points like 
 
 == API Evolution and Trade-offs
 
-Previous versions of picocli offered the `run`, `call` and `invoke` methods to execute a `Runnable`, `Callable` or `Method` command. These are static methods, with the drawback that they don't allow configuration, as mentioned above.
+Previous versions of picocli offered the `run`, `call` and `invoke` methods to execute a `Runnable`, `Callable` or `Method` command. Here are some trade-offs versus the new `execute` method:
 
-One advantage these methods have is that they are type-safe: it is a compile-time error when an application tries to pass anything else than a `Runnable` to the `run` method, and a `Callable` to the `call` method. The `execute` method does not have this type safety, since the `CommandLine` constructor allows any `Object` as a parameter.
-
-A final major difference is the return value. The `call` and `invoke` static methods allow commands to return any value, while the `execute` method only returns an `int` exit code.
+* *Static* - These are static methods, with the drawback that they don't allow configuration, as mentioned above.
+* *Type Safety* - It is a compile-time error when an application tries to pass anything else than a `Runnable` to the `run` method, and a `Callable` to the `call` method. The `execute` method does not have this type safety, since the `CommandLine` constructor allows any `Object` as a parameter.
+* *Return Value* - The `call` and `invoke` static methods allow commands to return _any_ value, while the `execute` method only returns an `int` exit code.
