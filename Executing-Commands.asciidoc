@@ -81,6 +81,9 @@ class MyMapper implements IExitCodeExceptionMapper {
 }
 ```
 
+The `execute` method prints the stack trace of the cause exception and returns an exit code. Applications that want to customize this can use the `tryExecute` method instead. 
+
+
 == Configuration
 The new `CommandLine.execute` and `CommandLine.tryExecute` methods are instance methods. The older `run`, `call` and `invoke` methods are static methods. Static methods don’t allow configuration. The new API lets applications configure the parser or other aspects before execution. For example:
 
@@ -97,7 +100,7 @@ public static void main(String... args) {
 
 == Execution Configuration
 
-The following configuration methods are only applicable with the `execute` and `tryExecute` methods (and `executeHelpRequest`):
+The following configuration methods are new and are only applicable with the `execute` and `tryExecute` methods (and `executeHelpRequest`):
 
 * get/setOut
 * get/setErr
