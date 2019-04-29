@@ -120,4 +120,4 @@ Previous versions of picocli offered the `run`, `call` and `invoke` methods to e
 * *Type Safety* - It is a compile-time error when an application tries to pass anything else than a `Runnable` to the `run` method, and a `Callable` to the `call` method. The `execute` method does not have this type safety, since the `CommandLine` constructor allows any `Object` as a parameter.
 * *Return Value* - The `call` and `invoke` static methods allow commands to return _any_ value, while the `execute` method only returns an `int` exit code.
 
-TBD: I’m considering making the ColorScheme class immutable. Should it be deprecated first, or not changed at all, or is the upcoming 4.0 release a good time to make breaking changes?
+TBD: I’m considering making the ColorScheme class immutable. Should it be deprecated first, or not changed at all, or is the upcoming 4.0 release a good time to make breaking changes? Your feedback is very welcome on https://github.com/remkop/picocli/issues/675. 
