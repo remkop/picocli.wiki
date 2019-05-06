@@ -2,7 +2,7 @@
 
 Below is a TODO list of picocli articles to write to make the world a better place.
 
-== Tiny, Powerful, Fast Command Line Apps with Picocli and GraalVM 
+== Tiny, Powerful, Speedy Command Line Apps with Picocli and GraalVM 
 
 == Kickstarting Tiny, Powerful Command Line Apps with Picocli and GraalVM 
 
