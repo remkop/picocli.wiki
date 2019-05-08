@@ -10,6 +10,7 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 * *Ansi colors and styles*. Picocli usage help uses unobtrusive and easily customizable colors and styles where supported. Ships with a simple markup notation to allow application authors to colorize custom usage messages like headers, footers, description, etc.
 * *Autocomplete*. Picocli can generate a completion script for Bash and ZSH to autocomplete options and subcommands, for any level of subcommand depth. 
 * Annotations API and *programmatic API* (since picocli v3). JCommander only offers annotations. The programmatic API is useful for dynamic applications where the options are discovered at runtime, useful for building a command-line DSL (domain-specific languages) and allows the use of picocli in JVM languages that don't work well with annotations.
+* Argument groups for mutually exclusive and mutually dependent options (since picocli v4). Argument groups can be nested, so groups can be exclusive or dependent on other groups. There is no equivalent for this in JCommander.
 
 == Parser Comparison
 
@@ -36,6 +37,5 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 
 == Some JCommander features not yet implemented in picocli (but on the todo list)
 * case-insensitive option name matching 
-* support for abbreviated options 
-* initializing custom objects from multiple command line arguments (equivalent to `@SubParameter` annotation)
+* support for abbreviated options
 
