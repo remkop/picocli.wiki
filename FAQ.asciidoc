@@ -16,7 +16,9 @@ That is another way to solve the problem. It requires some tooling, but it can c
 You have somewhat less visibility on what actually goes into the uberjar, and 
 there are some times when shading can cause issues, but that's usually when more libraries are combined.
 
-However, including the source is simpler and avoids these issues. 
+Including the source is simpler and avoids these issues.
+
+That said, the picocli binary artifacts are available from https://search.maven.org/search?q=g:info.picocli[Maven Nexus] and https://bintray.com/remkop/picocli[Bintray].
 
 === That's a pretty big source file. Is that maintainable?
 Good point. There is always a trade-off. In this case, the trade-off is that it makes my work as a maintainer slightly harder, but makes things easier for the end user. That's a good trade-off in my book. 
