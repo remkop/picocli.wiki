@@ -28,7 +28,7 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 
 === Picocli Conveniences
 * Register nested subcommands via http://picocli.info/#_nested_sub_subcommands[annotations or fluent API].
-* Fluent and compact API to http://picocli.info/#_less_boilerplate[minimize boilerplate] client code: `Runnable` and `Callable` classes and https://picocli.info/#command-methods[@Command-annotated methods] can parse the command line and run the business logic in a single line of code.
+* Fluent and compact API to http://picocli.info/#less-boilerplate[minimize boilerplate] client code: `Runnable` and `Callable` classes and https://picocli.info/#command-methods[@Command-annotated methods] can parse the command line and run the business logic in a single line of code.
 * Powerful parser http://picocli.info/#_tracing[tracing].
 * Easy integration with https://picocli.info/#_dependency_injection[Dependency Injection] containers.
 * Many built-in type converters for commonly used types.
