@@ -55,15 +55,16 @@ The picocli annotation processor supports the options below.
 #### Recommended Options
 * `project` - output subdirectory
 
-The generated files will be written to `META-INF/native-image/picocli-generated/${project}/xxx-config.json`. 
+The generated files will be written to `META-INF/native-image/picocli-generated/${project}`. 
 
 It is a good idea to specify the `project` option with a unique value for your project (e.g. `$groupId/$artifactId`) if your jar may be [shaded](https://stackoverflow.com/a/49811665) with other jars into an uberjar.
 
+If omitted, the generated configuration files will be written to `META-INF/native-image/picocli-generated/`.
 
 #### Other Options
+* `other.resource.patterns` - comma-separated list of regular expressions matching additional resources to include in the image
 * `other.proxy.interfaces` - comma-separated list of the fully qualified class names of additional interfaces for which to generate proxy classes when building the image
 * `other.resource.bundles` - comma-separated list of the base names of additional resource bundles to include in the image
-* `other.resource.patterns` - comma-separated list of regular expressions matching additional resources to include in the image
 * `disable.proxy.config` - don’t generate `proxy-config.json`
 * `disable.reflect.config` - don’t generate `reflect-config.json`
 * `disable.resources.config` - don’t generate `resources-config.json`
@@ -73,7 +74,7 @@ It is a good idea to specify the `project` option with a unique value for your p
 To pass an annotation processor option with `javac`, specify the `-A` command line option:
 
 ```
-javac -Aproject=com.mypackage/myapp -cp ...
+javac -Aproject=org.myorg.myproject/myapp -cp ...
 ```
 The `-A` option lets you pass options to annotation processors. See the [javac documentation](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/javac.html) for details.
 
