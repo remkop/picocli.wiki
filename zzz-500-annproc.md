@@ -14,6 +14,22 @@ Since Java 6, annotation processing is part of the standard `javac` compiler, bu
 [This page](https://immutables.github.io/apt.html) shows the steps to configure Eclipse and IntelliJ IDEA to enable annotation processing.
 
 #### Maven
+In Maven, it is best to specify the `picocli-codegen` module as `provided`. Especially when creating a shaded uberjar, this prevents it from being a transitive dependency included in the artifact the module produces. 
+
+```
+<dependency>
+  <groupId>info.picocli</groupId>
+  <artifactId>picocli</artifactId>
+  <version>4.0.0-beta-1</version>
+</dependency>
+
+<dependency>
+  <groupId>info.picocli</groupId>
+  <artifactId>picocli-codegen</artifactId>
+  <version>4.0.0-beta-1</version>
+  <provided>true</provided>
+</dependency>
+```
 
 #### Gradle
 Gradle 4.6 [introduced](https://docs.gradle.org/4.6/release-notes.html#convenient-declaration-of-annotation-processor-dependencies) the `annotationProcessor` path, separate from the `compile` classpath. 
