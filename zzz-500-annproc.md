@@ -50,8 +50,17 @@ dependencies {
 
 ### Picocli Processor Options
 
-The picocli annotation processor supports the following options:
+The picocli annotation processor supports the options below.
+
+#### Recommended Options
 * `project` - output subdirectory, specify a unique string here (e.g. `$groupId/$artifactId`) if your jar may be [shaded](https://stackoverflow.com/a/49811665) with other jars into an uberjar.
+
+The `project` option allows you to specify a subdirectory under 
+ under `$OUTPUT_CLASSES/META-INF/native-image/picocli-generated/` where the annotation processor writes the Graal configuration files.
+
+It is a good idea to specify the `project` option with a unique value for your project, especially if multiple Graal-enabled jars are shaded into a single uberjar. The GraalVM project suggests using the `$groupId/$artifactId` Maven coordinates. 
+
+#### Other Options
 * `other.proxy.interfaces` - comma-separated list of the fully qualified class names of additional interfaces for which to generate proxy classes when building the image
 * `other.resource.bundles` - comma-separated list of the base names of additional resource bundles to include in the image
 * `other.resource.patterns` - comma-separated list of regular expressions matching additional resources to include in the image
@@ -59,10 +68,6 @@ The picocli annotation processor supports the following options:
 * `disable.reflect.config` - don’t generate `reflect-config.json`
 * `disable.resources.config` - don’t generate `resources-config.json`
 
-The `project` option allows you to specify a subdirectory under 
- under `$OUTPUT_CLASSES/META-INF/native-image/picocli-generated/` where the annotation processor writes the Graal configuration files.
-
-It is a good idea to specify the `project` option with a unique value for your project, especially if multiple Graal-enabled jars are shaded into a single uberjar. The GraalVM project suggests using the `$groupId/$artifactId` Maven coordinates. 
 
 #### Javac
 To pass an annotation processor option with `javac`, specify the `-A` command line option:
