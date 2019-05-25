@@ -16,7 +16,6 @@ Since Java 6, annotation processing is part of the standard `javac` compiler, bu
 #### Maven
 In Maven, the simplest is to specify the `picocli-codegen` module on the classpath as a `provided` dependency. This prevents it from being a transitive dependency included in the artifact the module produces. 
 
-This is simple but won’t let you configure any options to the processor. 
 ```
 <dependency>
   <groupId>info.picocli</groupId>
@@ -32,7 +31,8 @@ This is simple but won’t let you configure any options to the processor.
 </dependency>
 ```
 
-See https://maven.apache.org/plugins/maven-compiler-plugin/compile-mojo.html for details. 
+This is simple but won’t let you configure any options to the processor. See below. 
+
 
 #### Gradle
 Gradle 4.6 [introduced](https://docs.gradle.org/4.6/release-notes.html#convenient-declaration-of-annotation-processor-dependencies) the `annotationProcessor` path, separate from the `compile` classpath. 
@@ -51,14 +51,18 @@ dependencies {
 ### Processor Options
 
 The annotation processor supports the following options:
-* `project`
+* `project` - output subdirectory
+* `disable.proxy.config` - don’t generate `proxy-config.json`
+* `disable.reflect.config` - don’t generate `reflect-config.json`
+* `disable.resources.config` - don’t generate `resources-config.json`
 
 The `project` option allows you to specify a subdirectory under 
  under `$OUTPUT_CLASSES/META-INF/native-image/picocli-generated/` where the annotation processor writes the Graal configuration files.
 
-It is a good idea to specify the `project` option with a unique value for your project. The GraalVM project suggests using the `$groupId/$artifactId` Maven coordinates. 
+It is a good idea to specify the `project` option with a unique value for your project, especially if multiple Graal-enabled jars are shaded into a single uberjar. The GraalVM project suggests using the `$groupId/$artifactId` Maven coordinates. 
 
 #### Maven
+
 To set an option in Maven, you need to use the `maven-compiler-plugin` and configure a `annotationProcessors` section. 
 
 ```
@@ -98,5 +102,7 @@ To set an option in Maven, you need to use the `maven-compiler-plugin` and confi
         </plugins>
     </build>
 ```
+
+See https://maven.apache.org/plugins/maven-compiler-plugin/compile-mojo.html for details. 
 
 ### Graal Example
