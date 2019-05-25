@@ -63,8 +63,8 @@ If omitted, the generated configuration files will be written to `META-INF/nativ
 
 #### Other Options
 * `other.resource.patterns` - comma-separated list of regular expressions matching additional resources to include in the image
-* `other.proxy.interfaces` - comma-separated list of the fully qualified class names of additional interfaces for which to generate proxy classes when building the image
 * `other.resource.bundles` - comma-separated list of the base names of additional resource bundles to include in the image
+* `other.proxy.interfaces` - comma-separated list of the fully qualified class names of additional interfaces for which to generate proxy classes when building the image
 * `disable.proxy.config` - don’t generate `proxy-config.json`
 * `disable.reflect.config` - don’t generate `reflect-config.json`
 * `disable.resources.config` - don’t generate `resources-config.json`
