@@ -35,7 +35,7 @@ This is simple but won’t let you configure any options to the processor. See P
 
 
 #### Gradle
-Gradle 4.6 [introduced](https://docs.gradle.org/4.6/release-notes.html#convenient-declaration-of-annotation-processor-dependencies) the `annotationProcessor` path, separate from the `compile` classpath. Annotation processors on the compile path are still run by Gradle 4.x.
+Gradle 4.6 [introduced](https://docs.gradle.org/4.6/release-notes.html#convenient-declaration-of-annotation-processor-dependencies) the `annotationProcessor` path, separate from the `compile` classpath. Gradle 4.x will still run annotation processors that are on the compile path.
 
 Since Gradle 5, annotation processors on the compile classpath *are not run* during the build. You need to add them to the annotation processor path instead. 
 
