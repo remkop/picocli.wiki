@@ -3,8 +3,8 @@
 This release includes the first cut of an annotation processor that can build a model from the picocli annotations at compile time rather than at runtime. 
 
 Use this if you’re interested in:
-* **Compile time error checking**. Some combinations of annotations and attributes are invalid. The annotation processor will let you know immediately instead of when you run your tests, resulting in shorter feedback cycles.
-* **Graal native images**. The annotation processor generates/updates Graal configuration files under `$OUTPUT_CLASSES/META-INF/native-image` during compilation. By embedding these configuration files, your jar is instantly Graal-enabled. In most cases no further configuration is needed to generate a native image.
+* **Compile time error checking**. Some combinations of annotations and attributes are invalid. The annotation processor will show compile time errors immediately, instead of runtime errors when you run your tests, resulting in shorter feedback cycles.
+* **Graal native images**. The annotation processor generates/updates Graal configuration files under `$OUTPUT_CLASSES/META-INF/native-image/picocli-generated/` during compilation. By embedding these configuration files, your jar is instantly Graal-enabled. In most cases no further configuration is needed to generate a native image.
 
 ### Enabling the Annotation Processor
 
@@ -61,48 +61,58 @@ The `project` option allows you to specify a subdirectory under
 
 It is a good idea to specify the `project` option with a unique value for your project, especially if multiple Graal-enabled jars are shaded into a single uberjar. The GraalVM project suggests using the `$groupId/$artifactId` Maven coordinates. 
 
+#### Javac
+To pass an annotation processor option with `javac`, specify the `-A` command line option:
+
+```
+-Akey[=value]
+```
+Specifies options to pass to annotation processors. See the [javac documentation](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/javac.html) for details.
+
 #### Maven
 
-To set an option in Maven, you need to use the `maven-compiler-plugin` and configure a `annotationProcessors` section. 
+To set an annotation processor option in Maven, you need to use the `maven-compiler-plugin` and configure `annotationProcessorPaths` and `compilerArgs` sections. 
 
 ```
 <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.5.1</version>
-                <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
-                    <encoding>UTF-8</encoding>
-              
-<configuration>
-  <annotationProcessorPaths>
-    <path>
-      <groupId>info.picocli</groupId>
-      <artifactId>picocli-codegen</artifactId>
-      <version>1.2.3</version>
-    </path>
-    <!-- ... more ... -->
-  </annotationProcessorPaths>
-  <compilerArgs>
-    <arg>-Adisable.proxy.config=true</arg>
-    <arg>-Aproject=$groupId/$artifactId</arg>
-  </compilerArgs>
-</configuration>
-                    <annotationProcessors>
-                        <annotationProcessor>org.rapster.xxx.xxx.xxComponentProcessor</annotationProcessor>
-                    </annotationProcessors>
-                    <compilerArgs>
-                       <arg>-Aproject=$groupId/$artifactId</arg>
-                    </compilerArgs>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
+  <plugins>
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-compiler-plugin</artifactId>
+      <version>3.5.1</version>
+      <configuration>
+        <!-- minimum 1.6 -->
+        <source>1.8</source>
+        <target>1.8</target>
+        <encoding>UTF-8</encoding>
+        <annotationProcessorPaths>
+          <path>
+            <groupId>info.picocli</groupId>
+            <artifactId>picocli-codegen</artifactId>
+            <version>4.0.0-beta-1</version>
+          </path>
+        </annotationProcessorPaths>
+        <compilerArgs>
+          <arg>-Aproject=$groupId/$artifactId</arg>
+        </compilerArgs>
+      </configuration>
+    </plugin>
+  </plugins>
+</build>
 ```
 
 See https://maven.apache.org/plugins/maven-compiler-plugin/compile-mojo.html for details. 
 
 ### Graal Example
+To set an annotation processor option in Graal, add these options to the `options.compilerArgs` list in the `compileJava` block. 
+
+```
+compileJava {
+    // minimum 1.6
+    sourceCompatibility = 1.8
+    targetCompatibility = 1.8
+    options.compilerArgs += ["-Aproject=$group/$name"]
+}
+```
+
+See the [Gradle documentation](https://docs.gradle.org/current/dsl/org.gradle.api.tasks.compile.CompileOptions.html) for details.
