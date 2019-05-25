@@ -35,16 +35,19 @@ This is simple but won’t let you configure any options to the processor. See P
 
 
 #### Gradle
-Gradle 4.6 [introduced](https://docs.gradle.org/4.6/release-notes.html#convenient-declaration-of-annotation-processor-dependencies) the `annotationProcessor` path, separate from the `compile` classpath. Gradle 4.x will still run annotation processors that are on the compile path.
-
-Since Gradle 5, annotation processors on the compile classpath *are not run* during the build. You need to add them to the annotation processor path instead. 
-
+Use the `annotationProcessor` path in Gradle [4.6 and higher](https://docs.gradle.org/4.6/release-notes.html#convenient-declaration-of-annotation-processor-dependencies):
 ```
 dependencies {
     compile 'info.picocli:picocli:4.0.0-beta-1'
     annotationProcessor 'info.picocli:picocli-codegen:4.0.0-beta-1'
-    // compileOnly 'info.picocli:picocli-codegen:4.0.0-beta-1' <-- this will not work!
-    // other dependencies...
+}
+```
+
+For Gradle versions prior to 4.6, use `compileOnly`, to prevents the `picocli-codegen` jar from being a transitive dependency included in the artifact the module produces.
+```
+dependencies {
+    compile 'info.picocli:picocli:4.0.0-beta-1'
+    compileOnly 'info.picocli:picocli-codegen:4.0.0-beta-1'
 }
 ```
 
