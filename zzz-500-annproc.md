@@ -50,6 +50,11 @@ dependencies {
 
 ### Processor Options
 
+The `project` option allows you to specify a subdirectory under 
+ under `$OUTPUT_CLASSES/META-INF/native-image/picocli-generated/` where the annotation processor writes the Graal configuration files.
+
+It is a good idea to specify the `project` option with a unique value for your project. The GraalVM project suggests using the `$groupId/$artifactId` Maven coordinates. 
+
 #### Maven
 To set an option in Maven, you need to use the `maven-compiler-plugin` and configure a `annotationProcessors` section. 
 
