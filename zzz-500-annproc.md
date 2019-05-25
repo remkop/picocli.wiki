@@ -16,6 +16,7 @@ Since Java 6, annotation processing is part of the standard `javac` compiler, bu
 #### Maven
 In Maven, the simplest is to specify the `picocli-codegen` module on the classpath as a `provided` dependency. This prevents it from being a transitive dependency included in the artifact the module produces. 
 
+This is simple but won’t let you configure any options to the processor. 
 ```
 <dependency>
   <groupId>info.picocli</groupId>
@@ -29,21 +30,6 @@ In Maven, the simplest is to specify the `picocli-codegen` module on the classpa
   <version>4.0.0-beta-1</version>
   <provided>true</provided>
 </dependency>
-
-<configuration>
-  <annotationProcessorPaths>
-    <path>
-      <groupId>info.picocli</groupId>
-      <artifactId>picocli-codegen</artifactId>
-      <version>1.2.3</version>
-    </path>
-    <!-- ... more ... -->
-  </annotationProcessorPaths>
-  <compilerArgs>
-    <arg>-Adisable.proxy.config=true</arg>
-    <arg>-Aproject=$groupId/$artifactId</arg>
-  </compilerArgs>
-</configuration>
 ```
 
 See https://maven.apache.org/plugins/maven-compiler-plugin/compile-mojo.html for details. 
@@ -78,7 +64,21 @@ To set an option in Maven, you need to use the `maven-compiler-plugin` and confi
                     <source>1.8</source>
                     <target>1.8</target>
                     <encoding>UTF-8</encoding>
-                    <generatedSourcesDirectory>${project.build.directory}/generated-sources/</generatedSourcesDirectory>
+              
+<configuration>
+  <annotationProcessorPaths>
+    <path>
+      <groupId>info.picocli</groupId>
+      <artifactId>picocli-codegen</artifactId>
+      <version>1.2.3</version>
+    </path>
+    <!-- ... more ... -->
+  </annotationProcessorPaths>
+  <compilerArgs>
+    <arg>-Adisable.proxy.config=true</arg>
+    <arg>-Aproject=$groupId/$artifactId</arg>
+  </compilerArgs>
+</configuration>
                     <annotationProcessors>
                         <annotationProcessor>org.rapster.xxx.xxx.xxComponentProcessor</annotationProcessor>
                     </annotationProcessors>
