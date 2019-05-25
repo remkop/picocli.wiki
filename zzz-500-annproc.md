@@ -14,7 +14,7 @@ Since Java 6, annotation processing is part of the standard `javac` compiler, bu
 [This page](https://immutables.github.io/apt.html) shows the steps to configure Eclipse and IntelliJ IDEA to enable annotation processing.
 
 #### Maven
-In Maven, it is best to specify the `picocli-codegen` module as `provided`. Especially when creating a shaded uberjar, this prevents it from being a transitive dependency included in the artifact the module produces. 
+In Maven, the simplest is to specify the `picocli-codegen` module on the classpath as a `provided` dependency. This prevents it from being a transitive dependency included in the artifact the module produces. 
 
 ```
 <dependency>
@@ -29,7 +29,24 @@ In Maven, it is best to specify the `picocli-codegen` module as `provided`. Espe
   <version>4.0.0-beta-1</version>
   <provided>true</provided>
 </dependency>
+
+<configuration>
+  <annotationProcessorPaths>
+    <path>
+      <groupId>info.picocli</groupId>
+      <artifactId>picocli-codegen</artifactId>
+      <version>1.2.3</version>
+    </path>
+    <!-- ... more ... -->
+  </annotationProcessorPaths>
+  <compilerArgs>
+    <arg>-Adisable.proxy.config=true</arg>
+    <arg>-Aproject=$groupId/$artifactId</arg>
+  </compilerArgs>
+</configuration>
 ```
+
+See https://maven.apache.org/plugins/maven-compiler-plugin/compile-mojo.html for details. 
 
 #### Gradle
 Gradle 4.6 [introduced](https://docs.gradle.org/4.6/release-notes.html#convenient-declaration-of-annotation-processor-dependencies) the `annotationProcessor` path, separate from the `compile` classpath. 
@@ -46,5 +63,32 @@ dependencies {
 ```
 
 ### Processor Options
+
+#### Maven
+To set an option in Maven, you need to use the `maven-compiler-plugin` and configure a `annotationProcessors` section. 
+
+```
+<build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.5.1</version>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                    <encoding>UTF-8</encoding>
+                    <generatedSourcesDirectory>${project.build.directory}/generated-sources/</generatedSourcesDirectory>
+                    <annotationProcessors>
+                        <annotationProcessor>org.rapster.xxx.xxx.xxComponentProcessor</annotationProcessor>
+                    </annotationProcessors>
+                    <compilerArgs>
+                       <arg>-Awidget=something</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+```
 
 ### Graal Example
