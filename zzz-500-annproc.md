@@ -8,6 +8,25 @@ Use this if you’re interested in:
 
 ### Enabling the Annotation Processor
 
+Since Java 6, annotation processing is part of the standard `javac` compiler, but many IDEs and build tools require something extra to enable annotation processing. 
+
+#### IDE
+[This page](https://immutables.github.io/apt.html) shows the steps to configure Eclipse and IntelliJ IDEA to enable annotation processing.
+
+#### Maven
+
+#### Gradle
+Since Gradle 5, annotation processors on the *compile classpath* are not run during the build. You need to add them to the *processor path* instead. 
+
+```
+dependencies {
+    compileOnly('info.picocli:picocli:4.0.0-beta-1')
+    annotationProcessor 'info.picocli:picocli-codegen:4.0.0-beta-1'
+    // compile 'info.picocli:picocli-codegen:4.0.0-beta-1' <-- this will not work!
+    // other dependencies...
+}
+```
+
 ### Processor Options
 
 ### Graal Example
