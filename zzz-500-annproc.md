@@ -55,6 +55,9 @@ The picocli annotation processor supports the following options:
 * `disable.proxy.config` - don’t generate `proxy-config.json`
 * `disable.reflect.config` - don’t generate `reflect-config.json`
 * `disable.resources.config` - don’t generate `resources-config.json`
+* `other.proxy.interfaces` - comma-separated list of the fully qualified class names of additional proxy interfaces 
+* `other.resource.bundles` - don’t generate `resources-config.json`
+* `other.resource.patterns` - don’t generate `resources-config.json`
 
 The `project` option allows you to specify a subdirectory under 
  under `$OUTPUT_CLASSES/META-INF/native-image/picocli-generated/` where the annotation processor writes the Graal configuration files.
