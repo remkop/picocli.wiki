@@ -43,7 +43,7 @@ dependencies {
 }
 ```
 
-For Gradle versions prior to 4.6, use `compileOnly`, to prevents the `picocli-codegen` jar from being a transitive dependency included in the artifact the module produces.
+For Gradle versions prior to 4.6, use `compileOnly`, to prevent the `picocli-codegen` jar from being a transitive dependency included in the artifact the module produces.
 ```
 dependencies {
     compile 'info.picocli:picocli:4.0.0-beta-1'
