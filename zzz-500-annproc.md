@@ -65,7 +65,7 @@ It is a good idea to specify the `project` option with a unique value for your p
 To pass an annotation processor option with `javac`, specify the `-A` command line option:
 
 ```
--Akey[=value]
+-Aproject=com.mypackage/myapp
 ```
 Specifies options to pass to annotation processors. See the [javac documentation](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/javac.html) for details.
 
