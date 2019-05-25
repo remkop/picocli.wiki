@@ -58,11 +58,10 @@ The picocli annotation processor supports the options below.
 #### Recommended Options
 * `project` - output subdirectory
 
-The generated files will be written to `META-INF/native-image/picocli-generated/${project}`. 
+The generated files are written to `META-INF/native-image/picocli-generated/${project}`. 
 
-It is a good idea to specify the `project` option with a unique value for your project (e.g. `$groupId/$artifactId`) if your jar may be [shaded](https://stackoverflow.com/a/49811665) with other jars into an uberjar.
+The `project` option can be omitted, but it is a good idea to specify the `project` option with a unique value for your project (e.g. `$groupId/$artifactId`) if your jar may be [shaded](https://stackoverflow.com/a/49811665) with other jars into an uberjar.
 
-If omitted, the generated configuration files will be written to `META-INF/native-image/picocli-generated/`.
 
 #### Other Options
 * `other.resource.patterns` - comma-separated list of regular expressions matching additional resources to include in the image
