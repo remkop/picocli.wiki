@@ -4,7 +4,7 @@ This release includes the first cut of an annotation processor that can build a 
 
 Use this if you’re interested in:
 * **Compile time error checking**. Some combinations of annotations and attributes are invalid. The annotation processor will show compile time errors immediately, instead of runtime errors when you run your tests, resulting in shorter feedback cycles.
-* **Graal native images**. The annotation processor generates and updates Graal configuration files under `$OUTPUT_CLASSES/META-INF/native-image/picocli-generated/` during compilation. By embedding these configuration files, your jar is instantly Graal-enabled. In most cases no further configuration is needed when generating a native image.
+* **Graal native images**. The annotation processor generates and updates [Graal configuration](https://github.com/oracle/graal/blob/master/substratevm/CONFIGURE.md) files under `$OUTPUT_CLASSES/META-INF/native-image/picocli-generated/` during compilation. By embedding these configuration files, your jar is instantly Graal-enabled. In most cases no further configuration is needed when generating a native image. The processor generated configuration files for [reflection](https://github.com/oracle/graal/blob/master/substratevm/REFLECTION.md), [resources](https://github.com/oracle/graal/blob/master/substratevm/RESOURCES.md) and [dynamic proxies](https://github.com/oracle/graal/blob/master/substratevm/DYNAMIC_PROXY.md).
 
 ### Enabling the Annotation Processor
 
@@ -55,9 +55,9 @@ The picocli annotation processor supports the following options:
 * `disable.proxy.config` - don’t generate `proxy-config.json`
 * `disable.reflect.config` - don’t generate `reflect-config.json`
 * `disable.resources.config` - don’t generate `resources-config.json`
-* `other.proxy.interfaces` - comma-separated list of the fully qualified class names of additional proxy interfaces 
-* `other.resource.bundles` - don’t generate `resources-config.json`
-* `other.resource.patterns` - don’t generate `resources-config.json`
+* `other.proxy.interfaces` - comma-separated list of the fully qualified class names of additional interfaces for which to generate proxy classes when building the image
+* `other.resource.bundles` - comma-separated list of the base names of additional resource bundles to include in the image
+* `other.resource.patterns` - comma-separated list of regular expressions matching additional resources to include in the image
 
 The `project` option allows you to specify a subdirectory under 
  under `$OUTPUT_CLASSES/META-INF/native-image/picocli-generated/` where the annotation processor writes the Graal configuration files.
