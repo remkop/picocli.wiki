@@ -16,7 +16,9 @@ Since Java 6, annotation processing is part of the standard `javac` compiler, bu
 #### Maven
 
 #### Gradle
-Since Gradle 5, annotation processors on the *compile classpath* are not run during the build. You need to add them to the *processor path* instead. 
+Gradle 4.6 [introduced](https://docs.gradle.org/4.6/release-notes.html#convenient-declaration-of-annotation-processor-dependencies) the `annotationProcessor` path, separate from the `compile` classpath. 
+
+Since Gradle 5, annotation processors on the compile classpath *are not run* during the build. You need to add them to the processor path instead. 
 
 ```
 dependencies {
