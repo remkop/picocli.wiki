@@ -37,7 +37,7 @@ This is simple but won’t let you configure any options to the processor. See b
 #### Gradle
 Gradle 4.6 [introduced](https://docs.gradle.org/4.6/release-notes.html#convenient-declaration-of-annotation-processor-dependencies) the `annotationProcessor` path, separate from the `compile` classpath. 
 
-Since Gradle 5, annotation processors on the compile classpath *are not run* during the build. You need to add them to the processor path instead. 
+Since Gradle 5, annotation processors on the compile classpath *are not run* during the build. You need to add them to the annotation processor path instead. 
 
 ```
 dependencies {
