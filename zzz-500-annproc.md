@@ -50,6 +50,9 @@ dependencies {
 
 ### Processor Options
 
+The annotation processor supports the following options:
+* `project`
+
 The `project` option allows you to specify a subdirectory under 
  under `$OUTPUT_CLASSES/META-INF/native-image/picocli-generated/` where the annotation processor writes the Graal configuration files.
 
@@ -88,7 +91,7 @@ To set an option in Maven, you need to use the `maven-compiler-plugin` and confi
                         <annotationProcessor>org.rapster.xxx.xxx.xxComponentProcessor</annotationProcessor>
                     </annotationProcessors>
                     <compilerArgs>
-                       <arg>-Awidget=something</arg>
+                       <arg>-Aproject=$groupId/$artifactId</arg>
                     </compilerArgs>
                 </configuration>
             </plugin>
