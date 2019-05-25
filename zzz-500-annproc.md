@@ -31,7 +31,7 @@ In Maven, the simplest is to specify the `picocli-codegen` module on the classpa
 </dependency>
 ```
 
-This is simple but won’t let you configure any options to the processor. See below. 
+This is simple but won’t let you configure any options to the processor. See Processor Options below. 
 
 
 #### Gradle
