@@ -53,12 +53,12 @@ dependencies {
 The picocli annotation processor supports the options below.
 
 #### Recommended Options
-* `project` - output subdirectory, specify a unique string here (e.g. `$groupId/$artifactId`) if your jar may be [shaded](https://stackoverflow.com/a/49811665) with other jars into an uberjar.
+* `project` - output subdirectory
 
-The `project` option allows you to specify a subdirectory under 
- under `$OUTPUT_CLASSES/META-INF/native-image/picocli-generated/` where the annotation processor writes the Graal configuration files.
+The generated files will be written to `META-INF/native-image/picocli-generated/${project}/xxx-config.json`. 
 
-It is a good idea to specify the `project` option with a unique value for your project, especially if multiple Graal-enabled jars are shaded into a single uberjar. The GraalVM project suggests using the `$groupId/$artifactId` Maven coordinates. 
+It is a good idea to specify the `project` option with a unique value for your project (e.g. `$groupId/$artifactId`) if your jar may be [shaded](https://stackoverflow.com/a/49811665) with other jars into an uberjar.
+
 
 #### Other Options
 * `other.proxy.interfaces` - comma-separated list of the fully qualified class names of additional interfaces for which to generate proxy classes when building the image
