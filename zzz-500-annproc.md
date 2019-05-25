@@ -48,9 +48,9 @@ dependencies {
 }
 ```
 
-### Processor Options
+### Picocli Processor Options
 
-The annotation processor supports the following options:
+The picocli annotation processor supports the following options:
 * `project` - output subdirectory
 * `disable.proxy.config` - don’t generate `proxy-config.json`
 * `disable.reflect.config` - don’t generate `reflect-config.json`
