@@ -35,7 +35,7 @@ This is simple but won’t let you configure any options to the processor. See b
 
 
 #### Gradle
-Gradle 4.6 [introduced](https://docs.gradle.org/4.6/release-notes.html#convenient-declaration-of-annotation-processor-dependencies) the `annotationProcessor` path, separate from the `compile` classpath. 
+Gradle 4.6 [introduced](https://docs.gradle.org/4.6/release-notes.html#convenient-declaration-of-annotation-processor-dependencies) the `annotationProcessor` path, separate from the `compile` classpath. Annotation processors on the compile path are still run by Gradle 4.x.
 
 Since Gradle 5, annotation processors on the compile classpath *are not run* during the build. You need to add them to the annotation processor path instead. 
 
@@ -51,13 +51,13 @@ dependencies {
 ### Picocli Processor Options
 
 The picocli annotation processor supports the following options:
-* `project` - output subdirectory
-* `disable.proxy.config` - don’t generate `proxy-config.json`
-* `disable.reflect.config` - don’t generate `reflect-config.json`
-* `disable.resources.config` - don’t generate `resources-config.json`
+* `project` - output subdirectory, specify a unique string here (e.g. `$groupId/$artifactId`) if your jar may be [shaded](https://stackoverflow.com/a/49811665) with other jars into an uberjar.
 * `other.proxy.interfaces` - comma-separated list of the fully qualified class names of additional interfaces for which to generate proxy classes when building the image
 * `other.resource.bundles` - comma-separated list of the base names of additional resource bundles to include in the image
 * `other.resource.patterns` - comma-separated list of regular expressions matching additional resources to include in the image
+* `disable.proxy.config` - don’t generate `proxy-config.json`
+* `disable.reflect.config` - don’t generate `reflect-config.json`
+* `disable.resources.config` - don’t generate `resources-config.json`
 
 The `project` option allows you to specify a subdirectory under 
  under `$OUTPUT_CLASSES/META-INF/native-image/picocli-generated/` where the annotation processor writes the Graal configuration files.
@@ -68,9 +68,9 @@ It is a good idea to specify the `project` option with a unique value for your p
 To pass an annotation processor option with `javac`, specify the `-A` command line option:
 
 ```
--Aproject=com.mypackage/myapp
+javac -Aproject=com.mypackage/myapp -cp ...
 ```
-Specifies options to pass to annotation processors. See the [javac documentation](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/javac.html) for details.
+The `-A` option lets you pass options to annotation processors. See the [javac documentation](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/javac.html) for details.
 
 #### Maven
 
@@ -82,12 +82,11 @@ To set an annotation processor option in Maven, you need to use the `maven-compi
     <plugin>
       <groupId>org.apache.maven.plugins</groupId>
       <artifactId>maven-compiler-plugin</artifactId>
-      <version>3.5.1</version>
+      <version>${maven-compiler-plugin-version}</version>
       <configuration>
         <!-- minimum 1.6 -->
-        <source>1.8</source>
-        <target>1.8</target>
-        <encoding>UTF-8</encoding>
+        <source>${java-version}</source>
+        <target>${java-version}</target>
         <annotationProcessorPaths>
           <path>
             <groupId>info.picocli</groupId>
@@ -112,8 +111,8 @@ To set an annotation processor option in Graal, add these options to the `option
 ```
 compileJava {
     // minimum 1.6
-    sourceCompatibility = 1.8
-    targetCompatibility = 1.8
+    sourceCompatibility = ${java-version}
+    targetCompatibility = ${java-version}
     options.compilerArgs += ["-Aproject=$group/$name"]
 }
 ```
