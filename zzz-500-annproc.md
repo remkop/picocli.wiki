@@ -41,9 +41,9 @@ Since Gradle 5, annotation processors on the compile classpath *are not run* dur
 
 ```
 dependencies {
-    compileOnly('info.picocli:picocli:4.0.0-beta-1')
+    compile 'info.picocli:picocli:4.0.0-beta-1'
     annotationProcessor 'info.picocli:picocli-codegen:4.0.0-beta-1'
-    // compile 'info.picocli:picocli-codegen:4.0.0-beta-1' <-- this will not work!
+    // compileOnly 'info.picocli:picocli-codegen:4.0.0-beta-1' <-- this will not work!
     // other dependencies...
 }
 ```
