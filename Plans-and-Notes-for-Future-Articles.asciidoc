@@ -8,6 +8,7 @@ Below is a TODO list of picocli articles to write to make the world a better pla
 
 == CliBuilder Tips and Tricks
 Things possible with CliBuilder since Groovy 2.5. 
+
 * colored usage help 
 * autocompletion 
 * control over usage help message 
