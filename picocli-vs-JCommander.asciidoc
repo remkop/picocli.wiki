@@ -27,11 +27,11 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 * Arguments can be broken up by specifying a `split` regular expression; no need to implement a `IParameterSplitter` interface
 * Strongly typed collections (not only Lists) just work; no need to implement a `IStringConverter<List>` interface
 * Strongly typed Maps (not only Map<String, String>) just work; no need for a `@DynamicParameter` annotation
-* No `IParameterValidator` (I'm open to be convinced otherwise, but I just didn't see how picocli interfaces would add more value than applications implementing a custom solution.)
+* No `IParameterValidator` (I'm open to be convinced otherwise, but I just didn't see how picocli interfaces would add more value than applications either using https://github.com/remkop/picocli/wiki/JSR-380-BeanValidation[JSR-380-BeanValidation] or implementing a custom solution.)
 
 == Picocli Conveniences
 * Register nested subcommands via http://picocli.info/#_nested_sub_subcommands[annotations or fluent API].
-* Fluent and compact API to https://picocli.info/#execute[execute] client code: `Runnable` and `Callable` classes and https://picocli.info/#command-methods[@Command-annotated methods] can parse the command line and run the business logic in a single line of code.
+* Fluent and compact API for https://picocli.info/#execute[executing] commands: `Runnable` and `Callable` classes and https://picocli.info/#command-methods[@Command-annotated methods] can parse the command line and run the business logic in a single line of code.
 * Simple and powerful https://picocli.info/#_exit_code[exit code] support (since picocli v4).
 * Powerful parser http://picocli.info/#_tracing[tracing].
 * https://picocli.info/#_variable_interpolation[Variable interpolation]: all annotation attributes that are Strings may have embedded `${variables}` that are resolved at runtime. Picocli has some predefined variables, and you can define your own variables.
