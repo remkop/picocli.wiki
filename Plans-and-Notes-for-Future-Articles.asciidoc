@@ -2,7 +2,18 @@
 
 Below is a TODO list of picocli articles to write to make the world a better place.
 
-== Tiny, Powerful, Speedy Command Line Apps with Picocli and GraalVM 
+== Awesome CLI: Tiny, Powerful, Speedy Command Line Apps with Picocli and GraalVM 
+
+Key point: Java devs want to be able to create a single executable. 
+
+https://twitter.com/danieldietrich/status/1158270355334733825?s=21
+
+image:https://pbs.twimg.com/media/EBMArFbX4AEv7M_.jpg[]
+
+http://launch4j.sourceforge.net/
+
+https://www.javalobby.org/articles/java2exe/
+
 
 == Kickstarting Tiny, Powerful Command Line Apps with Picocli and GraalVM 
 
