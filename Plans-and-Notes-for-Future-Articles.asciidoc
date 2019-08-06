@@ -6,6 +6,8 @@ Below is a TODO list of picocli articles to write to make the world a better pla
 
 Key point: Java devs want to be able to create a single executable. 
 
+https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8
+
 https://twitter.com/danieldietrich/status/1158270355334733825?s=21
 
 image:https://pbs.twimg.com/media/EBMArFbX4AEv7M_.jpg[]
