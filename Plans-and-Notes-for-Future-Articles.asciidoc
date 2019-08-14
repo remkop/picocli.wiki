@@ -19,6 +19,13 @@ https://www.javalobby.org/articles/java2exe/
 
 == Kickstarting Tiny, Powerful Command Line Apps with Picocli and GraalVM 
 
+== CLI Apps: What's Your Style?
+Most libraries support only a certain programming style.
+For example, Commons CLI, JOpt Simple and Argparse4j offer a programmatic API, while other libraries like JCommander, Args4J and Airline offer an annotations API. Some of these capture options in annotated fields, others use annotated methods. Perhaps you like JewelCLI for its annotated interface methods, or https://github.com/tomitribe/crest[Tomitribe CREST]'s JAX-RS-like `@Command`-annotated methods.
+
+Picocli supports all of these styles.
+
+
 == CliBuilder Tips and Tricks
 Things possible with CliBuilder since Groovy 2.5. 
 
