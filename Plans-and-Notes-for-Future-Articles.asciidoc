@@ -4,6 +4,8 @@ Below is a TODO list of picocli articles to write to make the world a better pla
 
 == Awesome CLI: Tiny, Powerful, Speedy Command Line Apps with Picocli and GraalVM 
 
+Putting Java back on the map for command line applications.
+
 Key point: Java devs want to be able to create a single executable. 
 
 https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8
