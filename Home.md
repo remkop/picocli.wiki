@@ -19,7 +19,7 @@
 * runs on GraalVM - for extremely fast startup
 * git-style subcommands
 * nested sub-subcommands (to any level of depth)
-* easily execute `@Command` classes that implement Runnable or Callable, or `@Command`-annotated methods
+* easily execute `@Command`-annotated classes that implement Runnable or Callable, or `@Command`-annotated methods
 * exit code support
 * mutually exclusive options
 * mutually dependent options
