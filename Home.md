@@ -50,7 +50,7 @@
 * annotation processor enables your JAR for GraalVM native images
 * built-in Groovy script support
 * easily integrates with Dependency Injection containers
-* built-in Spring Boot and Micronaut support
+* built-in Spring Boot and Micronaut integration
 * built-in integration with JLine 2 and JLine 3 to create interactive shell applications
 * usage help message width auto-adjusts for wide (Chinese, Japanese and Korean) characters
 * explicit JPMS module
