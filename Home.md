@@ -11,14 +11,20 @@
 ### autocomplete for your command line application
 ...so users of your application can just press `<TAB>` to see the available options and subcommands.
 
-### 30 more reasons to use picocli
+### 40+ more reasons to use picocli
 
-* runs on Java 5 or higher (tested on Java 5, 6, 7, 8, 9, 10, 11, 12, 13ea)
+* runs on Java 5 or higher (tested on Java 5, 6, 7, 8, 9, 10, 11, 12, 13, 14-ea)
 * annotation API - almost no code
 * programmatic API - for dynamic configuration
 * runs on GraalVM - for extremely fast startup
 * git-style subcommands
-* nested sub-subcommands 
+* nested sub-subcommands (to any level of depth)
+* easily execute `@Command` classes that implement Runnable or Callable, or `@Command`-annotated methods
+* exit code support
+* mutually exclusive options
+* mutually dependent options
+* repeating nested composite option groups (no other CLI parser offers this)
+* negatable (`no-*`) options (no other Java CLI parser offers this)
 * strongly typed option parameters
 * strongly typed positional parameters
 * many, many built-in types
@@ -26,10 +32,11 @@
 * interactive password options
 * supports multi-value options
 * supports Maps for options and positional parameters (like `-Dkey=value` Java system properties)
-* intuitive model for how many arguments an option consumes
+* intuitive min-max "range" model for how many arguments an option consumes
+* various defaulting mechanisms that cover common and uncommon scenarios
+* ability to optionally unquote quoted values, or split parameters while respecting quoted values
+* variable expansion in annotation attributes
 * fluent API 
-* convenience methods for Runnable and Callable `@Command` classes
-* or easily run `@Command` methods
 * supports both mixins and subclassing for reuse
 * built-in support for standard `--help` and `--version` options (zero code)
 * built-in `help` subcommand
@@ -37,8 +44,15 @@
 * allows any option prefix
 * POSIX-style clustered short options
 * highly configurable parser
+* ability to plug in custom parameter processors
 * parser tracing to facilitate troubleshooting
-* quality documentation
+* annotation processor generates compile-time errors for invalid annotations and attributes
+* annotation processor enables your JAR for GraalVM native images
 * built-in Groovy script support
 * easily integrates with Dependency Injection containers
-* easily integrates with JLine 2 and JLine 3 to create interactive shell applications
+* built-in Spring Boot and Micronaut support
+* built-in integration with JLine 2 and JLine 3 to create interactive shell applications
+* usage help message width auto-adjusts for wide (Chinese, Japanese and Korean) characters
+* explicit JPMS module
+* OSGi bundle
+* quality documentation
