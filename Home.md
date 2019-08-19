@@ -34,7 +34,7 @@
 * supports Maps for options and positional parameters (like `-Dkey=value` Java system properties)
 * intuitive min-max "range" model for how many arguments an option consumes
 * various defaulting mechanisms that cover common and uncommon scenarios
-* ability to optionally unquote quoted values, or split parameters while respecting quoted values
+* split parameters while respecting quoted values, optionally unquote quoted values
 * variable expansion in annotation attributes
 * fluent API 
 * supports both mixins and subclassing for reuse
