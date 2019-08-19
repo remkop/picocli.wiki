@@ -1,9 +1,10 @@
-If you look at articles like https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8
-[this], it is interesting to see why Java is not considered a nice language to create command line applications in.
+If you look at articles like https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8[this], it is interesting to see why Java is not considered a nice language to create command line applications in.
 
 Key point: Java devs want to be able to create a single executable.
 
 https://steveperkins.com/using-java-9-modularization-to-ship-zero-dependency-native-apps/
+
+https://openjdk.java.net/jeps/343[JEP 343]: Packaging Tool, has https://jdk.java.net/jpackage/[released] an early access build. See also https://www.infoq.com/news/2019/03/jep-343-jpackage/[this InfoQ article].
 
 
 
