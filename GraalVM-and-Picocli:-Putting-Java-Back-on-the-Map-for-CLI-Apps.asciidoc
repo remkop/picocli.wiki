@@ -6,5 +6,24 @@ https://steveperkins.com/using-java-9-modularization-to-ship-zero-dependency-nat
 
 https://openjdk.java.net/jeps/343[JEP 343]: Packaging Tool, has https://jdk.java.net/jpackage/[released] an early access build. See also https://www.infoq.com/news/2019/03/jep-343-jpackage/[this InfoQ article].
 
+Unfortunately, `jpackage` will produce a Java "application image" that is a single directory in the filesystem containing:
 
+* Native application launcher
+* Java runtime image, including the application modules if the application has been modularized
+* Application resources, such as jar, ico, png
+* Configuration files, such as plist, cfg, properties
+
+Something like this:
+
+```
+myoutput/
+    myapp/
+      app/
+        myapp.cfg
+      bin/
+        myapp       [this is the native launcher]
+      runtime/      [Java runtime; this is an implementation detail]
+```
+
+The native launcher is nice, but this is not a single executable.
 
