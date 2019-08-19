@@ -3,5 +3,7 @@ If you look at articles like https://dev.to/uilicious/why-we-migrated-our-cli-fr
 
 Key point: Java devs want to be able to create a single executable.
 
+https://steveperkins.com/using-java-9-modularization-to-ship-zero-dependency-native-apps/
+
 
 
