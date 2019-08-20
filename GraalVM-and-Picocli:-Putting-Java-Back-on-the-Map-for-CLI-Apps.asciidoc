@@ -5,7 +5,7 @@ Packaging!
 * http://launch4j.sourceforge.net/docs.html[launch4j]
 * https://en.wikipedia.org/wiki/Service_wrapper[service wrapper]?
 * jlink
-* jpackage
+* https://jdk.java.net/jpackage/[jpackage] (early access build) https://openjdk.java.net/jeps/343[JEP 343: Packaging Tool]. See also https://www.infoq.com/news/2019/03/jep-343-jpackage/[this InfoQ article].
 * GraalVM native-image
 
 
@@ -15,7 +15,7 @@ Key point: Java devs want to be able to create a single executable.
 
 https://steveperkins.com/using-java-9-modularization-to-ship-zero-dependency-native-apps/
 
-https://openjdk.java.net/jeps/343[JEP 343]: Packaging Tool, has https://jdk.java.net/jpackage/[released] an early access build. See also https://www.infoq.com/news/2019/03/jep-343-jpackage/[this InfoQ article].
+
 
 Unfortunately, `jpackage` will produce a Java "application image" that is a single directory in the filesystem containing:
 
