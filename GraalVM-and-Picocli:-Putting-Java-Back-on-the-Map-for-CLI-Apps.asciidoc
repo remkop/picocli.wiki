@@ -1,9 +1,9 @@
 Packaging!
 
-* https://www.mojohaus.org/appassembler/[appassembler-maven-plugin]
-* https://docs.gradle.org/current/userguide/application_plugin.html[Gradle Application plugin]
-* http://launch4j.sourceforge.net/docs.html[launch4j]
-* https://en.wikipedia.org/wiki/Service_wrapper[service wrapper]?
+* https://www.mojohaus.org/appassembler/[appassembler-maven-plugin] creates a distribution zip or tar file with launcher scripts. Requires a JRE to be installed.
+* https://docs.gradle.org/current/userguide/application_plugin.html[Gradle Application plugin] creates a distribution zip or tar file with launcher scripts. Requires a JRE to be installed.
+* http://launch4j.sourceforge.net/docs.html[launch4j] creates a native launcher executable. Can bundle a JRE or use a pre-installed one.
+* https://en.wikipedia.org/wiki/Service_wrapper[service wrapper]? Wrapper program to run your Java program as a Windows Service or Unix Daemon. Not discussed in more detail in this article.
 * https://docs.oracle.com/javase/9/tools/jlink.htm#JSWOR-GUID-CECAC52B-CFEE-46CB-8166-F17A8E9280E9[jlink] (can be https://medium.com/azulsystems/using-jlink-to-build-java-runtimes-for-non-modular-applications-9568c5e70ef4[used] for non-modular apps). JLink creates a custom light-weight JRE with only the necessary modules. Also generates launcher scripts.
 * https://jdk.java.net/jpackage/[jpackage] (early access build) https://openjdk.java.net/jeps/343[JEP 343: Packaging Tool]. See also https://www.infoq.com/news/2019/03/jep-343-jpackage/[this InfoQ article].
 * GraalVM native-image
