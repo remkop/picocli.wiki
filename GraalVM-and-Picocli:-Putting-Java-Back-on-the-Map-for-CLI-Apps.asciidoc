@@ -1,3 +1,12 @@
+Packaging!
+
+* appassembler-maven-plugin
+* Gradle Application plugin
+* jlink
+* jpackage
+* GraalVM native-image
+
+
 If you look at articles like https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8[this], it is interesting to see why Java is not considered a nice language to create command line applications in.
 
 Key point: Java devs want to be able to create a single executable.
@@ -26,4 +35,3 @@ myoutput/
 ```
 
 The native launcher is nice, but this is not a single executable.
-
