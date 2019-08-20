@@ -1,7 +1,9 @@
 Packaging!
 
-* appassembler-maven-plugin
-* Gradle Application plugin
+* https://www.mojohaus.org/appassembler/[appassembler-maven-plugin]
+* https://docs.gradle.org/current/userguide/application_plugin.html[Gradle Application plugin]
+* http://launch4j.sourceforge.net/docs.html[launch4j]
+* https://en.wikipedia.org/wiki/Service_wrapper[service wrapper]?
 * jlink
 * jpackage
 * GraalVM native-image
