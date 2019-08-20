@@ -5,7 +5,7 @@ Packaging!
 * http://launch4j.sourceforge.net/docs.html[launch4j] creates a native launcher executable. Can bundle a JRE or use a pre-installed one.
 * https://en.wikipedia.org/wiki/Service_wrapper[service wrapper]? Wrapper program to run your Java program as a Windows Service or Unix Daemon. Not discussed in more detail in this article.
 * https://docs.oracle.com/javase/9/tools/jlink.htm#JSWOR-GUID-CECAC52B-CFEE-46CB-8166-F17A8E9280E9[jlink] (can be https://medium.com/azulsystems/using-jlink-to-build-java-runtimes-for-non-modular-applications-9568c5e70ef4[used] for non-modular apps). JLink creates a custom light-weight JRE with only the necessary modules. Also generates launcher scripts.
-* https://jdk.java.net/jpackage/[jpackage] (early access build) https://openjdk.java.net/jeps/343[JEP 343: Packaging Tool]. See also https://www.infoq.com/news/2019/03/jep-343-jpackage/[this InfoQ article].
+* https://jdk.java.net/jpackage/[jpackage] (early access build) https://openjdk.java.net/jeps/343[JEP 343: Packaging Tool]. JPackage produces a Java "application image" that is a single directory in the filesystem containing a native application launcher, resources and configuration files, and the custom light-weight JRE runtime image (including the application modules) produced by JLink. See also https://www.infoq.com/news/2019/03/jep-343-jpackage/[this InfoQ article].
 * GraalVM native-image
 
 
@@ -16,24 +16,5 @@ Key point: Java devs want to be able to create a single executable.
 https://steveperkins.com/using-java-9-modularization-to-ship-zero-dependency-native-apps/
 
 
-
-Unfortunately, `jpackage` will produce a Java "application image" that is a single directory in the filesystem containing:
-
-* Native application launcher
-* Java runtime image, including the application modules if the application has been modularized
-* Application resources, such as jar, ico, png
-* Configuration files, such as plist, cfg, properties
-
-Something like this:
-
-```
-myoutput/
-    myapp/
-      app/
-        myapp.cfg
-      bin/
-        myapp       [this is the native launcher]
-      runtime/      [Java runtime; this is an implementation detail]
-```
 
 The native launcher is nice, but this is not a single executable.
