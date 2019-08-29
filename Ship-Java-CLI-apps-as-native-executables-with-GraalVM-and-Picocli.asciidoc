@@ -1,3 +1,5 @@
+(Work in progress)
+
 Putting Java Back on the Map for CLI Apps.
 
 If you look at articles like https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8[this], it is interesting to see why Java is not considered a nice language to create command line applications in.
