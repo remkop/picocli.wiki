@@ -25,30 +25,47 @@ Remko Popma　（レムコ　ポプマ）
 
 image::images/caveman-with-laptop.png[]
 
-=== ソリューション1:実行可能JAR
+=== ソリューション１: 実行可能JAR
 
-JVMが事前にインストール済みの必要ある
+* `main` メソッドのクラス名をJARファイルの `/META-INF/MANIFEST.MF` に書く
+----
+Main-Class: org.myorg.myproject.MyApp
+----
+* `java -jar <myjarfile> [OPTIONS]` で実行可能
+* ただし、#JVMが事前にインストール済みの必要がある# 。
 
-=== ソリューション2:Launch4J
+=== ソリューション２:ビルドツール
 
-メリット:
+* Appassembler Maven Plugin: https://www.mojohaus.org/appassembler
+* Gradle Application Plugin: https://docs.gradle.org/current/userguide/application_plugin.html
+
+それぞれ、ランチャースクリプトを含む配布zipまたはtarファイルを作成する。
+
+ただし、#JVMが事前にインストール済みの必要がある#。
+
+
+=== ソリューション３: Launch4J
 
 * アプリと一緒にJREバンドル可能
+* ただし、パッケージ #サイズが大きい:~200MB#
 
-デメリット
-
-* パッケージサイズが大きい:~200MB
-
-=== ソリューション3:JLink
+=== ソリューション４: JLink
 
 * Java9より、JPMS (Java Platform Module System) を導入
-* 自分のアプリに必要なJREモジュールのみ選択し、カスタムな最小のJREを作成可能
+* 自分のアプリに必要なJREモジュールのみ選択し、カスタムな最小のJREを作成可能（例：HelloWorld CLI + JRE = #~21MB#）
+* ランチャースクリプトを生成してくれる
+* ただし、結果的に、単一実行可能のファイルではなく、#ディレクトリーができる#
 
-=== ソリューション4:JPackage
+=== ソリューション５: JPackage
+
+JEP 343: Packaging Tool: https://jdk.java.net/jpackage/
+
+* Early Access Build
+* JLinkの出力したカスタムJREにインストーラーとネイティブランチャーアプリが付く
+* ただし、結果的に、単一実行可能のファイルではなく、#ディレクトリーができる#
 
 
-
-== 最近のソリューション？
+== 実際に選ばれるソリューション？
 image::images/golang-gopher.png[]
 
 == Javaは絶滅しようとしているのか？
@@ -60,7 +77,7 @@ image::images/holygrail-MontyPython.jpeg[]
 == 救いは近い
 image::images/Holy_Grail.shutterstock_268713941.jpg[]
 
-=== GraalVM: It's Like Magic!
+== GraalVM: It's Like Magic!
 image::images/mervyn-chan-RFXxBTHze_M-unsplash.jpg[]
 
 == GraalVMとは何？
@@ -70,7 +87,7 @@ GraalVMはJavaで書かれた高性能のJVM
 [%step]
 * 多言語：JavaScript, Python, Ruby, R, JVMベース言語（Java, Scala, Groovy, Kotlin, Clojure）や LLVMベース言語（C と C++）
 * 埋め込み可能（例：JNIなしでJavaとRを組み合わせられる）
-* ネイティブイメージ：ahead-of-time(AOT)コンパイルしたアプリは単一の実行可能ファイルとして配布できる、一瞬で起動、メモリ使用の削減
+* #ネイティブイメージ#：ahead-of-time(AOT)コンパイルしたアプリは単一の実行可能ファイルとして配布できる、一瞬で起動、メモリ使用の削減
 
 == GraalVMネイティブイメージの弱点
 
@@ -91,7 +108,7 @@ Picocliは、ほぼゼロのコードでJavaコマンドラインアプリケー
 * サブコマンド
 * 注釈とプログラムAPI
 * 機能豊富
-* GraalVM-ready
+* #GraalVM-ready#
 
 
 [.notes]
@@ -103,9 +120,9 @@ Picocli is a command line parser that supports usage help with ANSI colors, auto
 
 image::images/tenor.gif[]
 
-== 他のライブラリの比較
-
-ToDo
+//== 他のライブラリの比較
+//
+//ToDo
 
 == 自作のコマンドライン処理
 
@@ -132,104 +149,45 @@ public class New {
 ----
 
 
-== コマンドラインアプリ自作
-[[CheckSum-application-legacy]]
-[source,java,width=100%,height=100%]
-----
-public class CheckSumLegacy {
-  private static final int EXIT_CODE_OK = 0;
-  private static final int EXIT_CODE_SOFTWARE = 1;
-  private static final int EXIT_CODE_USAGE = 2;
+== パラメータ付きオプションの処理
 
+[source,java]
+----
+public class HardWork {
   public static void main(String[] args) {
-    String algorithm = "MD5";
-    File file = null;
+    Integer count = null;
     for (int i = 0; i < args.length; i++) {
-      if ("-h".equals(args[i]) || "--help".equals(args[i])) {
-        usage(System.out);
-        System.exit(EXIT_CODE_OK);
-      } else if ("-V".equals(args[i])
-             || "--version".equals(args[i])) {
-        printVersion(System.out);
-        System.exit(EXIT_CODE_OK);
-      } else if ("-a".equals(args[i])
-             || "--algorithm".equals(args[i])) {
+      if ("-c".equals(args[i]) || "--count".equals(args[i])) {
         if (++i == args.length) {
           System.err.println(
-              "Missing parameter for option --algorithm: <algorithm>");
+              "Missing parameter for option --count: NUMBER");
           usage(System.err);
           System.exit(EXIT_CODE_USAGE);
         }
-        algorithm = args[i];
-      } else {
-        if (file != null) {
-          System.err.println("Unmatched argument: " + args[i]);
+        try {
+          count = Integer.parseInt(args[i]);
+        } catch (Exception ex) {
+          System.err.println(
+              "Invalid non-numeric value for --count: " + args[i]);
           usage(System.err);
           System.exit(EXIT_CODE_USAGE);
         }
-        file = new File(args[i]);
       }
-    }
-    if (file == null) {
-      System.err.println("Missing required parameter: <file>");
-      usage(System.err);
-      System.exit(EXIT_CODE_USAGE);
-    }
-    try {
-      byte[] fileContents = Files.readAllBytes(file.toPath());
-      byte[] digest = MessageDigest.getInstance(algorithm)
-              .digest(fileContents);
-      System.out.printf("%0" + (digest.length*2) + "x%n",
-              new BigInteger(1, digest));
-      System.exit(EXIT_CODE_OK);
-    } catch (Exception ex) {
-      ex.printStackTrace();
-      System.exit(EXIT_CODE_SOFTWARE);
-    }
-  }
+      //...
+----
 
-  private static void usage(PrintStream ps) {
-  }
+== Picocliでパラメータ付きオプション
 
-  private static void printVersion(PrintStream ps) {
-  }
-}
+[source,java]
+----
+public class Easy {
+  @Option(names = {"-c", "--count"})
+  Integer count;
+  //...
 ----
 
 
-== picocli使用
-[[CheckSum-application-picocli]]
-[source,java,width=100%]
-----
-@Command(name = "checksum", mixinStandardHelpOptions = true,
-      version = "checksum 4.0",
-  description = "Prints the checksum (MD5 by default) of a file to STDOUT.")
-class CheckSum implements Callable<Integer> {
 
-  @Parameters(index = "0",
-        description = "The file whose checksum to calculate.")
-  private File file;
-
-  @Option(names = {"-a", "--algorithm"},
-    description = "MD5, SHA-1, SHA-256, ...")
-  private String algorithm = "MD5";
-
-  public static void main(String... args) {
-    int exitCode = new CommandLine(new CheckSum()).execute(args);
-    System.exit(exitCode);
-  }
-
-  @Override
-  public Integer call() throws Exception {
-    byte[] fileContents = Files.readAllBytes(file.toPath());
-    byte[] digest = MessageDigest.getInstance(algorithm)
-            .digest(fileContents);
-    System.out.printf("%0" + (digest.length*2) + "x%n",
-            new BigInteger(1, digest));
-    return 0;
-  }
-}
-----
 
 
 
