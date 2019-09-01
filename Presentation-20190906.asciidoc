@@ -49,7 +49,7 @@ GraalVMはJavaで書かれた高性能のJVM
 * 埋め込み可能（例：JNIなしでJavaとRを組み合わせられる）
 * ネイティブイメージ：ahead-of-time(AOT)コンパイルしたアプリは単一の実行可能ファイルとして配布できる、一瞬で起動、メモリ使用の削減
 
-== GraalVMも弱点ある
+== GraalVMネイティブイメージの弱点
 
 下記の機能を使用するとき、コンフィギュレーションが必要:
 
@@ -79,6 +79,30 @@ Picocli is a command line parser that supports usage help with ANSI colors, auto
 === It's Also Like Magic!
 
 image::images/tenor.gif[]
+
+== 自作のコマンドライン処理
+
+[source,java]
+----
+public class Old {
+  public static void main(String[] args) {
+    boolean verbose = false;
+    for (int i = 0; i < args.length; i++) {
+      if ("-v".equals(args[i]) || "--verbose".equals(args[i])) {
+        verbose = true;
+      }
+      //...
+----
+
+== Picocliでオプションの定義
+
+[source,java]
+----
+public class New {
+  @Option(names = {"-v", "--verbose"})
+  boolean verbose;
+  //...
+----
 
 
 == コマンドラインアプリ自作
