@@ -36,7 +36,7 @@ Main-Class: org.myorg.myproject.MyApp
 
 === ソリューション２:ビルドツール
 
-* Appassembler Maven Plugin: https://www.mojohaus.org/appassembler
+* Maven Appassembler Plugin: https://www.mojohaus.org/appassembler
 * Gradle Application Plugin: https://docs.gradle.org/current/userguide/application_plugin.html
 
 それぞれ、ランチャースクリプトを含む配布zipまたはtarファイルを作成する。
@@ -65,7 +65,9 @@ JEP 343: Packaging Tool: https://jdk.java.net/jpackage/
 * ただし、結果的に、単一実行可能のファイルではなく、#ディレクトリーができる#
 
 
-== 実際に選ばれるソリューション？
+== Give up on Java?
+Java はコマンドラインアプリにふさわしくないのか？
+
 image::images/golang-gopher.png[]
 
 == Javaは絶滅しようとしているのか？
@@ -87,7 +89,7 @@ GraalVMはJavaで書かれた高性能のJVM
 [%step]
 * 多言語：JavaScript, Python, Ruby, R, JVMベース言語（Java, Scala, Groovy, Kotlin, Clojure）や LLVMベース言語（C と C++）
 * 埋め込み可能（例：JNIなしでJavaとRを組み合わせられる）
-* #ネイティブイメージ#：ahead-of-time(AOT)コンパイルしたアプリは単一の実行可能ファイルとして配布できる、一瞬で起動、メモリ使用の削減
+* #ネイティブイメージ#：ahead-of-time(AOT)コンパイルしたアプリは一瞬で起動、メモリ使用の削減、単一の実行可能ファイルとして配布できる！
 
 == GraalVMネイティブイメージの弱点
 
@@ -106,85 +108,105 @@ Picocliは、ほぼゼロのコードでJavaコマンドラインアプリケー
 * ANSIカラーの使用ヘルプメッセージ
 * コマンドラインのTAB補完
 * サブコマンド
-* 注釈とプログラムAPI
 * 機能豊富
 * #GraalVM-ready#
 
 
-[.notes]
---
-Picocli is a command line parser that supports usage help with ANSI colors, autocomplete and nested subcommands. It has an annotations API to create command line applications with almost no code, and a programmatic API for dynamic uses like creating Domain Specific Languages.
---
-
 === It's Also Like Magic!
-
 image::images/tenor.gif[]
 
-//== 他のライブラリの比較
+
+[%notitle]
+== Demo
+image::images/picoclidemo.png[]
+
+== 簡単
+[source,java]
+----
+public class Hi implements Runnable {
+  @Option(names = {"-u", "--user"}, required = true) String user;
+
+  public void run() {
+    System.out.printf("Hello, %s!%n", user);
+  }
+
+  public static void main(String[] args) {
+    System.exit(new CommandLine(new Hi()).execute(args));
+  }
+}
+----
+
+== パワフル
+
+* 注釈とプログラムAPI -> Groovy CliBuilderのようなDSL用
+* コマンドライン引数グループ
+----
+<cmd> ((-a | -b) [-x=<x> -y=<y>] | -z=<z>)
+----
+* 否定可能なオプション （ `--[no]verbose` ）
+* POXIX, GNU, Windows, その他のスタイル
+
+//== 自作のコマンドライン処理
 //
-//ToDo
-
-== 自作のコマンドライン処理
-
-[source,java]
-----
-public class Old {
-  public static void main(String[] args) {
-    boolean verbose = false;
-    for (int i = 0; i < args.length; i++) {
-      if ("-v".equals(args[i]) || "--verbose".equals(args[i])) {
-        verbose = true;
-      }
-      //...
-----
-
-== Picocliでオプションの定義
-
-[source,java]
-----
-public class New {
-  @Option(names = {"-v", "--verbose"})
-  boolean verbose;
-  //...
-----
-
-
-== パラメータ付きオプションの処理
-
-[source,java]
-----
-public class HardWork {
-  public static void main(String[] args) {
-    Integer count = null;
-    for (int i = 0; i < args.length; i++) {
-      if ("-c".equals(args[i]) || "--count".equals(args[i])) {
-        if (++i == args.length) {
-          System.err.println(
-              "Missing parameter for option --count: NUMBER");
-          usage(System.err);
-          System.exit(EXIT_CODE_USAGE);
-        }
-        try {
-          count = Integer.parseInt(args[i]);
-        } catch (Exception ex) {
-          System.err.println(
-              "Invalid non-numeric value for --count: " + args[i]);
-          usage(System.err);
-          System.exit(EXIT_CODE_USAGE);
-        }
-      }
-      //...
-----
-
-== Picocliでパラメータ付きオプション
-
-[source,java]
-----
-public class Easy {
-  @Option(names = {"-c", "--count"})
-  Integer count;
-  //...
-----
+//[source,java]
+//----
+//public class Old {
+//  public static void main(String[] args) {
+//    boolean verbose = false;
+//    for (int i = 0; i < args.length; i++) {
+//      if ("-v".equals(args[i]) || "--verbose".equals(args[i])) {
+//        verbose = true;
+//      }
+//      //...
+//----
+//
+//== Picocliでオプションの定義
+//
+//[source,java]
+//----
+//public class New {
+//  @Option(names = {"-v", "--verbose"})
+//  boolean verbose;
+//  //...
+//----
+//
+//
+//== パラメータ付きオプションの処理
+//
+//[source,java]
+//----
+//public class HardWork {
+//  public static void main(String[] args) {
+//    Integer count = null;
+//    for (int i = 0; i < args.length; i++) {
+//      if ("-c".equals(args[i]) || "--count".equals(args[i])) {
+//        if (++i == args.length) {
+//          System.err.println(
+//              "Missing parameter for option --count: NUMBER");
+//          usage(System.err);
+//          System.exit(EXIT_CODE_USAGE);
+//        }
+//        try {
+//          count = Integer.parseInt(args[i]);
+//        } catch (Exception ex) {
+//          System.err.println(
+//              "Invalid non-numeric value for --count: " + args[i]);
+//          usage(System.err);
+//          System.exit(EXIT_CODE_USAGE);
+//        }
+//      }
+//      //...
+//----
+//
+//== Picocliでパラメータ付きオプション
+//
+//[source,java]
+//----
+//public class Easy {
+//  @Option(names = {"-c", "--count"})
+//  Integer count;
+//  //...
+//----
 
 
 
