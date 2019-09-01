@@ -25,11 +25,11 @@ Remko Popma　（レムコ　ポプマ）
 
 image::images/caveman-with-laptop.png[]
 
-=== 実行可能JAR
+=== ソリューション1:実行可能JAR
 
 JVMが事前にインストール済みの必要ある
 
-=== Launch4J
+=== ソリューション2:Launch4J
 
 メリット:
 
@@ -39,10 +39,12 @@ JVMが事前にインストール済みの必要ある
 
 * パッケージサイズが大きい:~200MB
 
-=== JLink
+=== ソリューション3:JLink
 
 * Java9より、JPMS (Java Platform Module System) を導入
 * 自分のアプリに必要なJREモジュールのみ選択し、カスタムな最小のJREを作成可能
+
+=== ソリューション4:JPackage
 
 
 
