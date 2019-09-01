@@ -19,9 +19,9 @@ Remko Popma　（レムコ　ポプマ）
 
 == 問題は何？
 
-== 古代から人々は疑問に思っていた
+== 古代からJavaプログラマは疑問に思っていた
 
-どうやって、アプリケーションを単一の実行可能ファイルとして配布できるのか？
+どうやって、自分のコマンドラインアプリを単一の実行可能ファイルとして配布できるのか？
 
 image::images/caveman-with-laptop.png[]
 
@@ -49,6 +49,14 @@ GraalVMはJavaで書かれた高性能のJVM
 * 埋め込み可能（例：JNIなしでJavaとRを組み合わせられる）
 * ネイティブイメージ：ahead-of-time(AOT)コンパイルしたアプリは単一の実行可能ファイルとして配布できる、一瞬で起動、メモリ使用の削減
 
+== GraalVMも弱点ある
+
+下記の3つを使用するとき、コンフィギュレーションが必要:
+* リフレクション
+* リソース
+* ダイナミックプロキシ
+
+https://github.com/oracle/graal/blob/master/substratevm/LIMITATIONS.md
 
 == picocliとは何？
 
