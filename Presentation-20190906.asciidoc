@@ -1,6 +1,190 @@
-= GraalVM と picocliでコマンドラインアプリを作ろう
+= GraalVM と Picocliで ネイティブ コマンドラインアプリ を作ろう
+:icons: font
+:source-highlighter: highlightjs
+//:revealjs_showNotes: false
 
-== GraalVM とは何？
+// avg time in seconds per slide
+:revealjs_defaultTiming: 20
 
-== picocli とは何？
+[background-color="grey"]
+== ５秒で自己紹介
+Remko Popma　（レムコ　ポプマ）
 
+* オランダ人、２５年以上東京で滞在
+* 日興証券に勤務
+* Apache Log4j2 PCM
+* Apache Groovy コミッター
+* picocli 作成者
+
+
+== 問題は何？
+
+== 古代から人々は疑問に思っていた
+
+どうやって、アプリケーションを単一の実行可能ファイルとして配布できるのか？
+
+image::images/caveman-with-laptop.png[]
+
+== 最近のソリューション？
+image::images/golang-gopher.png[]
+
+== Javaは絶滅しようとしているのか？
+image::images/apocalypse.jpg[]
+
+== 救いは近い
+image::images/holygrail-MontyPython.jpeg[]
+
+== 救いは近い
+image::images/Holy_Grail.shutterstock_268713941.jpg[]
+
+=== GraalVM: It's Like Magic!
+image::images/mervyn-chan-RFXxBTHze_M-unsplash.jpg[]
+
+== GraalVMとは何？
+
+GraalVMはJavaで書かれた高性能のJVM
+
+[%step]
+* 多言語：JavaScript, Python, Ruby, R, JVMベース言語（Java, Scala, Groovy, Kotlin, Clojure）や LLVMベース言語（C と C++）
+* 埋め込み可能（例：JNIなしでJavaとRを組み合わせられる）
+* ネイティブイメージ：ahead-of-time(AOT)コンパイルしたアプリは単一の実行可能ファイルとして配布できる、一瞬で起動、メモリ使用の削減
+
+
+== picocliとは何？
+
+Picocliは、ほぼゼロのコードでJavaコマンドラインアプリケーションを作成するための１ファイルのフレームワーク
+
+* ANSIカラーの使用ヘルプメッセージ
+* コマンドラインのTAB補完
+* サブコマンド
+* 注釈とプログラムAPI
+* 機能豊富
+* GraalVM-ready
+
+
+[.notes]
+--
+Picocli is a command line parser that supports usage help with ANSI colors, autocomplete and nested subcommands. It has an annotations API to create command line applications with almost no code, and a programmatic API for dynamic uses like creating Domain Specific Languages.
+--
+
+=== It's Also Like Magic!
+
+image::images/tenor.gif[]
+
+
+== コマンドラインアプリ自作
+[[CheckSum-application-legacy]]
+[source,java,width=100%,height=100%]
+----
+public class CheckSumLegacy {
+  private static final int EXIT_CODE_OK = 0;
+  private static final int EXIT_CODE_SOFTWARE = 1;
+  private static final int EXIT_CODE_USAGE = 2;
+
+  public static void main(String[] args) {
+    String algorithm = "MD5";
+    File file = null;
+    for (int i = 0; i < args.length; i++) {
+      if ("-h".equals(args[i]) || "--help".equals(args[i])) {
+        usage(System.out);
+        System.exit(EXIT_CODE_OK);
+      } else if ("-V".equals(args[i])
+             || "--version".equals(args[i])) {
+        printVersion(System.out);
+        System.exit(EXIT_CODE_OK);
+      } else if ("-a".equals(args[i])
+             || "--algorithm".equals(args[i])) {
+        if (++i == args.length) {
+          System.err.println(
+              "Missing parameter for option --algorithm: <algorithm>");
+          usage(System.err);
+          System.exit(EXIT_CODE_USAGE);
+        }
+        algorithm = args[i];
+      } else {
+        if (file != null) {
+          System.err.println("Unmatched argument: " + args[i]);
+          usage(System.err);
+          System.exit(EXIT_CODE_USAGE);
+        }
+        file = new File(args[i]);
+      }
+    }
+    if (file == null) {
+      System.err.println("Missing required parameter: <file>");
+      usage(System.err);
+      System.exit(EXIT_CODE_USAGE);
+    }
+    try {
+      byte[] fileContents = Files.readAllBytes(file.toPath());
+      byte[] digest = MessageDigest.getInstance(algorithm)
+              .digest(fileContents);
+      System.out.printf("%0" + (digest.length*2) + "x%n",
+              new BigInteger(1, digest));
+      System.exit(EXIT_CODE_OK);
+    } catch (Exception ex) {
+      ex.printStackTrace();
+      System.exit(EXIT_CODE_SOFTWARE);
+    }
+  }
+
+  private static void usage(PrintStream ps) {
+  }
+
+  private static void printVersion(PrintStream ps) {
+  }
+}
+----
+
+
+== picocli使用
+[[CheckSum-application-picocli]]
+[source,java,width=100%]
+----
+@Command(name = "checksum", mixinStandardHelpOptions = true,
+      version = "checksum 4.0",
+  description = "Prints the checksum (MD5 by default) of a file to STDOUT.")
+class CheckSum implements Callable<Integer> {
+
+  @Parameters(index = "0",
+        description = "The file whose checksum to calculate.")
+  private File file;
+
+  @Option(names = {"-a", "--algorithm"},
+    description = "MD5, SHA-1, SHA-256, ...")
+  private String algorithm = "MD5";
+
+  public static void main(String... args) {
+    int exitCode = new CommandLine(new CheckSum()).execute(args);
+    System.exit(exitCode);
+  }
+
+  @Override
+  public Integer call() throws Exception {
+    byte[] fileContents = Files.readAllBytes(file.toPath());
+    byte[] digest = MessageDigest.getInstance(algorithm)
+            .digest(fileContents);
+    System.out.printf("%0" + (digest.length*2) + "x%n",
+            new BigInteger(1, digest));
+    return 0;
+  }
+}
+----
+
+
+
+//[.notes]
+//--
+//* tell anecdote
+//* make a point
+//--
+
+== ありがとうございました
+
+* https://www.graalvm.org/
+* https://github.com/remkop/picocli
+* https://picocli.info
+
+picocli を気に入ったら、GitHubで星icon:star-o[]をつけて、友達に連携してください！　icon:laugh-wink[]
+
+よろしくお願いします。
