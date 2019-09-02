@@ -149,8 +149,33 @@ image::images/icon.png[background, size=cover]
 * 否定可能なオプション （ `--[no]verbose` ）
 * POXIX, GNU, Windows, その他のスタイル
 
+
+=== picocliの日本語対応
+
+[source,java]
+----
+@Command(name = "日本語対応デモ", mixinStandardHelpOptions = true, usageHelpWidth = 60,
+   description = {"123456789012345678901234567890123456789012345678901234567890",
+                  "１２３４５６７８９０１２３４５６７８９０１２３４５６７８９０",
+                  "@|red 漢字|@、@|green ひらがな|@、@|blue カタカナ|@などはローマ字よりも幅が長い。Picocliはそういう文字に\"@|bold,blink ２倍の幅|@を与えます。"})
+public class JapaneseDemo implements Runnable {
+    @Override public void run() { }
+
+    public static void main(String[] args) {
+        new CommandLine(new JapaneseDemo()).execute(args);
+    }
+}
+----
+
+
+
 [background-iframe="https://picocli.info", background-interactive=true]
 == ドキュメンテーション
+
+== GraalVM-ready
+
+* アプリに合わせたreflect.jsonを生成する
+* アノテーションプロセサーがコンパイル時にreflect.jsonを生成する
 
 == Picocliがアノテーションとリフレクションを使用する
 
@@ -171,96 +196,14 @@ class CheckSum implements Callable<Integer> {
   private String algorithm = "MD5"; // リフレクションで値をセットする
 ----
 
-
-== GraalVM-ready
-
-* アプリに合わせたreflect.jsonを生成する
-* アノテーションプロセサーがコンパイル時にreflect.jsonを生成する
-
-== picocliの日本語対応
-
-* TODO show example usage message (width = 60), showing that picocli is Japanese double-width character-aware.
-
-[source,java]
-----
-@Command(name = "日本語対応デモ", mixinStandardHelpOptions = true, usageHelpWidth = 60,
-   description = {"123456789012345678901234567890123456789012345678901234567890",
-                  "１２３４５６７８９０１２３４５６７８９０１２３４５６７８９０",
-                  "@|red 漢字|@、@|green ひらがな|@、@|blue カタカナ|@などはローマ字よりも幅が長い。Picocliはそういう文字に\"@|bold,blink ２倍の幅|@を与えます。"})
-public class JapaneseDemo implements Runnable {
-    @Override public void run() { }
-
-    public static void main(String[] args) {
-        new CommandLine(new JapaneseDemo()).execute(args);
-    }
-}
-----
+== Create a native image
 
 
-//== 自作のコマンドライン処理
-//
-//[source,java]
-//----
-//public class Old {
-//  public static void main(String[] args) {
-//    boolean verbose = false;
-//    for (int i = 0; i < args.length; i++) {
-//      if ("-v".equals(args[i]) || "--verbose".equals(args[i])) {
-//        verbose = true;
-//      }
-//      //...
-//----
-//
-//== Picocliでオプションの定義
-//
-//[source,java]
-//----
-//public class New {
-//  @Option(names = {"-v", "--verbose"})
-//  boolean verbose;
-//  //...
-//----
-//
-//
-//== パラメータ付きオプションの処理
-//
-//[source,java]
-//----
-//public class HardWork {
-//  public static void main(String[] args) {
-//    Integer count = null;
-//    for (int i = 0; i < args.length; i++) {
-//      if ("-c".equals(args[i]) || "--count".equals(args[i])) {
-//        if (++i == args.length) {
-//          System.err.println(
-//              "Missing parameter for option --count: NUMBER");
-//          usage(System.err);
-//          System.exit(EXIT_CODE_USAGE);
-//        }
-//        try {
-//          count = Integer.parseInt(args[i]);
-//        } catch (Exception ex) {
-//          System.err.println(
-//              "Invalid non-numeric value for --count: " + args[i]);
-//          usage(System.err);
-//          System.exit(EXIT_CODE_USAGE);
-//        }
-//      }
-//      //...
-//----
-//
-//== Picocliでパラメータ付きオプション
-//
-//[source,java]
-//----
-//public class Easy {
-//  @Option(names = {"-c", "--count"})
-//  Integer count;
-//  //...
-//----
+== 結論
 
+GraalVMの用意をしましょう！
 
-
+全ての `main` クラスはpicocliに値する！
 
 
 
