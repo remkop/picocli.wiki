@@ -235,13 +235,15 @@ sys     0m0.016s
 //^_（上記の数値はWindows Subsystem for Linux上で実行した結果）_^
 
 
-== picocli機能
+== picocliは奥が深い
+
+目立つ機能もあり
 
 * ANSIカラーの使用ヘルプメッセージ
 * コマンドラインのTAB補完
 * サブコマンド
-* 機能豊富
 * #GraalVM-ready#
+* 機能豊富
 
 
 == 簡単
