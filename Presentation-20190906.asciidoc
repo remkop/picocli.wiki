@@ -181,6 +181,21 @@ class CheckSum implements Callable<Integer> {
 
 * TODO show example usage message (width = 60), showing that picocli is Japanese double-width character-aware.
 
+[source,java]
+----
+@Command(name = "日本語対応デモ", mixinStandardHelpOptions = true, usageHelpWidth = 60,
+   description = {"123456789012345678901234567890123456789012345678901234567890",
+                  "１２３４５６７８９０１２３４５６７８９０１２３４５６７８９０１２３４５６７８９０",
+                  "@|red 漢字|@、@|green ひらがな|@、@|blue カタカナ|@などはローマ字よりも幅が長い。Picocliはそういう文字に\"@|bold,blink ２倍の幅|@を与えます。"})
+public class JapaneseDemo implements Runnable {
+    @Override public void run() { }
+
+    public static void main(String[] args) {
+        new CommandLine(new JapaneseDemo()).execute(args);
+    }
+}
+----
+
 
 //== 自作のコマンドライン処理
 //
