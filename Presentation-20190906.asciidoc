@@ -124,7 +124,8 @@ image::images/picoclidemo.png[]
 [source,java]
 ----
 public class Hi implements Runnable {
-  @Option(names = {"-u", "--user"}, required = true) String user;
+  @Option(names = {"-u", "--user"}, required = true)
+  String user;
 
   public void run() {
     System.out.printf("Hello, %s!%n", user);
@@ -136,15 +137,25 @@ public class Hi implements Runnable {
 }
 ----
 
-== パワフル
+== 強力無比
+image::images/icon.png[background, size=cover]
 
-* 注釈とプログラムAPI -> Groovy CliBuilderのようなDSL用
+* アノテーションAPIとプログラムAPI -> Groovy CliBuilderのようなDSL用
 * コマンドライン引数グループ
 ----
 <cmd> ((-a | -b) [-x=<x> -y=<y>] | -z=<z>)
 ----
+
 * 否定可能なオプション （ `--[no]verbose` ）
 * POXIX, GNU, Windows, その他のスタイル
+
+[background-iframe="https://picocli.info", background-interactive=true]
+== ドキュメンテーション
+
+== GraalVM-ready
+
+* アプリに合わせたreflect.jsonを生成する
+* アノテーションプロセサーがコンパイル時にreflect.jsonを生成する
 
 //== 自作のコマンドライン処理
 //
