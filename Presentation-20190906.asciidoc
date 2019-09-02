@@ -185,7 +185,7 @@ class CheckSum implements Callable<Integer> {
 ----
 @Command(name = "日本語対応デモ", mixinStandardHelpOptions = true, usageHelpWidth = 60,
    description = {"123456789012345678901234567890123456789012345678901234567890",
-                  "１２３４５６７８９０１２３４５６７８９０１２３４５６７８９０１２３４５６７８９０",
+                  "１２３４５６７８９０１２３４５６７８９０１２３４５６７８９０",
                   "@|red 漢字|@、@|green ひらがな|@、@|blue カタカナ|@などはローマ字よりも幅が長い。Picocliはそういう文字に\"@|bold,blink ２倍の幅|@を与えます。"})
 public class JapaneseDemo implements Runnable {
     @Override public void run() { }
