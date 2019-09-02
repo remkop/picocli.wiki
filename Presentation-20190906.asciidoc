@@ -176,10 +176,10 @@ class CheckSum implements Callable<Integer> {
 
 ----
 /usr/lib/jvm/graalvm/bin/native-image -cp \
- picocli-4.0.3.jar:picocli-4.0.3-tests.jar \
- -H:ReflectionConfigurationFiles=demo-reflect.json \
- -H:+ReportUnsupportedElementsAtRuntime \
- --static --no-server -H:Name=picoclidemo  picocli.Demo
+  picocli-4.0.3.jar:picocli-4.0.3-tests.jar \
+  -H:ReflectionConfigurationFiles=demo-reflect.json \
+  -H:+ReportUnsupportedElementsAtRuntime \
+  --static --no-server -H:Name=picoclidemo  picocli.Demo
 ----
 
 == コンパイルは時間かかる
