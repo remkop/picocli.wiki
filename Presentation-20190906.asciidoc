@@ -143,7 +143,7 @@ https://github.com/oracle/graal/blob/master/substratevm/LIMITATIONS.md
 
 == picocliとは何？
 
-picocliは、ほぼゼロのコードでJavaコマンドラインアプリケーションを作成するための１ファイルのフレームワーク
+picocliは、ANSIカラー、TAB補完、サブコマンドなどを備えたCLIアプリケーションを簡単に作成するための最新のライブラリおよびフレームワーク
 
 
 == picocliがアノテーションと　リフレクションを使用する
@@ -165,7 +165,7 @@ class CheckSum implements Callable<Integer> {
   private String algorithm = "MD5"; // リフレクションで値をセットする
 ----
 
-== GraalVM-ready
+== GraalVMの用意完了
 
 * picocliがアプリに合わせたreflect.jsonを生成する
 * ネイティブイメージ作成ユーティリティはJAR内の `/META-INF/native-image/.../reflect.json` があれば、その他の設定は不要
@@ -280,11 +280,14 @@ image::images/icon.png[background, size=cover]
 
 [source,java]
 ----
-@Command(name = "日本語対応デモ", mixinStandardHelpOptions = true, usageHelpWidth = 60,
+@Command(name = "日本語対応デモ", mixinStandardHelpOptions = true,
+  usageHelpWidth = 60,
   description = {
-      "123456789012345678901234567890123456789012345678901234567890",
-      "１２３４５６７８９０１２３４５６７８９０１２３４５６７８９０",
-      "@|red 漢字|@、@|green ひらがな|@、@|blue カタカナ|@などはローマ字よりも幅が長い。Picocliはそういう文字に@|bold,blink ２倍の幅|@を与えます。"})
+    "123456789012345678901234567890123456789012345678901234567890",
+    "１２３４５６７８９０１２３４５６７８９０１２３４５６７８９０",
+    "@|red 漢字|@、@|green ひらがな|@、@|blue カタカナ|@などは" +
+        "ローマ字よりも幅が長い。Picocliはそういう文字に" +
+        "@|bold,blink ２倍の幅|@を与えます。"})
 public class JapaneseDemo implements Runnable {
     @Override public void run() { }
 
