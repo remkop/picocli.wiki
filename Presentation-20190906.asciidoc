@@ -28,7 +28,7 @@ image::images/caveman-with-laptop.png[]
 == JavaにはJVMが必要
 
 * MavenやGradleのビルドツールはランチャースクリプトを含む配布zipまたはtarファイルを作成できるが、#JVMが事前にインストール済みの必要がある#
-* Launch4Jはアプリと一緒にJREバンドル可能（~200MB）
+* Launch4Jはアプリと一緒にJREバンドル可能。しかし、サイズは大きい：~200MB
 * JLinkやJPackageはカスタムな最小のJREを作成可能（例：HelloWorld CLI + JRE = #~21MB#）が、単一実行可能のファイルではなく、#ディレクトリーができる#
 
 //=== ソリューション１: 実行可能JAR
@@ -143,16 +143,10 @@ https://github.com/oracle/graal/blob/master/substratevm/LIMITATIONS.md
 
 == picocliとは何？
 
-Picocliは、ほぼゼロのコードでJavaコマンドラインアプリケーションを作成するための１ファイルのフレームワーク
+picocliは、ほぼゼロのコードでJavaコマンドラインアプリケーションを作成するための１ファイルのフレームワーク
 
 
-== GraalVM-ready
-
-* picocliがアプリに合わせたreflect.jsonを生成する
-* `META-INF/native-image/.../reflect.json` を含むJARは、ネイティブイメージを作りやすい
-* picocliのアノテーションプロセサーがコンパイル時にreflect.jsonを生成する
-
-== picocliがアノテーションとリフレクションを使用する
+== picocliがアノテーションと　リフレクションを使用する
 
 [source,java]
 ----
@@ -162,23 +156,30 @@ Picocliは、ほぼゼロのコードでJavaコマンドラインアプリケー
   description = "Prints the checksum (MD5 by default) of a file to STDOUT.")
 class CheckSum implements Callable<Integer> {
 
-  @Parameters(index = "0",
-        description = "The file whose checksum to calculate.")
-  private File file; // リフレクションで値をセットする
+  @Parameters(arity = "1..*",
+        description = "The files whose checksum to calculate.")
+  private File[] files; // リフレクションで値をセットする
 
   @Option(names = {"-a", "--algorithm"}, // リフレクションでオプション名を読む
     description = "MD5, SHA-1, SHA-256, ...")
   private String algorithm = "MD5"; // リフレクションで値をセットする
 ----
 
+== GraalVM-ready
+
+* picocliがアプリに合わせたreflect.jsonを生成する
+* ネイティブイメージ作成ユーティリティはJAR内の `/META-INF/native-image/.../reflect.json` があれば、その他の設定は不要
+* picocliのアノテーションプロセサーがコンパイル時に `/META-INF/native-image/.../reflect.json` を生成する
+* あなたのJARは最初からGraalVMの準備完了！
+
 == ネイティブイメージを作ろう
 
 ----
 /usr/lib/jvm/graalvm/bin/native-image -cp \
-  picocli-4.0.3.jar:picocli-4.0.3-tests.jar:picocli-codegen-4.0.3.jar \
-  -H:ReflectionConfigurationFiles=demo-reflect.json \
-  -H:+ReportUnsupportedElementsAtRuntime \
-  --static --no-server -H:Name=picoclidemo  picocli.Demo
+ picocli-4.0.3.jar:picocli-4.0.3-tests.jar:picocli-codegen-4.0.3.jar\
+ -H:ReflectionConfigurationFiles=demo-reflect.json \
+ -H:+ReportUnsupportedElementsAtRuntime \
+ --static --no-server -H:Name=picoclidemo  picocli.Demo
 ----
 
 == コンパイルは時間かかる
