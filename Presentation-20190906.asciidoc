@@ -176,7 +176,7 @@ class CheckSum implements Callable<Integer> {
 
 ----
 /usr/lib/jvm/graalvm/bin/native-image -cp \
- picocli-4.0.3.jar:picocli-4.0.3-tests.jar:picocli-codegen-4.0.3.jar\
+ picocli-4.0.3.jar:picocli-4.0.3-tests.jar \
  -H:ReflectionConfigurationFiles=demo-reflect.json \
  -H:+ReportUnsupportedElementsAtRuntime \
  --static --no-server -H:Name=picoclidemo  picocli.Demo
@@ -185,22 +185,22 @@ class CheckSum implements Callable<Integer> {
 == コンパイルは時間かかる
 
 ----
-[picoclidemo:563]    classlist:   3,547.08 ms
-[picoclidemo:563]        (cap):   3,119.32 ms
-[picoclidemo:563]        setup:   5,122.84 ms
-[picoclidemo:563]   (typeflow):   9,464.71 ms
-[picoclidemo:563]    (objects):   5,789.53 ms
-[picoclidemo:563]   (features):     384.79 ms
-[picoclidemo:563]     analysis:  15,888.58 ms
-[picoclidemo:563]     (clinit):     238.91 ms
-[picoclidemo:563]     universe:     685.67 ms
-[picoclidemo:563]      (parse):   1,942.01 ms
-[picoclidemo:563]     (inline):   2,636.79 ms
-[picoclidemo:563]    (compile):  17,624.08 ms
-[picoclidemo:563]      compile:  23,033.64 ms
-[picoclidemo:563]        image:   1,315.12 ms
-[picoclidemo:563]        write:     569.63 ms
-[picoclidemo:563]      [total]:  50,506.67 ms
+[picoclidemo:733]    classlist:   3,788.00 ms
+[picoclidemo:733]        (cap):   2,897.81 ms
+[picoclidemo:733]        setup:   4,810.43 ms
+[picoclidemo:733]   (typeflow):   8,677.54 ms
+[picoclidemo:733]    (objects):   6,001.72 ms
+[picoclidemo:733]   (features):     370.74 ms
+[picoclidemo:733]     analysis:  15,289.27 ms
+[picoclidemo:733]     (clinit):     274.02 ms
+[picoclidemo:733]     universe:     712.12 ms
+[picoclidemo:733]      (parse):   1,528.12 ms
+[picoclidemo:733]     (inline):   2,602.84 ms
+[picoclidemo:733]    (compile):  16,718.11 ms
+[picoclidemo:733]      compile:  21,700.06 ms
+[picoclidemo:733]        image:   1,227.13 ms
+[picoclidemo:733]        write:     560.41 ms
+[picoclidemo:733]      [total]:  48,357.00 ms
 ----
 
 == コンパイル結果
