@@ -152,10 +152,35 @@ image::images/icon.png[background, size=cover]
 [background-iframe="https://picocli.info", background-interactive=true]
 == ドキュメンテーション
 
+== Picocliがアノテーションとリフレクションを使用する
+
+[source,java]
+----
+// リフレクションでコマンド名、バージョン情報、記述などを読む
+@Command(name = "checksum", mixinStandardHelpOptions = true,
+      version = "checksum 4.0",
+  description = "Prints the checksum (MD5 by default) of a file to STDOUT.")
+class CheckSum implements Callable<Integer> {
+
+  @Parameters(index = "0",
+        description = "The file whose checksum to calculate.")
+  private File file; // リフレクションで値をセットする
+
+  @Option(names = {"-a", "--algorithm"}, // リフレクションでオプション名を読む
+    description = "MD5, SHA-1, SHA-256, ...")
+  private String algorithm = "MD5"; // リフレクションで値をセットする
+----
+
+
 == GraalVM-ready
 
 * アプリに合わせたreflect.jsonを生成する
 * アノテーションプロセサーがコンパイル時にreflect.jsonを生成する
+
+== picocliの日本語対応
+
+* TODO show example usage message (width = 60), showing that picocli is Japanese double-width character-aware.
+
 
 //== 自作のコマンドライン処理
 //
