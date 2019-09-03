@@ -167,7 +167,7 @@ class CheckSum implements Callable<Integer> {
 
 == GraalVMの用意完了
 
-* picocliがアプリに合わせたreflect.jsonを生成する
+* picocli-codegenがreflect.jsonを生成する
 * ネイティブイメージ作成ユーティリティはJAR内の `/META-INF/native-image/.../reflect.json` があれば、その他の設定は不要
 * picocliのアノテーションプロセサーがコンパイル時に `/META-INF/native-image/.../reflect.json` を生成する
 * あなたのJARは最初からGraalVMの準備完了！
@@ -242,7 +242,7 @@ sys     0m0.016s
 * ANSIカラーの使用ヘルプメッセージ
 * コマンドラインのTAB補完
 * サブコマンド
-* #GraalVM-ready#
+* GraalVM, Spring Boot, Micronaut, JLine, Bash, ZSH, 色々と統合しやすい
 * 機能豊富
 
 
