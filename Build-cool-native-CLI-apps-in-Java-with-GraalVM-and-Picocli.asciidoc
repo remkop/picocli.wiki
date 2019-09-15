@@ -2,6 +2,13 @@
 
 Putting Java Back on the Map for CLI Apps.
 
+The https://golang.org/[go] programming language has become popular for writing command line applications. There may be many reasons for this but one aspect where Go shines is the ability to compile a program to a single native executable file for many platforms. This makes the program much easier to distribute. 
+
+Java programs have traditionally been hard to distribute because they require a Java Virtual Machine to be installed on the target machine. Bundling a JVM with the application is possible but adds some 200MB to the package size. The Java Module System (JPMS) introduced in Java 9 has reduced the JVM size to an impressive 30-40MB, but the resulting package is an installer, not a single executable file. We don’t want to distribute an installer for every command line utility. 
+
+
+----
+
 If you look at articles like https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8[this], it is interesting to see why Java is not considered a nice language to create command line applications in.
 
 Key point: Java devs want to be able to create a single executable.
