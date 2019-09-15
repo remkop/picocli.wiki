@@ -10,7 +10,7 @@ The https://golang.org/[go] programming language has become popular for writing 
 
 Java programs have traditionally been hard to distribute because they require a Java Virtual Machine to be installed on the target machine. Bundling a JVM with the application is possible but adds some 200MB to the package size. 
 
-The Java Module System (JPMS) introduced in Java 9 has reduced the JVM size to an impressive 30-40MB, but the resulting package is an installer, not a single executable file. We don’t want to distribute an installer for every command line utility. Fortunately we can do better. 
+Java 9 introduced the Java Module System (JPMS) and the `jlink` utility which allows an application to create a custom, minimized, JVM, reducing its size to an impressive 30-40MB. JEP-123456 is now in preview to create an installer, but the resulting package is an installer, not a single executable file. We don’t want to distribute an installer for every command line utility. Fortunately we can do better. 
 
 == A concrete use case
 
