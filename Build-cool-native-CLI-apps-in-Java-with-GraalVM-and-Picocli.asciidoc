@@ -1,20 +1,53 @@
-= Build cool native CLI apps in Java with GraalVM and Picocli
+= GraalVM in Practice: Build Cool Native CLI Apps in Java with GraalVM and Picocli
 
 (Work in progress)
 
 Putting Java Back on the Map for CLI Apps.
 
-== The dream: Java executables
+== The Dream: Java Executables
 
 The https://golang.org/[go] programming language has become popular for writing command line applications. There may be many reasons for this but one aspect where Go shines is the ability to compile a program to a single native executable file for many platforms. This makes the program much easier to distribute. 
 
 Java programs have traditionally been hard to distribute because they require a Java Virtual Machine to be installed on the target machine. Bundling a JVM with the application is possible but adds some 200MB to the package size. 
 
-Java 9 introduced the Java Module System (JPMS) and the `jlink` utility which allows an application to create a custom, minimized, JVM, reducing its size to an impressive 30-40MB. JEP-123456 is now in preview to create an installer, but the resulting package is an installer, not a single executable file. We don’t want to distribute an installer for every command line utility. Fortunately we can do better. 
+Java 9 introduced the Java Module System (JPMS) and the `jlink` utility which allows an application to create a custom, minimized, JVM, reducing its size to an impressive 30-40MB. https://openjdk.java.net/jeps/343[JEP 343: Packaging Tool] is now in preview to create an installer, but the resulting package is an installer, not a single executable file. We don’t want to distribute an installer for every command line utility. Fortunately, with GraalVM we can do better. 
 
-== A concrete use case
+== A Concrete Use Case
 
 Let’s take a concrete example of a command line utility that we will write in Java and distribute as a single executable. 
+
+
+
+[source,java]
+----
+@Command(name = "checksum", mixinStandardHelpOptions = true, version = "checksum 4.0",
+         description = "Prints the checksum (MD5 by default) of a file to STDOUT.")
+class CheckSum implements Callable<Integer> {
+
+    @Parameters(index = "0", description = "The file whose checksum to calculate.")
+    private File file;
+
+    @Option(names = {"-a", "--algorithm"}, description = "MD5, SHA-1, SHA-256, ...")
+    private String algorithm = "MD5";
+
+    // this example implements Callable, so parsing, error handling and handling user
+    // requests for usage help or version help can be done with one line of code.
+    public static void main(String... args) {
+        int exitCode = new CommandLine(new CheckSum()).execute(args);
+        System.exit(exitCode);
+    }
+
+    @Override
+    public Integer call() throws Exception { // your business logic goes here...
+        byte[] fileContents = Files.readAllBytes(file.toPath());
+        byte[] digest = MessageDigest.getInstance(algorithm).digest(fileContents);
+        System.out.printf("%0" + (digest.length*2) + "x%n", new BigInteger(1, digest));
+        return 0;
+    }
+}
+----
+
+
 
 
 If you look at articles like https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8[this], it is interesting to see why Java is not considered a nice language to create command line applications in.
