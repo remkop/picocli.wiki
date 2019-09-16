@@ -30,10 +30,14 @@ $ checksum -a sha1 hi.txt
 55ca6286e3e4f4fba5d0448333fa99fc5a404a73
 ----
 
+=== Be Helpful
+
 We made a trade-off: by choosing a command line interface (CLI)
 instead of a graphical user interface (GUI), we made our application less easy to learn to use for new users. We can partially make up for that by providing excellent online help. 
 
-Our application should show a usage help message when the user requests help with the `-h` or `--help` option, or when invalid user input is specified.  
+Our application should show a usage help message when the user requests help with the `-h` or `--help` option, or when invalid user input is specified.
+
+The devil is in the details though. When the user requests help, the application should print the usage help message to standard output. This allows users to pipe the output to another tool like `grep` or `less`. On the other hand, on invalid input, the error message and usage help message should be printed to the standard error stream: in case the output of our program is redirected to another program for further processing, we don’t want the error message to disrupt things.
 
 The usage help message looks something like this:
 
