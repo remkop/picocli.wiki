@@ -37,7 +37,13 @@ instead of a graphical user interface (GUI), we made our application less easy t
 
 Our application should show a usage help message when the user requests help with the `-h` or `--help` option, or when invalid user input is specified.
 
+==== Awesome Help
+
 The devil is in the details though. When the user requests help, the application should print the usage help message to standard output. This allows users to pipe the output to another tool like `grep` or `less`. On the other hand, on invalid input, the error message and usage help message should be printed to the standard error stream: in case the output of our program is redirected to another program for further processing, we don’t want the error message to disrupt things.
+
+==== Colors
+
+We can make our application more user-friendly by using colors on supported platforms. This doesn’t just look good, it also reduces the cognitive load on the user: the contrast make the important information like commands, options, and parameters stand out from the surrounding text.
 
 The usage help message looks something like this:
 
