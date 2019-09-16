@@ -8,9 +8,9 @@ Putting Java Back on the Map for CLI Apps.
 
 The https://golang.org/[go] programming language has become popular for writing command line applications. There may be many reasons for this but one aspect where Go shines is the ability to compile a program to a single native executable file for many platforms. This makes the program much easier to distribute. 
 
-Java programs have traditionally been hard to distribute because they require a Java Virtual Machine to be installed on the target machine. Bundling a JVM with the application is possible but adds some 200MB to the package size. 
+Java programs have traditionally been hard to distribute because they require a Java Virtual Machine to be installed on the target machine. It is possible to bundle a JVM with the application but that adds some 200MB to the package size. 
 
-Java 9 introduced the Java Module System (JPMS) and the `jlink` utility which allows an application to create a custom, minimized, JVM, reducing its size to an impressive 30-40MB. https://openjdk.java.net/jeps/343[JEP 343: Packaging Tool] is now in preview to create an installer, but the resulting package is an installer, not a single executable file. We don’t want to distribute an installer for every command line utility. Fortunately, with GraalVM we can do better. 
+Things got a bit better with the Java Module System (JPMS) introduced in Java 9: the https://docs.oracle.com/javase/9/tools/jlink.htm#JSWOR-GUID-CECAC52B-CFEE-46CB-8166-F17A8E9280E9[`jlink`] utility allows an application to create a custom, minimized, JVM, which can be as small as 30-40MB. https://openjdk.java.net/jeps/343[JEP 343: Packaging Tool] is now in preview to create an installer, but the resulting package is an installer, not a single executable file. We don’t want to distribute an installer for every command line utility. Fortunately, with GraalVM we can do even better. 
 
 == A Concrete Use Case
 
@@ -18,7 +18,7 @@ Let’s take a concrete example of a command line utility that we will write in 
 
 We will build a `checksum` CLI application, that takes a named option `-a` or `--algorithm`, and a positional parameter, which is the file whose checksum to compute. 
 
-
+We want our users to be able to use our Java `checksum` application just like they use applications written in C++ or other languages. Something like this:
 
 ----
 $ echo "hi" > hi.txt
@@ -30,9 +30,14 @@ $ checksum -a sha1 hi.txt
 55ca6286e3e4f4fba5d0448333fa99fc5a404a73
 ----
 
+We made a trade-off: by choosing a command line interface (CLI)
+instead of a graphical user interface (GUI), we made our application less easy to learn to use for new users. We can partially make up for that by providing excellent online help. 
+
+Our application should show a usage help message when the user requests help with the `-h` or `--help` option, or when invalid user input is specified.  
+
 The usage help message looks something like this:
 
-image::images/checksum-help-ja.png[width=100%]
+image::https://github.com/remkop/presentations/blob/master/docs/20190906/images/checksum-help-ja.png[width=100%]
 
 
 You’d think this would require a lot of code to accomplish, but the below is sufficient to do all the above. 
