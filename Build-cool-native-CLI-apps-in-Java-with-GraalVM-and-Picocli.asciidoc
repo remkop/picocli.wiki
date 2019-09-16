@@ -16,7 +16,7 @@ Java 9 introduced the Java Module System (JPMS) and the `jlink` utility which al
 
 Let’s take a concrete example of a command line utility that we will write in Java and distribute as a single executable. 
 
-We will build a `checksum`CLI application 
+We will build a `checksum` CLI application, that takes a named option `-a` or `--algorithm`, and a positional parameter, which is the file whose checksum to compute. 
 
 
 
@@ -29,6 +29,14 @@ $ checksum -a md5 hi.txt
 $ checksum -a sha1 hi.txt
 55ca6286e3e4f4fba5d0448333fa99fc5a404a73
 ----
+
+The usage help message looks something like this:
+
+image::images/checksum-help-ja.png[width=100%]
+
+
+You’d think this would require a lot of code to accomplish, but the below is sufficient to do all the above. 
+
 
 [source,java]
 ----
