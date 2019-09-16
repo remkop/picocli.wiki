@@ -16,7 +16,19 @@ Java 9 introduced the Java Module System (JPMS) and the `jlink` utility which al
 
 Let’s take a concrete example of a command line utility that we will write in Java and distribute as a single executable. 
 
+We will build a `checksum`CLI application 
 
+
+
+----
+$ echo "hi" > hi.txt
+
+$ checksum -a md5 hi.txt
+764efa883dda1e11db47671c4a3bbd9e
+
+$ checksum -a sha1 hi.txt
+55ca6286e3e4f4fba5d0448333fa99fc5a404a73
+----
 
 [source,java]
 ----
