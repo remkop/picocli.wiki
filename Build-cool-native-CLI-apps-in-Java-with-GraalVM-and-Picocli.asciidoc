@@ -6,7 +6,9 @@ Putting Java Back on the Map for CLI Apps.
 
 == The Dream: Java Executables
 
-The https://golang.org/[go] programming language has become popular for writing command line applications. There may be many reasons for this but one aspect where Go shines is the ability to compile a program to a single native executable file for many platforms. This makes the program much easier to distribute. 
+https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8[This] article was an eye-opener for me. Go is eating Java’s CLI lunch!
+
+The https://golang.org/[Go] programming language has become popular for writing command line applications. There may be many reasons for this but one aspect where Go shines is the ability to compile a program to a single native executable file for many platforms. This makes the program much easier to distribute. 
 
 Java programs have traditionally been hard to distribute because they require a Java Virtual Machine to be installed on the target machine. It is possible to bundle a JVM with the application but that adds some 200MB to the package size. 
 
@@ -35,13 +37,13 @@ $ checksum -a sha1 hi.txt
 We made a trade-off: by choosing a command line interface (CLI)
 instead of a graphical user interface (GUI), we made our application less easy to learn to use for new users. We can partially make up for that by providing excellent online help. 
 
-Our application should show a usage help message when the user requests help with the `-h` or `--help` option, or when invalid user input is specified.
+Our application should show a usage help message when the user requests help with the `-h` or `--help` option, or when invalid user input is specified. We will also show version information when requested with `-V` or `--version`.
 
-==== Awesome Help
+==== Work Well with Others 
 
 The devil is in the details though. When the user requests help, the application should print the usage help message to standard output. This allows users to pipe the output to another tool like `grep` or `less`. On the other hand, on invalid input, the error message and usage help message should be printed to the standard error stream: in case the output of our program is redirected to another program for further processing, we don’t want the error message to disrupt things.
 
-==== Colors
+==== Awesome Help
 
 We can make our application more user-friendly by using colors on supported platforms. This doesn’t just look good, it also reduces the cognitive load on the user: the contrast make the important information like commands, options, and parameters stand out from the surrounding text.
 
@@ -81,28 +83,3 @@ class CheckSum implements Callable<Integer> {
     }
 }
 ----
-
-
-
-
-If you look at articles like https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8[this], it is interesting to see why Java is not considered a nice language to create command line applications in.
-
-Key point: Java devs want to be able to create a single executable.
-
-Packaging! What are your options?
-
-* build tool plugins: https://www.mojohaus.org/appassembler/[appassembler-maven-plugin] and https://docs.gradle.org/current/userguide/application_plugin.html[Gradle Application plugin] create a distribution zip or tar file with launcher scripts. Requires a JRE to be installed on the target machine.
-* http://launch4j.sourceforge.net/docs.html[launch4j] and JDK 8 https://docs.oracle.com/javase/8/docs/technotes/tools/windows/javapackager.html[javapackage] can create a native launcher executable. Can bundle a JRE (~200MB) or use a pre-installed one. 
-* Java 9 introduced the JPMS module system and it is now possible to use https://docs.oracle.com/javase/9/tools/jlink.htm#JSWOR-GUID-CECAC52B-CFEE-46CB-8166-F17A8E9280E9[jlink] to create a custom light-weight JRE with only the necessary modules. JLink also generates launcher scripts. (JLink can be https://medium.com/azulsystems/using-jlink-to-build-java-runtimes-for-non-modular-applications-9568c5e70ef4[used] for non-modular apps.)
-* https://jdk.java.net/jpackage/[jpackage] (early access build) https://openjdk.java.net/jeps/343[JEP 343: Packaging Tool]. JPackage can take the custom light-weight JRE produced by JLink and create an installer and a native application launcher. The result is not a single executable but a Java "application image" that is a single directory in the filesystem containing the native application launcher, resources and configuration files, and the custom light-weight JRE runtime image (including the application modules) produced by JLink. See also https://www.infoq.com/news/2019/03/jep-343-jpackage/[this InfoQ article]. Gradle users may like these plugins: https://badass-runtime-plugin.beryx.org/releases/latest/[org.beryx Badass Runtime Plugin] and https://badass-jlink-plugin.beryx.org/releases/latest/[org.beryx Badass JLink Plugin].
-* https://www.graalvm.org/docs/reference-manual/aot-compilation/[GraalVM native-image] allows you to ahead-of-time compile Java code to a standalone executable, called a native image. This executable includes the application, the libraries, the JDK and does not run on the Java VM, but includes necessary components like memory management and thread scheduling from a different virtual machine, called “Substrate VM”. Substrate VM is the name for the runtime components (like the deoptimizer, garbage collector, thread scheduling etc.). The resulting program has faster startup time and lower runtime memory overhead compared to a Java VM. 
-
-// * https://en.wikipedia.org/wiki/Service_wrapper[service wrapper]? Wrapper program to run your Java program as a Windows Service or Unix Daemon. Not discussed in more detail in this article.
-
-
-
-https://steveperkins.com/using-java-9-modularization-to-ship-zero-dependency-native-apps/
-
-
-
-The native launcher is nice, but this is not a single executable.
