@@ -8,6 +8,8 @@ Putting Java Back on the Map for CLI Apps.
 
 https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8[This] article was an eye-opener for me. Go is eating Java’s CLI lunch!
 
+image::https://discoverycenteramarillo.org/wp-content/uploads/2018/12/BattleOfTheTitansLogo-e1545613656730.png[]
+
 The https://golang.org/[Go] programming language has become popular for writing command line applications. There may be many reasons for this but one aspect where Go shines is the ability to compile a program to a single native executable file for many platforms. This makes the program much easier to distribute. 
 
 Java programs have traditionally been hard to distribute because they require a Java Virtual Machine to be installed on the target machine. It is possible to bundle a JVM with the application but that adds some 200MB to the package size. 
