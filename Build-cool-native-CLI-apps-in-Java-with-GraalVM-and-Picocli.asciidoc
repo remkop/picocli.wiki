@@ -1,6 +1,6 @@
 = GraalVM in Practice: Build Cool Native CLI Apps in Java with GraalVM and Picocli
 
-(Work in progress)
+== (Work in progress)
 
 Putting Java Back on the Map for CLI Apps.
 
@@ -10,11 +10,15 @@ https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8[This
 
 image::https://discoverycenteramarillo.org/wp-content/uploads/2018/12/BattleOfTheTitansLogo-e1545613656730.png[]
 
-The https://golang.org/[Go] programming language has become popular for writing command line applications. There may be many reasons for this but one aspect where Go shines is the ability to compile a program to a single native executable file for many platforms. This makes the program much easier to distribute. 
+The https://golang.org/[Go] programming language has become popular for writing command line applications. There may be many reasons for this, but one aspect where Go shines is the ability to compile a program to a single native executable file for many platforms. This makes the program much easier to distribute. 
 
 Java programs have traditionally been hard to distribute because they require a Java Virtual Machine to be installed on the target machine. It is possible to bundle a JVM with the application but that adds some 200MB to the package size. 
 
-Things got a bit better with the Java Module System (JPMS) introduced in Java 9: the https://docs.oracle.com/javase/9/tools/jlink.htm#JSWOR-GUID-CECAC52B-CFEE-46CB-8166-F17A8E9280E9[`jlink`] utility allows an application to create a custom, minimized, JVM, which can be as small as 30-40MB. https://openjdk.java.net/jeps/343[JEP 343: Packaging Tool] is now in preview to create an installer, but the resulting package is an installer, not a single executable file. We don’t want to distribute an installer for every command line utility. Fortunately, with GraalVM we can do even better. 
+The Java Module System (JPMS), introduced in Java 9, was a big improvement: it includes a https://docs.oracle.com/javase/9/tools/jlink.htm#JSWOR-GUID-CECAC52B-CFEE-46CB-8166-F17A8E9280E9[`jlink`] utility that allows an application to create a custom, minimized, JVM, which can be as small as 30-40MB. Building on top of this is https://openjdk.java.net/jeps/343[JEP 343: Packaging Tool] (now https://jdk.java.net/jpackage/[in preview]). JPackage creates a launcher for your application, and an installer for your app and the minimized JRE.
+
+For command line applications an installer is not ideal. We want to distribute a real native executable without a packaged runtime. Fortunately, we can accomplish this with GraalVM.
+
+In this article we will see how you can leverage the picocli library to creat... 
 
 == A Concrete Use Case
 
