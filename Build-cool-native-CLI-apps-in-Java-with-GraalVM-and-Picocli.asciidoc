@@ -73,9 +73,9 @@ This allows users to chain together a number of commands using `&&`, knowing tha
 
 Note that the picocli library will not call `System.exit`; it just returns an integer and it is up to the application to call `System.exit` or not. This allows applications to cater for sophisticated scenarios like not exiting the JVM when running a test suite as part of a continuous integration pipeline, for example. 
 
-=== Almost No Code
+=== Brief and to the Point
 
-You’d think this would require a lot of code to accomplish, but the below is sufficient to do all the above. 
+The above describes quite a bit of functionality. You would think that this would require a lot of code to accomplish, but most of the "standard CLI behavior" is provided by the picocli library. Then, in our application, all we need to do is define our options and positional parameters, and implement the business logic by making our class `Callable` or `Runnable`. We can bootstrap the application in our `main` method in one line of code:
 
 
 [source,java]
