@@ -78,7 +78,7 @@ Note that the picocli library will not call `System.exit`; it just returns an in
 The above describes quite a bit of functionality. You would think that this would require a lot of code to accomplish, but most of the "standard CLI behavior" is provided by the picocli library. Then, in our application, all we need to do is define our options and positional parameters, and implement the business logic by making our class `Callable` or `Runnable`. We can bootstrap the application in our `main` method in one line of code:
 
 
-[source,java]
+[source,java,linenums]
 ----
 @Command(name = "checksum", mixinStandardHelpOptions = true, version = "checksum 4.0",
          description = "Prints the checksum (MD5 by default) of a file to STDOUT.")
