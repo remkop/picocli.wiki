@@ -24,7 +24,7 @@ Still, an installer is not ideal. Ideally, we want to distribute our Java CLI ap
 Picocli is a modern library and framework for building command line applications on the JVM. It supports Java, Groovy, Kotlin and Scala. It is less than 3 years old but has become quite popular with 500,000 downloads per month.
 The Groovy language uses picocli to implement its `CliBuilder` DSL. 
 
-Picocli aims to be extremely easy to use and powerful. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options, repeating composite argument groups, and splitting quoted arguments. It has high quality documentation. 
+Picocli aims to be extremely easy to use and powerful. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options, repeating composite argument groups, and splitting quoted arguments. Its source code is in a single file so it can optionally be included as source to avoid adding a dependency. It has high quality documentation. 
 
 image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/picocli.Demo.png[]
 
@@ -83,7 +83,7 @@ By default, picocli returns `2` for invalid user input, `1` when an exception oc
 
 Note that the picocli library will not call `System.exit`; it just returns an integer and it is up to the application to call `System.exit` or not. This allows applications to cater for sophisticated scenarios like not exiting the JVM when running a test suite as part of a continuous integration pipeline, for example. 
 
-=== Brief and to the Point
+=== Your Code: Brief and to the Point
 
 The above describes quite a bit of functionality. You would think that this would require a lot of code to accomplish, but most of the "standard CLI behavior" is provided by the picocli library. Then, in our application, all we need to do is define our options and positional parameters, and implement the business logic by making our class `Callable` or `Runnable`. We can bootstrap the application in our `main` method in one line of code:
 
