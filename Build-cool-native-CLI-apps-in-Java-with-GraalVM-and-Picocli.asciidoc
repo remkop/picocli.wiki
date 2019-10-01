@@ -51,7 +51,9 @@ image::https://github.com/remkop/presentations/blob/master/docs/20190906/images/
 
 We should be careful to only output colors when used  interactively; when executing a script we don’t want the log file cluttered with ANSI escape codes.  (Yes, picocli takes care of this automatically.) This brings us to the next topic: good CLI apps are designed to be combined with other commands. 
 
-==== Work Well with Others 
+=== Work Well with Others 
+
+==== Stdout vs stderr
 
 The devil is in the details. When the user requests help, the application should print the usage help message to standard output. This allows users to pipe the output to another tool like `grep` or `less`. 
 
