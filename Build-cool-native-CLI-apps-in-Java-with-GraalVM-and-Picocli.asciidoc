@@ -37,6 +37,13 @@ $ checksum -a sha1 hi.txt
 55ca6286e3e4f4fba5d0448333fa99fc5a404a73
 ----
 
+== Picocli
+
+Picocli is a modern library and framework for building command line applications on the JVM. It supports Java, Groovy, Kotlin and Scala. It is less than 3 years old but has become quite popular with 500,000 downloads per month.
+The Groovy language uses picocli to implement its `CliBuilder` DSL. 
+
+
+
 === Be Helpful
 
 We made a trade-off: by choosing a command line interface (CLI)
