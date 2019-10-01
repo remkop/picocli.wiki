@@ -4,11 +4,13 @@
 
 Putting Java Back on the Map for CLI Apps.
 
-== The Dream: Java Executables
+https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8[This] article was an eye-opener for me. Go is eating Java’s command line lunch!
 
-https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8[This] article was an eye-opener for me. Go is eating Java’s CLI lunch!
+In this article we will see how the picocli library makes it easy to create CLI applications that not only look good but do everything that you expect from a professional command line application, and how to use GraalVM to compile them to native executables that are easy to distribute. 
 
 image::https://discoverycenteramarillo.org/wp-content/uploads/2018/12/BattleOfTheTitansLogo-e1545613656730.png[]
+
+== The Dream: Java Executables
 
 The https://golang.org/[Go] programming language has become popular for writing command line applications. There may be many reasons for this, but one aspect where Go shines is the ability to compile a program to a single native executable file for many platforms. This makes the program much easier to distribute. 
 
@@ -17,8 +19,6 @@ Java programs have traditionally been hard to distribute because they require a 
 The Java Module System (JPMS), introduced in Java 9, was a big improvement: it includes a https://docs.oracle.com/javase/9/tools/jlink.htm#JSWOR-GUID-CECAC52B-CFEE-46CB-8166-F17A8E9280E9[`jlink`] utility that allows an application to create a custom, minimized, JVM, which can be as small as 30-40MB. Building on top of this is https://openjdk.java.net/jeps/343[JEP 343: Packaging Tool] (now https://jdk.java.net/jpackage/[in preview]). JPackage creates a launcher for your application, and an installer for your app and the minimized JRE.
 
 For command line applications an installer is not ideal. We want to distribute a real native executable without a packaged runtime. Fortunately, we can accomplish this with GraalVM.
-
-In this article we will see how you can leverage the picocli library to creat... 
 
 == A Concrete Use Case
 
