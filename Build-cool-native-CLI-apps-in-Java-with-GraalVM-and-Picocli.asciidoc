@@ -42,7 +42,7 @@ $ checksum -a sha1 hi.txt
 We made a trade-off: by choosing a command line interface (CLI)
 instead of a graphical user interface (GUI), we made our application less easy to learn to use for new users. We can partially make up for that by providing good online help. 
 
-Our application should show a usage help message when the user requests help with the `-h` or `--help` option, or when invalid user input is specified. We will also show version information when requested with `-V` or `--version`. We will see how picocli makes it easy to do this.
+Our application should show a usage help message when the user requests help with the `-h` or `--help` option, or when invalid user input is specified. It should also show version information when requested with `-V` or `--version`. We will see how picocli makes it easy to do this.
 
 ==== Awesome Help
 
