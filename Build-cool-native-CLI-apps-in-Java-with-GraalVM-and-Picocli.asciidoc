@@ -19,6 +19,13 @@ Things are moving in the right direction: the Java Module System (JPMS), introdu
 
 Still, an installer is not ideal. Ideally, we want to distribute our Java CLI application as a "real" native executable without a packaged runtime. With GraalVM, we are almost there.
 
+== Picocli
+
+Picocli is a modern library and framework for building command line applications on the JVM. It supports Java, Groovy, Kotlin and Scala. It is less than 3 years old but has become quite popular with 500,000 downloads per month.
+The Groovy language uses picocli to implement its `CliBuilder` DSL. 
+
+Picocli aims to be extremely easy to use and powerful. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options and repeating composite argument groups. It has high quality documentation. 
+
 == A Concrete Use Case
 
 Let’s take a concrete example of a command line utility that we will write in Java and compile to a single native executable. Along the way we will look at some features of the picocli library.
@@ -36,12 +43,6 @@ $ checksum -a md5 hi.txt
 $ checksum -a sha1 hi.txt
 55ca6286e3e4f4fba5d0448333fa99fc5a404a73
 ----
-
-== Picocli
-
-Picocli is a modern library and framework for building command line applications on the JVM. It supports Java, Groovy, Kotlin and Scala. It is less than 3 years old but has become quite popular with 500,000 downloads per month.
-The Groovy language uses picocli to implement its `CliBuilder` DSL. 
-
 
 
 === Be Helpful
