@@ -24,7 +24,9 @@ Still, an installer is not ideal. Ideally, we want to distribute our Java CLI ap
 Picocli is a modern library and framework for building command line applications on the JVM. It supports Java, Groovy, Kotlin and Scala. It is less than 3 years old but has become quite popular with 500,000 downloads per month.
 The Groovy language uses picocli to implement its `CliBuilder` DSL. 
 
-Picocli aims to be extremely easy to use and powerful. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options and repeating composite argument groups. It has high quality documentation. 
+Picocli aims to be extremely easy to use and powerful. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options, repeating composite argument groups, and splitting quoted arguments. It has high quality documentation. 
+
+image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/picocli.Demo.png[]
 
 == A Concrete Use Case
 
@@ -142,9 +144,32 @@ These limitations impact picocli-based applications directly. At runtime, picocl
 
 Therefore, we need to provide GraalVM with a configuration file for each picocli-based application. Such a configuration file looks something like this:
 
-[source,xml]
+[source,json]
 ----
-Xxx
+[
+  {
+    "name" : "CheckSum",
+    "allDeclaredConstructors" : true,
+    "allPublicConstructors" : true,
+    "allDeclaredMethods" : true,
+    "allPublicMethods" : true,
+    "fields" : [
+      { "name" : "algorithm" },
+      { "name" : "file" }
+    ]
+  },
+  {
+    "name" : "picocli.CommandLine$AutoHelpMixin",
+    "allDeclaredConstructors" : true,
+    "allPublicConstructors" : true,
+    "allDeclaredMethods" : true,
+    "allPublicMethods" : true,
+    "fields" : [
+      { "name" : "helpRequested" },
+      { "name" : "versionRequested" }
+    ]
+  }
+]
 ----
 
 This quickly becomes quite cumbersome for utilities with many options. 
