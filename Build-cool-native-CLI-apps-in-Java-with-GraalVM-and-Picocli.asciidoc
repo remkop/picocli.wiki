@@ -24,7 +24,7 @@ Still, an installer is not ideal. Ideally, we want to distribute our Java CLI ap
 Picocli is a modern library and framework for building command line applications on the JVM. It supports Java, Groovy, Kotlin and Scala. It is less than 3 years old but has become quite popular with 500,000 downloads per month.
 The Groovy language uses picocli to implement its `CliBuilder` DSL. 
 
-Picocli aims to be extremely easy to use and powerful. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options, repeating composite argument groups, and splitting quoted arguments. Its source code is in a single file so it can optionally be included as source to avoid adding a dependency. It has high quality documentation. 
+Picocli aims to be extremely powerful and extremely easy to use. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options, repeating composite argument groups, and splitting quoted arguments. Its source code is in a single file so it can optionally be included as source to avoid adding a dependency. It has high quality documentation. 
 
 image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/picocli.Demo.png[]
 
@@ -117,7 +117,7 @@ class CheckSum implements Callable<Integer> {
 }
 ----
 
-Picocli has many other features that may be of interest, like subcommands, autocompletion, negatable options, repeating nested argument groups, variable interpolation and more, but for now we have a working example Java utility. Let’s take a look at GraalVM next. 
+We now have a realistic example Java utility. Let’s take a look at GraalVM next. 
 
 == GraalVM
 
@@ -128,7 +128,9 @@ The `native-image` utility can take a Java application and compile it to a nativ
 
 It is much more fine-grained than the Java Module System: it makes an effort to include into the image only the classes and even methods that are actually used by your application. To be able to do this, it needs to know all classes and methods that your application uses up-front. This is called the “closed world” assumption. 
 
-=== Limitations
+=== Native Image Java Limitations
+
+Native Image does not support all features of Java to keep the implementation small and concise, and also to allow aggressive ahead-of-time optimizations.
 
 This means:
 
@@ -136,7 +138,7 @@ This means:
 * Reflection is possible, but may require configuration to tell the compiler in advance which classes, methods and fields will be accessed reflectively.
 * Resource bundles need to be configured.
 
-See the GraalVM documentation on native image limitations. 
+See the GraalVM documentation on https://github.com/oracle/graal/blob/master/substratevm/LIMITATIONS.md[native image limitations]. 
 
 === Impact
 
@@ -173,3 +175,9 @@ Therefore, we need to provide GraalVM with a configuration file for each picocli
 ----
 
 This quickly becomes quite cumbersome for utilities with many options. 
+
+=== Picocli Annotation Processor
+
+The `picocli-codegen` module includes an annotation processor that can build a model from the picocli annotations at compile time rather than at runtime.
+
+
