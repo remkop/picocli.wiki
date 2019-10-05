@@ -47,7 +47,7 @@ $ checksum -a sha1 hi.txt
 ----
 
 
-=== Be Helpful
+=== Cool CLI Apps are Helpful
 
 We made a trade-off: by choosing a command line interface (CLI)
 instead of a graphical user interface (GUI), we made our application less easy to learn to use for new users. We can partially make up for that by providing good online help. 
@@ -64,7 +64,7 @@ image::https://github.com/remkop/presentations/blob/master/docs/20190906/images/
 
 In general, applications should only output colors when they are used interactively; when executing a script we don’t want the log file cluttered with ANSI escape codes. Fortunately, picocli takes care of this automatically. This brings us to the next topic: good CLI apps are designed to be combined with other commands. 
 
-=== Work Well with Others 
+=== Cool CLI Apps Work Well with Others 
 
 ==== Stdout vs stderr
 
