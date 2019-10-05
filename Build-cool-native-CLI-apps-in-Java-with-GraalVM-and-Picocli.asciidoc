@@ -1,22 +1,22 @@
-= GraalVM in Practice: Build Cool Native CLI Apps in Java with GraalVM and Picocli
+= Build cool native CLI apps in Java with GraalVM and Picocli
 
-== (Work in progress)
-
-Putting Java Back on the Map for CLI Apps.
-
-https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8[This] article was an eye-opener for me. Go is eating Java’s command line lunch!
-
-In this article we will see how the picocli library makes it easy to create professional and good-looking Java CLI applications, and how to use GraalVM to compile them to native executables that are easy to distribute.
+== (Work in progress) Putting Java Back on the CLI Map
 
 Takeaways:
 
-* People write CLI apps in Go because they want a single native executable to distribute.
+* People write command line applications in Go because they want a single native executable to distribute.
 * GraalVM can compile your Java application to a single native image, but it has some limitations.
-* Picocli is a modern library for writing CLI apps on the JVM with colors, autocompletion, subcommands, and it can address/tackle/overcome/resolve GraalVM Java Native Image limitations.
+* Picocli is a modern library for writing CLI apps on the JVM with colors, autocompletion, subcommands, and it can tackle GraalVM's limitations.
 
-image::https://discoverycenteramarillo.org/wp-content/uploads/2018/12/BattleOfTheTitansLogo-e1545613656730.png[]
+// address/tackle/overcome/resolve
+
+//image::https://discoverycenteramarillo.org/wp-content/uploads/2018/12/BattleOfTheTitansLogo-e1545613656730.png[]
+
+image::https://remkop.github.io/presentations/20190906/images/Go-vs-Java.jpg[]
 
 == The Dream: Java Executables
+
+https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8[This] article was an eye-opener for me. Go is eating Java’s command line lunch!
 
 The https://golang.org/[Go] programming language has become popular for writing command line applications. There may be many reasons for this, but one aspect where Go shines is the ability to compile a program to a single native executable file. This makes the program much easier to distribute. 
 
@@ -30,7 +30,12 @@ Still, an installer is not ideal. Ideally, we want to distribute our Java CLI ap
 Picocli is a modern library and framework for building command line applications on the JVM. It supports Java, Groovy, Kotlin and Scala. It is less than 3 years old but has become quite popular with 500,000 downloads per month.
 The Groovy language uses picocli to implement its `CliBuilder` DSL. 
 
-Picocli aims to be extremely powerful and extremely easy to use. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options, repeating composite argument groups, and splitting quoted arguments. Its source code is in a single file so it can optionally be included as source to avoid adding a dependency. It has high quality documentation. 
+Picocli aims to be the easiest way to create rich command line applications that can run on and off the JVM. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options, repeating composite argument groups, and splitting quoted arguments. Its source code is in a single file so it can optionally be included as source to avoid adding a dependency.
+
+Picocli uses reflection, so it is vulnerable to GraalVM's Java native image limitations, but it offers an annotation processor that generates the configuration files that address this limitation at compile time.
+Finally, picocli  has high quality documentation.
+
+
 
 image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/picocli.Demo.png[]
 
