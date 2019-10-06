@@ -4,7 +4,7 @@
 
 Takeaways:
 
-* A major reason why people write command line applications in Go is because they want a single native executable to distribute.
+* Go is popular for writing command line applications because it gives you a single native executable to distribute.
 * GraalVM can compile your Java application to a single native image, but it has some limitations.
 * Picocli is a modern library for writing CLI apps on the JVM with colors, autocompletion, subcommands, and it can tackle GraalVM's limitations.
 
