@@ -4,7 +4,7 @@
 
 Takeaways:
 
-* People write command line applications in Go because they want a single native executable to distribute.
+* A major reason why people write command line applications in Go is because they want a single native executable to distribute.
 * GraalVM can compile your Java application to a single native image, but it has some limitations.
 * Picocli is a modern library for writing CLI apps on the JVM with colors, autocompletion, subcommands, and it can tackle GraalVM's limitations.
 
@@ -24,6 +24,10 @@ Java programs have traditionally been hard to distribute because they require a 
 Things are moving in the right direction: the Java Module System (JPMS), introduced in Java 9, includes the https://docs.oracle.com/javase/9/tools/jlink.htm#JSWOR-GUID-CECAC52B-CFEE-46CB-8166-F17A8E9280E9[jlink] utility that allows an application to create a custom, minimized, JRE, which can be as small as 30-40MB, and in the https://jdk.java.net/jpackage/[near future] Java will include the https://openjdk.java.net/jeps/343[jpackage] utility, which can create an installer that includes this minimum JRE with your application.
 
 Still, an installer is not ideal. Ideally, we want to distribute our Java CLI application as a "real" native executable without a packaged runtime. With GraalVM, we are almost there.
+
+== GraalVM
+
+GraalVM is a universal virtual machine for running applications written in JavaScript, Python, Ruby, R, JVM-based languages like Java, Scala, Clojure, Kotlin, and LLVM-based languages such as C and C++.
 
 == Picocli
 
