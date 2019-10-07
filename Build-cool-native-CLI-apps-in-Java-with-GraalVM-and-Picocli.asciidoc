@@ -49,7 +49,7 @@ Basically, to create a self-contained binary, the native image compiler needs to
 Picocli is a modern library and framework for building command line applications on the JVM. It supports Java, Groovy, Kotlin and Scala. It is less than 3 years old but has become quite popular with 500,000 downloads per month.
 The Groovy language uses picocli to implement its `CliBuilder` DSL. 
 
-Picocli aims to be the easiest way to create rich command line applications that can run on and off the JVM. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options, repeating composite argument groups, and splitting quoted arguments. Its source code is in a single file so it can optionally be included as source to avoid adding a dependency.
+Picocli aims to be “the easiest way to create rich command line applications that can run on and off the JVM”. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options, repeating composite argument groups, and splitting quoted arguments. Its source code is in a single file so it can optionally be included as source to avoid adding a dependency.
 
 Picocli uses reflection, so it is vulnerable to GraalVM's Java native image limitations, but it offers an annotation processor that generates the configuration files that address this limitation at compile time.
 Finally, picocli has high quality documentation.
