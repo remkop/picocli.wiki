@@ -29,20 +29,20 @@ Still, an installer is not ideal. Ideally, we want to distribute our Java CLI ap
 
 GraalVM is a universal virtual machine that can run applications written in JavaScript, Python, Ruby, R, JVM-based languages like Java, Scala, Clojure, Kotlin, and LLVM-based languages such as C and C++. One if its aims is to run Java faster. Another interesting aspect is that GraalVM allows you to mix programming languages: programs partially written in JavaScript, R, Python, or Ruby can be called from Java and can share data with each other. A final aspect, the one we are going to explore in this article, is the ability to create a native image.
 
-Running your application inside a Java VM comes with startup and footprint costs. GraalVM has a feature to create native images for existing JVM-based applications. The image generation process employs static analysis to find any code reachable from the main Java method and then performs full ahead-of-time (AOT) compilation. The resulting native binary contains the whole program in machine code form for its immediate execution. It can be linked with other native programs and can optionally include the GraalVM compiler for complementary just-in-time (JIT) compilation support to run any GraalVM-based language with high performance.
-
 GraalVM Native Image allows you to ahead-of-time compile Java code to a standalone executable, called a native image. This executable includes the application, the libraries, the JDK and does not run on the Java VM, but includes necessary components like memory management and thread scheduling from a different virtual machine, called “Substrate VM”. Substrate VM is the name for the runtime components (like the deoptimizer, garbage collector, thread scheduling etc.). The resulting program has faster startup time and lower runtime memory overhead compared to a Java VM.
 
-Native Image Generator or `native-image` is a utility that processes all the classes of your application and their dependencies, including those from the JDK. It statically analyses these classes to determine which classes and methods are reachable and used during application execution. Then it passes all this reachable code as the input to the GraalVM compiler which ahead-of-time compiles it to the native binary.
+//Native Image Generator or `native-image` is a utility that processes all the classes of your application and their dependencies, including those from the JDK. It statically analyses these classes to determine which classes and methods are reachable and used during application execution. Then it passes all this reachable code as the input to the GraalVM compiler which ahead-of-time compiles it to the native binary.
 
-Native Image does not support all features of Java to keep the implementation small and concise, and also to allow aggressive ahead-of-time optimizations. https://github.com/oracle/graal/blob/master/substratevm/LIMITATIONS.md#reflection[This page] documents the limitations.
+=== Native Image Limitations
+
+Native Image does not support all features of Java to keep the implementation small and concise, and also to allow aggressive ahead-of-time optimizations. The  https://github.com/oracle/graal/blob/master/substratevm/LIMITATIONS.md#reflection[limitations]  are documented on the GitHub project.
 
 Two limitations are especially of interest:
 
 * https://github.com/oracle/graal/blob/master/substratevm/LIMITATIONS.md#reflection[reflection]
 * https://github.com/oracle/graal/blob/master/substratevm/RESOURCES.md[resources]
 
-...
+Basically, to create a self-contained binary, the native image compiler needs to know up-front all the classes of your application and their dependencies. Reflection makes this difficult and often requires configuration. We will see an example of this below.
 
 == Picocli
 
@@ -52,7 +52,7 @@ The Groovy language uses picocli to implement its `CliBuilder` DSL.
 Picocli aims to be the easiest way to create rich command line applications that can run on and off the JVM. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options, repeating composite argument groups, and splitting quoted arguments. Its source code is in a single file so it can optionally be included as source to avoid adding a dependency.
 
 Picocli uses reflection, so it is vulnerable to GraalVM's Java native image limitations, but it offers an annotation processor that generates the configuration files that address this limitation at compile time.
-Finally, picocli  has high quality documentation.
+Finally, picocli has high quality documentation.
 
 
 
