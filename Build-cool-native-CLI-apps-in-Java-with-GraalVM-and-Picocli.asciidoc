@@ -148,32 +148,15 @@ class CheckSum implements Callable<Integer> {
 }
 ----
 
-We now have a realistic example Java utility. Let’s take a look at GraalVM next. 
-
-== GraalVM
-
-(Short overview)
+We now have a realistic example Java utility. Let’s take a look at turning it into a native executable next. 
 
 == Native Image
 The `native-image` utility can take a Java application and compile it to a native image that can run as a native executable on the platform that it is compiled on. It cannot (yet) do cross-compilation: to get a Windows executable you need to run it on Windows, to get a Linux executable you need to run it on Linux, and to get a Mac executable you need to run it on MacOS. 
 
-It is much more fine-grained than the Java Module System: it makes an effort to include into the image only the classes and even methods that are actually used by your application. To be able to do this, it needs to know all classes and methods that your application uses up-front. This is called the “closed world” assumption. 
 
-=== Native Image Java Limitations
+=== Reflection Configuration
 
-Native Image does not support all features of Java to keep the implementation small and concise, and also to allow aggressive ahead-of-time optimizations.
-
-This means:
-
-* No dynamic class loading.
-* Reflection is possible, but may require configuration to tell the compiler in advance which classes, methods and fields will be accessed reflectively.
-* Resource bundles need to be configured.
-
-See the GraalVM documentation on https://github.com/oracle/graal/blob/master/substratevm/LIMITATIONS.md[native image limitations]. 
-
-=== Impact
-
-These limitations impact picocli-based applications directly. At runtime, picocli uses reflection to discover any `@Command`-annotated subcommands, and the `@Option` and `@Parameters`-annotated command options and positional parameters, respectively.
+These limitation on reflection impacts picocli-based applications directly. At runtime, picocli uses reflection to discover any `@Command`-annotated subcommands, and the `@Option` and `@Parameters`-annotated command options and positional parameters, respectively.
 
 Therefore, we need to provide GraalVM with a configuration file for each picocli-based application. Such a configuration file looks something like this:
 
