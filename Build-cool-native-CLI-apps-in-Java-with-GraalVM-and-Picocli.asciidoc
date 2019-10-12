@@ -18,7 +18,7 @@ image::https://remkop.github.io/presentations/20190906/images/Go-vs-Java.jpg[]
 
 https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8[This] article was an eye-opener for me. Go is eating Java’s command line lunch!
 
-The https://golang.org/[Go] programming language has become popular for writing command line applications. There may be many reasons for this, but one aspect where Go shines is the ability to compile a program to a single native executable file. This makes the program much easier to distribute. 
+The https://golang.org/[Go] programming language has become popular for writing command line applications. There may be many reasons for this, but one aspect where Go shines is the ability to compile a program to a single native executable file. This makes the program much easier to distribute.
 
 Java programs have traditionally been hard to distribute because they require a Java Virtual Machine to be installed on the target machine. It is possible to bundle a JVM with the application but that adds some 200MB to the package size.
 Things are moving in the right direction: the Java Module System (JPMS), introduced in Java 9, includes the https://docs.oracle.com/javase/9/tools/jlink.htm#JSWOR-GUID-CECAC52B-CFEE-46CB-8166-F17A8E9280E9[jlink] utility that allows an application to create a custom, minimized, JRE, which can be as small as 30-40MB, and in the https://jdk.java.net/jpackage/[near future] Java will include the https://openjdk.java.net/jeps/343[jpackage] utility, which can create an installer that includes this minimum JRE with your application.
@@ -47,13 +47,13 @@ Basically, to create a self-contained binary, the native image compiler needs to
 == Picocli
 
 Picocli is a modern library and framework for building command line applications on the JVM. It supports Java, Groovy, Kotlin and Scala. It is less than 3 years old but has become quite popular with 500,000 downloads per month.
-The Groovy language uses picocli to implement its `CliBuilder` DSL. 
+The Groovy language uses picocli to implement its `CliBuilder` DSL.
 
-Picocli aims to be “the easiest way to create rich command line applications that can run on and off the JVM”. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options, repeating composite argument groups, and the ability to split quoted arguments. Its source code is in a single file so it can optionally be included as source to avoid adding a dependency.
+Picocli aims to be “the easiest way to create rich command line applications that can run on and off the JVM”. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options, repeating composite argument groups, and the ability to split quoted arguments.
+Its source code is in a single file so it can optionally be included as source to avoid adding a dependency.
+A final feature that sets picocli apart is its meticulous documentation.
 
 Picocli uses reflection, so it is vulnerable to GraalVM's Java native image limitations, but it offers an annotation processor that generates the configuration files that address this limitation at compile time.
-Finally, picocli has high quality documentation.
-
 
 
 image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/picocli.Demo.png[]
@@ -62,7 +62,7 @@ image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/picoc
 
 Let’s take a concrete example of a command line utility that we will write in Java and compile to a single native executable. Along the way we will look at some features of the picocli library.
 
-We will build a `checksum` CLI utility, that takes a named option `-a` or `--algorithm`, and a positional parameter, which is the file whose checksum to compute. 
+We will build a `checksum` CLI utility, that takes a named option `-a` or `--algorithm`, and a positional parameter, which is the file whose checksum to compute.
 
 We want our users to be able to use our Java `checksum` utility just like they use applications written in C++ or other languages. Something like this:
 
@@ -81,7 +81,7 @@ This is the minimum we expect from a command line application, but we are not go
 === Cool CLI Apps are Helpful
 
 We made a trade-off: by choosing a command line interface (CLI)
-instead of a graphical user interface (GUI), we made our application less easy to learn to use for new users. We can partially make up for that by providing good online help. 
+instead of a graphical user interface (GUI), we made our application less easy to learn to use for new users. We can partially make up for that by providing good online help.
 
 Our application should show a usage help message when the user requests help with the `-h` or `--help` option, or when invalid user input is specified. It should also show version information when requested with `-V` or `--version`. We will see how picocli makes it easy to do this.
 
@@ -93,65 +93,74 @@ The usage help message generated by a picocli-based application uses colors by d
 
 image::https://picocli.info/images/checksum-help.png[]
 
-In general, applications should only output colors when they are used interactively; when executing a script we don’t want the log file cluttered with ANSI escape codes. Fortunately, picocli takes care of this automatically. This brings us to the next topic: good CLI apps are designed to be combined with other commands. 
+//image::https://github.com/remkop/presentations/blob/master/docs/20190906/images/checksum-help-ja.png[width=100%]
 
-=== Cool CLI Apps Work Well with Others 
+In general, applications should only output colors when they are used interactively; when executing a script we don’t want the log file cluttered with ANSI escape codes. Fortunately, picocli takes care of this automatically. This brings us to the next topic: good CLI apps are designed to be combined with other commands.
+
+=== Cool CLI Apps Work Well with Others
 
 ==== Stdout vs stderr
 
-Many CLI utilities use the standard streams so they can be combined with other utilities. The devil is often in the details. When the user _requested_ help, the application should print the usage help message to standard output. This allows users to pipe the output to another tool like `grep` or `less`. 
+Many CLI utilities use the standard streams so they can be combined with other utilities. The devil is often in the details. When the user _requested_ help, the application should print the usage help message to standard output. This allows users to pipe the output to another tool like `grep` or `less`.
 
-On the other hand, on invalid input, the error message and usage help message should be printed to the standard error stream: in case the output of our program is used as input for another program, we don’t want our error message to disrupt things. 
+On the other hand, on invalid input, the error message and usage help message should be printed to the standard error stream: in case the output of our program is used as input for another program, we don’t want our error message to disrupt things.
 
 Picocli automatically uses the correct stream by default.
 
 ==== Exit Code
-When your program ends, it returns an exit status code. An exit code of zero is often used to indicate success, and a non-zero exit code often indicates a failure of some kind. 
+When your program ends, it returns an exit status code. An exit code of zero is often used to indicate success, and a non-zero exit code often indicates a failure of some kind.
 
 This allows users to chain together a number of commands using `&&`, knowing that if any command in the sequence fails, the whole sequence will stop.
 
 By default, picocli returns `2` for invalid user input, `1` when an exception occurred in the business logic of the application, and zero otherwise (when everything went well).
 
-Note that the picocli library will not call `System.exit`; it just returns an integer and it is up to the application to call `System.exit` or not. This allows applications to cater for sophisticated scenarios like not exiting the JVM when running a test suite as part of a continuous integration pipeline, for example. 
+Note that the picocli library will not call `System.exit`; it just returns an integer and it is up to the application to call `System.exit` or not. This allows applications to cater for sophisticated scenarios like not exiting the JVM when running a test suite as part of a continuous integration pipeline, for example.
 
 === Your Code: Brief and to the Point
 
 The above describes quite a bit of functionality. You would think that this would require a lot of code to accomplish, but most of the "standard CLI behavior" is provided by the picocli library. Then, in our application, all we need to do is define our options and positional parameters, and implement the business logic by making our class `Callable` or `Runnable`. We can bootstrap the application in our `main` method in one line of code:
 
 
-[source,java,linenums]
+[source,java,linenums,options="nowrap"]
 ----
-@Command(name = "checksum", mixinStandardHelpOptions = true, version = "checksum 4.0",
-         description = "Prints the checksum (MD5 by default) of a file to STDOUT.")
+@Command(name = "checksum", mixinStandardHelpOptions = true,
+      version = "checksum 4.0",
+  description = "Prints the checksum (MD5 by default) of a file to STDOUT.")
 class CheckSum implements Callable<Integer> {
 
-    @Parameters(index = "0", description = "The file whose checksum to calculate.")
-    private File file;
+  @Parameters(index = "0",
+        description = "The file whose checksum to calculate.")
+  private File file;
 
-    @Option(names = {"-a", "--algorithm"}, description = "MD5, SHA-1, SHA-256, ...")
-    private String algorithm = "MD5";
+  @Option(names = {"-a", "--algorithm"},
+    description = "MD5, SHA-1, SHA-256, ...")
+  private String algorithm = "MD5";
 
-    // this example implements Callable, so parsing, error handling and handling user
-    // requests for usage help or version help can be done with one line of code.
-    public static void main(String... args) {
-        int exitCode = new CommandLine(new CheckSum()).execute(args);
-        System.exit(exitCode);
-    }
+  // this example implements Callable, so parsing, error handling
+  // and handling user requests for usage help or version help
+  // can be done with one line of code.
+  public static void main(String... args) {
+    int exitCode = new CommandLine(new CheckSum()).execute(args);
+    System.exit(exitCode);
+  }
 
-    @Override
-    public Integer call() throws Exception { // your business logic goes here...
-        byte[] fileContents = Files.readAllBytes(file.toPath());
-        byte[] digest = MessageDigest.getInstance(algorithm).digest(fileContents);
-        System.out.printf("%0" + (digest.length*2) + "x%n", new BigInteger(1, digest));
-        return 0;
-    }
+  @Override
+  public Integer call() throws Exception { // the business logic...
+    byte[] data = Files.readAllBytes(file.toPath());
+    byte[] digest = MessageDigest.getInstance(algorithm).digest(data);
+    String format = "%0" + (digest.length*2) + "x%n";
+    System.out.printf(format, new BigInteger(1, digest));
+    return 0;
+  }
 }
 ----
 
-We now have a realistic example Java utility. Let’s take a look at turning it into a native executable next. 
+We now have a realistic example Java utility. Let’s take a look at turning it into a native executable next.
 
 == Native Image
-The `native-image` utility can take a Java application and compile it to a native image that can run as a native executable on the platform that it is compiled on. It cannot (yet) do cross-compilation: to get a Windows executable you need to run it on Windows, to get a Linux executable you need to run it on Linux, and to get a Mac executable you need to run it on MacOS. 
+GraalVM comes with a `native-image` utility. In recent versions of GraalVM, it needs to be installed first. (... todo)
+
+The `native-image` utility can take a Java application and compile it to a native image that can run as a native executable on the platform that it is compiled on. It cannot (yet) do cross-compilation: to get a Windows executable you need to run it on Windows, to get a Linux executable you need to run it on Linux, and to get a Mac executable you need to run it on MacOS.
 
 
 === Reflection Configuration
@@ -188,7 +197,7 @@ Therefore, we need to provide GraalVM with a configuration file for each picocli
 ]
 ----
 
-This quickly becomes quite cumbersome for utilities with many options. 
+This quickly becomes quite cumbersome for utilities with many options.
 
 === Picocli Annotation Processor
 
