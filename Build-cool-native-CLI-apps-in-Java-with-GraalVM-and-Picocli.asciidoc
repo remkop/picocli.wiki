@@ -35,7 +35,7 @@ GraalVM Native Image allows you to ahead-of-time compile Java code to a standalo
 
 === Native Image Limitations
 
-Native Image does not support all features of Java to keep the implementation small and concise, and also to allow aggressive ahead-of-time optimizations. The  https://github.com/oracle/graal/blob/master/substratevm/LIMITATIONS.md#reflection[limitations]  are documented on the GitHub project.
+To keep the implementation small and concise, and also to allow aggressive ahead-of-time optimizations, Native Image does not support all features of Java. The full set of https://github.com/oracle/graal/blob/master/substratevm/LIMITATIONS.md#reflection[limitations] is documented on the GitHub project.
 
 Two limitations are especially of interest:
 
@@ -49,7 +49,7 @@ Basically, to create a self-contained binary, the native image compiler needs to
 Picocli is a modern library and framework for building command line applications on the JVM. It supports Java, Groovy, Kotlin and Scala. It is less than 3 years old but has become quite popular with 500,000 downloads per month.
 The Groovy language uses picocli to implement its `CliBuilder` DSL. 
 
-Picocli aims to be “the easiest way to create rich command line applications that can run on and off the JVM”. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options, repeating composite argument groups, and splitting quoted arguments. Its source code is in a single file so it can optionally be included as source to avoid adding a dependency.
+Picocli aims to be “the easiest way to create rich command line applications that can run on and off the JVM”. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options, repeating composite argument groups, and the ability to split quoted arguments. Its source code is in a single file so it can optionally be included as source to avoid adding a dependency.
 
 Picocli uses reflection, so it is vulnerable to GraalVM's Java native image limitations, but it offers an annotation processor that generates the configuration files that address this limitation at compile time.
 Finally, picocli has high quality documentation.
@@ -76,6 +76,7 @@ $ checksum -a sha1 hi.txt
 55ca6286e3e4f4fba5d0448333fa99fc5a404a73
 ----
 
+This is the minimum we expect from a command line application, but we are not going to be satisfied with a lowest common denominator app, we want to create awesome CLI applications that thrill our users. What does that mean and how do we do it?
 
 === Cool CLI Apps are Helpful
 
@@ -220,4 +221,3 @@ This includes configuration files for https://github.com/oracle/graal/blob/maste
 By embedding these configuration files, your jar is instantly Graal-enabled.
 The `$project` location is configurable, see <<Picocli Processor Options,processor options>> below.
 In most cases no further configuration is needed when generating a native image.
-
