@@ -158,14 +158,24 @@ class CheckSum implements Callable<Integer> {
 We now have a realistic example Java utility. Let’s take a look at turning it into a native executable next.
 
 == Native Image
-GraalVM comes with a `native-image` utility. In recent versions of GraalVM, it needs to be installed first. (... todo)
+GraalVM comes with a `native-image` utility. In recent versions of GraalVM, it needs to be installed first with the https://www.graalvm.org/docs/reference-manual/install-components/[Graal Updater] tool:
+
+----
+gu install native-image
+----
+
+If you downloaded the native image installable separately, you can use:
+
+----
+gu install -L /path/to/native-image-installable-svm-$PLATFORM-$VERSION.jar native-image
+----
 
 The `native-image` utility can take a Java application and compile it to a native image that can run as a native executable on the platform that it is compiled on. It cannot (yet) do cross-compilation: to get a Windows executable you need to run it on Windows, to get a Linux executable you need to run it on Linux, and to get a Mac executable you need to run it on MacOS.
 
 
 === Reflection Configuration
 
-These limitation on reflection impacts picocli-based applications directly. At runtime, picocli uses reflection to discover any `@Command`-annotated subcommands, and the `@Option` and `@Parameters`-annotated command options and positional parameters, respectively.
+The limitation on reflection impacts picocli-based applications directly. At runtime, picocli uses reflection to discover any `@Command`-annotated subcommands, and the `@Option` and `@Parameters`-annotated command options and positional parameters, respectively.
 
 Therefore, we need to provide GraalVM with a configuration file for each picocli-based application. Such a configuration file looks something like this:
 
