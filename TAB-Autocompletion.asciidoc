@@ -16,6 +16,10 @@ image::https://s3.amazonaws.com/github/ribbons/forkme_right_red_aa0000.png[Fork 
 [quote]
 Every main method deserves picocli!
 
+This wiki page is not updated. Please see the official https://picocli.info/autocomplete.html[picocli autocompletion manual].
+
+CAUTION: This wiki page is not updated. Please see the official https://picocli.info/autocomplete.html[picocli autocompletion manual].
+
 == Command Line Completion
 Starting from version 1.0.0, picocli-based applications can have command line completion in Bash or ZSH Unix shells.
 Picocli can generate an autocompletion script tailored to your application.
