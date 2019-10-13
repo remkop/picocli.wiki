@@ -1,4 +1,4 @@
-= Build cool native CLI apps in Java with GraalVM and Picocli
+= Build great native CLI apps in Java with GraalVM and Picocli
 
 == (Work in progress) Putting Java Back on the CLI Map
 
