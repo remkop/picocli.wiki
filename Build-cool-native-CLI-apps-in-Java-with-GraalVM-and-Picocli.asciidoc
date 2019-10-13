@@ -128,7 +128,7 @@ The above describes quite a bit of functionality. You would think that this woul
   description = "Prints the checksum (MD5 by default) of a file to STDOUT.")
 class CheckSum implements Callable<Integer> {
 
-  @Parameters(index = "0",
+  @Parameters(index = "0", arity = "1",
         description = "The file whose checksum to calculate.")
   private File file;
 
@@ -175,7 +175,9 @@ The `native-image` utility can take a Java application and compile it to a nativ
 
 === Reflection Configuration
 
-The limitation on reflection impacts picocli-based applications directly. At runtime, picocli uses reflection to discover any `@Command`-annotated subcommands, and the `@Option` and `@Parameters`-annotated command options and positional parameters, respectively.
+We mentioned that the native image compiler has some limitations: reflection is supported but requires configuration. 
+
+This impacts picocli-based applications: at runtime, picocli uses reflection to discover any `@Command`-annotated subcommands, and the `@Option` and `@Parameters`-annotated command options and positional parameters.
 
 Therefore, we need to provide GraalVM with a configuration file for each picocli-based application. Such a configuration file looks something like this:
 
@@ -207,7 +209,7 @@ Therefore, we need to provide GraalVM with a configuration file for each picocli
 ]
 ----
 
-This quickly becomes quite cumbersome for utilities with many options.
+This quickly becomes quite cumbersome for utilities with many options, but fortunately we don’t need to do this by hand. 
 
 === Picocli Annotation Processor
 
@@ -223,3 +225,31 @@ This includes configuration files for https://github.com/oracle/graal/blob/maste
 By embedding these configuration files, your jar is instantly Graal-enabled.
 The `$project` location is configurable, see <<Picocli Processor Options,processor options>> below.
 In most cases no further configuration is needed when generating a native image.
+
+So, all we need to do is compile our `Checksum.java` source file with the `picocli-codegen.jar` on the classpath:
+
+----
+$ mkdir classes
+$ javac -cp .:picocli-4.0.3.jar:picocli-codegen-4.0.3.jar \
+  -d classes CheckSum.java
+
+$ tree classes
+classes
+├── CheckSum.class
+└── META-INF
+    └── native-image
+        └── picocli-generated
+            ├── proxy-config.json
+            ├── reflect-config.json
+            └── resource-config.json
+----
+
+
+=== Make a native image 
+
+[width=100%]
+----
+$ /usr/lib/jvm/graalvm/bin/native-image \
+    -cp classes:picocli-4.0.3.jar --no-server \
+    --static -H:Name=checksum  CheckSum
+----
