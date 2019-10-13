@@ -76,9 +76,9 @@ $ checksum -a sha1 hi.txt
 55ca6286e3e4f4fba5d0448333fa99fc5a404a73
 ----
 
-This is the minimum we expect from a command line application, but we are not going to be satisfied with a lowest common denominator app, we want to create awesome CLI applications that thrill our users. What does that mean and how do we do it?
+This is the minimum we expect from a command line application, but we are not going to be satisfied with a lowest common denominator app, we want to create awesome CLI applications that delight our users. What does that mean and how do we do it?
 
-=== Cool CLI Apps are Helpful
+=== Great CLI Apps are Helpful
 
 We made a trade-off: by choosing a command line interface (CLI)
 instead of a graphical user interface (GUI), we made our application less easy to learn to use for new users. We can partially make up for that by providing good online help.
@@ -97,7 +97,7 @@ image::https://picocli.info/images/checksum-help.png[]
 
 In general, applications should only output colors when they are used interactively; when executing a script we don’t want the log file cluttered with ANSI escape codes. Fortunately, picocli takes care of this automatically. This brings us to the next topic: good CLI apps are designed to be combined with other commands.
 
-=== Cool CLI Apps Work Well with Others
+=== Great CLI Apps Work Well with Others
 
 ==== Stdout vs stderr
 
