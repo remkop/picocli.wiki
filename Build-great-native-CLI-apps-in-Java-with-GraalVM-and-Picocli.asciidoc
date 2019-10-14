@@ -239,6 +239,12 @@ We have finished preparations for our application. Let's make a native image alr
 
 === GraalVM Native Image Toolchain
 
+[quote, Unknown]
+____
+
+Development is 10% inspiration and 90% getting your environment set up.
+____
+
 ==== Install GraalVM
 
 First, install the latest version of GraalVM, 19.2.0.1 as of this writing. The GraalVM https://www.graalvm.org/docs/getting-started/[Getting Started] page is the best place to get the most up-to-date instructions for installing GraalVM in various operating systems and containers.
@@ -253,16 +259,16 @@ gu install -L /path/to/native-image-installable-svm-$PLATFORM-$VERSION.jar nativ
 
 Note that this step is not necessary for the Windows version of GraalVM (at least in 19.2.0.1), it contains a `native-image.cmd` batch script that works out of the box.
 
-For more details, see the https://www.graalvm.org/docs/reference-manual/native-image/[Native Image] section of the GraalVM https://www.graalvm.org/docs/reference-manual/[Reference Manual].
 
-==== Compiler Toolchain
+TIP: For more details, see the https://www.graalvm.org/docs/reference-manual/native-image/[Native Image] section of the GraalVM https://www.graalvm.org/docs/reference-manual/[Reference Manual].
 
-Next, the manual says:
+
+==== Install Compiler Toolchain
+
+Next, the https://www.graalvm.org/docs/reference-manual/native-image/#prerequisites[Prerequisites] section in the manual says:
 
 [quote]
 ____
-Prerequisites
-
 For compilation `native-image` depends on the local toolchain, so please make sure: `glibc-devel`, `zlib-devel` (header files for the C library and zlib) and `gcc` are available on your system.
 ____
 
@@ -272,7 +278,7 @@ On Linux: `sudo dnf install gcc glibc-devel zlib-devel` or `sudo apt-get install
 
 On macOS, execute `xcode-select --install`.
 
-==== Windows Toolchain
+===== Windows Toolchain
 
 As of version 19.2.0.1, Windows support is still experimental, and the official documentation omits information about native images on Windows.
 
@@ -291,6 +297,8 @@ Then (from the `cmd` prompt), activate the sdk-7.1 environment:
 ----
 call "C:\Program Files\Microsoft SDKs\Windows\v7.1\Bin\SetEnv.cmd"
 ----
+
+This starts a new Command Prompt, with the sdk-7.1 environment enabled. Run all subsequent commands in this Command Prompt window.
 
 
 
