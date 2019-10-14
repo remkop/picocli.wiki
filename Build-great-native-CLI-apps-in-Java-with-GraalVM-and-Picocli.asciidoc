@@ -37,7 +37,7 @@ GraalVM Native Image allows you to ahead-of-time compile Java code to a standalo
 
 === Native Image Limitations
 
-To keep the implementation small and concise, and also to allow aggressive ahead-of-time optimizations, Native Image does not support all features of Java. The full set of https://github.com/oracle/graal/blob/master/substratevm/LIMITATIONS.md#reflection[limitations] is documented on the GitHub project.
+To keep the implementation small and concise, and also to allow aggressive ahead-of-time optimizations, Native Image does not support all features of Java. The full set of https://github.com/oracle/graal/blob/master/substratevm/LIMITATIONS.md[limitations] is documented on the GitHub project.
 
 Two limitations are especially of interest:
 
@@ -117,11 +117,12 @@ This allows users to chain together a number of commands using `&&`, knowing tha
 
 By default, picocli returns `2` for invalid user input, `1` when an exception occurred in the business logic of the application, and zero otherwise (when everything went well).
 
-Note that the picocli library will not call `System.exit`; it just returns an integer and it is up to the application to call `System.exit` or not. This allows applications to cater for sophisticated scenarios like not exiting the JVM when running a test suite as part of a continuous integration pipeline, for example.
+Note that the picocli library will not call `System.exit`; it just returns an integer and it is up to the application to call `System.exit` or not.
+
 
 === Your Code: Brief and to the Point
 
-The above describes quite a bit of functionality. You would think that this would require a lot of code to accomplish, but most of the "standard CLI behavior" is provided by the picocli library. Then, in our application, all we need to do is define our options and positional parameters, and implement the business logic by making our class `Callable` or `Runnable`. We can bootstrap the application in our `main` method in one line of code:
+The above describes quite a bit of functionality. You would think that this would require a lot of code to accomplish, but most of the "standard CLI behavior" is provided by the picocli library. In our application, all we need to do is define our options and positional parameters, and implement the business logic by making our class `Callable` or `Runnable`. We can bootstrap the application in our `main` method in one line of code:
 
 
 //[source,java,linenums,options="nowrap"]
@@ -165,11 +166,11 @@ We now have a realistic example Java utility. Let’s take a look at turning it 
 
 === Reflection Configuration
 
-We mentioned that the native image compiler has some limitations: reflection is supported but requires configuration.
+We mentioned that the native image compiler has some limitations: reflection is supported but https://github.com/oracle/graal/blob/master/substratevm/CONFIGURE.md[requires configuration].
 
 This impacts picocli-based applications: at runtime, picocli uses reflection to discover any `@Command`-annotated subcommands, and the `@Option` and `@Parameters`-annotated command options and positional parameters.
 
-Therefore, we need to provide GraalVM with a configuration file for each picocli-based application. Such a configuration file looks something like this:
+Therefore, we need to provide GraalVM with a configuration file specifying all annotated classes, methods and fields. Such a configuration file looks something like this:
 
 [source,json]
 ----
@@ -205,23 +206,20 @@ This quickly becomes quite cumbersome for utilities with many options, but fortu
 
 The `picocli-codegen` module includes an annotation processor that can build a model from the picocli annotations at compile time rather than at runtime.
 
-This is useful for developers who are interested in:
-
-* **Compile time error checking**. The annotation processor shows errors for invalid annotations and attributes immediately when you compile, instead of during testing at runtime, resulting in shorter feedback cycles.
-* **Graal native images**. The annotation processor generates and updates https://github.com/oracle/graal/blob/master/substratevm/CONFIGURE.md[Graal configuration]
+The annotation processor generates and updates Graal configuration
 files under `META-INF/native-image/picocli-generated/$project` during compilation,
 to be included in the application jar.
 This includes configuration files for https://github.com/oracle/graal/blob/master/substratevm/REFLECTION.md[reflection], https://github.com/oracle/graal/blob/master/substratevm/RESOURCES.md[resources] and https://github.com/oracle/graal/blob/master/substratevm/DYNAMIC_PROXY.md[dynamic proxies].
 By embedding these configuration files, your jar is instantly Graal-enabled.
-The `$project` location is configurable, see <<Picocli Processor Options,processor options>> below.
 In most cases no further configuration is needed when generating a native image.
+
+As a bonus, the annotation processor shows errors for invalid annotations and attributes immediately when you compile, instead of during testing at runtime, resulting in shorter feedback cycles.
 
 So, all we need to do is compile our `CheckSum.java` source file with the `picocli-codegen.jar` on the classpath:
 
 ----
 $ mkdir classes
-$ javac -cp .:picocli-4.0.3.jar:picocli-codegen-4.0.3.jar \
-  -d classes CheckSum.java
+$ javac -cp .:picocli-4.0.4.jar:picocli-codegen-4.0.4.jar -d classes CheckSum.java
 
 $ tree classes
 classes
@@ -232,9 +230,13 @@ classes
             ├── proxy-config.json
             ├── reflect-config.json
             └── resource-config.json
+
+$ cd classes
+$ jar -cvef CheckSum ..\checksum.jar *
 ----
 
-We have finished preparations for our application. Let's make a native image already!
+
+We are done with our application. Let's make a native image already!
 
 
 === GraalVM Native Image Toolchain
@@ -310,6 +312,6 @@ The `native-image` utility can take a Java application and compile it to a nativ
 [width=100%]
 ----
 $ /usr/lib/jvm/graalvm/bin/native-image \
-    -cp classes:picocli-4.0.3.jar --no-server \
+    -cp classes:picocli-4.0.4.jar --no-server \
     --static -H:Name=checksum  CheckSum
 ----
