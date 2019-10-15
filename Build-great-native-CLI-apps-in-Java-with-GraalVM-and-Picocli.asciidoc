@@ -306,14 +306,46 @@ This starts a new Command Prompt, with the sdk-7.1 environment enabled. Run all 
 
 
 
-== Native Image
+=== Native Image
 
 The `native-image` utility can take a Java application and compile it to a native image that can run as a native executable on the platform that it is compiled on. It cannot (yet) do cross-compilation: to get a Windows executable you need to run it on Windows, to get a Linux executable you need to run it on Linux, and to get a Mac executable you need to run it on MacOS.
 
-
+.Creating a native image on Linux
 [width=100%]
 ----
 $ /usr/lib/jvm/graalvm/bin/native-image \
     -cp classes:picocli-4.0.4.jar --no-server \
     --static -H:Name=checksum  CheckSum
+----
+
+.Creating a native image on Windows
+[width=100%]
+----
+C:\apps\graalvm-ce-19.2.0.1\bin\native-image -cp c:\tmp\picocli-4.0.4.jar --static -jar checksum.jar
+[checksum:21344]    classlist:   3,140.82 ms
+[checksum:21344]        (cap):   7,144.69 ms
+[checksum:21344]        setup:   8,552.88 ms
+[checksum:21344]   (typeflow):  11,846.24 ms
+[checksum:21344]    (objects):   7,504.36 ms
+[checksum:21344]   (features):     450.68 ms
+[checksum:21344]     analysis:  20,089.13 ms
+[checksum:21344]     (clinit):     236.99 ms
+[checksum:21344]     universe:     746.98 ms
+[checksum:21344]      (parse):   2,226.13 ms
+[checksum:21344]     (inline):   3,298.04 ms
+[checksum:21344]    (compile):  18,548.73 ms
+[checksum:21344]      compile:  24,755.59 ms
+[checksum:21344]        image:   1,336.60 ms
+[checksum:21344]        write:     791.76 ms
+[checksum:21344]      [total]:  59,708.21 ms
+----
+
+Dir:
+
+----
+16/10/2019  07:57        11,416,576 checksum.exe
+16/10/2019  07:57           268,555 checksum.exp
+15/10/2019  07:59             3,284 checksum.jar
+16/10/2019  07:57           446,282 checksum.lib
+16/10/2019  07:57         1,354,752 checksum.pdb
 ----
