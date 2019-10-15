@@ -79,7 +79,7 @@ $ checksum -a sha1 hi.txt
 55ca6286e3e4f4fba5d0448333fa99fc5a404a73
 ----
 
-This is the minimum we expect from a command line application, but we are not going to be satisfied with a lowest common denominator app, we want to create awesome CLI applications that delight our users. What does that mean and how do we do it?
+This is the minimum we expect from a command line application, but we are not going to be satisfied with a lowest common denominator app, we want to create a great CLI application that delights our users. What does that mean and how do we do it?
 
 === Great CLI Apps are Helpful
 
@@ -88,7 +88,7 @@ instead of a graphical user interface (GUI), we made our application less easy t
 
 Our application should show a usage help message when the user requests help with the `-h` or `--help` option, or when invalid user input is specified. It should also show version information when requested with `-V` or `--version`. We will see how picocli makes it easy to do this.
 
-==== Awesome Help
+==== User Experience
 
 We can make our application more user-friendly by using colors on supported platforms. This doesn’t just look good, it also reduces the cognitive load on the user: the contrast make the important information like commands, options, and parameters stand out from the surrounding text.
 
@@ -120,7 +120,7 @@ By default, picocli returns `2` for invalid user input, `1` when an exception oc
 Note that the picocli library will not call `System.exit`; it just returns an integer and it is up to the application to call `System.exit` or not.
 
 
-=== Your Code: Brief and to the Point
+=== Compact Code
 
 The above describes quite a bit of functionality. You would think that this would require a lot of code to accomplish, but most of the "standard CLI behavior" is provided by the picocli library. In our application, all we need to do is define our options and positional parameters, and implement the business logic by making our class `Callable` or `Runnable`. We can bootstrap the application in our `main` method in one line of code:
 
