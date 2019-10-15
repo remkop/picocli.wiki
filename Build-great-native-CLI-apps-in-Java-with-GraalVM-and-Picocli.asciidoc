@@ -241,6 +241,8 @@ We are done with our application. Let's make a native image already!
 
 === GraalVM Native Image Toolchain
 
+First, we need to get our environment set up.
+
 [quote, Unknown]
 ____
 
