@@ -238,7 +238,7 @@ $ jar -cvef CheckSum ../checksum.jar *
 
 Note the broken syntax of the `jar` tool: the "standard" way to specify the `Main-Class` entry-point would be `jar -cv -e CheckSum -f ../checksum.jar *`, but this does not work.
 
-INFO: On Windows, the classpath path separator is `;` instead of `:`, and the `tree` command needs a `/F` option to show the files in the directory.
+NOTE: On Windows, the classpath path separator is `;` instead of `:`, and the `tree` command needs a `/F` option to show the files in the directory.
 
 We are done with our application. Let's make a native image already!
 
