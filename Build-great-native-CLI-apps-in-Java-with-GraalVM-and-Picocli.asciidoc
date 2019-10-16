@@ -264,7 +264,7 @@ gu install -L /path/to/native-image-installable-svm-$PLATFORM-$VERSION.jar nativ
 Note that this step is not necessary for the Windows version of GraalVM (at least in 19.2.0.1), it contains a `native-image.cmd` batch script that works out of the box.
 
 
-TIP: For more details, see the https://www.graalvm.org/docs/reference-manual/native-image/[Native Image] section of the GraalVM https://www.graalvm.org/docs/reference-manual/[Reference Manual].
+For more details, see the https://www.graalvm.org/docs/reference-manual/native-image/[Native Image] section of the GraalVM https://www.graalvm.org/docs/reference-manual/[Reference Manual].
 
 
 ==== Install Compiler Toolchain
