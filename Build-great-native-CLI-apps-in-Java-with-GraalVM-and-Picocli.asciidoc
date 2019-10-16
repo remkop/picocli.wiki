@@ -292,13 +292,15 @@ ____
 For compilation `native-image` depends on the local toolchain, so please make sure: `glibc-devel`, `zlib-devel` (header files for the C library and zlib) and `gcc` are available on your system.
 ____
 
+===== Linux and MacOS Compiler Toolchain
+
 If you're like me, you may like something more specific. Thanks to the https://quarkus.io/guides/building-native-image-guide.html[Quarkus native image guide]:
 
 On Linux: `sudo dnf install gcc glibc-devel zlib-devel` or `sudo apt-get install build-essential libz-dev`.
 
 On macOS, execute `xcode-select --install`.
 
-===== Windows Toolchain
+===== Windows Compiler Toolchain
 
 As of version 19.2.0.1, Windows support is still experimental, and the official documentation omits information about native images on Windows.
 
