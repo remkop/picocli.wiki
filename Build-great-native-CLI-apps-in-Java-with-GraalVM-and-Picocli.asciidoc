@@ -219,8 +219,15 @@ So, all we need to do is compile our `CheckSum.java` source file with the `picoc
 
 .Compiling `CheckSum.java` and creating a `checksum.jar` on Linux
 ----
-$ mkdir classes
-$ javac -cp .:picocli-4.0.4.jar:picocli-codegen-4.0.4.jar -d classes CheckSum.java
+mkdir classes
+javac -cp .:picocli-4.0.4.jar:picocli-codegen-4.0.4.jar -d classes CheckSum.java
+cd classes
+jar -cvef CheckSum ../checksum.jar *
+----
+
+You can see the generated configuration files are inside the jar:
+----
+jar -tvf ../checksum.jar
 
 $ tree classes
 classes
@@ -232,8 +239,6 @@ classes
             ├── reflect-config.json
             └── resource-config.json
 
-$ cd classes
-$ jar -cvef CheckSum ../checksum.jar *
 ----
 
 Note the broken syntax of the `jar` tool: the "standard" way to specify the `Main-Class` entry-point would be `jar -cv -e CheckSum -f ../checksum.jar *`, but this does not work.
