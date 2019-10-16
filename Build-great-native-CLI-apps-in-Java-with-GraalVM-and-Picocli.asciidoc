@@ -217,6 +217,7 @@ As a bonus, the annotation processor shows errors for invalid annotations and at
 
 So, all we need to do is compile our `CheckSum.java` source file with the `picocli-codegen.jar` on the classpath:
 
+.Compiling `CheckSum.java` and creating a `checksum.jar` on Linux
 ----
 $ mkdir classes
 $ javac -cp .:picocli-4.0.4.jar:picocli-codegen-4.0.4.jar -d classes CheckSum.java
@@ -232,9 +233,12 @@ classes
             └── resource-config.json
 
 $ cd classes
-$ jar -cvef CheckSum ..\checksum.jar *
+$ jar -cvef CheckSum ../checksum.jar *
 ----
 
+Note the broken syntax of the `jar` tool: the "standard" way to specify the `Main-Class` entry-point would be `jar -cv -e CheckSum -f ../checksum.jar *`, but this does not work.
+
+INFO: On Windows, the classpath path separator is `;` instead of `:`, and the `tree` command needs a `/F` option to show the files in the directory.
 
 We are done with our application. Let's make a native image already!
 
