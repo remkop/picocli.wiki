@@ -267,7 +267,7 @@ ____
 
 ==== Install GraalVM
 
-First, install the latest version of GraalVM, 19.2.0.1 as of this writing. The GraalVM https://www.graalvm.org/docs/getting-started/[Getting Started] page is the best place to get the most up-to-date instructions for installing GraalVM in various operating systems and containers.
+First, install the latest version of GraalVM, 19.2.1 as of this writing. The GraalVM https://www.graalvm.org/docs/getting-started/[Getting Started] page is the best place to get the most up-to-date instructions for installing GraalVM in various operating systems and containers.
 
 ==== Install the Native Image Utility
 
@@ -277,7 +277,7 @@ GraalVM comes with a `native-image` utility. In recent versions of GraalVM, this
 gu install -L /path/to/native-image-installable-svm-$PLATFORM-$VERSION.jar native-image
 ----
 
-Note that this step is not necessary for the Windows version of GraalVM (at least in 19.2.0.1), it contains a `native-image.cmd` batch script that works out of the box.
+Note that this step is not necessary for the Windows version of GraalVM (at least in 19.2.1), it contains a `native-image.cmd` batch script that works out of the box.
 
 
 For more details, see the https://www.graalvm.org/docs/reference-manual/native-image/[Native Image] section of the GraalVM https://www.graalvm.org/docs/reference-manual/[Reference Manual].
@@ -302,7 +302,7 @@ On macOS, execute `xcode-select --install`.
 
 ===== Windows Compiler Toolchain
 
-As of version 19.2.0.1, Windows support is still experimental, and the official documentation omits information about native images on Windows.
+As of version 19.2.1, Windows support is still experimental, and the official documentation omits information about native images on Windows.
 
 The https://github.com/palantir/gradle-graal[Palantir Gradle-Graal plugin] recently added https://github.com/palantir/gradle-graal/pull/127[support for Windows], which has the following (very useful) instructions:
 
@@ -339,7 +339,7 @@ $ /usr/lib/jvm/graalvm/bin/native-image \
 .Creating a native image on Windows
 [width=100%]
 ----
-C:\apps\graalvm-ce-19.2.0.1\bin\native-image -cp c:\tmp\picocli-4.0.4.jar --static -jar checksum.jar
+C:\apps\graalvm-ce-19.2.1\bin\native-image -cp c:\tmp\picocli-4.0.4.jar --static -jar checksum.jar
 [checksum:21344]    classlist:   3,140.82 ms
 [checksum:21344]        (cap):   7,144.69 ms
 [checksum:21344]        setup:   8,552.88 ms
