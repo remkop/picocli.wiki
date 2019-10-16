@@ -358,12 +358,39 @@ C:\apps\graalvm-ce-19.2.1\bin\native-image -cp c:\tmp\picocli-4.0.4.jar --static
 [checksum:21344]      [total]:  59,708.21 ms
 ----
 
-Dir:
+On Windows, we now have an 11.4 MB `checksum.exe` native executable.
+This program works on the machine we just built it, but when you run it on a different Windows machine, you may see the following error:
+
+image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/system-error-msvcr100.dll-not-found.png[]
+
+It turns out that our native image needs the `msvcr100.dll` from VS C++ Redistributable 2010.
+This dll can be placed in the same directory as the `exe`, or in `C:\Windows\System32`.
+
+Next, to get ANSI colors in the Windows command prompt, we need Jansi. We made a separate wrapper class, like this:
+
+[source,java]
+----
+import org.fusesource.jansi.AnsiConsole;
+
+public class CheckSumWrapper {
+    public static void main(String[] args) {
+        AnsiConsole.systemInstall();
+        CheckSum.main(args);
+        AnsiConsole.systemUninstall();
+    }
+}
+----
+
+However, we get an error when we try to build a native image:
 
 ----
-16/10/2019  07:57        11,416,576 checksum.exe
-16/10/2019  07:57           268,555 checksum.exp
-15/10/2019  07:59             3,284 checksum.jar
-16/10/2019  07:57           446,282 checksum.lib
-16/10/2019  07:57         1,354,752 checksum.pdb
+C:\apps\graalvm-ce-19.2.1\bin\native-image -cp c:\tmp\picocli-4.0.4.jar;c:\tmp\jansi-1.15.jar;checksum.jar -H:Name=checksum-color CheckSumWrapper
+
+...
+Warning: System method java.lang.System.loadLibrary invoked at org.fusesource.hawtjni.runtime.Library.load(Library.java:325)
+Warning: Aborting stand-alone image build due to loading native libraries without configuration.
+...
 ----
+
+Jansi uses JNI, and for JNI to work on SubstrateVM it https://github.com/oracle/graal/blob/master/substratevm/JNI.md[needs configuration].
+
