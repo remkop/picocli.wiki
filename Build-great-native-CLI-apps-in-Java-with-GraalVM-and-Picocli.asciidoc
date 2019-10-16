@@ -241,7 +241,7 @@ We are done with our application. Let's make a native image already!
 
 === GraalVM Native Image Toolchain
 
-First, we need to get our environment set up.
+To create a native image, we need to install GraalVM, ensure the `native-image` utility is installed, and install the C/C++ compiler toolchain for the OS we are building on.
 
 [quote, Unknown]
 ____
