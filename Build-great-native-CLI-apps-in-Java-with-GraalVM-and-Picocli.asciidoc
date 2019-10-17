@@ -368,7 +368,7 @@ This program works on the machine we just built it, but when you run it on a dif
 
 image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/system-error-msvcr100.dll-not-found.png[]
 
-It turns out that our native image needs the `msvcr100.dll` from VS C++ Redistributable 2010.
+It turns out that our native image https://github.com/oracle/graal/issues/1407[needs] the `msvcr100.dll` from VS C++ Redistributable 2010.
 This dll can be placed in the same directory as the `exe`, or in `C:\Windows\System32`.
 
 Next, to get ANSI colors in the Windows command prompt, we need Jansi. We made a separate wrapper class, like this:
