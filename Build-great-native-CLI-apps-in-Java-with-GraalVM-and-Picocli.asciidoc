@@ -326,7 +326,7 @@ This starts a new Command Prompt, with the sdk-7.1 environment enabled. Run all 
 
 === Native Image
 
-The `native-image` utility can take a Java application and compile it to a native image that can run as a native executable on the platform that it is compiled on. It cannot (yet) do cross-compilation: to get a Windows executable you need to run it on Windows, to get a Linux executable you need to run it on Linux, and to get a Mac executable you need to run it on MacOS.
+The `native-image` utility can take a Java application and compile it to a native image that can run as a native executable on the platform that it is compiled on. It cannot (https://github.com/oracle/graal/issues/1446[yet]) do cross-compilation: to get a Windows executable you need to run it on Windows, to get a Linux executable you need to run it on Linux, and to get a Mac executable you need to run it on MacOS.
 
 .Creating a native image on Linux
 [width=100%]
