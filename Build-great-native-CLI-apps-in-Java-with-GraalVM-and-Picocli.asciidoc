@@ -339,7 +339,11 @@ $ /usr/lib/jvm/graalvm/bin/native-image \
 .Creating a native image on Windows
 [width=100%]
 ----
-C:\apps\graalvm-ce-19.2.1\bin\native-image -cp c:\tmp\picocli-4.0.4.jar --static -jar checksum.jar
+C:\apps\graalvm-ce-19.2.1\bin\native-image -cp picocli-4.0.4.jar --static -jar checksum.jar
+----
+
+The `native-image` utility will take about a minute to complete, and produces output like this:
+----
 [checksum:21344]    classlist:   3,140.82 ms
 [checksum:21344]        (cap):   7,144.69 ms
 [checksum:21344]        setup:   8,552.88 ms
@@ -384,7 +388,7 @@ public class CheckSumWrapper {
 However, we get an error when we try to build a native image:
 
 ----
-C:\apps\graalvm-ce-19.2.1\bin\native-image -cp c:\tmp\picocli-4.0.4.jar;c:\tmp\jansi-1.15.jar;checksum.jar -H:Name=checksum-color CheckSumWrapper
+C:\apps\graalvm-ce-19.2.1\bin\native-image -cp picocli-4.0.4.jar;jansi-1.17.1.jar;checksum.jar -H:Name=checksum-color CheckSumWrapper
 
 ...
 Warning: System method java.lang.System.loadLibrary invoked at org.fusesource.hawtjni.runtime.Library.load(Library.java:325)
