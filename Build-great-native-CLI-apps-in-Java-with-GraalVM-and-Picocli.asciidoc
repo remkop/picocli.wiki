@@ -326,7 +326,7 @@ This starts a new Command Prompt, with the sdk-7.1 environment enabled. Run all 
 
 === Native Image
 
-The `native-image` utility can take a Java application and compile it to a native image that can run as a native executable on the platform that it is compiled on. It cannot (https://github.com/oracle/graal/issues/1446[yet]) do cross-compilation: to get a Windows executable you need to run it on Windows, to get a Linux executable you need to run it on Linux, and to get a Mac executable you need to run it on MacOS.
+The `native-image` utility can take a Java application and compile it to a native image that can run as a native executable on the platform that it is compiled on. It cannot (yet) do cross-compilation: to get a Windows executable you need to run it on Windows, to get a Linux executable you need to run it on Linux, and to get a Mac executable you need to run it on MacOS.
 
 .Creating a native image on Linux
 [width=100%]
@@ -339,12 +339,7 @@ $ /usr/lib/jvm/graalvm/bin/native-image \
 .Creating a native image on Windows
 [width=100%]
 ----
-C:\apps\graalvm-ce-19.2.1\bin\native-image ^
-    -cp picocli-4.0.4.jar --static -jar checksum.jar
-----
-
-The `native-image` utility will take about a minute to complete, and produces output like this:
-----
+C:\apps\graalvm-ce-19.2.1\bin\native-image -cp c:\tmp\picocli-4.0.4.jar --static -jar checksum.jar
 [checksum:21344]    classlist:   3,140.82 ms
 [checksum:21344]        (cap):   7,144.69 ms
 [checksum:21344]        setup:   8,552.88 ms
@@ -368,7 +363,7 @@ This program works on the machine we just built it, but when you run it on a dif
 
 image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/system-error-msvcr100.dll-not-found.png[]
 
-It turns out that our native image https://github.com/oracle/graal/issues/1407[needs] the `msvcr100.dll` from VS C++ Redistributable 2010.
+It turns out that our native image needs the `msvcr100.dll` from VS C++ Redistributable 2010.
 This dll can be placed in the same directory as the `exe`, or in `C:\Windows\System32`.
 
 Next, to get ANSI colors in the Windows command prompt, we need Jansi. We made a separate wrapper class, like this:
@@ -389,9 +384,7 @@ public class CheckSumWrapper {
 However, we get an error when we try to build a native image:
 
 ----
-C:\apps\graalvm-ce-19.2.1\bin\native-image ^
- -cp picocli-4.0.4.jar;jansi-1.17.1.jar;checksum.jar ^
- -H:Name=checksum-color CheckSumWrapper
+C:\apps\graalvm-ce-19.2.1\bin\native-image -cp c:\tmp\picocli-4.0.4.jar;c:\tmp\jansi-1.17.1.jar;checksum.jar -H:Name=checksum-color CheckSumWrapper
 
 ...
 Warning: System method java.lang.System.loadLibrary invoked at org.fusesource.hawtjni.runtime.Library.load(Library.java:325)
@@ -400,4 +393,27 @@ Warning: Aborting stand-alone image build due to loading native libraries withou
 ----
 
 Jansi uses JNI, and for JNI to work on SubstrateVM it https://github.com/oracle/graal/blob/master/substratevm/JNI.md[needs configuration].
+
+Next, we create a `jni-config.json` file for all classes, methods and fields in `org.fusesource.jansi.internal.CLibrary` and `org.fusesource.jansi.internal.Kernel32`.
+
+Next, we extract the `jansi.dll` from the `jansi-1.17.1.jar`:
+
+```
+jar -xvf jansi-1.17.1.jar META-INF/native/windows64/jansi.dll
+cp META-INF/native/windows64/jansi.dll .
+del /SQ META-INF
+```
+
+And build a new native image with this command:
+
+```
+native-image -H:JNIConfigurationFiles=jni-config.json ^
+  -Djava.library.path=. -cp picocli-4.0.4.jar;jansi-1.17.1.jar;checksum.jar ^
+  picocli.nativecli.demo.CheckSumWrapper checksum2
+```
+
+And we have colors in our DOS console application:
+
+image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/checksum-usage-help-dos-console.png[]
+
 
