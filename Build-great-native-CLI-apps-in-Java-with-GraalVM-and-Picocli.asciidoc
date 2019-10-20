@@ -368,12 +368,29 @@ This dll can be placed in the same directory as the `exe`, or in `C:\Windows\Sys
 
 Next, to get ANSI colors in the Windows command prompt, we need Jansi. We made a separate wrapper class, like this:
 
-[source,java]
+[source,java,nowrap]
 ----
 import org.fusesource.jansi.AnsiConsole;
 
 public class CheckSumWrapper {
     public static void main(String[] args) {
+        URL url = org.fusesource.jansi.internal.CLibrary.class
+                .getResource("/META-INF/native/windows64/jansi.dll");
+        File lib = new File(System.getProperty("java.io.tmpdir"), "jansi.dll");
+        if (!lib.getParentFile().exists() && !lib.getParentFile().mkdirs()) {
+            throw new IOException(lib.getParentFile() +
+                    " does not exist and could not be created");
+        }
+        try (InputStream in = url.openStream()) {
+            Files.copy(in, lib.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        }
+        String libPath = System.getProperty("java.library.path");
+        if (libPath != null && libPath.length() > 0) {
+            libPath += File.pathSeparator;
+        }
+        libPath += lib.getParentFile().getAbsolutePath();
+        System.setProperty("java.library.path", libPath);
+
         AnsiConsole.systemInstall();
         CheckSum.main(args);
         AnsiConsole.systemUninstall();
@@ -408,7 +425,8 @@ And build a new native image with this command:
 
 ```
 native-image -H:JNIConfigurationFiles=jni-config.json ^
-  -Djava.library.path=. -cp picocli-4.0.4.jar;jansi-1.17.1.jar;checksum.jar ^
+  -H:ResourceConfigurationFiles=resource-config.json ^
+  -cp picocli-4.0.4.jar;jansi-1.17.1.jar;checksum.jar ^
   picocli.nativecli.demo.CheckSumWrapper checksum2
 ```
 
