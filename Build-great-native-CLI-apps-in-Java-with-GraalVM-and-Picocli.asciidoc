@@ -366,7 +366,36 @@ image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/syste
 It turns out that our native image needs the `msvcr100.dll` from VS C++ Redistributable 2010.
 This dll can be placed in the same directory as the `exe`, or in `C:\Windows\System32`.
 
-Next, to get ANSI colors in the Windows command prompt, we need Jansi. We made a separate wrapper class, like this:
+Next, to get ANSI colors in the Windows command prompt, we need Jansi.
+Jansi uses some native code to enable ANSI escape codes in the Windows DOS console.
+The Jansi JAR file includes native libraries for many platforms, but we only need the `jansi.dll` for 64-bit Windows.
+
+We can ensure this DLL is included in the native image by supplying this `resource-config.json` file:
+
+----
+{
+  "resources": [
+    {"pattern": "META-INF/native/windows64/jansi.dll"}
+  ]
+}
+----
+
+Including this DLL as a resource is not enough: the DLL needs to be in the `java.library.path`.
+We will add some code to our application to extract the DLL to a file, and add it to the `java.library.path` before calling the Jansi library.
+
+
+Next, Jansi uses JNI, and for JNI to work on SubstrateVM it https://github.com/oracle/graal/blob/master/substratevm/JNI.md[needs configuration].
+
+We create a `jni-config.json` file for all classes, methods and fields in `org.fusesource.jansi.internal.CLibrary` and `org.fusesource.jansi.internal.Kernel32`:
+
+----
+java -cp picocli-4.0.4.jar;jansi-1.17.1.jar;picocli-codegen-4.0.5-SNAPSHOT.jar picocli.codegen.aot.graalvm.JniConfigGenerator org.fusesource.jansi.internal.CLibrary org.fusesource.jansi.internal.Kernel32 -o=C:\Users\remko\IdeaProjects\native-java-cli-demo\config\jni-config.json
+----
+
+
+
+
+We made a separate wrapper class, like this:
 
 [source,java,nowrap]
 ----
@@ -398,28 +427,6 @@ public class CheckSumWrapper {
 }
 ----
 
-However, we get an error when we try to build a native image:
-
-----
-C:\apps\graalvm-ce-19.2.1\bin\native-image -cp c:\tmp\picocli-4.0.4.jar;c:\tmp\jansi-1.17.1.jar;checksum.jar -H:Name=checksum-color CheckSumWrapper
-
-...
-Warning: System method java.lang.System.loadLibrary invoked at org.fusesource.hawtjni.runtime.Library.load(Library.java:325)
-Warning: Aborting stand-alone image build due to loading native libraries without configuration.
-...
-----
-
-Jansi uses JNI, and for JNI to work on SubstrateVM it https://github.com/oracle/graal/blob/master/substratevm/JNI.md[needs configuration].
-
-Next, we create a `jni-config.json` file for all classes, methods and fields in `org.fusesource.jansi.internal.CLibrary` and `org.fusesource.jansi.internal.Kernel32`.
-
-Next, we extract the `jansi.dll` from the `jansi-1.17.1.jar`:
-
-```
-jar -xvf jansi-1.17.1.jar META-INF/native/windows64/jansi.dll
-cp META-INF/native/windows64/jansi.dll .
-del /SQ META-INF
-```
 
 And build a new native image with this command:
 
