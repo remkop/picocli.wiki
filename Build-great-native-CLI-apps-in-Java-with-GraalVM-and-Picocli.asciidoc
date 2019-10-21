@@ -344,7 +344,8 @@ C:\apps\graalvm-ce-19.2.1\bin\native-image ^
     -cp picocli-4.0.4.jar --static -jar checksum.jar	
 ----	
 
- The `native-image` utility will take about a minute to complete, and produces output like this:	
+The `native-image` utility will take about a minute to complete, and produces output like this:	
+
 ----
 [checksum:21344]    classlist:   3,140.82 ms
 [checksum:21344]        (cap):   7,144.69 ms
@@ -389,18 +390,6 @@ We can ensure this DLL is included in the native image by supplying this `resour
 Including this DLL as a resource is not enough: the DLL needs to be in the `java.library.path`.
 We will add some code to our application to extract the DLL to a file, and add it to the `java.library.path` before calling the Jansi library.
 
-
-Next, Jansi uses JNI, and for JNI to work on SubstrateVM it https://github.com/oracle/graal/blob/master/substratevm/JNI.md[needs configuration].
-
-We create a `jni-config.json` file for all classes, methods and fields in `org.fusesource.jansi.internal.CLibrary` and `org.fusesource.jansi.internal.Kernel32`:
-
-----
-java -cp picocli-4.0.4.jar;jansi-1.17.1.jar;picocli-codegen-4.0.5-SNAPSHOT.jar picocli.codegen.aot.graalvm.JniConfigGenerator org.fusesource.jansi.internal.CLibrary org.fusesource.jansi.internal.Kernel32 -o=C:\Users\remko\IdeaProjects\native-java-cli-demo\config\jni-config.json
-----
-
-
-
-
 We made a separate wrapper class, like this:
 
 [source,java,nowrap]
@@ -431,6 +420,15 @@ public class CheckSumWrapper {
         AnsiConsole.systemUninstall();
     }
 }
+----
+
+
+Next, Jansi uses JNI, and for JNI to work on SubstrateVM it https://github.com/oracle/graal/blob/master/substratevm/JNI.md[needs configuration].
+
+We create a `jni-config.json` file for all classes, methods and fields in `org.fusesource.jansi.internal.CLibrary` and `org.fusesource.jansi.internal.Kernel32`:
+
+----
+java -cp picocli-4.0.4.jar;jansi-1.17.1.jar;picocli-codegen-4.0.5-SNAPSHOT.jar picocli.codegen.aot.graalvm.JniConfigGenerator org.fusesource.jansi.internal.CLibrary org.fusesource.jansi.internal.Kernel32 -o=C:\Users\remko\IdeaProjects\native-java-cli-demo\config\jni-config.json
 ----
 
 
