@@ -286,16 +286,11 @@ For more details, see the https://www.graalvm.org/docs/reference-manual/native-i
 
 ==== Install Compiler Toolchain
 
-Next, the https://www.graalvm.org/docs/reference-manual/native-image/#prerequisites[Prerequisites] section in the manual says:
-
-[quote]
-____
-For compilation `native-image` depends on the local toolchain, so please make sure: `glibc-devel`, `zlib-devel` (header files for the C library and zlib) and `gcc` are available on your system.
-____
-
 ===== Linux and MacOS Compiler Toolchain
 
-If you're like me, you may like something more specific. Thanks to the https://quarkus.io/guides/building-native-image-guide.html[Quarkus native image guide]:
+For compilation `native-image` depends on the local toolchain, so on Linux and MacOS we need `glibc-devel`, `zlib-devel` (header files for the C library and zlib) and `gcc` to be available on our system.
+
+Specifically (thanks to the https://quarkus.io/guides/building-native-image-guide.html[Quarkus native image guide]):
 
 On Linux: `sudo dnf install gcc glibc-devel zlib-devel` or `sudo apt-get install build-essential libz-dev`.
 
@@ -428,7 +423,11 @@ Next, Jansi uses JNI, and for JNI to work on SubstrateVM it https://github.com/o
 We create a `jni-config.json` file for all classes, methods and fields in `org.fusesource.jansi.internal.CLibrary` and `org.fusesource.jansi.internal.Kernel32`:
 
 ----
-java -cp picocli-4.0.4.jar;jansi-1.17.1.jar;picocli-codegen-4.0.5-SNAPSHOT.jar picocli.codegen.aot.graalvm.JniConfigGenerator org.fusesource.jansi.internal.CLibrary org.fusesource.jansi.internal.Kernel32 -o=C:\Users\remko\IdeaProjects\native-java-cli-demo\config\jni-config.json
+java -cp picocli-4.0.4.jar;jansi-1.17.1.jar;picocli-codegen-4.0.5-SNAPSHOT.jar ^
+  picocli.codegen.aot.graalvm.JniConfigGenerator ^
+  org.fusesource.jansi.internal.CLibrary ^
+  org.fusesource.jansi.internal.Kernel32 ^
+  -o=.\jni-config.json
 ----
 
 
