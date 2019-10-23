@@ -11,6 +11,7 @@ Takeaways:
 * Go is popular for writing command line applications because it gives you a single native executable to distribute.
 * GraalVM can compile your Java application to a single native image, but it has some limitations.
 * Picocli is a modern library for writing CLI apps on the JVM with colors, autocompletion, subcommands, and it can tackle GraalVM's limitations.
+* On Windows you may need to distribute an extra DLL with your executable. This may improve in the future.
 
 // address/tackle/overcome/resolve
 
@@ -369,9 +370,8 @@ It turns out that our native image https://github.com/oracle/graal/issues/1407[n
 This dll can be placed in the same directory as the `exe`, or in `C:\Windows\System32`. There is https://github.com/oracle/graal/issues/1762[work in progress] to try to improve on this.
 
 Next, to get ANSI colors in the Windows command prompt, we need Jansi.
-Jansi uses native code to enable ANSI escape codes in the Windows DOS console, and the DLL for this native code is embedded in the Jansi JAR file.
-
-Picocli offers a Jansi companion library, `jansi-substrate` that works around some limitations in the Jansi library to allow it to be used in GraalVM native images on Windows.
+Jansi version 1.18 has https://github.com/fusesource/jansi/issues/162[some problems] running in a GraalVM native image.
+Picocli offers a Jansi companion library, `jansi-substrate` that works around these limitations in the Jansi library to allow it to be used in GraalVM native images on Windows.
 
 
 We made a separate wrapper class, like this:
@@ -394,8 +394,7 @@ public class CheckSumWrapper {
 And build a new native image with this command:
 
 ```
-native-image -H:JNIConfigurationFiles=jni-config.json ^
-  -H:ResourceConfigurationFiles=resource-config.json ^
+native-image ^
   -cp picocli-4.0.4.jar;jansi-1.18.jar;jansi-substrate-1.0.jar;checksum.jar ^
   picocli.nativecli.demo.CheckSumWrapper checksum2
 ```
