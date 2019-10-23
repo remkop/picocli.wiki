@@ -290,7 +290,7 @@ For more details, see the https://www.graalvm.org/docs/reference-manual/native-i
 
 For compilation `native-image` depends on the local toolchain, so on Linux and MacOS we need `glibc-devel`, `zlib-devel` (header files for the C library and zlib) and `gcc` to be available on our system.
 
-Specifically (thanks to the https://quarkus.io/guides/building-native-image-guide.html[Quarkus native image guide]):
+You can accomplish this as follows (thanks to the https://quarkus.io/guides/building-native-image-guide.html[Quarkus native image guide]):
 
 On Linux: `sudo dnf install gcc glibc-devel zlib-devel` or `sudo apt-get install build-essential libz-dev`.
 
@@ -336,10 +336,10 @@ $ /usr/lib/jvm/graalvm/bin/native-image \
 [width=100%]
 ----
 C:\apps\graalvm-ce-19.2.1\bin\native-image ^
-    -cp picocli-4.0.4.jar --static -jar checksum.jar	
-----	
+    -cp picocli-4.0.4.jar --static -jar checksum.jar
+----
 
-The `native-image` utility will take about a minute to complete, and produces output like this:	
+The `native-image` utility will take about a minute to complete, and produces output like this:
 
 ----
 [checksum:21344]    classlist:   3,140.82 ms
@@ -363,71 +363,31 @@ The `native-image` utility will take about a minute to complete, and produces ou
 On Windows, we now have an 11.4 MB `checksum.exe` native executable.
 This program works on the machine we just built it, but when you run it on a different Windows machine, you may see the following error:
 
-image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/system-error-msvcr100.dll-not-found.png[]
+image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/msvcr100.dll-not-found-dialog-en.png[]
 
 It turns out that our native image https://github.com/oracle/graal/issues/1407[needs] the `msvcr100.dll` from VS C++ Redistributable 2010.
-This dll can be placed in the same directory as the `exe`, or in `C:\Windows\System32`.
+This dll can be placed in the same directory as the `exe`, or in `C:\Windows\System32`. There is https://github.com/oracle/graal/issues/1762[work in progress] to try to improve on this.
 
 Next, to get ANSI colors in the Windows command prompt, we need Jansi.
-Jansi uses some native code to enable ANSI escape codes in the Windows DOS console.
-The Jansi JAR file includes native libraries for many platforms, but we only need the `jansi.dll` for 64-bit Windows.
+Jansi uses native code to enable ANSI escape codes in the Windows DOS console, and the DLL for this native code is embedded in the Jansi JAR file.
 
-We can ensure this DLL is included in the native image by supplying this `resource-config.json` file:
+Picocli offers a Jansi companion library, `jansi-substrate` that works around some limitations in the Jansi library to allow it to be used in GraalVM native images on Windows.
 
-----
-{
-  "resources": [
-    {"pattern": "META-INF/native/windows64/jansi.dll"}
-  ]
-}
-----
-
-Including this DLL as a resource is not enough: the DLL needs to be in the `java.library.path`.
-We will add some code to our application to extract the DLL to a file, and add it to the `java.library.path` before calling the Jansi library.
 
 We made a separate wrapper class, like this:
 
 [source,java,nowrap]
 ----
-import org.fusesource.jansi.AnsiConsole;
+import picocli.jansi.substratevm.windows64.NativeJansi;
 
 public class CheckSumWrapper {
-    public static void main(String[] args) {
-        URL url = org.fusesource.jansi.internal.CLibrary.class
-                .getResource("/META-INF/native/windows64/jansi.dll");
-        File lib = new File(System.getProperty("java.io.tmpdir"), "jansi.dll");
-        if (!lib.getParentFile().exists() && !lib.getParentFile().mkdirs()) {
-            throw new IOException(lib.getParentFile() +
-                    " does not exist and could not be created");
-        }
-        try (InputStream in = url.openStream()) {
-            Files.copy(in, lib.toPath(), StandardCopyOption.REPLACE_EXISTING);
-        }
-        String libPath = System.getProperty("java.library.path");
-        if (libPath != null && libPath.length() > 0) {
-            libPath += File.pathSeparator;
-        }
-        libPath += lib.getParentFile().getAbsolutePath();
-        System.setProperty("java.library.path", libPath);
 
-        AnsiConsole.systemInstall();
+    public static void main(String[] args) {
+        NativeJansi.systemInstall();
         CheckSum.main(args);
-        AnsiConsole.systemUninstall();
+        NativeJansi.systemUninstall();
     }
 }
-----
-
-
-Next, Jansi uses JNI, and for JNI to work on SubstrateVM it https://github.com/oracle/graal/blob/master/substratevm/JNI.md[needs configuration].
-
-We create a `jni-config.json` file for all classes, methods and fields in `org.fusesource.jansi.internal.CLibrary` and `org.fusesource.jansi.internal.Kernel32`:
-
-----
-java -cp picocli-4.0.4.jar;jansi-1.17.1.jar;picocli-codegen-4.0.5-SNAPSHOT.jar ^
-  picocli.codegen.aot.graalvm.JniConfigGenerator ^
-  org.fusesource.jansi.internal.CLibrary ^
-  org.fusesource.jansi.internal.Kernel32 ^
-  -o=.\jni-config.json
 ----
 
 
@@ -436,7 +396,7 @@ And build a new native image with this command:
 ```
 native-image -H:JNIConfigurationFiles=jni-config.json ^
   -H:ResourceConfigurationFiles=resource-config.json ^
-  -cp picocli-4.0.4.jar;jansi-1.17.1.jar;checksum.jar ^
+  -cp picocli-4.0.4.jar;jansi-1.18.jar;jansi-substrate-1.0.jar;checksum.jar ^
   picocli.nativecli.demo.CheckSumWrapper checksum2
 ```
 
