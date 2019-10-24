@@ -143,8 +143,7 @@ import java.util.concurrent.Callable;
 @Command(name = "checksum", mixinStandardHelpOptions = true,
       version = {
           "checksum 4.0", "Picocli " + picocli.CommandLine.VERSION,
-          "JVM: ${java.version} " +
-                  "(${java.vendor} ${java.vm.name} ${java.vm.version})",
+          "JVM: ${java.version} (${java.vm.name} ${java.vm.version})",
           "OS: ${os.name} ${os.version} ${os.arch}"
       },
   description = "Prints the checksum (MD5 by default) of a file to STDOUT.")
