@@ -141,7 +141,9 @@ import java.security.MessageDigest;
 import java.util.concurrent.Callable;
 
 @Command(name = "checksum", mixinStandardHelpOptions = true,
-      version = "checksum 4.0",
+      version = { "checksum 4.0", "Picocli " + picocli.CommandLine.VERSION,
+  "JVM: ${java.version} (${java.vendor} ${java.vm.name} ${java.vm.version})",
+  "OS: ${os.name} ${os.version} ${os.arch}"},
   description = "Prints the checksum (MD5 by default) of a file to STDOUT.")
 class CheckSum implements Callable<Integer> {
 
@@ -333,6 +335,10 @@ $ /usr/lib/jvm/graalvm/bin/native-image \
     --static -H:Name=checksum  CheckSum
 ----
 
+=== Native Image on Windows
+
+Native image support on Windows has some gotchas, so we will look at this in more detail. Creating the native image itself is not a problem. For example:
+
 .Creating a native image on Windows
 [width=100%]
 ----
@@ -371,7 +377,7 @@ This dll can be placed in the same directory as the `exe`, or in `C:\Windows\Sys
 
 Next, to get ANSI colors in the Windows command prompt, we need Jansi.
 Jansi version 1.18 has https://github.com/fusesource/jansi/issues/162[some problems] running in a GraalVM native image.
-Picocli offers a Jansi companion library, `jansi-substrate` that works around these limitations in the Jansi library to allow it to be used in GraalVM native images on Windows.
+Picocli offers a Jansi companion library, `picocli-jansi-substratevm` that works around these limitations in the Jansi library to allow it to be used in GraalVM native images on Windows.
 
 
 We made a separate wrapper class, like this:
@@ -394,8 +400,10 @@ public class CheckSumWrapper {
 And build a new native image with this command:
 
 ```
-native-image ^
-  -cp picocli-4.0.4.jar;jansi-1.18.jar;jansi-substrate-1.0.jar;checksum.jar ^
+set GRAALVM_HOME=C:\apps\graalvm-ce-19.2.1
+
+%GRAALVM_HOME%\bin\native-image ^
+  -cp picocli-4.0.4.jar;jansi-1.18.jar;picocli-jansi-substratevm-1.0.jar;checksum.jar ^
   picocli.nativecli.demo.CheckSumWrapper checksum2
 ```
 
