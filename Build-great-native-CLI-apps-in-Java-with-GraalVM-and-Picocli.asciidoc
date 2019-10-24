@@ -378,14 +378,14 @@ We made a separate wrapper class, like this:
 
 [source,java,nowrap]
 ----
-import picocli.jansi.substratevm.windows64.NativeJansi;
+import picocli.jansi.substratevm.AnsiConsole;
 
 public class CheckSumWrapper {
 
     public static void main(String[] args) {
-        NativeJansi.systemInstall();
+        AnsiConsole.systemInstall();
         CheckSum.main(args);
-        NativeJansi.systemUninstall();
+        AnsiConsole.systemUninstall();
     }
 }
 ----
