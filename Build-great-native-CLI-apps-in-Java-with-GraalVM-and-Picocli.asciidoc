@@ -12,6 +12,7 @@ Takeaways:
 * GraalVM can compile your Java application to a single native image, but it has some limitations.
 * Picocli is a modern library for writing CLI apps on the JVM with colors, autocompletion, subcommands, and it can tackle GraalVM's limitations.
 * On Windows you may need to distribute an extra DLL with your executable. This may improve in the future.
+* The Jansi library can help show colors in the Windows Command Prompt, but it needs some help when used in a native image.
 
 // address/tackle/overcome/resolve
 
@@ -141,11 +142,7 @@ import java.security.MessageDigest;
 import java.util.concurrent.Callable;
 
 @Command(name = "checksum", mixinStandardHelpOptions = true,
-      version = {
-          "checksum 4.0", "Picocli " + picocli.CommandLine.VERSION,
-          "JVM: ${java.version} (${java.vm.name} ${java.vm.version})",
-          "OS: ${os.name} ${os.version} ${os.arch}"
-      },
+      version = "checksum 4.0",
   description = "Prints the checksum (MD5 by default) of a file to STDOUT.")
 class CheckSum implements Callable<Integer> {
 
@@ -382,18 +379,23 @@ Jansi version 1.18 has https://github.com/fusesource/jansi/issues/162[some probl
 Picocli offers a Jansi companion library, `picocli-jansi-substratevm` that works around these limitations in the Jansi library to allow it to be used in GraalVM native images on Windows.
 
 
-We made a separate wrapper class, like this:
+We change the `main` method to tell Jansi to enable rendering ANSI escape codes on Windows, like this:
 
 [source,java,nowrap]
 ----
+//...
 import picocli.jansi.substratevm.AnsiConsole;
+//...
+public class CheckSum implements Callable<Integer> {
 
-public class CheckSumWrapper {
+    // ...
 
     public static void main(String[] args) {
-        AnsiConsole.systemInstall();
-        CheckSum.main(args);
-        AnsiConsole.systemUninstall();
+        boolean windows = System.getProperty("os.name").toLowerCase().startsWith("win");
+        if (windows) { AnsiConsole.systemInstall(); } // enable rendering ANSI escape codes
+        int exitCode = new CommandLine(new CheckSum()).execute(args);
+        if (windows) { AnsiConsole.systemUninstall(); } // cleanup when done
+        System.exit(exitCode);
     }
 }
 ----
@@ -406,7 +408,7 @@ set GRAALVM_HOME=C:\apps\graalvm-ce-19.2.1
 
 %GRAALVM_HOME%\bin\native-image ^
   -cp picocli-4.0.4.jar;jansi-1.18.jar;picocli-jansi-substratevm-1.0.jar;checksum.jar ^
-  picocli.nativecli.demo.CheckSumWrapper checksum2
+  picocli.nativecli.demo.CheckSum checksum
 ```
 
 And we have colors in our DOS console application:
