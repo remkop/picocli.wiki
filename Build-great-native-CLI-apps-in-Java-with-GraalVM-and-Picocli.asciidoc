@@ -10,9 +10,9 @@ Takeaways:
 
 * Go is popular for writing command line applications because it gives you a single native executable to distribute.
 * GraalVM can compile your Java application to a single native image, but it has some limitations.
-* Picocli is a modern library for writing CLI apps on the JVM with colors, autocompletion, subcommands, and it can tackle GraalVM's limitations.
+* Picocli is a modern library for writing CLI apps on the JVM with colors, autocompletion, subcommands, and it can help tackle GraalVM's limitations.
 * On Windows you may need to distribute an extra DLL with your executable. This may improve in the future.
-* The Jansi library can help show colors in the Windows Command Prompt, but it needs some help when used in a native image.
+* The Jansi library can help show colors in the Windows Command Prompt, but it needs some help when used in a native image. Picocli offers a module for this.
 
 // address/tackle/overcome/resolve
 
@@ -376,7 +376,7 @@ This dll can be placed in the same directory as the `exe`, or in `C:\Windows\Sys
 
 Next, to get ANSI colors in the Windows command prompt, we need Jansi.
 Jansi version 1.18 has https://github.com/fusesource/jansi/issues/162[some problems] running in a GraalVM native image.
-Picocli offers a Jansi companion library, `picocli-jansi-substratevm` that works around these limitations in the Jansi library to allow it to be used in GraalVM native images on Windows.
+Picocli offers a https://github.com/remkop/picocli-jansi-substratevm[Jansi companion library], `picocli-jansi-substratevm`, that works around these limitations in the Jansi library to allow it to be used in GraalVM native images on Windows.
 
 
 We change the `main` method to tell Jansi to enable rendering ANSI escape codes on Windows, like this:
@@ -388,15 +388,15 @@ import picocli.jansi.substratevm.AnsiConsole;
 //...
 public class CheckSum implements Callable<Integer> {
 
-    // ...
+  // ...
 
-    public static void main(String[] args) {
-        boolean windows = System.getProperty("os.name").toLowerCase().startsWith("win");
-        if (windows) { AnsiConsole.systemInstall(); } // enable rendering ANSI escape codes
-        int exitCode = new CommandLine(new CheckSum()).execute(args);
-        if (windows) { AnsiConsole.systemUninstall(); } // cleanup when done
-        System.exit(exitCode);
-    }
+  public static void main(String[] args) {
+    boolean windows = System.getProperty("os.name").toLowerCase().startsWith("win");
+    if (windows) { AnsiConsole.systemInstall(); } // enable rendering ANSI escape codes
+    int exitCode = new CommandLine(new CheckSum()).execute(args);
+    if (windows) { AnsiConsole.systemUninstall(); } // cleanup when done
+    System.exit(exitCode);
+  }
 }
 ----
 
