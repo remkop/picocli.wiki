@@ -154,9 +154,6 @@ class CheckSum implements Callable<Integer> {
     description = "MD5, SHA-1, SHA-256, ...")
   private String algorithm = "MD5";
 
-  // this example implements Callable, so parsing, error handling
-  // and handling user requests for usage help or version help
-  // can be done with one line of code.
   public static void main(String... args) {
     int exitCode = new CommandLine(new CheckSum()).execute(args);
     System.exit(exitCode);
@@ -172,6 +169,8 @@ class CheckSum implements Callable<Integer> {
   }
 }
 ----
+
+The `mixinStandardHelpOptions = true` in the `@Command` annotation adds `--help` and `--version` options to the command. In our `main` method we call `CommandLine.execute` to bootstrap the application. The `execute` method will show the usage help or version information if requested by the user, and invalid user input will result in a helpful error message. If the user input was valid, the business logic is invoked. Finally, the `execute` method returns an exit status code that can be used to call `System.exit` if desired.
 
 We now have a realistic example Java utility. Let’s take a look at turning it into a native executable next.
 
