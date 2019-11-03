@@ -422,34 +422,13 @@ For now, we need to compile on Linux to get a Linux executable,
 compile on MacOS to get a MacOS executable, and compile on Windows to get a Windows executable.
 
 We can simulate this by setting up a Continuous Integration/Continuous Deployment tool chain.
-The [picocli-native-image-demo](https://github.com/remkop/picocli-native-image-demo)
-is an example Gradle project that uses some popular CI/CD tools to build and test native images:
-
-
-|===
-|Tool |Linux |MacOS |Windows
-
-|GitHub Actions
-|OK
-|OK
-|Fail
-
-|AppVeyor
-|OK
-|N.A.
-|OK
-
-|Travis CI
-|OK
-|OK
-|Fail
-
-|Column 1, row 4
-|Column 2, row 4
-|Column 3, row 4
-|Column 4, row 4
-|===
+The https://github.com/remkop/picocli-native-image-demo[picocli-native-image-demo]
+is an example Gradle project that uses some popular CI/CD tools to build and test native images for multiple platforms. I've only been able to get the Windows build to work on AppVeyor and Travis, not on GitHub Actions, but the Ubuntu build works on all three of these, and the MacOS build works on Travis and GitHub Actions (AppVeyor does not support MacOS yet).
 
 
 == Native Image Limitations
 
+* As of now, GraalVM is limited to Java 8 capabilities, but Java 11 is coming soon.
+* Not all libraries are ready to be used in a native image. If the library uses dynamic class loading, the `invokedynamic` bytecode, the method handle classes introduced with Java 7, attempts to install a SecurityManager, or relies on finalizers, the library will not work as a native image. If the library uses reflection, jni or resources then it may work but configuration is required - your application may be able to work around that by providing such configuration, like `picocli-jansi-graalvm` does for jansi.
+* If your library uses https, the native image needs to be created with the `--enable-https` option, and the `libsunec.so` library needs to be distributed with your native image. TODO: check if this is required for Windows native images (or do these not work?).
+* On Windows, you need to distribute `msvcr100.dll` with your native image.
