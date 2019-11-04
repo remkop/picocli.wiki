@@ -27,7 +27,7 @@ The https://golang.org/[Go] programming language has become popular for writing 
 Java programs have traditionally been hard to distribute because they require a Java Virtual Machine to be installed on the target machine. It is possible to bundle a JVM with the application but that adds some 200MB to the package size.
 Things are moving in the right direction: the Java Module System (JPMS), introduced in Java 9, includes the https://docs.oracle.com/javase/9/tools/jlink.htm#JSWOR-GUID-CECAC52B-CFEE-46CB-8166-F17A8E9280E9[jlink] utility that allows an application to create a custom, minimized, JRE, which can be as small as 30-40MB, and in the https://jdk.java.net/jpackage/[near future] Java will include the https://openjdk.java.net/jeps/343[jpackage] utility, which can create an installer that includes this minimum JRE with your application.
 
-Still, an installer is not ideal. Ideally, we https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8[want to distribute] our command line application as a "real" native executable without a packaged runtime. GraalVM allows us to do this with programs written in Java.
+Still, for command line applications an installer is not ideal. Ideally, we https://dev.to/uilicious/why-we-migrated-our-cli-from-nodejs-to-golang-1ol8[want to distribute] our CLI utility as a "real" native executable without a packaged runtime. GraalVM allows us to do this with programs written in Java.
 
 == GraalVM
 
