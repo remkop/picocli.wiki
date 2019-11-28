@@ -32,9 +32,18 @@ Picocli supports all of these styles.
 Things possible with CliBuilder since Groovy 2.5. 
 
 * colored usage help 
-* autocompletion 
+* autocompletion (try the built-in `AutoComplete.GenerateCompletion` subcommand)
 * control over usage help message 
 * @-files
+* `PropertiesDefaultProvider`
+
+
+== Advanced Configuration
+
+Create CLI apps that give your users more flexibility on whether command line args override the configuration or the other way around. See also prior art:
+
+* https://prettier.io/docs/en/cli.html
+* https://spotbugs.readthedocs.io/en/stable/running.html (the -userPrefs option)
 
 
 == Picocli v3: Not Your Father’s Command Line Parser
