@@ -20,7 +20,7 @@ Takeaways:
 
 //image::https://discoverycenteramarillo.org/wp-content/uploads/2018/12/BattleOfTheTitansLogo-e1545613656730.png[]
 
-image::https://remkop.github.io/presentations/20190906/images/Go-vs-Java.jpg[]
+image::https://remkop.github.io/presentations/20191123/images/fight-for-cli-apps.png[]
 
 == The Dream: Java Executables
 
@@ -235,7 +235,7 @@ So, all we need to do is compile our `CheckSum.java` source file with the `picoc
 .Compiling `CheckSum.java` and creating a `checksum.jar` on Linux. Replace the `:` path separator with `;` for these commands to work on Windows.
 ----
 mkdir classes
-javac -cp .:picocli-4.0.4.jar:picocli-codegen-4.0.4.jar -d classes CheckSum.java
+javac -cp .:picocli-4.1.1.jar:picocli-codegen-4.1.1.jar -d classes CheckSum.java
 cd classes && jar -cvef CheckSum ../checksum.jar * && cd ..
 ----
 
@@ -271,7 +271,7 @@ ____
 
 ==== Install GraalVM
 
-First, install the latest version of GraalVM, 19.2.1 as of this writing. The GraalVM https://www.graalvm.org/docs/getting-started/[Getting Started] page is the best place to get the most up-to-date instructions for installing GraalVM in various operating systems and containers.
+First, install the latest version of GraalVM, 19.3 as of this writing. The GraalVM https://www.graalvm.org/docs/getting-started/[Getting Started] page is the best place to get the most up-to-date instructions for installing GraalVM in various operating systems and containers.
 
 ==== Install the Native Image Utility
 
@@ -282,7 +282,7 @@ GraalVM comes with a `native-image` utility. In recent versions of GraalVM, this
 gu install -L /path/to/native-image-installable-svm-$PLATFORM-$VERSION.jar native-image
 ----
 
-With the Windows version of GraalVM (at least in 19.2.1) this step is not necessary, it contains a `native-image.cmd` batch script that works out of the box.
+With the Windows version of GraalVM this step is not necessary, it contains a `native-image.cmd` batch script that works out of the box.
 
 
 For more details, see the https://www.graalvm.org/docs/reference-manual/native-image/[Native Image] section of the GraalVM https://www.graalvm.org/docs/reference-manual/[Reference Manual].
@@ -294,20 +294,15 @@ For more details, see the https://www.graalvm.org/docs/reference-manual/native-i
 
 For compilation `native-image` depends on the local toolchain, so on Linux and MacOS we need `glibc-devel`, `zlib-devel` (header files for the C library and zlib) and `gcc` to be available on our system.
 
-You can accomplish this as follows (thanks to the https://quarkus.io/guides/building-native-image-guide.html[Quarkus native image guide]):
-
-On Linux: `sudo dnf install gcc glibc-devel zlib-devel` or `sudo apt-get install build-essential libz-dev`.
+To accomplish this on Linux: `sudo dnf install gcc glibc-devel zlib-devel` or `sudo apt-get install build-essential libz-dev`.
 
 On macOS, execute `xcode-select --install`.
 
 ===== Windows Compiler Toolchain
 
-As of version 19.2.1, Windows support is still experimental, and the official documentation omits information about native images on Windows.
+Windows support is still experimental, and the official documentation omits information about native images on Windows.
 
-The https://github.com/palantir/gradle-graal[Palantir Gradle-Graal plugin] recently added https://github.com/palantir/gradle-graal/pull/127[support for Windows], which has the following (very useful) instructions:
-
-GraalVM https://github.com/oracle/graal/issues/1258[needs] the https://www.microsoft.com/en-us/download/details.aspx?id=8442[Microsoft Windows SDK for Windows 7 and .NET Framework 4] as well as the https://stackoverflow.com/a/45784634/873282[C compilers from KB2519277].
-
+GraalVM 19.2.1 https://github.com/oracle/graal/issues/1258[needs] the https://www.microsoft.com/en-us/download/details.aspx?id=8442[Microsoft Windows SDK for Windows 7 and .NET Framework 4] as well as the https://stackoverflow.com/a/45784634/873282[C compilers from KB2519277].
 You can install these using https://chocolatey.org/docs/installation[chocolatey]:
 
 ----
@@ -322,7 +317,13 @@ call "C:\Program Files\Microsoft SDKs\Windows\v7.1\Bin\SetEnv.cmd"
 
 This starts a new Command Prompt, with the sdk-7.1 environment enabled. Run all subsequent commands in this Command Prompt window.
 
+To create a native image on Windows with GraalVM 19.3 for Java 11, install Visual Studio 2017 (making sure to include Visual C++ compilers and libraries for ARM64 and Visual C++ tools for CMake). After installation, set up the environment from the `cmd` prompt with this command:
 
+```
+call "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvars64.bat"
+```
+
+Then run `native-image` in that Command Prompt windows.
 
 === Native Image
 
@@ -332,7 +333,7 @@ The `native-image` utility can take a Java application and compile it to a nativ
 [width=100%]
 ----
 $ /usr/lib/jvm/graalvm/bin/native-image \
-    -cp classes:picocli-4.0.4.jar --no-server \
+    -cp classes:picocli-4.1.1.jar --no-server \
     --static -H:Name=checksum  CheckSum
 ----
 
@@ -344,7 +345,7 @@ Native image support on Windows has some gotchas, so we will look at this in mor
 [width=100%]
 ----
 C:\apps\graalvm-ce-19.2.1\bin\native-image ^
-    -cp picocli-4.0.4.jar --static -jar checksum.jar
+    -cp picocli-4.1.1.jar --static -jar checksum.jar
 ----
 
 The `native-image` utility will take about a minute to complete, and produces output like this:
@@ -376,6 +377,10 @@ image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/msvcr
 It turns out that our native image https://github.com/oracle/graal/issues/1407[needs] the `msvcr100.dll` from VS C++ Redistributable 2010.
 This dll can be placed in the same directory as the `exe`, or in `C:\Windows\System32`. There is https://github.com/oracle/graal/issues/1762[work in progress] to try to improve on this.
 
+With GraalVM for Java 11, we get a similar error, except that it reports a different missing DLL:
+
+image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/system-error-vcruntime140dll-not-found.png[]
+
 Next, to get ANSI colors in the Windows command prompt, we need Jansi.
 Jansi version 1.18 has https://github.com/fusesource/jansi/issues/162[some problems] running in a GraalVM native image.
 Picocli offers a https://github.com/remkop/picocli-jansi-graalvm[Jansi companion library], `picocli-jansi-graalvm`, that works around these limitations in the Jansi library to allow it to be used in GraalVM native images on Windows.
@@ -406,10 +411,10 @@ public class CheckSum implements Callable<Integer> {
 And build a new native image with this command:
 
 ```
-set GRAALVM_HOME=C:\apps\graalvm-ce-19.2.1
+set GRAALVM_HOME=C:\apps\graalvm-ce-java11-19.3.0
 
 %GRAALVM_HOME%\bin\native-image ^
-  -cp picocli-4.0.4.jar;jansi-1.18.jar;picocli-jansi-graalvm-1.0.jar;checksum.jar ^
+  -cp picocli-4.1.1.jar;jansi-1.18.jar;picocli-jansi-graalvm-1.0.jar;checksum.jar ^
   picocli.nativecli.demo.CheckSum checksum
 ```
 
