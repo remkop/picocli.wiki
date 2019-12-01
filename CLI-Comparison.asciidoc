@@ -31,7 +31,7 @@
 |Airlift|2012-01-15|0.8 |2017-08-28 |8|Apache 2.0
 
 |https://github.com/rvesse/airline[**Airline 2**]
-|Rob Vesse |2015-06-22 |2.6.0 |2018-09-03 |7 |Apache 2.0
+|Rob Vesse |2015-06-22 |2.7.2 |2019-07-23 |7 |Apache 2.0
 
 | https://github.com/tatsuhiro-t/argparse4j[**argparse4j**]
 |Tatsuhiro Tsujikawa |2011-11-30 |0.8.1 |2017-09-18 |6 |MIT
@@ -65,7 +65,7 @@
 |Matthias Laux |2004-08 |1.0 |2004-08 |5 |-
 
 | http://jakarta.apache.org/commons/cli/[**Jakarta Commons CLI**]
-|Apache Commons |2002-11-06 |1.3.1 |2015-06-17 |5 |Apache 2.0
+|Apache Commons |2002-11-06 |1.4 |2017-03-09 |5 |Apache 2.0
 
 |https://github.com/Softhouse/jargo[**jargo**]
 |http://www.softhouse.se[Softhouse] |2013-03-18 |0.1.1 |2013-08-22 |6 |Apache 2.0
@@ -80,7 +80,7 @@
 |Aaron M. Renn |1998 |1.0.14 |2012-02-08 |4 |LGPL 2
 
 | http://www.snaq.net/java/JCLAP/[**JCLAP**]
-|Giles Winstanley |2011-07-05|1.4 |2015-10-01 |8 |BSD
+|Giles Winstanley |2011-07-05|2.0 |2018-12-04 |8 |BSD
 
 | http://jcmdline.sourceforge.net/[**jcmdline**]
 |Lynne Lawrence|2002-10-29  |2.0.0 |2002-10-29 |4 |Mozilla Public License 1.1
