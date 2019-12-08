@@ -10,7 +10,7 @@ _Let's Put Java Back on the CLI Map_
 
 Takeaways:
 
-* We want to distribute our command line application as a single native executable. (This may be why Go is popular for CLI apps).
+* As developers, we want to distribute our command line applications as a single native executable. (This may be why Go is popular for CLI apps).
 * GraalVM can compile your Java application to a single native image, but it has some limitations.
 * Picocli is a modern library for writing CLI apps on the JVM with colors, autocompletion, subcommands, and it can help tackle GraalVM's limitations, with special support for native Windows command line applications.
 
