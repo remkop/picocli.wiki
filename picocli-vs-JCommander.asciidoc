@@ -21,6 +21,7 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 * Argument groups for https://picocli.info/#_mutually_exclusive_options[mutually exclusive] and https://picocli.info/#_co_occurring_dependent_options[mutually dependent] options (since picocli v4). Argument groups can be https://picocli.info/#_repeating_composite_argument_groups[nested], so groups can be exclusive or dependent on other groups. There is no equivalent for this in JCommander.
 * https://picocli.info/#_negatable_options[Negatable options] automatically add negative aliases of the option (since picocli v4). If a `--force` option is defined as `negatable = true`, the parser will also recognize `--no-force` on the command line. There is no equivalent for this in JCommander.
 * https://picocli.info/#_quoted_values[Quoted values]: when https://picocli.info/#_split_regex[splitting] parameters, quoted strings are not split. For example, given a command line argument like `"-Dvalues=a,b,c","-Dother=1,2"` and using `,` as the split regex, picocli will return two values: `"-Dvalues=a,b,c"` and `"-Dother=1,2"`. No custom code required.
+* JCommander splits comma-separated values by default. Picocli will only do this if a https://picocli.info/#_split_regex[`split`] regex is specified.  
 
 == Less Custom Code
 * Converters can be registered on the `CommandLine` object; no need to implement a `IStringConverterFactory` interface
