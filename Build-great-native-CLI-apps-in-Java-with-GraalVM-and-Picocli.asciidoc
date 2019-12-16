@@ -429,7 +429,7 @@ image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/check
 
 == Cross-Compilation
 
-GraalVM does not support cross-compilation, although it may in the future.
+GraalVM does not support cross-compilation, although it https://github.com/oracle/graal/issues/407[may in the future].
 For now, we need to compile on Linux to get a Linux executable,
 compile on MacOS to get a MacOS executable, and compile on Windows to get a Windows executable.
 
