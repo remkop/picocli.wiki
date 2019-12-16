@@ -235,7 +235,7 @@ So, all we need to do is compile our `CheckSum.java` source file with the `picoc
 .Compiling `CheckSum.java` and creating a `checksum.jar` on Linux. Replace the `:` path separator with `;` for these commands to work on Windows.
 ----
 mkdir classes
-javac -cp .:picocli-4.1.1.jar:picocli-codegen-4.1.1.jar -d classes CheckSum.java
+javac -cp .:picocli-4.1.2.jar:picocli-codegen-4.1.2.jar -d classes CheckSum.java
 cd classes && jar -cvef CheckSum ../checksum.jar * && cd ..
 ----
 
@@ -333,7 +333,7 @@ The `native-image` utility can take a Java application and compile it to a nativ
 [width=100%]
 ----
 $ /usr/lib/jvm/graalvm/bin/native-image \
-    -cp classes:picocli-4.1.1.jar --no-server \
+    -cp classes:picocli-4.1.2.jar --no-server \
     --static -H:Name=checksum  CheckSum
 ----
 
@@ -346,7 +346,7 @@ Native image support on Windows has some gotchas, so we will look at this in mor
 [width=100%]
 ----
 C:\apps\graalvm-ce-19.2.1\bin\native-image ^
-    -cp picocli-4.1.1.jar --static -jar checksum.jar
+    -cp picocli-4.1.2.jar --static -jar checksum.jar
 ----
 
 The `native-image` utility will take about a minute to complete, and produces output like this:
@@ -419,7 +419,7 @@ And build a new native image with this command:
 set GRAALVM_HOME=C:\apps\graalvm-ce-java11-19.3.0
 
 %GRAALVM_HOME%\bin\native-image ^
-  -cp picocli-4.1.1.jar;jansi-1.18.jar;picocli-jansi-graalvm-1.0.jar;checksum.jar ^
+  -cp picocli-4.1.2.jar;jansi-1.18.jar;picocli-jansi-graalvm-1.0.jar;checksum.jar ^
   picocli.nativecli.demo.CheckSum checksum
 ```
 
