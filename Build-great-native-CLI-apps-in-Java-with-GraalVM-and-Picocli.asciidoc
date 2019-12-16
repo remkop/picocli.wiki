@@ -52,7 +52,7 @@ Basically, to create a self-contained binary, the native image compiler needs to
 
 == Picocli
 
-Picocli is a modern library and framework for building command line applications on the JVM. It supports Java, Groovy, Kotlin and Scala. It is less than 3 years old but has become quite popular with 500,000 downloads per month.
+Picocli is a modern library and framework for building command line applications on the JVM. It supports Java, Groovy, Kotlin and Scala. It is less than 3 years old but has become quite popular with over 500,000 downloads per month.
 The Groovy language uses picocli to implement its `CliBuilder` DSL.
 
 Picocli aims to be “the easiest way to create rich command line applications that can run on and off the JVM”. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options, repeating composite argument groups, and sophisticated handling of quoted arguments.
@@ -228,9 +228,9 @@ This includes configuration files for https://github.com/oracle/graal/blob/maste
 By embedding these configuration files, your jar is instantly Graal-enabled.
 In most cases no further configuration is needed when generating a native image.
 
-As a bonus, the annotation processor shows errors for invalid annotations and attributes immediately when you compile, instead of during testing at runtime, resulting in shorter feedback cycles.
+As a bonus, the annotation processor shows errors for invalid annotations or attributes immediately when you compile, instead of during testing at runtime, resulting in shorter feedback cycles.
 
-So, all we need to do is compile our `CheckSum.java` source file with the `picocli-codegen.jar` on the classpath:
+So, all we need to do is compile our `CheckSum.java` source file with the `picocli-codegen` jar on the classpath:
 
 .Compiling `CheckSum.java` and creating a `checksum.jar` on Linux. Replace the `:` path separator with `;` for these commands to work on Windows.
 ----
@@ -261,7 +261,7 @@ We are done with our application. Let's make a native image already!
 
 === GraalVM Native Image Toolchain
 
-To create a native image, we need to install GraalVM, ensure the `native-image` utility is installed, and install the C/C++ compiler toolchain for the OS we are building on.
+To create a native image, we need to install GraalVM, ensure the `native-image` utility is installed, and install the C/C++ compiler toolchain for the OS we are building on. I had some trouble doing this, so hopefully my notes below are useful to others.
 
 [quote, Unknown]
 ____
@@ -379,7 +379,7 @@ This dll can be placed in the same directory as the `exe`, or in `C:\Windows\Sys
 
 With GraalVM for Java 11, we get a similar error, except that it reports a different missing DLL:
 
-image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/system-error-vcruntime140dll-not-found.png[]
+image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/system-error-vcruntime140.dll-is-missing-from-your-computer-en.png[]
 
 Next, to get ANSI colors in the Windows command prompt, we need Jansi.
 Jansi version 1.18 has https://github.com/fusesource/jansi/issues/162[some problems] running in a GraalVM native image.
