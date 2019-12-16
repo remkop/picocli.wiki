@@ -387,8 +387,8 @@ image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/syste
 ==== Windows Native Images with Colored Output
 
 Next, to get ANSI colors in the Windows command prompt, we need Jansi.
-Jansi version 1.18 has https://github.com/fusesource/jansi/issues/162[some problems] running in a GraalVM native image.
-Picocli offers a https://github.com/remkop/picocli-jansi-graalvm[Jansi companion library], `picocli-jansi-graalvm`, that works around these limitations in the Jansi library to allow it to be used in GraalVM native images on Windows.
+Unfortunately, Jansi version 1.18 has https://github.com/fusesource/jansi/issues/162[some problems] that mean it fails to produce colored output in a GraalVM native image.
+To work around this, Picocli offers a https://github.com/remkop/picocli-jansi-graalvm[Jansi companion library], `picocli-jansi-graalvm`, that allows the Jansi library to work correctly in GraalVM native images on Windows.
 
 
 We change the `main` method to tell Jansi to enable rendering ANSI escape codes on Windows, like this:
@@ -403,10 +403,10 @@ public class CheckSum implements Callable<Integer> {
   // ...
 
   public static void main(String[] args) {
-    boolean windows = System.getProperty("os.name").toLowerCase().startsWith("win");
-    if (windows) { AnsiConsole.systemInstall(); } // enable rendering ANSI escape codes
-    int exitCode = new CommandLine(new CheckSum()).execute(args);
-    if (windows) { AnsiConsole.systemUninstall(); } // cleanup when done
+    int exitCode = 0;
+    try (AnsiConsole ansi = AnsiConsole.windowsInstall()) { // enable colors on Windows
+      exitCode = new CommandLine(new CheckSum()).execute(args);
+    }
     System.exit(exitCode);
   }
 }
