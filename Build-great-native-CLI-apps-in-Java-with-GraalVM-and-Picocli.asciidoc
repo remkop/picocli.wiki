@@ -339,6 +339,7 @@ $ /usr/lib/jvm/graalvm/bin/native-image \
 
 === Native Image on Windows
 
+==== Creating Native Images on Windows
 Native image support on Windows has some gotchas, so we will look at this in more detail. Creating the native image itself is not a problem. For example:
 
 .Creating a native image on Windows
@@ -369,6 +370,8 @@ The `native-image` utility will take about a minute to complete, and produces ou
 [checksum:21344]      [total]:  59,708.21 ms
 ----
 
+==== Running Native Images on Windows
+
 On Windows, we now have an 11.4 MB `checksum.exe` native executable.
 This program works on the machine we just built it, but when you run it on a different Windows machine, you may see the following error:
 
@@ -380,6 +383,8 @@ This dll can be placed in the same directory as the `exe`, or in `C:\Windows\Sys
 With GraalVM for Java 11, we get a similar error, except that it reports a different missing DLL:
 
 image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/system-error-vcruntime140.dll-is-missing-from-your-computer-en.png[]
+
+==== Windows Native Images with Colored Output
 
 Next, to get ANSI colors in the Windows command prompt, we need Jansi.
 Jansi version 1.18 has https://github.com/fusesource/jansi/issues/162[some problems] running in a GraalVM native image.
