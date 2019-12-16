@@ -437,25 +437,17 @@ We can simulate this by setting up a Continuous Integration/Continuous Deploymen
 The https://github.com/remkop/picocli-native-image-demo[picocli-native-image-demo]
 is an example Gradle project that uses some popular CI/CD tools to build and test native images for multiple platforms. I've only been able to get the Windows build to work on AppVeyor and Travis, not on GitHub Actions, but the Ubuntu build works on all three of these, and the MacOS build works on Travis and GitHub Actions (AppVeyor does not support MacOS yet).
 
+== Other Considerations
 
-== Native Image Limitations
-
-* As of now, GraalVM is limited to Java 8 capabilities, but Java 11 is coming soon.
 * Not all libraries are ready to be used in a native image. If the library uses dynamic class loading, the `invokedynamic` bytecode, the method handle classes introduced with Java 7, attempts to install a SecurityManager, or relies on finalizers, the library will not work as a native image. If the library uses reflection, jni or resources then it may work but configuration is required - your application may be able to work around that by providing such configuration, like `picocli-jansi-graalvm` does for jansi.
-* On Windows, you need to https://github.com/oracle/graal/issues/1762[distribute `msvcr100.dll`] with your native image.
+* On Windows, you need to https://github.com/oracle/graal/issues/1762[distribute `msvcr100.dll` or `vcruntime140.dll`]  with your native image.
 * On Windows, as of GraalVM 19.2.1, the `--enable-all-security-services` option (necessary to enable HTTPS) results in a "host C compiler or linker does not seem to work" https://github.com/oracle/graal/issues/1663[error].
 * If your library uses https, the native image needs to be created with the `--enable-https` option, and the `libsunec.so` library needs to be distributed with your native image.
 
-== HTTPS
-You can avoid including the `libsunec.so` library by excluding the `SunEC` security provider:
-create a `java.security.overrides` file that sets `security.provider.3` (the default index of the SunEC provider) to some invalid value.
-Then, when creating the native image, specify the option `-J-Djava.security.properties=/absolute/path/to/java.security.overrides`.
 
-.Contents of your `java.security.overrides` file
-====
-security.provider.3=notSunEC
-====
 
-The trade-off is that you can no longer do https://en.wikipedia.org/wiki/Elliptic-curve_cryptography[elliptic curve cryptography] in your native image.
+== Conclusion
 
-The https://github.com/remkop/picocli-native-image-demo[picocli-native-image-demo] has the example `checksum` application, and an HTTPS client and server application.
+Command line applications are the canonical use case for GraalVM native images: especially the ability to distribute applications as a single, relatively small, native executable. The fast startup and reduced memory footprint are nice bonuses.
+
+GraalVM native images have some limitations, and libraries may need to do some work before they can be used in a native image. The https://github.com/remkop/picocli/issues[picocli] project makes it easy to write command line applications in many JVM-based languages, and provides several extras to painlessly turn such applications into native images.
