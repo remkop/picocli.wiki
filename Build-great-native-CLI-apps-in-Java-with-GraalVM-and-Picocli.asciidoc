@@ -440,7 +440,6 @@ is an example Gradle project that uses some popular CI/CD tools to build and tes
 == Other Considerations
 
 * Not all libraries are ready to be used in a native image. If the library uses dynamic class loading, the `invokedynamic` bytecode, the method handle classes introduced with Java 7, attempts to install a SecurityManager, or relies on finalizers, the library will not work as a native image. If the library uses reflection, jni or resources then it may work but configuration is required - your application may be able to work around that by providing such configuration, like `picocli-jansi-graalvm` does for jansi.
-* On Windows, you need to https://github.com/oracle/graal/issues/1762[distribute `msvcr100.dll` or `vcruntime140.dll`]  with your native image.
 * On Windows, as of GraalVM 19.2.1, the `--enable-all-security-services` option (necessary to enable HTTPS) results in a "host C compiler or linker does not seem to work" https://github.com/oracle/graal/issues/1663[error].
 * If your library uses https, the native image needs to be created with the `--enable-https` option, and the `libsunec.so` library needs to be distributed with your native image.
 
