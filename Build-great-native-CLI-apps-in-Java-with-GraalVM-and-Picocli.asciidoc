@@ -447,6 +447,6 @@ is an example Gradle project that uses some popular CI/CD tools to build and tes
 
 == Conclusion
 
-Command line applications are the canonical use case for GraalVM native images: especially the ability to distribute applications as a single, relatively small, native executable. The fast startup and reduced memory footprint are nice bonuses.
+Command line applications are the canonical use case for GraalVM native images: we can now develop in Java (or another JVM language) and distribute our applications as a single, relatively small, native executable. The fast startup and reduced memory footprint are nice bonuses.
 
 GraalVM native images have some limitations, and libraries may need to do some work before they can be used in a native image. The https://github.com/remkop/picocli/issues[picocli] project makes it easy to write command line applications in many JVM-based languages, and provides several extras to painlessly turn such applications into native images.
