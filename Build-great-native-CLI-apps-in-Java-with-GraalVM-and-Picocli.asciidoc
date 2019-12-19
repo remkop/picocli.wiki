@@ -3,8 +3,11 @@
 //:source-highlighter: highlightjs
 //:highlightjs-theme: darkula
 :icons: font
-:toc: left
-:toclevels: 3
+//:toc: left
+//:toclevels: 3
+//:imagesdir: https://picocli.info/images/
+:imagesdir: images/
+
 
 _Let's Put Java Back on the CLI Map_
 
@@ -18,7 +21,7 @@ Takeaways:
 
 //image::https://discoverycenteramarillo.org/wp-content/uploads/2018/12/BattleOfTheTitansLogo-e1545613656730.png[]
 
-image::https://remkop.github.io/presentations/20191123/images/fight-for-cli-apps.png[]
+image::fight-for-cli-apps.png[]
 
 == The Dream: Java Executables
 
@@ -31,11 +34,11 @@ Still, for command line applications an installer is not ideal. Ideally, we http
 
 == GraalVM
 
-GraalVM is a universal virtual machine that can run applications written in JavaScript, Python, Ruby, R, JVM-based languages like Java, Scala, Clojure, Kotlin, and LLVM-based languages such as C and C++. One of its aims is to run Java faster. Another interesting aspect is that GraalVM allows you to mix programming languages: programs partially written in JavaScript, R, Python, or Ruby can be called from Java and can share data with each other. A final feature is the ability to create a native image, and this is what we will explore in this article.
+https://www.graalvm.org/[GraalVM] is a universal virtual machine that can run applications written in JavaScript, Python, Ruby, R, JVM-based languages like Java, Scala, Clojure, Kotlin, and LLVM-based languages such as C and C++. One of its aims is to run Java faster. Another interesting aspect is that GraalVM allows you to mix programming languages: programs partially written in JavaScript, R, Python, or Ruby can be called from Java and can share data with each other. A final feature is the ability to create a native image, and this is what we will explore in this article.
 
 === GraalVM Native Images
 
-GraalVM Native Image allows you to ahead-of-time compile Java code to a standalone executable, called a native image. This executable includes the application, the libraries, the JDK and does not run on the Java VM, but includes necessary components like memory management and thread scheduling from a different virtual machine, called “Substrate VM”. Substrate VM is the name for the runtime components (like the deoptimizer, garbage collector, thread scheduling etc.). The resulting program has faster startup time and lower runtime memory overhead compared to a Java VM.
+https://www.graalvm.org/docs/reference-manual/native-image/[GraalVM Native Image] allows you to ahead-of-time compile Java code to a standalone executable, called a native image. This executable includes the application, the libraries, the JDK and does not run on the Java VM, but includes necessary components like memory management and thread scheduling from a different virtual machine, called “Substrate VM”. Substrate VM is the name for the runtime components (like the deoptimizer, garbage collector, thread scheduling etc.). The resulting program has faster startup time and lower runtime memory overhead compared to a Java VM.
 
 //Native Image Generator or `native-image` is a utility that processes all the classes of your application and their dependencies, including those from the JDK. It statically analyses these classes to determine which classes and methods are reachable and used during application execution. Then it passes all this reachable code as the input to the GraalVM compiler which ahead-of-time compiles it to the native binary.
 
@@ -52,14 +55,14 @@ Basically, to create a self-contained binary, the native image compiler needs to
 
 == Picocli
 
-Picocli is a modern library and framework for building command line applications on the JVM. It supports Java, Groovy, Kotlin and Scala. It is less than 3 years old but has become quite popular with over 500,000 downloads per month.
+https://github.com/remkop/picocli[Picocli] is a modern library and framework for building command line applications on the JVM. It supports Java, Groovy, Kotlin and Scala. It is less than 3 years old but has become quite popular with over 500,000 downloads per month.
 The Groovy language uses picocli to implement its `CliBuilder` DSL.
 
 Picocli aims to be “the easiest way to create rich command line applications that can run on and off the JVM”. It offers colored output, TAB autocompletion, subcommands, and some advanced features that have no parallel in other JVM CLI libraries like negatable options, repeating composite argument groups, and sophisticated handling of quoted arguments.
 Its source code is in a single file so it can optionally be included as source to avoid adding a dependency.
-A final feature that sets picocli apart is its meticulous documentation.
+A final feature that sets picocli apart is its meticulous https://picocli.info/[documentation].
 
-image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/picocli.Demo.png[]
+image::picocli.Demo.png[]
 
 Picocli uses reflection, so it is vulnerable to GraalVM's Java native image limitations, but it offers an annotation processor that generates the configuration files that address this limitation at compile time.
 
@@ -98,9 +101,9 @@ We can make our application more user-friendly by using colors on supported plat
 
 The usage help message generated by a picocli-based application uses colors by default. Our `checksum` example looks something like this:
 
-image::https://picocli.info/images/checksum-usage-help.png[]
+image::checksum-usage-help.png[]
 
-//image::https://github.com/remkop/presentations/blob/master/docs/20190906/images/checksum-help-ja.png[width=100%]
+//image::checksum-help-ja.png[width=100%]
 
 In general, applications should only output colors when they are used interactively; when executing a script we don’t want the log file cluttered with ANSI escape codes. Fortunately, picocli takes care of this automatically. This brings us to the next topic: good CLI apps are designed to be combined with other commands.
 
@@ -320,6 +323,7 @@ This starts a new Command Prompt, with the sdk-7.1 environment enabled. Run all 
 To create a native image on Windows with GraalVM 19.3 for Java 11, install Visual Studio 2017 (making sure to include Visual C++ compilers and libraries for ARM64 and Visual C++ tools for CMake). After installation, set up the environment from the `cmd` prompt with this command:
 
 ```
+:: the below is one line
 call "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvars64.bat"
 ```
 
@@ -375,20 +379,20 @@ The `native-image` utility will take about a minute to complete, and produces ou
 On Windows, we now have an 11.4 MB `checksum.exe` native executable.
 This program works on the machine we just built it, but when you run it on a different Windows machine, you may see the following error:
 
-image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/msvcr100.dll-not-found-dialog-en.png[]
+image::msvcr100.dll-not-found-dialog-en.png[]
 
 It turns out that our native image https://github.com/oracle/graal/issues/1407[needs] the `msvcr100.dll` from VS C++ Redistributable 2010.
 This dll can be placed in the same directory as the `exe`, or in `C:\Windows\System32`. There is https://github.com/oracle/graal/issues/1762[work in progress] to try to improve on this.
 
 With GraalVM for Java 11, we get a similar error, except that it reports a different missing DLL:
 
-image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/system-error-vcruntime140.dll-is-missing-from-your-computer-en.png[]
+image::system-error-vcruntime140.dll-is-missing-from-your-computer-en.png[]
 
 ==== Windows Native Images with Colored Output
 
 Next, to get ANSI colors in the Windows command prompt, we need Jansi.
 Unfortunately, Jansi version 1.18 has https://github.com/fusesource/jansi/issues/162[some problems] that mean it fails to produce colored output in a GraalVM native image.
-To work around this, Picocli offers a https://github.com/remkop/picocli-jansi-graalvm[Jansi companion library], `picocli-jansi-graalvm`, that allows the Jansi library to work correctly in GraalVM native images on Windows.
+To work around this, picocli offers a https://github.com/remkop/picocli-jansi-graalvm[Jansi companion library], `picocli-jansi-graalvm`, that allows the Jansi library to work correctly in GraalVM native images on Windows.
 
 
 We change the `main` method to tell Jansi to enable rendering ANSI escape codes on Windows, like this:
@@ -404,7 +408,8 @@ public class CheckSum implements Callable<Integer> {
 
   public static void main(String[] args) {
     int exitCode = 0;
-    try (AnsiConsole ansi = AnsiConsole.windowsInstall()) { // enable colors on Windows
+    // enable colors on Windows
+    try (AnsiConsole ansi = AnsiConsole.windowsInstall()) {
       exitCode = new CommandLine(new CheckSum()).execute(args);
     }
     System.exit(exitCode);
@@ -425,7 +430,7 @@ set GRAALVM_HOME=C:\apps\graalvm-ce-java11-19.3.0
 
 And we have colors in our DOS console application:
 
-image::https://raw.githubusercontent.com/remkop/picocli/master/docs/images/checksum-usage-help-dos-console.png[]
+image::checksum-usage-help-dos-console.png[]
 
 == Cross-Compilation
 
