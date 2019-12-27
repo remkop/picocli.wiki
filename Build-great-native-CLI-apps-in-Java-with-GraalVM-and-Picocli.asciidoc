@@ -5,8 +5,8 @@
 :icons: font
 //:toc: left
 //:toclevels: 3
-//:imagesdir: https://picocli.info/images/
-:imagesdir: images/
+:imagesdir: https://picocli.info/images/
+//:imagesdir: images/
 
 
 _Let's Put Java Back on the CLI Map_
@@ -122,7 +122,7 @@ When your program ends, it returns an exit status code. An exit code of zero is 
 
 This allows users to chain together a number of commands using `&&`, knowing that if any command in the sequence fails, the whole sequence will stop.
 
-By default, picocli returns `2` for invalid user input, `1` when an exception occurred in the business logic of the application, and zero otherwise (when everything went well).
+By default, picocli returns `2` for invalid user input, `1` when an exception occurred in the business logic of the application, and zero otherwise (when everything went well). Of course it is easy to configure other exit codes in your application, but for our `checksum` example the default values are fine.
 
 Note that the picocli library will not call `System.exit`; it just returns an integer and it is up to the application to call `System.exit` or not.
 
@@ -238,7 +238,7 @@ So, all we need to do is compile our `CheckSum.java` source file with the `picoc
 .Compiling `CheckSum.java` and creating a `checksum.jar` on Linux. Replace the `:` path separator with `;` for these commands to work on Windows.
 ----
 mkdir classes
-javac -cp .:picocli-4.1.2.jar:picocli-codegen-4.1.2.jar -d classes CheckSum.java
+javac -cp .:picocli-4.1.4.jar:picocli-codegen-4.1.4.jar -d classes CheckSum.java
 cd classes && jar -cvef CheckSum ../checksum.jar * && cd ..
 ----
 
@@ -274,7 +274,7 @@ ____
 
 ==== Install GraalVM
 
-First, install the latest version of GraalVM, 19.3 as of this writing. The GraalVM https://www.graalvm.org/docs/getting-started/[Getting Started] page is the best place to get the most up-to-date instructions for installing GraalVM in various operating systems and containers.
+First, install the latest version of GraalVM, 19.3.0.2 as of this writing. The GraalVM https://www.graalvm.org/docs/getting-started/[Getting Started] page is the best place to get the most up-to-date instructions for installing GraalVM in various operating systems and containers.
 
 ==== Install the Native Image Utility
 
@@ -305,7 +305,7 @@ On macOS, execute `xcode-select --install`.
 
 Windows support is still experimental, and the official documentation omits information about native images on Windows.
 
-GraalVM 19.2.1 https://github.com/oracle/graal/issues/1258[needs] the https://www.microsoft.com/en-us/download/details.aspx?id=8442[Microsoft Windows SDK for Windows 7 and .NET Framework 4] as well as the https://stackoverflow.com/a/45784634/873282[C compilers from KB2519277].
+GraalVM 19.3.0.2 for Java 8 https://github.com/oracle/graal/issues/1258[needs] the https://www.microsoft.com/en-us/download/details.aspx?id=8442[Microsoft Windows SDK for Windows 7 and .NET Framework 4] as well as the https://stackoverflow.com/a/45784634/873282[C compilers from KB2519277].
 You can install these using https://chocolatey.org/docs/installation[chocolatey]:
 
 ----
@@ -320,7 +320,7 @@ call "C:\Program Files\Microsoft SDKs\Windows\v7.1\Bin\SetEnv.cmd"
 
 This starts a new Command Prompt, with the sdk-7.1 environment enabled. Run all subsequent commands in this Command Prompt window.
 
-To create a native image on Windows with GraalVM 19.3 for Java 11, install Visual Studio 2017 (making sure to include Visual C++ compilers and libraries for ARM64 and Visual C++ tools for CMake). After installation, set up the environment from the `cmd` prompt with this command:
+To create a native image on Windows with GraalVM 19.3.0.2 for Java 11, install Visual Studio 2017 (making sure to include Visual C++ compilers and libraries for ARM64 and Visual C++ tools for CMake). After installation, set up the environment from the `cmd` prompt with this command:
 
 ```
 :: the below is one line
@@ -337,7 +337,7 @@ The `native-image` utility can take a Java application and compile it to a nativ
 [width=100%]
 ----
 $ /usr/lib/jvm/graalvm/bin/native-image \
-    -cp classes:picocli-4.1.2.jar --no-server \
+    -cp classes:picocli-4.1.4.jar --no-server \
     --static -H:Name=checksum  CheckSum
 ----
 
@@ -350,7 +350,7 @@ Native image support on Windows has some gotchas, so we will look at this in mor
 [width=100%]
 ----
 C:\apps\graalvm-ce-19.2.1\bin\native-image ^
-    -cp picocli-4.1.2.jar --static -jar checksum.jar
+    -cp picocli-4.1.4.jar --static -jar checksum.jar
 ----
 
 The `native-image` utility will take about a minute to complete, and produces output like this:
@@ -421,10 +421,10 @@ public class CheckSum implements Callable<Integer> {
 And build a new native image with this command:
 
 ```
-set GRAALVM_HOME=C:\apps\graalvm-ce-java11-19.3.0
+set GRAALVM_HOME=C:\apps\graalvm-ce-java11-19.3.0.2
 
 %GRAALVM_HOME%\bin\native-image ^
-  -cp picocli-4.1.2.jar;jansi-1.18.jar;picocli-jansi-graalvm-1.0.jar;checksum.jar ^
+  -cp picocli-4.1.4.jar;jansi-1.18.jar;picocli-jansi-graalvm-1.0.jar;checksum.jar ^
   picocli.nativecli.demo.CheckSum checksum
 ```
 
