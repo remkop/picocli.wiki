@@ -327,7 +327,7 @@ To create a native image on Windows with GraalVM 19.3.0.2 for Java 11, install V
 call "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvars64.bat"
 ```
 
-Then run `native-image` in that Command Prompt windows.
+Then run `native-image` in that Command Prompt window.
 
 === Native Image
 
