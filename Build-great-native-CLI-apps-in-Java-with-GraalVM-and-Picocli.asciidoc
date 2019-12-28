@@ -180,7 +180,7 @@ class CheckSum implements Callable<Integer> {
 
 We now have a realistic example Java utility. Let’s take a look at turning it into a native executable next.
 
-== Creating a Native Image
+== Native Image
 
 === Reflection Configuration
 
@@ -303,7 +303,7 @@ On macOS, execute `xcode-select --install`.
 
 ===== Windows Compiler Toolchain
 
-Windows support is still experimental, and the official documentation omits information about native images on Windows. From version 19.3, GraalVM supports both Java 8 and Java 11, and on Windows these require different tool chains.  
+Windows support is still experimental, and the official documentation omits information about native images on Windows. From version 19.3, GraalVM supports both Java 8 and Java 11, and on Windows these require different tool chains.
 
 GraalVM 19.3.0.2 for Java 8 https://github.com/oracle/graal/issues/1258[needs] the https://www.microsoft.com/en-us/download/details.aspx?id=8442[Microsoft Windows SDK for Windows 7 and .NET Framework 4] as well as the https://stackoverflow.com/a/45784634/873282[C compilers from KB2519277].
 You can install these using https://chocolatey.org/docs/installation[chocolatey]:
@@ -329,7 +329,7 @@ call "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary
 
 Then run `native-image` in that Command Prompt window.
 
-=== Native Image
+=== Creating a Native Image
 
 The `native-image` utility can take a Java application and compile it to a native image that can run as a native executable on the platform that it is compiled on. It cannot (https://github.com/oracle/graal/issues/1446[yet]) do cross-compilation: to get a Windows executable you need to run it on Windows, to get a Linux executable you need to run it on Linux, and to get a Mac executable you need to run it on MacOS.
 
