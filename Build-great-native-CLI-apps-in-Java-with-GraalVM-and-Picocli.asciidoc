@@ -180,7 +180,7 @@ class CheckSum implements Callable<Integer> {
 
 We now have a realistic example Java utility. Let’s take a look at turning it into a native executable next.
 
-== Preparing to Create a Native Image
+== Creating a Native Image
 
 === Reflection Configuration
 
