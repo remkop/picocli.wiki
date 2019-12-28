@@ -1,1 +1,0 @@
-This article has been finalized and is available here: https://picocli.info/groovy-2.5-clibuilder-renewal.html
