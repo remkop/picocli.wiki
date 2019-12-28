@@ -303,7 +303,7 @@ On macOS, execute `xcode-select --install`.
 
 ===== Windows Compiler Toolchain
 
-Windows support is still experimental, and the official documentation omits information about native images on Windows.
+Windows support is still experimental, and the official documentation omits information about native images on Windows. From version 19.3, GraalVM supports both Java 8 and Java 11, and on Windows these require different tool chains.  
 
 GraalVM 19.3.0.2 for Java 8 https://github.com/oracle/graal/issues/1258[needs] the https://www.microsoft.com/en-us/download/details.aspx?id=8442[Microsoft Windows SDK for Windows 7 and .NET Framework 4] as well as the https://stackoverflow.com/a/45784634/873282[C compilers from KB2519277].
 You can install these using https://chocolatey.org/docs/installation[chocolatey]:
