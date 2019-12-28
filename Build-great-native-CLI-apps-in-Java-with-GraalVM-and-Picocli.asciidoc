@@ -349,7 +349,7 @@ Native image support on Windows has some gotchas, so we will look at this in mor
 .Creating a native image on Windows
 [width=100%]
 ----
-C:\apps\graalvm-ce-19.2.1\bin\native-image ^
+C:\apps\graalvm-ce-java8-19.3.0.2\bin\native-image ^
     -cp picocli-4.1.4.jar --static -jar checksum.jar
 ----
 
