@@ -1,1 +1,0 @@
-The Quick Guide has been finalized and is available here: https://picocli.info/quick-guide.html
