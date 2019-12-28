@@ -278,7 +278,7 @@ First, install the latest version of GraalVM, 19.3.0.2 as of this writing. The G
 
 ==== Install the Native Image Utility
 
-GraalVM comes with a `native-image` utility. In recent versions of GraalVM, this needs to be downloaded first and installed separately with the https://www.graalvm.org/docs/reference-manual/install-components/[Graal Updater] tool:
+GraalVM comes with a `native-image` generator utility. In recent versions of GraalVM, this needs to be downloaded first and installed separately with the https://www.graalvm.org/docs/reference-manual/install-components/[Graal Updater] tool:
 
 .Installing the `native-image` generator utility on Linux and MacOS
 ----
