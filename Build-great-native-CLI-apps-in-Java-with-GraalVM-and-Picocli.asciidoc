@@ -13,13 +13,9 @@ _Let's Put Java Back on the CLI Map_
 
 Takeaways:
 
-* As developers, we want to distribute our command line applications as a single native executable. (This may be why Go is popular for CLI apps).
-* GraalVM can compile your Java application to a single native image, but it has some limitations.
-* Picocli is a modern library for writing CLI apps on the JVM with colors, autocompletion, subcommands, and it can help tackle GraalVM's limitations, with special support for native Windows command line applications.
-
-// address/tackle/overcome/resolve
-
-//image::https://discoverycenteramarillo.org/wp-content/uploads/2018/12/BattleOfTheTitansLogo-e1545613656730.png[]
+* As developers, we want to *distribute* our command line applications as a *single native executable*. (This may be why Go is popular for CLI apps).
+* *GraalVM* can compile your Java application to a single native image, but it has some limitations.
+* *Picocli* is a modern library for writing CLI apps on the JVM with *colors, autocompletion, subcommands*, and more, and it can help tackle GraalVM's limitations. Picocli even offers special support for native Windows command line applications.
 
 image::fight-for-cli-apps.png[]
 
@@ -77,7 +73,7 @@ We will build a `checksum` CLI utility, that takes a named option `-a` or `--alg
 We want our users to be able to use our Java `checksum` utility just like they use applications written in C++ or other languages. Something like this:
 
 ----
-$ echo "hi" > hi.txt
+$ echo hi > hi.txt
 
 $ checksum -a md5 hi.txt
 764efa883dda1e11db47671c4a3bbd9e
@@ -247,7 +243,7 @@ cd classes && jar -cvef CheckSum ../checksum.jar * && cd ..
 
 You can see the generated configuration files are in the `META-INF/native-image/picocli-generated/` directory inside the jar:
 ----
-jar -tf ../checksum.jar
+jar -tf checksum.jar
 
 META-INF/
 META-INF/MANIFEST.MF
@@ -264,7 +260,7 @@ We are done with our application. Let's make a native image already!
 
 === GraalVM Native Image Toolchain
 
-To create a native image, we need to install GraalVM, ensure the `native-image` utility is installed, and install the C/C++ compiler toolchain for the OS we are building on. I had some trouble doing this, so hopefully my notes below are useful to others.
+To create a native image, we need to install GraalVM, ensure the `native-image` utility is installed, and install the C/C++ compiler toolchain for the OS we are building on. I had some trouble doing this, so hopefully my notes below are useful to other developers.
 
 [quote, Unknown developer]
 ____
@@ -280,9 +276,9 @@ First, install the latest version of GraalVM, 19.3.0.2 as of this writing. The G
 
 GraalVM comes with a `native-image` generator utility. In recent versions of GraalVM, this needs to be downloaded first and installed separately with the https://www.graalvm.org/docs/reference-manual/install-components/[Graal Updater] tool:
 
-.Installing the `native-image` generator utility on Linux and MacOS
+.Installing the `native-image` generator utility for Java 11 on Linux
 ----
-gu install -L /path/to/native-image-installable-svm-$PLATFORM-$VERSION.jar native-image
+gu install -L /path/to/native-image-installable-svm-java11-linux-amd64-19.3.0.2.jar
 ----
 
 With the Windows version of GraalVM this step is not necessary, it contains a `native-image.cmd` batch script that works out of the box.
@@ -301,11 +297,13 @@ To accomplish this on Linux: `sudo dnf install gcc glibc-devel zlib-devel` or `s
 
 On macOS, execute `xcode-select --install`.
 
-===== Windows Compiler Toolchain
+===== Windows Compiler Toolchain for Java 8
 
-Windows support is still experimental, and the official documentation omits information about native images on Windows. From version 19.3, GraalVM supports both Java 8 and Java 11, and on Windows these require different tool chains.
+GraalVM started to offer experimental support for Windows native images since release 19.2.0.
 
-GraalVM 19.3.0.2 for Java 8 https://github.com/oracle/graal/issues/1258[needs] the https://www.microsoft.com/en-us/download/details.aspx?id=8442[Microsoft Windows SDK for Windows 7 and .NET Framework 4] as well as the https://stackoverflow.com/a/45784634/873282[C compilers from KB2519277].
+Windows support is still experimental, and the official documentation is sparse on details regarding native images on Windows. From version 19.3, GraalVM supports both Java 8 and Java 11, and on Windows these require different tool chains.
+
+To build native images using the Java 8 version of GraalVM, you need the https://www.microsoft.com/en-us/download/details.aspx?id=8442[Microsoft Windows SDK for Windows 7 and .NET Framework 4] as well as the https://stackoverflow.com/a/45784634/873282[C compilers from KB2519277].
 You can install these using https://chocolatey.org/docs/installation[chocolatey]:
 
 ----
@@ -318,20 +316,32 @@ Then (from the `cmd` prompt), activate the sdk-7.1 environment:
 call "C:\Program Files\Microsoft SDKs\Windows\v7.1\Bin\SetEnv.cmd"
 ----
 
-This starts a new Command Prompt, with the sdk-7.1 environment enabled. Run all subsequent commands in this Command Prompt window.
+This starts a new Command Prompt, with the sdk-7.1 environment enabled. Run all subsequent commands in this Command Prompt window. This works for all Java 8 versions of GraalVM from 19.2.0 to 19.3.0.2.
 
-To create a native image on Windows with GraalVM 19.3.0.2 for Java 11, install Visual Studio 2017 (making sure to include Visual C++ compilers and libraries for ARM64 and Visual C++ tools for CMake). After installation, set up the environment from the `cmd` prompt with this command:
+===== Windows Compiler Toolchain for Java 11
+
+To build native images using the Java 11 version of GraalVM (19.3.0 and greater),
+you can either install the Visual Studio 2017 IDE (making sure to include Visual C++ tools for CMake),
+or you can install the Visual C++ Build Tools Workload for Visual Studio 2017 Build Tools
+using https://chocolatey.org/docs/installation[chocolatey]:
 
 ```
-:: the below is one line
-call "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvars64.bat"
+choco install visualstudio2017-workload-vctools
 ```
+
+After installation, set up the environment from the `cmd` prompt with this command:
+
+```
+call "C:\Program Files (x86)\Microsoft Visual Studio\2017\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
+```
+
+TIP: If you installed the Visual Studio 2017 IDE, replace `BuildTools` in the above command with either `Community` or `Enterprise`, depending on your version of Visual Studio.
 
 Then run `native-image` in that Command Prompt window.
 
 === Creating a Native Image
 
-The `native-image` utility can take a Java application and compile it to a native image that can run as a native executable on the platform that it is compiled on. It cannot (https://github.com/oracle/graal/issues/1446[yet]) do cross-compilation: to get a Windows executable you need to run it on Windows, to get a Linux executable you need to run it on Linux, and to get a Mac executable you need to run it on MacOS.
+The `native-image` utility can take a Java application and compile it to a native image that can run as a native executable on the platform that it is compiled on. On Linux this can look like this:
 
 .Creating a native image on Linux
 [width=100%]
@@ -341,10 +351,63 @@ $ /usr/lib/jvm/graalvm/bin/native-image \
     --static -H:Name=checksum  CheckSum
 ----
 
+The `native-image` utility will take about a minute to complete on my laptop, and produces output like this:
+
+----
+[checksum:2930]    classlist:   4,185.10 ms
+[checksum:2930]        (cap):   2,493.34 ms
+[checksum:2930]        setup:   4,614.04 ms
+[checksum:2930]   (typeflow):  12,216.14 ms
+[checksum:2930]    (objects):   6,730.32 ms
+[checksum:2930]   (features):     474.57 ms
+[checksum:2930]     analysis:  19,754.61 ms
+[checksum:2930]     (clinit):     361.47 ms
+[checksum:2930]     universe:   1,378.38 ms
+[checksum:2930]      (parse):   1,904.45 ms
+[checksum:2930]     (inline):   3,513.48 ms
+[checksum:2930]    (compile):  23,991.69 ms
+[checksum:2930]      compile:  30,412.09 ms
+[checksum:2930]        image:   1,837.68 ms
+[checksum:2930]        write:     718.43 ms
+[checksum:2930]      [total]:  63,523.65 ms
+----
+
+At the end, we have a native Linux executable. Interestingly, the native binary created with the Java 11 version of GraalVM is a bit bigger than the one created with the Java 8 version of GraalVM:
+
+```bash
+-rwxrwxrwx 1 remko remko 14637304 Jan  5 09:23 java11-19.3.0.2/checksum*
+-rwxrwxrwx 1 remko remko 12671688 Jan  5 09:30 java8-19.3.0.2/checksum*
+```
+
+We can see the binary is 12.6 - 14.6 MB in size. We can consider that big or small, depending on what we compare it with. For me it is an acceptable size.
+
+Let's can run the application to verify that it works. While we are at it we may as well compare the startup times of running the application on a normal JIT-based JVM to that of the native image:
+
+----
+$ time java -cp classes:picocli-4.1.4.jar CheckSum hi.txt
+764efa883dda1e11db47671c4a3bbd9e
+
+real    0m0.415s   ← startup is 415 millis with normal Java
+user    0m0.609s
+sys     0m0.313s
+----
+
+----
+$ time ./checksum hi.txt
+764efa883dda1e11db47671c4a3bbd9e
+
+real    0m0.004s   ← native image starts up in 4 millis
+user    0m0.002s
+sys     0m0.002s
+----
+
+So, on Linux at least, we can now distribute our Java application as a single native executable. What is the story on Windows?
+
 === Native Image on Windows
+Native image support on Windows has some gotchas, so we will look at this in more detail.
 
 ==== Creating Native Images on Windows
-Native image support on Windows has some gotchas, so we will look at this in more detail. Creating the native image itself is not a problem. For example:
+Creating the native image itself is not a problem. For example:
 
 .Creating a native image on Windows
 [width=100%]
@@ -353,45 +416,15 @@ C:\apps\graalvm-ce-java8-19.3.0.2\bin\native-image ^
     -cp picocli-4.1.4.jar --static -jar checksum.jar
 ----
 
-The `native-image` utility will take about a minute to complete, and produces output like this:
+We get similar output from the `native-image.cmd` utility on Windows as what we saw on Linux, taking a comparable amount of time, and resulting in a slightly smaller executable of 10 MB for the Java 8 version of GraalVM, and 12.8 MB for a binary created with the Java 11 version of GraalVM.
 
-----
-[checksum:21344]    classlist:   3,140.82 ms
-[checksum:21344]        (cap):   7,144.69 ms
-[checksum:21344]        setup:   8,552.88 ms
-[checksum:21344]   (typeflow):  11,846.24 ms
-[checksum:21344]    (objects):   7,504.36 ms
-[checksum:21344]   (features):     450.68 ms
-[checksum:21344]     analysis:  20,089.13 ms
-[checksum:21344]     (clinit):     236.99 ms
-[checksum:21344]     universe:     746.98 ms
-[checksum:21344]      (parse):   2,226.13 ms
-[checksum:21344]     (inline):   3,298.04 ms
-[checksum:21344]    (compile):  18,548.73 ms
-[checksum:21344]      compile:  24,755.59 ms
-[checksum:21344]        image:   1,336.60 ms
-[checksum:21344]        write:     791.76 ms
-[checksum:21344]      [total]:  59,708.21 ms
-----
-
-==== Running Native Images on Windows
-
-On Windows, we now have an 11.4 MB `checksum.exe` native executable.
-This program works on the machine we just built it, but when you run it on a different Windows machine, you may see the following error:
-
-image::msvcr100.dll-not-found-dialog-en.png[]
-
-It turns out that our native image https://github.com/oracle/graal/issues/1407[needs] the `msvcr100.dll` from VS C++ Redistributable 2010.
-This dll can be placed in the same directory as the `exe`, or in `C:\Windows\System32`. There is https://github.com/oracle/graal/issues/1762[work in progress] to try to improve on this.
-
-With GraalVM for Java 11, we get a similar error, except that it reports a different missing DLL:
-
-image::system-error-vcruntime140.dll-is-missing-from-your-computer-en.png[]
+The binaries work fine, with one difference: we don't see ANSI colors on the console.
+Let's look at fixing that.
 
 ==== Windows Native Images with Colored Output
 
-Next, to get ANSI colors in the Windows command prompt, we need Jansi.
-Unfortunately, Jansi version 1.18 has https://github.com/fusesource/jansi/issues/162[some problems] that mean it fails to produce colored output in a GraalVM native image.
+To get ANSI colors in the Windows command prompt, we need to use the https://github.com/fusesource/jansi[Jansi library].
+Unfortunately, Jansi (as of version 1.18) has https://github.com/fusesource/jansi/issues/162[some problems] that mean it fails to produce colored output in a GraalVM native image.
 To work around this, picocli offers a https://github.com/remkop/picocli-jansi-graalvm[Jansi companion library], `picocli-jansi-graalvm`, that allows the Jansi library to work correctly in GraalVM native images on Windows.
 
 
@@ -418,13 +451,13 @@ public class CheckSum implements Callable<Integer> {
 ----
 
 
-And build a new native image with this command:
+And build a new native image with this command (note that from GraalVM 19.3, it became necessary to quote the jars on the classpath):
 
 ```
 set GRAALVM_HOME=C:\apps\graalvm-ce-java11-19.3.0.2
 
 %GRAALVM_HOME%\bin\native-image ^
-  -cp picocli-4.1.4.jar;jansi-1.18.jar;picocli-jansi-graalvm-1.0.jar;checksum.jar ^
+  -cp "picocli-4.1.4.jar;jansi-1.18.jar;picocli-jansi-graalvm-1.1.0.jar;checksum.jar" ^
   picocli.nativecli.demo.CheckSum checksum
 ```
 
@@ -432,26 +465,48 @@ And we have colors in our DOS console application:
 
 image::checksum-usage-help-dos-console.png[]
 
-== Cross-Compilation
+It takes a little extra effort, but now our native Windows CLI app can use color contrast to provide a similar user experience as on Linux.
 
-GraalVM does not support cross-compilation, although it https://github.com/oracle/graal/issues/407[may in the future].
-For now, we need to compile on Linux to get a Linux executable,
-compile on MacOS to get a MacOS executable, and compile on Windows to get a Windows executable.
+The resulting binaries are about 1 MB larger with the addition of the Jansi libraries: building with Java 11 GraalVM gave a 13.8 MB binary, building with Java 8 GraalVM gave a 10.9 MB binary.
 
-We can simulate this by setting up a Continuous Integration/Continuous Deployment tool chain.
-The https://github.com/remkop/picocli-native-image-demo[picocli-native-image-demo]
-is an example Gradle project that uses some popular CI/CD tools to build and test native images for multiple platforms. I've only been able to get the Windows build to work on AppVeyor and Travis, not on GitHub Actions, but the Ubuntu build works on all three of these, and the MacOS build works on Travis and GitHub Actions (AppVeyor does not support MacOS yet).
+==== Running Native Images on Windows
 
-== Other Considerations
+We are almost done, but there is one more gotcha that is not immediately apparent.
 
-* Not all libraries are ready to be used in a native image. If the library uses dynamic class loading, the `invokedynamic` bytecode, the method handle classes introduced with Java 7, attempts to install a SecurityManager, or relies on finalizers, the library will not work as a native image. If the library uses reflection, jni or resources then it may work but configuration is required - your application may be able to work around that by providing such configuration, like `picocli-jansi-graalvm` does for jansi.
-* On Windows, as of GraalVM 19.2.1, the `--enable-all-security-services` option (necessary to enable HTTPS) results in a "host C compiler or linker does not seem to work" https://github.com/oracle/graal/issues/1663[error].
-* If your library uses https, the native image needs to be created with the `--enable-https` option, and the `libsunec.so` library needs to be distributed with your native image.
+The native binary we just created works fine on the machine where we just built it, but when you run it on a different Windows machine, you may see the following error:
+
+image::msvcr100.dll-not-found-dialog-en.png[]
+
+It turns out that our native image https://github.com/oracle/graal/issues/1407[needs] the `msvcr100.dll` from VS C++ Redistributable 2010.
+This dll can be placed in the same directory as the `exe`, or in `C:\Windows\System32`. There is https://github.com/oracle/graal/issues/1762[work in progress] to try to improve on this.
+
+With GraalVM for Java 11, we get a similar error, except that it reports a different missing DLL, the `VCRUNTIME140.dll`:
+
+image::system-error-vcruntime140.dll-is-missing-from-your-computer-en.png[]
+
+For now, we will have to distribute these DLLs with our application, or tell our users to download and install the link:https://www.microsoft.com/en-us/download/details.aspx?id=52685[Microsoft Visual C&plus;&plus; 2015 Redistributable Update 3 RC] to get the `VCRUNTIME140.dll` for Java 11-based native images, or link:https://www.microsoft.com/en-hk/download/details.aspx?id=13523[Microsoft Visual C&plus;&plus; 2010 SP1 Redistributable Package (x64)] to get the `msvcr100.dll` for Java 8-based native images.
+
+
+//== Cross-Compilation
+//
+//GraalVM does not support cross-compilation, although it https://github.com/oracle/graal/issues/407[may in the future].
+//For now, we need to compile on Linux to get a Linux executable,
+//compile on MacOS to get a MacOS executable, and compile on Windows to get a Windows executable.
+//
+//We can simulate this by setting up a Continuous Integration/Continuous Deployment tool chain.
+//The https://github.com/remkop/picocli-native-image-demo[picocli-native-image-demo]
+//is an example Gradle project that uses some popular CI/CD tools to build and test native images for multiple platforms. I've only been able to get the Windows build to work on AppVeyor and Travis, not on GitHub Actions, but the Ubuntu build works on all three of these, and the MacOS build works on Travis and GitHub Actions (AppVeyor does not support MacOS yet).
+//
+//== Other Considerations
+//
+//* Not all libraries are ready to be used in a native image. If the library uses dynamic class loading, the `invokedynamic` bytecode, the method handle classes introduced with Java 7, attempts to install a SecurityManager, or relies on finalizers, the library will not work as a native image. If the library uses reflection, jni or resources then it may work but configuration is required - your application may be able to work around that by providing such configuration, like `picocli-jansi-graalvm` does for jansi.
+//* On Windows, as of GraalVM 19.2.1, the `--enable-all-security-services` option (necessary to enable HTTPS) results in a "host C compiler or linker does not seem to work" https://github.com/oracle/graal/issues/1663[error].
+//* If your library uses https, the native image needs to be created with the `--enable-https` option, and the `libsunec.so` library needs to be distributed with your native image.
 
 
 
 == Conclusion
 
-Command line applications are the canonical use case for GraalVM native images: we can now develop in Java (or another JVM language) and distribute our applications as a single, relatively small, native executable. The fast startup and reduced memory footprint are nice bonuses.
+Command line applications are the canonical use case for GraalVM native images: we can now develop in Java (or another JVM language) and distribute our CLI applications as a *single, relatively small, native executable*. (Except on Windows, where we may need to distribute an additional runtime DLL.) The fast startup and reduced memory footprint are nice bonuses.
 
-GraalVM native images have some limitations, and libraries may need to do some work before they can be used in a native image. The https://github.com/remkop/picocli/issues[picocli] project makes it easy to write command line applications in many JVM-based languages, and provides several extras to painlessly turn such applications into native images.
+GraalVM native images have some limitations, and applications may need to do some work before they can be turned into a native image. https://github.com/remkop/picocli/[Picocli] makes it easy to write command line applications in many JVM-based languages, and provides several extras to painlessly turn your CLI applications into native images.
