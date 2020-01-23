@@ -63,3 +63,22 @@
         provider.consumeParameters(new Stack<String>(), CommandLine.Model.PositionalParamSpec.builder().build(), CommandSpec.create());
     }
 ```
+
+```java
+//NegatableOptionTest
+    @Test
+    public void testDefaultTransformerToString() {
+        CommandLine.INegatableOptionTransformer transformer = CommandLine.RegexTransformer.createDefault();
+        String actual = transformer.toString().substring(0, transformer.toString().lastIndexOf('@'));
+        assertEquals("picocli.CommandLine$RegexTransformer[replacements={" +
+                "^--no-(\\w(-|\\w)*)$=--$1, " +
+                "^--(\\w(-|\\w)*)$=--no-$1, " +
+                "^(-|--)(\\w*:)\\+(\\w(-|\\w)*)$=$1$2-$3, " +
+                "^(-|--)(\\w*:)\\-(\\w(-|\\w)*)$=$1$2+$3}, " +
+                "synopsis={" +
+                "^--no-(\\w(-|\\w)*)$=--[no-]$1, " +
+                "^--(\\w(-|\\w)*)$=--[no-]$1, " +
+                "^(-|--)(\\w*:)\\+(\\w(-|\\w)*)$=$1$2(+|-)$3, " +
+                "^(-|--)(\\w*:)\\-(\\w(-|\\w)*)$=$1$2(+|-)$3}]", actual);
+    }
+```
