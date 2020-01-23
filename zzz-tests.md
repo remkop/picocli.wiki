@@ -81,4 +81,44 @@
                 "^(-|--)(\\w*:)\\+(\\w(-|\\w)*)$=$1$2(+|-)$3, " +
                 "^(-|--)(\\w*:)\\-(\\w(-|\\w)*)$=$1$2(+|-)$3}]", actual);
     }
+
+    @Test
+    public void testDefaultTransformerBuilderRemovePattern() {
+        CommandLine.RegexTransformer.Builder builder = new CommandLine.RegexTransformer.Builder();
+        builder.addPattern("aaa", "-aaa", "!aaa");
+        builder.addPattern("bbb", "-bbb", "!bbb");
+        builder.addPattern("ccc", "-ccc", "!ccc");
+        assertEquals("-aaa", findForKey(builder.replacements, "aaa"));
+        assertEquals("-bbb", findForKey(builder.replacements, "bbb"));
+        assertEquals("-ccc", findForKey(builder.replacements, "ccc"));
+
+        CommandLine.RegexTransformer.Builder builder1 = builder.removePattern("bbb");
+        assertSame(builder1, builder);
+
+        assertEquals(2, builder.replacements.size());
+        assertEquals(2, builder.synopsis.size());
+
+        assertEquals("-aaa", findForKey(builder.replacements, "aaa"));
+        assertEquals("-ccc", findForKey(builder.replacements, "ccc"));
+        assertNull(builder.replacements.get(Pattern.compile("bbb")));
+
+        builder.removePattern("aaa");
+
+        assertEquals(1, builder.replacements.size());
+        assertEquals(1, builder.synopsis.size());
+
+        assertEquals("-ccc", findForKey(builder.replacements, "ccc"));
+        assertNull(builder.replacements.get(Pattern.compile("bbb")));
+        assertNull(builder.replacements.get(Pattern.compile("aaa")));
+    }
+
+    private String findForKey(Map<Pattern, String> map, String pattern) {
+        for (Pattern p : map.keySet()) {
+            if (p.pattern().equals(pattern)) {
+                return map.get(p);
+            }
+        }
+        return null;
+    }
+
 ```
