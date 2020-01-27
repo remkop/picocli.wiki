@@ -54,7 +54,7 @@ This invocation is valid because `myapp` is marked with `subcommandsRepeatable =
 Normally, `subcommandsRepeatable` is `false`, so for each command, only one of its subcommands can be specified, potentially followed by only one sub-subcommand of that subcommand, etc.
 In mathematical terms, a valid sequence of commands and subcommands can be represented by a _directed rooted tree_ that starts at the top-level command, illustrated by the diagram below.
 
-[#non-repeatable-subcommands]
+[#sequences-when-subcommands-not-repeatable]
 .By default, valid sequences of commands and subcommands form a directed rooted tree.
 image::subcommands-non-repeatable.png[]
 
@@ -65,7 +65,7 @@ In mathematical terms, when a parent command has this property, the additional v
 
 The red arrows in the diagram below illustrate the additional sequences that are allowed when a command has repeatable subcommands.
 
-[#repeatable-subcommands]
+[#sequences-when-subcommands-repeatable]
 .If a command is marked to allow repeatable subcommands, the additional valid sequences of its subcommands form a fully connected subgraph.
 image::subcommands-repeatable.png[]
 
