@@ -62,6 +62,7 @@ When `subcommandsRepeatable` is set to `true` on a command, the subcommands of t
 Also, a subcommand can be followed by a "sibling" command (another command with the same parent command).
 
 In mathematical terms, when a parent command has this property, the additional valid sequences of its subcommands form a fully connected subgraph (_a complete digraph_).
+
 The red arrows in the diagram below illustrate the additional sequences that are allowed when a command has repeatable subcommands.
 
 [#repeatable-subcommands]
