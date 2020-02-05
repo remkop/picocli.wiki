@@ -25,3 +25,16 @@ _In alphabetic order:_
 * [Spring Boot Picocli Starter](https://github.com/kakawait/picocli-spring-boot-starter)
 * [Syndesis App Server CLI](https://github.com/syndesisio/syndesis)
 * [Upserve Uppend](https://github.com/upserve/uppend)
+* https://github.com/awslabs/amazon-redshift-json-schema-induction
+* https://github.com/philips-software/fresco-logistic-regression-2
+* https://github.com/hazelcast/hazelcast-jet
+* https://github.com/neo4j/neo4j
+* https://github.com/neo4j-contrib/neo4j-on-cloud-foundry
+* https://github.com/microsoft/azure-spark-java-sdk
+* https://github.com/salesforce/bazel-java-builder-template
+* https://github.com/apache/hadoop
+* https://github.com/apache/hive
+* https://github.com/jooby-project/jooby
+* https://github.com/Credit-Agricole-Payment-Services/xap-operation-tool
+* https://github.com/TIBCOSoftware/tibco-streaming-community
+* 
