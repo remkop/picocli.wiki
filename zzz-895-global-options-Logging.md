@@ -55,8 +55,7 @@ class MyApp implements Runnable, LoggingMixin.IOwner {
     }
 
     public static void main(String[] args) {
-        MyApp myApp = new MyApp();
-        int exitCode = new CommandLine(myApp)
+        int exitCode = new CommandLine(new MyApp())
                 .setExecutionStrategy(LoggingMixin::executionStrategy)
                 .execute(args);
         System.exit(exitCode);
