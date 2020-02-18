@@ -88,10 +88,10 @@ import static picocli.CommandLine.Spec.Target.MIXEE;
  * This is a mixin that adds a {@code --verbose} option to a command.
  * This class will configure Log4j2, using the specified verbosity:
  * <ul>
- *   <li>{@code -vvv} : TRACE level</li>
- *   <li>{@code -vv} : DEBUG level</li>
- *   <li>{@code -v} : INFO level</li>
- *   <li>(not specified) : WARN level</li>
+ *   <li>{@code -vvv} : TRACE level is enabled</li>
+ *   <li>{@code -vv} : DEBUG level is enabled</li>
+ *   <li>{@code -v} : INFO level is enabled</li>
+ *   <li>(not specified) : WARN level is enabled</li>
  * </ul>
  * <p>
  *   To add the {@code --verbose} option to a command, simply declare a {@code @Mixin}-annotated field with type {@code LoggingMixin}
@@ -105,7 +105,7 @@ import static picocli.CommandLine.Spec.Target.MIXEE;
  * <p>
  *   <ul>
  *       <li>The top-level command must implement the {@link IOwner} interface.</li>
- *       <li>The execution strategy must call {@link #configureLoggers} before executing any command.
+ *       <li>Set an execution strategy that calls {@link #configureLoggers} before executing any command.
  *       This can be accomplished with {@code new CommandLine(...).setExecutionStrategy(LoggingMixin::executionStrategy)).execute(args)}.</li>
  *   </ul>
  * </p>
@@ -169,10 +169,10 @@ public class LoggingMixin {
     /**
      * Configures Log4j2, using the specified verbosity:
      * <ul>
-     *   <li>{@code -vvv} : TRACE level</li>
-     *   <li>{@code -vv} : DEBUG level</li>
-     *   <li>{@code -v} : INFO level</li>
-     *   <li>(not specified) : WARN level</li>
+     *   <li>{@code -vvv} : enable TRACE level</li>
+     *   <li>{@code -vv} : enable DEBUG level</li>
+     *   <li>{@code -v} : enable INFO level</li>
+     *   <li>(not specified) : enable WARN level</li>
      * </ul>
      */
     public void configureLoggers() {
@@ -214,10 +214,11 @@ public class LoggingMixin {
      * and stores the specified verbosity in that {@code LoggingMixin} instance.
      * </p>
      */
-    public static interface IOwner {
+    public interface IOwner {
         LoggingMixin getLoggingMixin();
     }
 }
+
 ```
 
 
