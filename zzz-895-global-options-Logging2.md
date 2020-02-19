@@ -124,10 +124,7 @@ public class LoggingMixin {
      * </ul>
      */
     public void configureLoggers() {
-        LoggerContext loggerContext = LoggingMixin.initializeLog4j();
-
-        Configurator.setRootLevel(calcLogLevel());
-//        configureAppender(loggerContext, "Stdout", calcLogLevel());
+        configureAppender(LoggerContext.getContext(false), calcLogLevel());
     }
 
     private Level calcLogLevel() {
@@ -139,21 +136,24 @@ public class LoggingMixin {
         }
     }
 
-//    private void configureAppender(LoggerContext loggerContext, String appenderName, Level level) {
-//        final LoggerConfig rootConfig = loggerContext.getConfiguration().getRootLogger();
-//        List<Appender> appenders = rootConfig.getAppenders().values().stream().filter(apndr -> apndr instanceof ConsoleAppender).collect(Collectors.toList());
-//        for (Appender appender : appenders) {
-//            rootConfig.removeAppender(appender.getName());
-//            rootConfig.addAppender(appender, level, null);
-//        }
-//        if (!appenders.isEmpty()) {
-//            loggerContext.updateLoggers();
-//        }
-//    }
+    private void configureAppender(LoggerContext loggerContext, Level level) {
+        final LoggerConfig rootConfig = loggerContext.getConfiguration().getRootLogger();
+        for (Appender appender : rootConfig.getAppenders().values()) {
+            if (appender instanceof ConsoleAppender) {
+                rootConfig.removeAppender(appender.getName());
+                rootConfig.addAppender(appender, level, null);
+            }
+        }
+        if (rootConfig.getLevel().isMoreSpecificThan(level)) {
+            rootConfig.setLevel(level);
+        }
+        loggerContext.updateLoggers();
+    }
 
     // usually you would just have a log4j2.xml config file...
     // here we do a quick and dirty programmatic setup
-    private static LoggerContext initializeLog4j() {
+    // IMPORTANT: The below MUST be called BEFORE any call to LogManager.getLogger() is made.
+    public static LoggerContext initializeLog4j() {
         ConfigurationBuilder<BuiltConfiguration> builder = ConfigurationBuilderFactory.newConfigurationBuilder();
         builder.setStatusLevel(Level.ERROR); // show internal log4j2 errors
         builder.setConfigurationName("QuickAndDirtySetup");
@@ -164,7 +164,7 @@ public class LoggingMixin {
         builder.add(appenderBuilder);
         //builder.add(builder.newLogger("org.apache.logging.log4j", Level.DEBUG)
         //        .add(builder.newAppenderRef("Stdout")).addAttribute("additivity", false));
-        builder.add(builder.newRootLogger(Level.WARN).add(builder.newAppenderRef("Stdout")));
+        builder.add(builder.newRootLogger(Level.ERROR).add(builder.newAppenderRef("Stdout").addAttribute("level", Level.WARN)));
         return Configurator.initialize(builder.build());
     }
 
