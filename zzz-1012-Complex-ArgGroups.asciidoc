@@ -1,5 +1,0 @@
-* Some relationships between options cannot be expressed with picocli argument groups.
-  In general, picocli argument groups can only express relationship for which you can write a command line synopsis with every option occurring only once.
-  For example, it is not possible to use argument groups to create a relationship with exclusive options `[-a | -b]`,
-  where `-a` requires another option `-c`: `[[-a] -c]`, while at the same time `-b` is independent of `-c`: `[-b] [-c]`.
-  The application may need to do some programmatic validation in such cases.
