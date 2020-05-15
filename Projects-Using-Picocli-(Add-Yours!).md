@@ -32,6 +32,7 @@ _In alphabetic order:_
 * https://github.com/neo4j-contrib/neo4j-on-cloud-foundry
 * https://github.com/microsoft/azure-spark-java-sdk
 * https://github.com/salesforce/bazel-java-builder-template
+* https://github.com/square/okhttp
 * https://github.com/apache/hadoop
 * https://github.com/apache/hive
 * https://github.com/jooby-project/jooby
