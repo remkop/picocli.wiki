@@ -25,17 +25,20 @@ _In alphabetic order:_
 * [Spring Boot Picocli Starter](https://github.com/kakawait/picocli-spring-boot-starter)
 * [Syndesis App Server CLI](https://github.com/syndesisio/syndesis)
 * [Upserve Uppend](https://github.com/upserve/uppend)
-* https://github.com/awslabs/amazon-redshift-json-schema-induction
-* https://github.com/philips-software/fresco-logistic-regression-2
-* https://github.com/hazelcast/hazelcast-jet
-* https://github.com/neo4j/neo4j
 * https://github.com/neo4j-contrib/neo4j-on-cloud-foundry
-* https://github.com/microsoft/azure-spark-java-sdk
-* https://github.com/salesforce/bazel-java-builder-template
-* https://github.com/square/okhttp
 * https://github.com/apache/hadoop
 * https://github.com/apache/hive
-* https://github.com/jooby-project/jooby
-* https://github.com/Credit-Agricole-Payment-Services/xap-operation-tool
-* https://github.com/TIBCOSoftware/tibco-streaming-community
-* https://github.com/telegraph/ucm-cli
+
+* https://github.com/awslabs/amazon-redshift-json-schema-induction - https://avatars0.githubusercontent.com/u/3299148?s=200&v=4
+* https://github.com/philips-software/fresco-logistic-regression-2 - https://avatars3.githubusercontent.com/u/39734771?s=200&v=4
+* https://github.com/hazelcast/hazelcast-jet - https://avatars3.githubusercontent.com/u/1453152?s=200&v=4
+* https://github.com/neo4j/neo4j https://avatars1.githubusercontent.com/u/201120?s=200&v=4
+* https://github.com/microsoft/azure-spark-java-sdk https://avatars0.githubusercontent.com/u/6154722?s=200&v=4
+* https://github.com/salesforce/bazel-java-builder-template - https://avatars3.githubusercontent.com/u/453694?s=200&v=4
+* https://github.com/square/okhttp - https://avatars0.githubusercontent.com/u/82592?s=200&v=4
+* https://github.com/jooby-project/jooby - https://avatars0.githubusercontent.com/u/9312489?s=200&v=4
+* https://github.com/Credit-Agricole-Payment-Services/xap-operation-tool - https://avatars0.githubusercontent.com/u/59439283?s=200&v=4
+* https://github.com/TIBCOSoftware/tibco-streaming-community - https://avatars1.githubusercontent.com/u/4186383?s=200&v=4
+* https://github.com/Redislabs-Solution-Architects/picocli-redis - http://download.redis.io/logocontest/82.png
+* https://github.com/kloudtek/genesis-templating - https://www.kloudtek.com/logo-dark.png
+* https://github.com/upserve/uppend - https://upserve.com/media/upserve-logo.svg
