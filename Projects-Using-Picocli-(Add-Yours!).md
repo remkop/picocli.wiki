@@ -42,3 +42,6 @@ _In alphabetic order:_
 * https://github.com/Redislabs-Solution-Architects/picocli-redis - http://download.redis.io/logocontest/82.png
 * https://github.com/kloudtek/genesis-templating - https://www.kloudtek.com/logo-dark.png
 * https://github.com/upserve/uppend - https://upserve.com/media/upserve-logo.svg
+
+
+* https://aboullaite.me/java-covid19-cli-picocli-graalvm/
