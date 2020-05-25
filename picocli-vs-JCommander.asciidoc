@@ -42,6 +42,5 @@ JCommander is a great product and is one of the https://github.com/remkop/picocl
 
 
 == Some JCommander features not yet implemented in picocli (but on the todo list)
-* case-insensitive option name matching 
-* support for abbreviated options
+* support for abbreviated options (scheduled for picocli 4.4)
 
