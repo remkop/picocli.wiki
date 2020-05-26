@@ -23,6 +23,12 @@ This retains all the benefits picocli offers:
 * Distribute your app as a GraalVM native image
 * Works with Java 5 and higher
 
+== Shell comparison
+
+* https://github.com/cmderdev/cmder/blob/master/README.md
+* http://www.malsmith.net/yori/guide/#env_yoricolorappend
+* ...
+
 == Awesome CLI: Tiny, Powerful, Speedy Command Line Apps with Picocli and GraalVM 
 
 Putting Java back on the map for command line applications.
