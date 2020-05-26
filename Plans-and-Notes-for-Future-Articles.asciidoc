@@ -2,6 +2,27 @@
 
 Below is a TODO list of picocli articles to write to make the world a better place.
 
+== Avoid reflection with the picocli programmatic API
+
+Shows how to use the picocli programmatic API to avoid reflection.
+When using the annotations API, picocli creates a model automatically, but it uses reflection to do so.
+Some applications want to avoid using reflection, and some developers don't like the "magic" of annotation-based APIs.
+
+Applications can use the picocli programmatic API to create a model manually.
+At a very basic level, this allows programmers to do everything they were able to do with other libraries that offer a programmatic API (without annotations) for command line applications, like Apache Commons CLI and Argparse4j.
+
+This retains all the benefits picocli offers:
+
+* Convenient: parse user input and run your business logic with one line of code
+* Strongly typed everything - command line options as well as positional parameters
+* POSIX clustered short options (`<command> -xvfInputFile` as well as `<command> -x -v -f InputFile`)
+* Fine-grained control: an arity model that allows a minimum, maximum and variable number of parameters, e.g, `"1..*"`, `"3..5"`
+* Subcommands (can be nested to arbitrary depth)
+* Feature-rich: composable arg groups, splitting quoted args, repeatable subcommands, and many more
+* User-friendly: usage help message uses colors to contrast important elements like option names from the rest of the usage help to reduce the cognitive load on the user
+* Distribute your app as a GraalVM native image
+* Works with Java 5 and higher
+
 == Awesome CLI: Tiny, Powerful, Speedy Command Line Apps with Picocli and GraalVM 
 
 Putting Java back on the map for command line applications.
