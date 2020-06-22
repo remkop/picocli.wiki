@@ -204,3 +204,43 @@ https://picocli.info
 Blog を書きました。Picocli は usage を自動できれいに表示してくれるし、自動補完コマンドが作れるし、とても面白いです。https://ksby.hatenablog.com/entry/2019/07/20/092721
 
 ---
+[quote, Original Codester (@furyGnu), https://twitter.com/furyGnu/status/1144587101188624384]
+(je viens de mater picocli et Akka et.... bah il se pourrait que ça soit super-utile pour mon projet ^^ #BrunoLesBonsTuyaux )
+
+---
+[quote, Philipp Hanslovsky (@hanslovsky), https://twitter.com/hanslovsky/status/1143626502749249538]
+Definitely support the picocli recommendation, a game changer for Java cli in my opinion
+
+---
+[quote, くろみー (@clomie), https://twitter.com/clomie/status/1141970640104148992]
+args4jとかApacheCommons CLIよりもっとモダンなコマンドラインオプションパーサーないのかって思って探したらpicocliってやつが良かった
+
+---
+[quote, Snow Days (@snow_days_world), https://twitter.com/snow_days_world/status/1141729392734830592]
+Picocliはマジで神
+
+---
+[quote, ISHIZUKA Ryuhei (@kacchi123), https://twitter.com/kacchi123/status/1132987377004101633]
+picocli！Java CLI parser。
+機会あってたまたま探していたら、コレコレ！！POSIX/GNU拡張にも対応し、読めば読むほど気配りが素晴らしい！
+3年前に出会えなかったのが残念。。残ってるコードは全部書き直す。ゾッコン！
+jcommander/args4j、今までありがとう！commons cli、君は相変わらずだね。。
+
+---
+[quote, Yogesh Jadhav (@yogeshcjadhav), https://twitter.com/yogeshcjadhav/status/1126385514368598017]
+Building command line applications. How about making it user-friendly? Check picocli - powerfully packed with numerous features, extensible - https://picocli.info
+#Java #CLI #picocli
+
+---
+[quote, Y. Alonso (@yalogar), https://twitter.com/yalogar/status/1111282399290249216]
+@picocli You're pretty great! Documentaiton is awesome too!
+
+---
+[quote, Philipp Hanslovsky (@hanslovsky), https://twitter.com/hanslovsky/status/1098033103359090689]
+Are you looking for an awesome Java command line parser? Check out picocli by @RemkoPopma, the best parser I have used in any language to date!!
+
+https://picocli.info
+
+#java #cli #commandline #picocli
+
+---
