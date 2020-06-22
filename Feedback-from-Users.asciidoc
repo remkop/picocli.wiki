@@ -136,11 +136,13 @@ I’ve done exactly that with @picocli it was awesome.
 ---
 (Replying to @picocli * What is it about picocli that makes you happy with it? * What would you do if picocli did not exist?)
 [quote, Michael Simons (@rotnroll666), https://twitter.com/rotnroll666/status/1224225614397419521]
+____
 Documentation and real world use cases (I.e I found how to inject main conf instance into subcommands and also how to replace key=Val separator with : etc)
 
 Probably would have run my own primitive key=val thing. Would have been enough for the start, but now I have already…
 
 …than planned in a lightweight setup that doesn’t get into my way.
+____
 
 ---
 [quote, Matt Casters (@mattcasters), https://twitter.com/mattcasters/status/1218196413160488960]
@@ -184,11 +186,13 @@ We already included it in adr-j (https://github.com/adoble/adr-j). Gradle Window
 
 ---
 [quote, Philipp Hanslovsky (@hanslovsky), https://twitter.com/hanslovsky/status/1173771196653015041]
+____
 TIL: @picocli CommandLine.execute uses the return code of its command as exit code if the command implements Callable<Integer>. This is also applied to all subcommands. How cool is that!!!
 
 https://picocli.info/#_generating_an_exit_code
 
 #Java #cli #commandline #interface
+____
 
 ---
 [quote, Philipp Hanslovsky (@hanslovsky), https://twitter.com/hanslovsky/status/1158845336737255425]
@@ -237,10 +241,11 @@ Building command line applications. How about making it user-friendly? Check pic
 
 ---
 [quote, Philipp Hanslovsky (@hanslovsky), https://twitter.com/hanslovsky/status/1098033103359090689]
+____
 Are you looking for an awesome Java command line parser? Check out picocli by @RemkoPopma, the best parser I have used in any language to date!!
 
 https://picocli.info
 
 #java #cli #commandline #picocli
-
+____
 ---
