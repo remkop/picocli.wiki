@@ -14,13 +14,10 @@ http://picocli.info
 @QuarkusIO Thank you so much for Picocli integration in  1.5.0!!!
 
 ---
-
-
 [quote, Ryan (@RRMcGuinness), https://twitter.com/RRMcGuinness/status/1264990741983608834]
 I’ve really enjoyed PicoCLI for Java as it aligns to Docker and other complex formats.
 
 ---
-
 
 [quote, Jonas Andersen (@PrimusAlgo), https://twitter.com/PrimusAlgo/status/1262760580806393860]
 Your command-line applications also deserve a good UX. I just published a gentle introduction to #Java command-line applications with #picocli. https://aragost.com/blog/java/picocli-introduction.html
@@ -248,4 +245,81 @@ https://picocli.info
 
 #java #cli #commandline #picocli
 ____
+---
+
+[quote, Mario García (@marioggar), https://twitter.com/marioggar/status/1094344655762800642]
+Sure I'll try to give some feedback whenever I can. I honestly think is a great project.
+
+---
+[quote, Victor Osório (@vepo), https://twitter.com/vepo/status/1093910172186144768]
+@picocli, I love you! Easy to implement a complex command line tool!!! 🤩 🧙🏼🧙🏼
+
+---
+[quote, Peter Murray-Rust (@petermurrayrust), https://twitter.com/petermurrayrust/status/1088010305383399425]
+Very happy to have been a collaborator. my main presentation is an #animalgarden comic movie. And thanks to @picocli which has revolutionised my software. @OpenScienceMOOC
+
+---
+[quote, Junichiro Kazama (@jkazama77), https://twitter.com/jkazama77/status/1085371016191213568]
+CLIライブラリの picocli 知らなかったけど便利そう
+
+---
+[quote, Hein Smith (@hein_smith), https://twitter.com/hein_smith/status/1081519315143311360]
+Stumbled across @picocli https://github.com/remkop/picocli, quite a breath of fresh air for developing CLI applications. #java #cli #development #commandline
+
+---
+
+[quote, Peter Murray-Rust (@petermurrayrust), https://twitter.com/petermurrayrust/status/1070598252666515456]
+2/ I struggled for a long to make a commandline my #ami software . Now I've discovered a wonderful #opensource library that does everything I want and more. @picocli! and the movie https://drive.google.com/open?id=1640xhsdk5XbwNLBHr5DGaYQhgzRs8aSZ has a feel-good ending! Open is about sharing and collaboration.
+
+---
+[quote, Peter Murray-Rust (@petermurrayrust), https://twitter.com/petermurrayrust/status/1070309783402676225]
+3/ Three days ago I discovered a wonderful tool @picocli that does everything I want (and more). It's #opensource Apache2 licence and it's clearly got a vibrant community. New issues every few days and new point releases.
+WOW! ...
+
+---
+[quote, Oliver Weiler (@helpermethod), https://twitter.com/helpermethod/status/1062614593451843584]
+Writing commandline apps with @java 11, @picocli and @graalvm and having the time of my life!
+
+---
+[quote, Arash Shahkar (@amizrash), https://twitter.com/amizrash/status/1057320573729001472]
+@picocli is awesome, especially when paired with @graalvm native image generation!
+
+---
+[quote, Checkstyle (@checkstyle_java), https://twitter.com/checkstyle_java/status/1057246772089606144]
+Checkstyle migrated from Apache CLI to @picocli (will be released in 8.15), finally documentation of CLI arguments become well organized in declarative way in code - https://github.com/checkstyle/checkstyle/blob/master/src/main/java/com/puppycrawl/tools/checkstyle/Main.java#L569 , and now checkstyle's CLI is following CLI's best practices.
+
+---
+[quote, Karate (@KarateDSL), https://twitter.com/KarateDSL/status/1044795145806209025]
+a shout out to the @picocli project and @RemkoPopma - we've been using #picocli for the stand-alone JAR / executable for a while and are very happy with it
+
+---
+[quote, Wolfgang Werner (@0xcafebabe), https://twitter.com/0xcafebabe/status/1037726380245635072]
+@picocli Looks like the modern java CLI parser you've been looking for. I certainly have and like it. Pretty much so. 
+ https://picocli.info
+
+---
+[quote, Sean Champ (@spchamp), https://twitter.com/spchamp/status/1028892160370700288]
+picocli might be the most comprehensive getopt-alike ever developed, no joke
+
+---
+[quote, Christian Grobmeier (@grobmeier), https://twitter.com/grobmeier/status/997550576417296384]
+Picocli is actually a nice piece of work! #java
+
+---
+[quote, George Mich (@gmich_), https://twitter.com/gmich_/status/972057738128785409]
+Picocli rulez
+
+---
+[quote, Andrea Cisternino (@acister64), https://twitter.com/acister64/status/949569348267597825]
+#Picocli and #Groovy: two of my favorite Java technologies together!
+
+---
+[quote, Maiden Lane (@rjs2006), https://twitter.com/rjs2006/status/941073118638034945]
+picocli is a great tool.  Saving me a ton of time.  Great features.
+http://picocli.info
+
+---
+[quote, Stephen M. Coakley (@sagebind), https://twitter.com/sagebind/status/926603239402983424]
+Thanks for the shoutout! I am currently using picocli for a cool company project and I'm really liking it.
+
 ---
