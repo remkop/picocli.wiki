@@ -1,5 +1,5 @@
-[quote, Jakub Korab (@jakekorab), https://twitter.com/jakekorab/status/1273644747639357447[Twitter]]
-Picocli is PFM. 
+[quote, Jakub Korab (@jakekorab), https://twitter.com/jakekorab/status/1273644747639357447]
+Picocli is PFM.
 http://picocli.info
 
 ---
@@ -35,7 +35,7 @@ https://github.com/testcontainers/testcontainers-java/blob/8377288a10a892d8ed830
 [quote, Alexandre Grison (@algrison), https://twitter.com/algrison/status/1259393589114789889]
 Awesome! I did use  @picocli some time ago the doc is phenomenal.
 Nowadays, I usually code these kind of tools using #Clojure and #babashka.
-You got me interested, so I did the same one with these, 40 lines, execution is instant. No way I use bash again 🤣 
+You got me interested, so I did the same one with these, 40 lines, execution is instant. No way I use bash again 🤣
 
 ---
 
@@ -55,12 +55,12 @@ This makes really easy to create scripts that are easier to use and understand a
 
 
 [quote, Galder Zamarreño (@galderz), https://twitter.com/galderz/status/1255440605246873600]
-Very impressed with picocli. Pretty much anything you'd want to do with a CLI. Just tried converting types and sub-subcommands. The docu is top notch, very easy to find things there: http://picocli.info #picocli #java thx 
+Very impressed with picocli. Pretty much anything you'd want to do with a CLI. Just tried converting types and sub-subcommands. The docu is top notch, very easy to find things there: http://picocli.info #picocli #java thx
 @maxandersen for tip
 
 ---
 [quote, Ralf D. Müller™ (@RalfDMueller), https://twitter.com/RalfDMueller/status/1251417574782402560]
-my impressions so far:  @picocli is a great choice for cl parsing to start up a tool. #jline is great for interactive input while running. Together they are the best choice I have found so far cli tools on the #jvm. 😀 😎 
+my impressions so far:  @picocli is a great choice for cl parsing to start up a tool. #jline is great for interactive input while running. Together they are the best choice I have found so far cli tools on the #jvm. 😀 😎
 but now I still need to create my PoC
 
 ---
@@ -74,7 +74,7 @@ I'm late to the party, but I wholeheartly recommend PicoCLI as well. Our officia
 
 ---
 [quote, Álvaro Sánchez-Mariscal (@alvaro_sanchez), https://twitter.com/alvaro_sanchez/status/1249077421023940611]
-We are rewriting the @micronautfw CLI with Picocli and... Micronaut, of course 😄 
+We are rewriting the @micronautfw CLI with Picocli and... Micronaut, of course 😄
 However that's still in very early stages of development and I would not call it a good example.
 @RemkoPopma  surely has better ones
 
@@ -84,11 +84,13 @@ Picocli cleared a lot of issues for me
 
 ---
 [quote, Philipp Hanslovsky (@hanslovsky), https://twitter.com/hanslovsky/status/1242863574512517121]
+____
 and uses @picocli, the best command line parser for the JVM, to read user options
 
 https://picocli.info
-3/3
 
+3/3
+____
 ---
 [quote, おれきゅー@駆け出しJavaエンジニア(@orekyuu), https://twitter.com/orekyuu/status/1239931661111853057]
 明日はgraalとpicocliで遊ぶぞ
@@ -143,17 +145,17 @@ ____
 
 ---
 [quote, Matt Casters (@mattcasters), https://twitter.com/mattcasters/status/1218196413160488960]
-It's quite nice isn't it. I've turned to it when we needed a better CLI for Kettle. We'll completely switch to it for 
+It's quite nice isn't it. I've turned to it when we needed a better CLI for Kettle. We'll completely switch to it for
 @projhop
 
 ---
 [quote, Michael Simons (@rotnroll666), https://twitter.com/rotnroll666/status/1218140465863761920]
-There are some projects that really, really impress me. 
+There are some projects that really, really impress me.
 @picocli is one of those. So well thought of. Wow. https://picocli.info
 
 ---
 [quote, François Farquet (@FFarquet), https://twitter.com/FFarquet/status/1211779749099556869]
-Agreed ! @picocli is awesome 👏 
+Agreed ! @picocli is awesome 👏
 
 ---
 [quote, 大雪 命 (@mikoto2000), https://twitter.com/mikoto2000/status/1210188793078136832]
@@ -255,10 +257,6 @@ Sure I'll try to give some feedback whenever I can. I honestly think is a great 
 @picocli, I love you! Easy to implement a complex command line tool!!! 🤩 🧙🏼🧙🏼
 
 ---
-[quote, Peter Murray-Rust (@petermurrayrust), https://twitter.com/petermurrayrust/status/1088010305383399425]
-Very happy to have been a collaborator. my main presentation is an #animalgarden comic movie. And thanks to @picocli which has revolutionised my software. @OpenScienceMOOC
-
----
 [quote, Junichiro Kazama (@jkazama77), https://twitter.com/jkazama77/status/1085371016191213568]
 CLIライブラリの picocli 知らなかったけど便利そう
 
@@ -294,8 +292,8 @@ a shout out to the @picocli project and @RemkoPopma - we've been using #picocli 
 
 ---
 [quote, Wolfgang Werner (@0xcafebabe), https://twitter.com/0xcafebabe/status/1037726380245635072]
-@picocli Looks like the modern java CLI parser you've been looking for. I certainly have and like it. Pretty much so. 
- https://picocli.info
+@picocli Looks like the modern java CLI parser you've been looking for. I certainly have and like it. Pretty much so.
+https://picocli.info
 
 ---
 [quote, Sean Champ (@spchamp), https://twitter.com/spchamp/status/1028892160370700288]
