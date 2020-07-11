@@ -23,6 +23,11 @@ This retains all the benefits picocli offers:
 * Distribute your app as a GraalVM native image
 * Works with Java 5 and higher
 
+
+== Evolution of a Library 
+
+Features from version 0.9.8 to 4.4, what was hard, what was easy. Mistakes, things we’re happy with. 
+
 == Shell comparison
 
 * https://github.com/cmderdev/cmder/blob/master/README.md
