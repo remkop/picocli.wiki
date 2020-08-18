@@ -313,8 +313,10 @@ Picocli rulez
 
 ---
 [quote, Maiden Lane (@rjs2006), https://twitter.com/rjs2006/status/941073118638034945]
+____
 picocli is a great tool.  Saving me a ton of time.  Great features.
 http://picocli.info
+____
 
 ---
 [quote, Stephen M. Coakley (@sagebind), https://twitter.com/sagebind/status/926603239402983424]
@@ -322,9 +324,11 @@ Thanks for the shoutout! I am currently using picocli for a cool company project
 
 ---
 [quote, Max Rydahl Andersen (@maxandersen), https://twitter.com/maxandersen/status/1290143964234883074]
+____
 3/ Parsing command line arguments is on its face a simple task but if you want to do it well you do benefit greatly from a library to do it rather than manually munging the String[] you get handed.
 
 There are a bunch of them but my clear winner is @picocli. It just does it all...
+____
 
 ---
 [quote, Max Rydahl Andersen (@maxandersen), https://twitter.com/maxandersen/status/1290143965820227584]
@@ -336,15 +340,18 @@ I've written the first article in a long time: "Building a decent Java CLI" -- h
 
 ---
 [quote, Szymon Stepniak (@wololock), https://twitter.com/wololock/status/1286519867781382146]
+____
 A new video published: "Adding @oauth_2 authentication to a command-line app implemented in @Java using @micronautfw, @picocli, and compiled to the native binary file with @graalvm" 
 
 https://youtube.com/watch?v=js5H9UbmmMY
+____
 
 ---
 [quote, Marc Nuri (@MarcNuri), https://twitter.com/MarcNuri/status/1289221870328324098]
-Building a @github Dependents Scraper with @QuarkusIO and @picocli
+____
 Building a GitHub Dependents Scraper with Quarkus and Picocli - Marc Nuri
 Blog post, showing how to create a simple web scraper using Picocli and Quarkus to build a native binary that will scrape dependents for any GitHub project: blog.marcnuri.com
+____
 
 ---
 [quote, Jakub Pomykała (@jakub_pomykala), https://twitter.com/jakub_pomykala/status/1288793208802041856]
@@ -358,6 +365,7 @@ this is the right answer. If you need a more complicated app, like DI and everyt
 ---
 [quote, Dominokit (@dominokit), https://twitter.com/dominokit/status/1290411021312692224]
 I use @picocli which really amazing, and about json have you tried domino-jackson from @dominokit?
+
 ---
 [quote, Y. Alonso (@yalogar), https://twitter.com/yalogar/status/1292720306654715904]
 @picocli was a game changer for me, takes all the CLI pain away: parameter parsing, help, shell autocompletion. And yeah, compiles to an executable.
