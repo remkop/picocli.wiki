@@ -321,3 +321,57 @@ http://picocli.info
 Thanks for the shoutout! I am currently using picocli for a cool company project and I'm really liking it.
 
 ---
+[quote, Max Rydahl Andersen (@maxandersen), https://twitter.com/maxandersen/status/1290143964234883074]
+3/ Parsing command line arguments is on its face a simple task but if you want to do it well you do benefit greatly from a library to do it rather than manually munging the String[] you get handed.
+
+There are a bunch of them but my clear winner is @picocli. It just does it all...
+
+---
+[quote, Max Rydahl Andersen (@maxandersen), https://twitter.com/maxandersen/status/1290143965820227584]
+4/ By all I mean that it is annotation based making it declarative and kinda handholds you into a command based class/method structure that is very close to what I would most likely do anyway. It is well documented supports native compilation and has @QuarkusIO  extension...
+
+---
+[quote, Andreas Textor (@atextor), https://twitter.com/atextor/status/1289909574217039872]
+I've written the first article in a long time: "Building a decent Java CLI" -- https://atextor.de/2020/07/27/building-a-decent-java-cli.html tl;dr: Use Micronaut w/ Picocli to get GraalVM Native Image goodness; follow best practices for how a CLI should behave.
+
+---
+[quote, Szymon Stepniak (@wololock), https://twitter.com/wololock/status/1286519867781382146]
+A new video published: "Adding @oauth_2 authentication to a command-line app implemented in @Java using @micronautfw, @picocli, and compiled to the native binary file with @graalvm" 
+
+https://youtube.com/watch?v=js5H9UbmmMY
+
+---
+[quote, Marc Nuri (@MarcNuri), https://twitter.com/MarcNuri/status/1289221870328324098]
+Building a @github Dependents Scraper with @QuarkusIO and @picocli
+Building a GitHub Dependents Scraper with Quarkus and Picocli - Marc Nuri
+Blog post, showing how to create a simple web scraper using Picocli and Quarkus to build a native binary that will scrape dependents for any GitHub project: blog.marcnuri.com
+
+---
+[quote, Jakub Pomykała (@jakub_pomykala), https://twitter.com/jakub_pomykala/status/1288793208802041856]
+Finally I can build native CLI and create it in Java. 
+@simplelocalize @micronautfw @picocli @graalvm Thanks! https://micronaut.io/launch/
+
+---
+[quote, Oleg Šelajev (@shelajev), https://twitter.com/shelajev/status/1291099410865291264]
+this is the right answer. If you need a more complicated app, like DI and everything, take a look at @micronautfw which has support for both @picocli and @graalvm native image.
+
+---
+[quote, Dominokit (@dominokit), https://twitter.com/dominokit/status/1290411021312692224]
+I use @picocli which really amazing, and about json have you tried domino-jackson from @dominokit?
+---
+[quote, Y. Alonso (@yalogar), https://twitter.com/yalogar/status/1292720306654715904]
+@picocli was a game changer for me, takes all the CLI pain away: parameter parsing, help, shell autocompletion. And yeah, compiles to an executable.
+
+---
+[quote, Jayan (@jayanmn), https://twitter.com/jayanmn/status/1295393793089232896]
+@picocli is must have. All my scripts became professional programs instantly.
+
+---
+[quote, Iván López (@ilopmar), https://twitter.com/ilopmar/status/1295627138868162562]
+I had never used Picocli before and I have to admit that I'm really impressed! Kudos to @RemkoPopma!
+
+---
+[quote, Iván López (@ilopmar), https://twitter.com/ilopmar/status/1295627140478754817]
+The documentation is really good and everything is explained with a lot of examples. Every time I needed to do a new thing, it was explained in the docs. Add parameters, define some optional and some mandatory, "mask" inputs (for a password), deal with the log/verbose...
+
+---
