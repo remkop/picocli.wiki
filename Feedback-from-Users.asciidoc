@@ -1,5 +1,5 @@
 [quote, Jakub Korab (@jakekorab), https://twitter.com/jakekorab/status/1273644747639357447]
-Picocli is PFM.
+Picocli is PFM. (Pure F***ing Magic)
 http://picocli.info
 
 ---
