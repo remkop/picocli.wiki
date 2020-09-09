@@ -1,0 +1,65 @@
+
+### [3.7.0](https://github.com/remkop/picocli/releases/tag/v3.7.0) (Oct 2018)
+* GraalVm support via new module `picocli-codegen`
+* JLine2 integration via `picocli-shell-jline2` module
+* improved parsing of quoted values
+
+
+### [3.8.0](https://github.com/remkop/picocli/releases/tag/v3.8.0) (Nov 2018)
+* Mixin support in `@Command` methods
+
+
+### [3.8.1](https://github.com/remkop/picocli/releases/tag/v3.8.1) (Dec 2018)
+* JCommander-style argument files
+
+### [3.9.0](https://github.com/remkop/picocli/releases/tag/v3.9.0) (Jan 2019)
+* API for customizing the usage help message
+* JLine3 integration via `picocli-shell-jline3` module
+* improved heuristics for enabling ANSI colors
+
+### [4.0.0](https://github.com/remkop/picocli/releases/tag/v4.0.0) (July 2019)
+* `picocli-codegen` annotation processor for effortless GraalVM native images
+* `execute` API:
+  * exit codes
+  * facilitates parser configuration
+  * static `run`, `call` and `parseWithHandlers` bootstrap methods are now deprecated
+* mutually exclusive options
+* mutually dependent options
+* nested repeatable argument groups
+* variable interpolation (variable expansion) in annotation attributes
+* negatable options
+* custom parameter processing
+* fallback values for options with optional parameter
+* auto-detect terminal width
+* improved support for Chinese, Japanese and Korean usage help
+* Spring Boot integration via `picocli-spring-boot-starter` module
+* picocli is now a JPMS module
+* Separate `picocli-groovy` module
+
+### [4.1.0](https://github.com/remkop/picocli/releases/tag/v4.1.0) (Nov 2019)
+* built-in properties file-based default provider
+* built-in `generate-completion` subcommand for generating bash/zsh completion scripts
+* new API for creating custom usage help sections
+
+### [4.1.2](https://github.com/remkop/picocli/releases/tag/v4.1.2) 
+* integration with JLine 3.13.2: auto-completion showing descriptions
+
+### [4.2.0](https://github.com/remkop/picocli/releases/tag/v4.2.0)
+* repeatable subcommands
+* generate man pages, HTML and PDF documentation
+* bash/zsh auto-completion for positional parameters
+* show an entry for `@file` argument files in the options list
+
+### [4.3.0](https://github.com/remkop/picocli/releases/tag/v4.3.0)
+* inherited options
+* case-insensitive options and commands
+* mixins can refer back to the command where they are used
+* Automatic indexes for positional parameters
+* show an entry for `--` in the options list
+
+### [4.4.0](https://github.com/remkop/picocli/releases/tag/v4.4.0)
+* Abbreviated options and commands
+* built-in `gen-manpage` subcommand for generating documentation
+
+### [4.5.0](https://github.com/remkop/picocli/releases/tag/v4.5.0)
+* Built-in `ColorScheme` styles for error text and stacktraces
