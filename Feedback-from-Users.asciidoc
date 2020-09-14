@@ -2,28 +2,8 @@
 [quote, Galder Zamarreño (@galderz), https://twitter.com/galderz/status/1255440605246873600]
 Very impressed with picocli. Pretty much anything you'd want to do with a CLI. Just tried converting types and sub-subcommands. The docu is top notch, very easy to find things there: http://picocli.info #picocli #java thx
 @maxandersen for tip
-
----
-[quote, Ralf D. Müller™ (@RalfDMueller), https://twitter.com/RalfDMueller/status/1251417574782402560]
-my impressions so far:  @picocli is a great choice for cl parsing to start up a tool. #jline is great for interactive input while running. Together they are the best choice I have found so far cli tools on the #jvm. 😀 😎
-but now I still need to create my PoC
-
 ---
 
-[quote, George Mich (@gmich_), https://twitter.com/gmich_/status/1250159695991582720]
-Congrats. I remember a couple of years ago when I first used it, there were maybe a couple dozen of them. Cudos and thanks for this great framework.
-
----
-[quote, Michael Simons (@rotnroll666), https://twitter.com/rotnroll666/status/1249262533925580800]
-I'm late to the party, but I wholeheartly recommend PicoCLI as well. Our official Neo4j tooling (the admin tool https://github.com/neo4j/neo4j/blob/4.0.3/community/command-line/src/main/java/org/neo4j/cli/AdminTool.java ) uses it and I build the neo4j-migrations cli with it https://github.com/michael-simons/neo4j-migrations/tree/master/neo4j-migrations-cli Remko and the community did an outstanding job here.
-
----
-[quote, Álvaro Sánchez-Mariscal (@alvaro_sanchez), https://twitter.com/alvaro_sanchez/status/1249077421023940611]
-We are rewriting the @micronautfw CLI with Picocli and... Micronaut, of course 😄
-However that's still in very early stages of development and I would not call it a good example.
-@RemkoPopma  surely has better ones
-
----
 [quote, Yogesh Jadhav (@yogeshcjadhav), https://twitter.com/yogeshcjadhav/status/1126385514368598017]
 Building command line applications. How about making it user-friendly? Check picocli - powerfully packed with numerous features, extensible - https://picocli.info
 #Java #CLI #picocli
@@ -41,6 +21,36 @@ https://picocli.info
 
 #java #cli #commandline #picocli
 ____
+
+---
+[quote, Michael Simons (@rotnroll666), https://twitter.com/rotnroll666/status/1218140465863761920]
+There are some projects that really, really impress me.
+@picocli is one of those. So well thought of. Wow. https://picocli.info
+
+---
+[quote, François Farquet (@FFarquet), https://twitter.com/FFarquet/status/1211779749099556869]
+Agreed ! @picocli is awesome 👏
+---
+
+[quote, George Mich (@gmich_), https://twitter.com/gmich_/status/1250159695991582720]
+Congrats. I remember a couple of years ago when I first used it, there were maybe a couple dozen of them. Cudos and thanks for this great framework.
+
+---
+[quote, Ralf D. Müller™ (@RalfDMueller), https://twitter.com/RalfDMueller/status/1251417574782402560]
+my impressions so far:  @picocli is a great choice for cl parsing to start up a tool. #jline is great for interactive input while running. Together they are the best choice I have found so far cli tools on the #jvm. 😀 😎
+but now I still need to create my PoC
+
+---
+[quote, Michael Simons (@rotnroll666), https://twitter.com/rotnroll666/status/1249262533925580800]
+I'm late to the party, but I wholeheartly recommend PicoCLI as well. Our official Neo4j tooling (the admin tool https://github.com/neo4j/neo4j/blob/4.0.3/community/command-line/src/main/java/org/neo4j/cli/AdminTool.java ) uses it and I build the neo4j-migrations cli with it https://github.com/michael-simons/neo4j-migrations/tree/master/neo4j-migrations-cli Remko and the community did an outstanding job here.
+
+---
+[quote, Álvaro Sánchez-Mariscal (@alvaro_sanchez), https://twitter.com/alvaro_sanchez/status/1249077421023940611]
+We are rewriting the @micronautfw CLI with Picocli and... Micronaut, of course 😄
+However that's still in very early stages of development and I would not call it a good example.
+@RemkoPopma  surely has better ones
+
+
 ---
 
 [quote, Mario García (@marioggar), https://twitter.com/marioggar/status/1094344655762800642]
@@ -174,15 +184,6 @@ ____
 [quote, Matt Casters (@mattcasters), https://twitter.com/mattcasters/status/1218196413160488960]
 It's quite nice isn't it. I've turned to it when we needed a better CLI for Kettle. We'll completely switch to it for
 @projhop
-
----
-[quote, Michael Simons (@rotnroll666), https://twitter.com/rotnroll666/status/1218140465863761920]
-There are some projects that really, really impress me.
-@picocli is one of those. So well thought of. Wow. https://picocli.info
-
----
-[quote, François Farquet (@FFarquet), https://twitter.com/FFarquet/status/1211779749099556869]
-Agreed ! @picocli is awesome 👏
 
 ---
 [quote, 大雪 命 (@mikoto2000), https://twitter.com/mikoto2000/status/1210188793078136832]
