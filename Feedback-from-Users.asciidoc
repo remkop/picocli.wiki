@@ -16,22 +16,6 @@ Building command line applications. How about making it user-friendly? Check pic
 
 ---
 
-[quote, Michael Simons (@rotnroll666), https://twitter.com/rotnroll666/status/1218140465863761920]
-There are some projects that really, really impress me.
-@picocli is one of those. So well thought of. Wow. https://picocli.info
-
----
-
-[quote, François Farquet (@FFarquet), https://twitter.com/FFarquet/status/1211779749099556869]
-Agreed ! @picocli is awesome 👏
-
----
-[quote, Jayan (@jayanmn), https://twitter.com/jayanmn/status/1295393793089232896]
-@picocli is must have. All my scripts became professional programs instantly.
-
----
-
-
 [quote, Y. Alonso (@yalogar), https://twitter.com/yalogar/status/1111282399290249216]
 @picocli You're pretty great! Documentation is awesome too!
 
@@ -45,6 +29,21 @@ https://picocli.info
 
 #java #cli #commandline #picocli
 ____
+
+---
+
+[quote, Michael Simons (@rotnroll666), https://twitter.com/rotnroll666/status/1218140465863761920]
+There are some projects that really, really impress me.
+@picocli is one of those. So well thought of. Wow. https://picocli.info
+
+---
+
+[quote, François Farquet (@FFarquet), https://twitter.com/FFarquet/status/1211779749099556869]
+Agreed ! @picocli is awesome 👏
+
+---
+[quote, Jayan (@jayanmn), https://twitter.com/jayanmn/status/1295393793089232896]
+@picocli is must have. All my scripts became professional programs instantly.
 
 ---
 
