@@ -440,7 +440,7 @@ public class Example {
 }
 ```
 
-# Example for JLine 3.15 and Picocli 4.4+.
+# Example for JLine 3.15 and Picocli 4.4+
 
 
 ```java
