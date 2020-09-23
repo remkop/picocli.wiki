@@ -1,3 +1,35 @@
+### [3.0.0](https://github.com/remkop/picocli/releases/tag/v3.0.0) (May 2018)
+* programmatic API in addition to the annotations (`CommandSpec`, `OptionSpec `and `PositionalParamSpec`, ...)
+* mixins for reuse
+* standard help options
+* built-in Help command
+* `@Unmatched` annotation
+* Stdout or Stderr
+* Exit Code Support
+
+### [3.1.0](https://github.com/remkop/picocli/releases/tag/v3.1.0) (Jun 2018)
+* command aliases
+
+### [3.2.0](https://github.com/remkop/picocli/releases/tag/v3.2.0) (Jul 2018)
+* Dependency Injection support
+* `@Option` and `@Parameters`-annotated methods
+* JLine TAB completion
+* `${DEFAULT-VALUE}` and `${COMPLETION-CANDIDATES}` variables in descriptions
+* `@Spec` annotation for injecting the `CommandSpec` model into a command
+
+### [3.3.0](https://github.com/remkop/picocli/releases/tag/v3.3.0) (Jul 2018)
+* offer suggestions for unmatched options
+
+### [3.4.0](https://github.com/remkop/picocli/releases/tag/v3.4.0) (Aug 2018)
+* API for applications to output colors
+
+### [3.5.0](https://github.com/remkop/picocli/releases/tag/v3.5.0) (Aug 2018)
+* masked interactive options for password
+
+### [3.6.0](https://github.com/remkop/picocli/releases/tag/v3.6.0) (Sep 2018)
+* custom default providers
+* define subcommands in `@Command`-annotated methods
+* internationalization via resource bundles
 
 ### [3.7.0](https://github.com/remkop/picocli/releases/tag/v3.7.0) (Oct 2018)
 * GraalVm support via new module `picocli-codegen`
