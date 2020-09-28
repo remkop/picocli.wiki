@@ -7,7 +7,7 @@
 * customizable type conversion
 * ANSI colors
 * Help API for fine-grained usage help message customization
-* `run` convenience method to invoke `Runnable` commands after parsing
+* `run` convenience method to invoke `Runnable` commands after parsing (superceded by `execute` in 4.0)
 
 ### [0.9.7](https://github.com/remkop/picocli/releases/tag/v0.9.7) (Jun 2017)
 * subcommands and nested sub-subcommands
@@ -22,7 +22,7 @@
 * generate bash and zsh completion scripts
 * Map options like `-Dkey1=val1 -Dkey2=val2`
 * parser tracing for troubleshooting
-* added `call` convenience method for `Callable` commands
+* added `call` convenience method for `Callable` commands (superceded by `execute` in 4.0)
 
 ### [2.0.0](https://github.com/remkop/picocli/releases/tag/v2.0.0) (Oct 2017)
 * Groovy scripts can use picocli annotations
