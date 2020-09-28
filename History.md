@@ -73,25 +73,25 @@
 * built-in `generate-completion` subcommand for generating bash/zsh completion scripts
 * new API for creating custom usage help sections
 
-### [4.1.2](https://github.com/remkop/picocli/releases/tag/v4.1.2) 
+### [4.1.2](https://github.com/remkop/picocli/releases/tag/v4.1.2) (Dec 2019)
 * integration with JLine 3.13.2: auto-completion showing descriptions
 
-### [4.2.0](https://github.com/remkop/picocli/releases/tag/v4.2.0)
+### [4.2.0](https://github.com/remkop/picocli/releases/tag/v4.2.0) (Feb 2020)
 * repeatable subcommands
 * generate man pages, HTML and PDF documentation
 * bash/zsh auto-completion for positional parameters
 * show an entry for `@file` argument files in the options list
 
-### [4.3.0](https://github.com/remkop/picocli/releases/tag/v4.3.0)
+### [4.3.0](https://github.com/remkop/picocli/releases/tag/v4.3.0) (May 2020)
 * inherited options
 * case-insensitive options and commands
 * mixins can refer back to the command where they are used
 * Automatic indexes for positional parameters
 * show an entry for `--` in the options list
 
-### [4.4.0](https://github.com/remkop/picocli/releases/tag/v4.4.0)
+### [4.4.0](https://github.com/remkop/picocli/releases/tag/v4.4.0) (Jul 2020)
 * Abbreviated options and commands
 * built-in `gen-manpage` subcommand for generating documentation
 
-### [4.5.0](https://github.com/remkop/picocli/releases/tag/v4.5.0)
+### [4.5.0](https://github.com/remkop/picocli/releases/tag/v4.5.0) (Aug 2020)
 * Built-in `ColorScheme` styles for error text and stacktraces
