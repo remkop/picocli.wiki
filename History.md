@@ -9,7 +9,7 @@
 * Help API for fine-grained usage help message customization
 
 ### [0.9.7](https://github.com/remkop/picocli/releases/tag/v0.9.7) (Jun 2017)
-* nested sub-subcommands
+* subcommands and nested sub-subcommands
 * parser configuration to allow option overwriting
 * parser configuration to allow unmatched arguments
 
