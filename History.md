@@ -20,7 +20,7 @@
 
 ### [1.0.0](https://github.com/remkop/picocli/releases/tag/v1.0.0) (Aug 2017)
 * generate bash and zsh completion scripts
-* Map options like `-Dkey1=val1 -Dkey2=val2`
+* `Map` options like `-Dkey1=val1 -Dkey2=val2`
 * parser tracing for troubleshooting
 * added `CommandLine.call` convenience method for `Callable` commands (superceded by `execute` in 4.0)
 
@@ -49,17 +49,17 @@
 ### [3.0.0](https://github.com/remkop/picocli/releases/tag/v3.0.0) (May 2018)
 * programmatic API in addition to the annotations (`CommandSpec`, `OptionSpec `and `PositionalParamSpec`, ...)
 * mixins for reuse
-* standard help options
+* standard help options `--help` and `--version`
 * built-in Help command
 * `@Unmatched` annotation
-* Stdout or Stderr
-* Exit Code Support
+* Stdout or Stderr (automatic help follows unix conventions)
+* exit code support
 
 ### [3.1.0](https://github.com/remkop/picocli/releases/tag/v3.1.0) (Jun 2018)
 * command aliases
 
 ### [3.2.0](https://github.com/remkop/picocli/releases/tag/v3.2.0) (Jul 2018)
-* Dependency Injection support
+* full Dependency Injection support
 * `@Option` and `@Parameters`-annotated methods
 * JLine TAB completion
 * `${DEFAULT-VALUE}` and `${COMPLETION-CANDIDATES}` variables in descriptions
@@ -80,7 +80,7 @@
 * internationalization via resource bundles
 
 ### [3.7.0](https://github.com/remkop/picocli/releases/tag/v3.7.0) (Oct 2018)
-* GraalVm support via new module `picocli-codegen`
+* GraalVM support via new module `picocli-codegen`
 * JLine2 integration via `picocli-shell-jline2` module
 * improved parsing of quoted values
 
@@ -114,7 +114,7 @@
 * improved support for Chinese, Japanese and Korean usage help
 * Spring Boot integration via `picocli-spring-boot-starter` module
 * picocli is now a JPMS module
-* Separate `picocli-groovy` module
+* separate `picocli-groovy` module
 
 ### [4.1.0](https://github.com/remkop/picocli/releases/tag/v4.1.0) (Nov 2019)
 * built-in properties file-based default provider
@@ -134,12 +134,12 @@
 * inherited options
 * case-insensitive options and commands
 * mixins can refer back to the command where they are used
-* Automatic indexes for positional parameters
+* automatic indexes for positional parameters
 * show an entry for `--` in the options list
 
 ### [4.4.0](https://github.com/remkop/picocli/releases/tag/v4.4.0) (Jul 2020)
-* Abbreviated options and commands
+* abbreviated options and commands
 * built-in `gen-manpage` subcommand for generating documentation
 
 ### [4.5.0](https://github.com/remkop/picocli/releases/tag/v4.5.0) (Aug 2020)
-* Built-in `ColorScheme` styles for error text and stacktraces
+* built-in `ColorScheme` styles for error text and stacktraces
