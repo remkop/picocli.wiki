@@ -7,6 +7,7 @@
 * customizable type conversion
 * ANSI colors
 * Help API for fine-grained usage help message customization
+* `run` convenience method to invoke `Runnable` commands after parsing
 
 ### [0.9.7](https://github.com/remkop/picocli/releases/tag/v0.9.7) (Jun 2017)
 * subcommands and nested sub-subcommands
