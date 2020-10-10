@@ -93,6 +93,18 @@ I had never used Picocli before and I have to admit that I'm really impressed! K
 [quote, Iván López (@ilopmar), https://twitter.com/ilopmar/status/1295627140478754817]
 The documentation is really good and everything is explained with a lot of examples. Every time I needed to do a new thing, it was explained in the docs. Add parameters, define some optional and some mandatory, "mask" inputs (for a password), deal with the log/verbose...
 
+---
+[quote, Max Rydahl Andersen (@maxandersen), https://twitter.com/maxandersen/status/1290143964234883074]
+____
+3/ Parsing command line arguments is on its face a simple task but if you want to do it well you do benefit greatly from a library to do it rather than manually munging the String[] you get handed.
+
+There are a bunch of them but my clear winner is @picocli. It just does it all...
+____
+
+---
+[quote, Max Rydahl Andersen (@maxandersen), https://twitter.com/maxandersen/status/1290143965820227584]
+4/ By all I mean that it is annotation based making it declarative and kinda handholds you into a command based class/method structure that is very close to what I would most likely do anyway. It is well documented supports native compilation and has @QuarkusIO  extension...
+
 
 ---
 
@@ -349,18 +361,6 @@ ____
 ---
 [quote, Stephen M. Coakley (@sagebind), https://twitter.com/sagebind/status/926603239402983424]
 Thanks for the shoutout! I am currently using picocli for a cool company project and I'm really liking it.
-
----
-[quote, Max Rydahl Andersen (@maxandersen), https://twitter.com/maxandersen/status/1290143964234883074]
-____
-3/ Parsing command line arguments is on its face a simple task but if you want to do it well you do benefit greatly from a library to do it rather than manually munging the String[] you get handed.
-
-There are a bunch of them but my clear winner is @picocli. It just does it all...
-____
-
----
-[quote, Max Rydahl Andersen (@maxandersen), https://twitter.com/maxandersen/status/1290143965820227584]
-4/ By all I mean that it is annotation based making it declarative and kinda handholds you into a command based class/method structure that is very close to what I would most likely do anyway. It is well documented supports native compilation and has @QuarkusIO  extension...
 
 ---
 [quote, Andreas Textor (@atextor), https://twitter.com/atextor/status/1289909574217039872]
