@@ -16,6 +16,11 @@ Building command line applications. How about making it user-friendly? Check pic
 
 ---
 
+[quote, Igmar Palsenberg (@Palsenberg), https://twitter.com/Palsenberg/status/1336547526758068224]
+I just started using @picocli.  l'll never parse commandline args again in my own code. Using picocli is so much better.
+
+---
+
 [quote, Y. Alonso (@yalogar), https://twitter.com/yalogar/status/1111282399290249216]
 @picocli You're pretty great! Documentation is awesome too!
 
@@ -30,6 +35,9 @@ https://picocli.info
 #java #cli #commandline #picocli
 ____
 
+---
+[quote, Wolfgang Werner (@0xcafebabe), https://twitter.com/0xcafebabe/status/1336959970248683522]
+Hey @picocli, I don't get to use you very often. But each time I do, it's a distinct pleasure. Doing only one thing and doing it well is so much easier said than done. You succeeded. Love, W.
 ---
 
 [quote, Michael Simons (@rotnroll666), https://twitter.com/rotnroll666/status/1218140465863761920]
@@ -71,6 +79,18 @@ my impressions so far:  @picocli is a great choice for cl parsing to start up a 
 but now I still need to create my PoC
 
 ---
+[quote, Viacheslav Kovalevskyi (@b0noi), https://twitter.com/b0noi/status/1336882672593858560]
+“Every main method deserves picocli!” Looks like I found my new favorite lib for building Java CLIs: https://picocli.info
+
+---
+[quote, Sylvain Wallez (@bluxte), https://twitter.com/bluxte/status/1336570317603557376]
+Picocli is awesome and so much easier to use than Go's Cobra. If you're interested in Rust, https://github.com/TeXitoi/structopt has the same declarative approach.
+
+---
+[quote, Julien Lengrand-Lambert (@jlengrand), https://twitter.com/jlengrand/status/1336566896620146688]
+Yeah that’s the use case I was trying to present actually. Picocli is perfect If you have a java/kotlin team and an existing code base. Just add some annotations on existing code and you’re in business.
+
+---
 [quote, Michael Simons (@rotnroll666), https://twitter.com/rotnroll666/status/1249262533925580800]
 I'm late to the party, but I wholeheartly recommend PicoCLI as well. Our official Neo4j tooling (the admin tool https://github.com/neo4j/neo4j/blob/4.0.3/community/command-line/src/main/java/org/neo4j/cli/AdminTool.java ) uses it and I build the neo4j-migrations cli with it https://github.com/michael-simons/neo4j-migrations/tree/master/neo4j-migrations-cli Remko and the community did an outstanding job here.
 
@@ -105,6 +125,15 @@ ____
 [quote, Max Rydahl Andersen (@maxandersen), https://twitter.com/maxandersen/status/1290143965820227584]
 4/ By all I mean that it is annotation based making it declarative and kinda handholds you into a command based class/method structure that is very close to what I would most likely do anyway. It is well documented supports native compilation and has @QuarkusIO  extension...
 
+---
+[quote, Sébastien Blanc (@sebi2706), https://twitter.com/sebi2706/status/1336566734409625600]
+____
+@picocli  +  @QuarkusIO + GraalVM = CLI heaven ;) 
+
+https://quarkus.io/guides/picocli
+
+Also in January I will give a talk on how to build kubectl plugins using those 3 technologies
+____
 
 ---
 
