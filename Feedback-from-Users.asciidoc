@@ -38,6 +38,7 @@ ____
 ---
 [quote, Wolfgang Werner (@0xcafebabe), https://twitter.com/0xcafebabe/status/1336959970248683522]
 Hey @picocli, I don't get to use you very often. But each time I do, it's a distinct pleasure. Doing only one thing and doing it well is so much easier said than done. You succeeded. Love, W.
+
 ---
 
 [quote, Michael Simons (@rotnroll666), https://twitter.com/rotnroll666/status/1218140465863761920]
