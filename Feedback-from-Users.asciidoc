@@ -64,6 +64,11 @@ Agreed ! @picocli is awesome 👏
 Congrats. I remember a couple of years ago when I first used it, there were maybe a couple dozen of them. Cudos and thanks for this great framework.
 
 ---
+
+[quote, David Williams, https://www.quora.com/What-is-the-best-way-to-parse-command-line-arguments-with-Java/answer/Remko-Popma-1?__nsrc__=4&__snid3__=15977565887&comment_id=178339649&comment_type=2]
+I have to say, picocli is a great library that emphasizes developer friendliness and productivity. It is a breeze to use and I’m grateful to use it in my new project. I’d like to highlight a few of the excellent features in picocli: great annotations, strong typing, arity controls, cognitive user friendliness and the documentation. picocli is really awesome, and it is so productive, that I went from Google searching the latest on Java CLI tools, to running my picocli powered main class in Intellij within 5 minutes. Job well done, and thanks for the awesome library.
+
+---
 [quote, Hein Smith (@hein_smith), https://twitter.com/hein_smith/status/1081519315143311360]
 Stumbled across @picocli https://github.com/remkop/picocli, quite a breath of fresh air for developing CLI applications. #java #cli #development #commandline
 
