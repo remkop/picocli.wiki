@@ -1,4 +1,9 @@
 
+[quote, David Williams, https://www.quora.com/What-is-the-best-way-to-parse-command-line-arguments-with-Java/answer/Remko-Popma-1?__nsrc__=4&__snid3__=15977565887&comment_id=178339649&comment_type=2]
+I have to say, picocli is a great library that emphasizes developer friendliness and productivity. It is a breeze to use and I’m grateful to use it in my new project. I’d like to highlight a few of the excellent features in picocli: great annotations, strong typing, arity controls, cognitive user friendliness and the documentation. picocli is really awesome, and it is so productive, that I went from Google searching the latest on Java CLI tools, to running my picocli powered main class in Intellij within 5 minutes. Job well done, and thanks for the awesome library.
+
+---
+
 [quote, Galder Zamarreño (@galderz), https://twitter.com/galderz/status/1255440605246873600]
 Very impressed with picocli. Pretty much anything you'd want to do with a CLI. Just tried converting types and sub-subcommands. The docu is top notch, very easy to find things there: http://picocli.info #picocli #java thx
 @maxandersen for tip
@@ -62,11 +67,6 @@ Agreed ! @picocli is awesome 👏
 
 [quote, George Mich (@gmich_), https://twitter.com/gmich_/status/1250159695991582720]
 Congrats. I remember a couple of years ago when I first used it, there were maybe a couple dozen of them. Cudos and thanks for this great framework.
-
----
-
-[quote, David Williams, https://www.quora.com/What-is-the-best-way-to-parse-command-line-arguments-with-Java/answer/Remko-Popma-1?__nsrc__=4&__snid3__=15977565887&comment_id=178339649&comment_type=2]
-I have to say, picocli is a great library that emphasizes developer friendliness and productivity. It is a breeze to use and I’m grateful to use it in my new project. I’d like to highlight a few of the excellent features in picocli: great annotations, strong typing, arity controls, cognitive user friendliness and the documentation. picocli is really awesome, and it is so productive, that I went from Google searching the latest on Java CLI tools, to running my picocli powered main class in Intellij within 5 minutes. Job well done, and thanks for the awesome library.
 
 ---
 [quote, Hein Smith (@hein_smith), https://twitter.com/hein_smith/status/1081519315143311360]
