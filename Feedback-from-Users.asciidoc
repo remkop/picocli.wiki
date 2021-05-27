@@ -161,6 +161,51 @@ http://picocli.info
 
 ---
 
+[quote, Mat V. (@yodamad03), https://twitter.com/yodamad03/status/1371202036730003460]
+🤩 @picocli awesome tool ! And the level of the documentation 🤯 So good !! Many ideas to use it 🤓
+
+---
+
+[quote, jreleaser (@jreleaser), hhttps://twitter.com/jreleaser/status/1386775223689691149]
+Shout out to @picocli, the best Java library for building CLI tools. We simply could not have made or CLI without it.
+
+image::https://twitter.com/i/status/1386775223689691149[fireworks]
+
+---
+
+[quote, Michael Simons (@rotnroll666), https://twitter.com/rotnroll666/status/1392039537417805825]
+Picocli. "Just worked" in everything I tried with it.
+
+(https://twitter.com/darthvader42/status/1392039164695220225[In reply to] "Which CLI libraries for #java does my bubble prefer? picocli, Commons CLI, others? 
+Would be interested in the "why" as well.")
+---
+
+---
+
+[quote, Gerrit Meier (@meistermeier), https://twitter.com/meistermeier/status/1392039862103121920]
+I would go for picocli because
+- simple but yet powerful API
+- supports providers (e.g. fetching required parameters from a config file)
+- works with native compile
+- (and TBH haven't looked at commons cli for years)
+
+(https://twitter.com/darthvader42/status/1392039164695220225[In reply to] "Which CLI libraries for #java does my bubble prefer? picocli, Commons CLI, others? 
+Would be interested in the "why" as well.")
+----
+
+[quote, Philipp Hanslovsky ​(@hanslovsky), https://twitter.com/hanslovsky/status/1397529281895489536]
+@picocli, no doubt. I always preferred to write CLI in Python. That changed after I found out about picocli. Simple, intuitive, flexible, tons of features, and the best part: very approachable and responsive author
+
+(https://twitter.com/darthvader42/status/1392039164695220225[In reply to] "Which CLI libraries for #java does my bubble prefer? picocli, Commons CLI, others? 
+Would be interested in the "why" as well.")
+---
+
+[quote, Julien Lengrand-Lambert (@jlengrand), https://twitter.com/jlengrand/status/1378008438811283460]
+Writing a CLI application again in #kotlin, and after trying a few kotlin libraries, I can only go back to @picocli. I don't like having to screw around with nulls but just look at the sheer extent of documentation of the project!
+
+https://picocli.info
+---
+
 [quote, The Full Stack Developer (@FullStackDevel6), https://twitter.com/FullStackDevel6/status/1273570156891926528]
 @picocli is a cool library to create command line tools in java. Here is my experience on creating my first command line tool.. https://fullstackdeveloper.guru/2020/06/18/how-to-create-a-command-line-tool-using-java/
 
