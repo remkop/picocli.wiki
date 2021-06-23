@@ -168,7 +168,7 @@ http://picocli.info
 
 ---
 
-[quote, jreleaser (@jreleaser), hhttps://twitter.com/jreleaser/status/1386775223689691149]
+[quote, jreleaser (@jreleaser), https://twitter.com/jreleaser/status/1386775223689691149]
 Shout out to @picocli, the best Java library for building CLI tools. We simply could not have made or CLI without it.
 
 (fireworks image)
