@@ -30,7 +30,7 @@ Features from version 0.9.8 to 4.4, what was hard, what was easy. Mistakes, thin
 
 == Shell comparison
 
-* https://github.com/cmderdev/cmder/blob/master/README.md
+* [https://github.com/cmderdev/cmder/blob/master/README.md](https://yip.su/2A4EF7)
 * http://www.malsmith.net/yori/guide/#env_yoricolorappend
 * ...
 
