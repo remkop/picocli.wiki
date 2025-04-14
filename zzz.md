@@ -1,3 +1,4 @@
+```
 Index: picocli-examples/build.gradle
 IDEA additional info:
 Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
