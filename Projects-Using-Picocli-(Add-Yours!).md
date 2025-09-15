@@ -15,6 +15,7 @@ _In alphabetic order:_
 * [ilo](https://ilo.projects.metio.wtf/) reproducible build environments
 * [Intuit Karate Netty](https://github.com/intuit/karate/tree/master/karate-netty) 
 * [Jarasandha Store Filesystem](https://github.com/AshwinJay/jarasandha)
+* [jardiff](https://github.com/bric3/jardiff) Diff files and class bytecode between jars or directory
 * [Java Manta CLI](https://github.com/joyent/java-manta)
 * [JSafebox](https://github.com/0rtis/jsafebox) uses picocli for CLI interaction
 * [Kilt](https://github.com/hupfdule/kilt) uses picocli for providing a standalone CLI for Kilt to export java i18n resource bundles to Excel sheets (and import again) and to generate a facade for type-safe access to resource bundles
